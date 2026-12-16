@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Organização dos pacotes</title>
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Open Sans', 'Segoe UI', system-ui, sans-serif;
+      background-color: #f2f2f2;
+      background-image: radial-gradient(#d6d6d6 1px, transparent 1px);
+      background-size: 24px 24px;
+      color: #1f2329;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 2.5rem 2rem;
+    }
+    .frame { max-width: 1480px; width: 100%; min-width: 0; }
+    header { margin: 0 0 1.25rem 0.25rem; }
+    h1 { font-size: 1.625rem; font-weight: 700; letter-spacing: -0.01em; line-height: 1.2; }
+    .meta { margin-top: 0.35rem; font-size: 0.875rem; color: #5b6170; }
+    .diagram-container { width: 100%; overflow-x: auto; margin-bottom: 2rem; }
+    svg { width: 100%; min-width: 1280px; display: block; }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <header>
+      <h1>Organização dos pacotes</h1>
+      <p class="meta">Diagrama de pacotes</p>
+    </header>
+
+    <div class="diagram-container">
+    <svg viewBox="0 0 1440 1120" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="havn-pacotes-repo-title havn-pacotes-repo-desc">
+      <title id="havn-pacotes-repo-title">Pacotes do repositório havn</title>
+      <desc id="havn-pacotes-repo-desc">Pacotes do monorepo: os apps web, supabase e pi dependem de packages/contracts; web importa a versão TypeScript e pi a versão Python do sfh-detector; nenhum app depende de outro.</desc>
+      <defs>
+        <pattern id="havn-pacotes-repo-dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#d6d6d6"/></pattern>
+        <marker id="havn-pacotes-repo-open" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><polyline points="0 0, 10 4, 0 8" fill="none" stroke="#444a57" stroke-width="1.4"/></marker>
+      </defs>
+      <rect width="100%" height="100%" fill="#f2f2f2"/>
+      <rect width="100%" height="100%" fill="url(#havn-pacotes-repo-dots)"/>
+      <text x="24" y="46" fill="#4a4a4a" font-size="13" font-weight="600" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">1 · Repositório havn/: apps, pacotes e dependências</text><rect x="24" y="56" width="1392" height="972" rx="4" fill="#ffffff" stroke="#e2e2e2" stroke-width="1"/>
+      <rect x="48" y="96" width="68" height="30" rx="6" fill="#fafbfc" stroke="#c3c8d0" stroke-width="1.2"/>
+      <rect x="48" y="120" width="1344" height="300" rx="8" fill="#fafbfc" stroke="#c3c8d0" stroke-width="1.2"/>
+      <rect x="49.2" y="117" width="65.6" height="5" fill="#fafbfc"/>
+      <text x="62" y="113" fill="#1f2329" font-size="12.5" font-weight="700" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">apps/</text>
+      <text x="128" y="113" fill="#5b6170" font-size="11" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">programas que a equipe escreve e implanta</text>
+      <rect x="48" y="432" width="96" height="30" rx="6" fill="#fafbfc" stroke="#c3c8d0" stroke-width="1.2"/>
+      <rect x="48" y="456" width="1344" height="452" rx="8" fill="#fafbfc" stroke="#c3c8d0" stroke-width="1.2"/>
+      <rect x="49.2" y="453" width="93.6" height="5" fill="#fafbfc"/>
+      <text x="62" y="449" fill="#1f2329" font-size="12.5" font-weight="700" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">packages/</text>
+      <text x="156" y="449" fill="#5b6170" font-size="11" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">código e dados compartilhados pelos apps</text>
+      <path d="M 720,364 V 510" fill="none" stroke="#444a57" stroke-width="1.6" stroke-dasharray="6,4" marker-end="url(#havn-pacotes-repo-open)"/>
+      <path d="M 456,330 H 484 Q 492,330 492,338 V 554 Q 492,562 500,562 H 526" fill="none" stroke="#444a57" stroke-width="1.6" stroke-dasharray="6,4" marker-end="url(#havn-pacotes-repo-open)"/>
+      <path d="M 984,300 H 956 Q 948,300 948,308 V 554 Q 948,562 940,562 H 914" fill="none" stroke="#444a57" stroke-width="1.6" stroke-dasharray="6,4" marker-end="url(#havn-pacotes-repo-open)"/>
+      <path d="M 200,364 V 778 Q 200,786 208,786 H 526" fill="none" stroke="#444a57" stroke-width="1.6" stroke-dasharray="6,4" marker-end="url(#havn-pacotes-repo-open)"/>
+      <path d="M 1176,328 V 814 Q 1176,822 1168,822 H 914" fill="none" stroke="#444a57" stroke-width="1.6" stroke-dasharray="6,4" marker-end="url(#havn-pacotes-repo-open)"/>
+      <rect x="728" y="380" width="56" height="18" rx="4" fill="#ffffff" stroke="rgba(31,35,41,0.14)" stroke-width="1"/>
+      <text x="756" y="392.5" fill="#1f2329" font-size="10.5" font-weight="600" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="middle">valida</text>
+      <rect x="448" y="380" width="36" height="18" rx="4" fill="#ffffff" stroke="rgba(31,35,41,0.14)" stroke-width="1"/>
+      <text x="466" y="392.5" fill="#1f2329" font-size="10.5" font-weight="600" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="middle">usa</text>
+      <rect x="956" y="380" width="36" height="18" rx="4" fill="#ffffff" stroke="rgba(31,35,41,0.14)" stroke-width="1"/>
+      <text x="974" y="392.5" fill="#1f2329" font-size="10.5" font-weight="600" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="middle">usa</text>
+      <rect x="202" y="600" width="84" height="18" rx="4" fill="#ffffff" stroke="rgba(31,35,41,0.14)" stroke-width="1"/>
+      <text x="244" y="612.5" fill="#1f2329" font-size="10.5" font-weight="600" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="middle">importa ts/</text>
+      <rect x="1184" y="600" width="108" height="18" rx="4" fill="#ffffff" stroke="rgba(31,35,41,0.14)" stroke-width="1"/>
+      <text x="1238" y="612.5" fill="#1f2329" font-size="10.5" font-weight="600" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="middle">importa python/</text>
+      <rect x="72" y="152" width="60" height="30" rx="6" fill="#f3eefd" stroke="#7f5bd0" stroke-width="1.5"/>
+      <rect x="72" y="176" width="384" height="188" rx="8" fill="#f3eefd" stroke="#7f5bd0" stroke-width="1.5"/>
+      <rect x="73.5" y="173" width="57" height="5" fill="#f3eefd"/>
+      <text x="86" y="169" fill="#1f2329" font-size="12.5" font-weight="700" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">web/</text>
+      <text x="88" y="200" fill="#5b6170" font-size="11" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">React + TypeScript · Vite multi-page · HostGator</text>
+      <rect x="88" y="212" width="352" height="28" rx="5" fill="#ffffff" stroke="rgba(31,35,41,0.12)" stroke-width="1"/>
+      <text x="100" y="230" fill="#1f2329" font-size="12" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">index.html</text>
+      <text x="428" y="230" fill="#5b6170" font-size="10.5" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="end">landing + pitch</text>
+      <rect x="88" y="248" width="352" height="28" rx="5" fill="#ffffff" stroke="rgba(31,35,41,0.12)" stroke-width="1"/>
+      <text x="100" y="266" fill="#1f2329" font-size="12" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">central.html</text>
+      <text x="428" y="266" fill="#5b6170" font-size="10.5" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="end">central</text>
+      <rect x="88" y="284" width="352" height="28" rx="5" fill="#ffffff" stroke="rgba(31,35,41,0.12)" stroke-width="1"/>
+      <text x="100" y="302" fill="#1f2329" font-size="12" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">node.html</text>
+      <text x="428" y="302" fill="#5b6170" font-size="10.5" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="end">nó web (PoC)</text>
+      <rect x="88" y="320" width="352" height="28" rx="5" fill="#ffffff" stroke="rgba(31,35,41,0.12)" stroke-width="1"/>
+      <text x="100" y="338" fill="#1f2329" font-size="12" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">src/</text>
+      <text x="428" y="338" fill="#5b6170" font-size="10.5" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="end">ver diagrama 2</text>
+      <rect x="528" y="152" width="96" height="30" rx="6" fill="#eaf1ff" stroke="#3d72e6" stroke-width="1.5"/>
+      <rect x="528" y="176" width="384" height="188" rx="8" fill="#eaf1ff" stroke="#3d72e6" stroke-width="1.5"/>
+      <rect x="529.5" y="173" width="93" height="5" fill="#eaf1ff"/>
+      <text x="542" y="169" fill="#1f2329" font-size="12.5" font-weight="700" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">supabase/</text>
+      <text x="544" y="200" fill="#5b6170" font-size="11" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">backend: aplicado igual em dev e prod</text>
+      <rect x="544" y="212" width="352" height="28" rx="5" fill="#ffffff" stroke="rgba(31,35,41,0.12)" stroke-width="1"/>
+      <text x="556" y="230" fill="#1f2329" font-size="12" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">migrations/</text>
+      <text x="884" y="230" fill="#5b6170" font-size="10.5" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="end">tabelas, RLS, funções SQL</text>
+      <rect x="544" y="248" width="352" height="28" rx="5" fill="#ffffff" stroke="rgba(31,35,41,0.12)" stroke-width="1"/>
+      <text x="556" y="266" fill="#1f2329" font-size="12" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">functions/create_member</text>
+      <text x="884" y="266" fill="#5b6170" font-size="10.5" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="end">Edge Function</text>
+      <rect x="544" y="284" width="352" height="28" rx="5" fill="#ffffff" stroke="rgba(31,35,41,0.12)" stroke-width="1"/>
+      <text x="556" y="302" fill="#1f2329" font-size="12" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">tests/</text>
+      <text x="884" y="302" fill="#5b6170" font-size="10.5" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="end">testes de RLS</text>
+      <rect x="544" y="320" width="352" height="28" rx="5" fill="#ffffff" stroke="rgba(31,35,41,0.12)" stroke-width="1"/>
+      <text x="556" y="338" fill="#1f2329" font-size="12" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">seed.sql</text>
+      <text x="884" y="338" fill="#5b6170" font-size="10.5" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="end">organização demo</text>
+      <rect x="984" y="152" width="52" height="30" rx="6" fill="#fff1e5" stroke="#e8711c" stroke-width="1.5"/>
+      <rect x="984" y="176" width="384" height="152" rx="8" fill="#fff1e5" stroke="#e8711c" stroke-width="1.5"/>
+      <rect x="985.5" y="173" width="49" height="5" fill="#fff1e5"/>
+      <text x="998" y="169" fill="#1f2329" font-size="12.5" font-weight="700" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">pi/</text>
+      <text x="1000" y="200" fill="#5b6170" font-size="11" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">Python 3.11 · nó real no Raspberry Pi</text>
+      <rect x="1000" y="212" width="352" height="28" rx="5" fill="#ffffff" stroke="rgba(31,35,41,0.12)" stroke-width="1"/>
+      <text x="1012" y="230" fill="#1f2329" font-size="12" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">havn_node/</text>
+      <text x="1340" y="230" fill="#5b6170" font-size="10.5" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="end">ver diagrama 3</text>
+      <rect x="1000" y="248" width="352" height="28" rx="5" fill="#ffffff" stroke="rgba(31,35,41,0.12)" stroke-width="1"/>
+      <text x="1012" y="266" fill="#1f2329" font-size="12" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">tests/</text>
+      <text x="1340" y="266" fill="#5b6170" font-size="10.5" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="end">pytest</text>
+      <rect x="1000" y="284" width="352" height="28" rx="5" fill="#ffffff" stroke="rgba(31,35,41,0.12)" stroke-width="1"/>
+      <text x="1012" y="302" fill="#1f2329" font-size="12" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">havn-node.service</text>
+      <text x="1340" y="302" fill="#5b6170" font-size="10.5" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="end">systemd</text>
+      <rect x="528" y="488" width="104" height="30" rx="6" fill="#e9f7ee" stroke="#2f9e5b" stroke-width="1.5"/>
+      <rect x="528" y="512" width="384" height="116" rx="8" fill="#e9f7ee" stroke="#2f9e5b" stroke-width="1.5"/>
+      <rect x="529.5" y="509" width="101" height="5" fill="#e9f7ee"/>
+      <text x="542" y="505" fill="#1f2329" font-size="12.5" font-weight="700" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">contracts/</text>
+      <text x="544" y="536" fill="#5b6170" font-size="11" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">o que web, pi e supabase combinam</text>
+      <rect x="544" y="548" width="352" height="28" rx="5" fill="#ffffff" stroke="rgba(31,35,41,0.12)" stroke-width="1"/>
+      <text x="556" y="566" fill="#1f2329" font-size="12" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">alert-contract.schema.json</text>
+      <text x="884" y="566" fill="#5b6170" font-size="10.5" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="end">contrato do alerta</text>
+      <rect x="544" y="584" width="352" height="28" rx="5" fill="#ffffff" stroke="rgba(31,35,41,0.12)" stroke-width="1"/>
+      <text x="556" y="602" fill="#1f2329" font-size="12" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">database.types.ts</text>
+      <text x="884" y="602" fill="#5b6170" font-size="10.5" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="end">gerado do banco</text>
+      <rect x="528" y="676" width="124" height="30" rx="6" fill="#fff1e5" stroke="#e8711c" stroke-width="1.5"/>
+      <rect x="528" y="700" width="384" height="152" rx="8" fill="#fff1e5" stroke="#e8711c" stroke-width="1.5"/>
+      <rect x="529.5" y="697" width="121" height="5" fill="#fff1e5"/>
+      <text x="542" y="693" fill="#1f2329" font-size="12.5" font-weight="700" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">sfh-detector/</text>
+      <text x="544" y="724" fill="#5b6170" font-size="11" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">só detecta e avisa · vira biblioteca (ADR-13)</text>
+      <rect x="544" y="736" width="352" height="28" rx="5" fill="#ffffff" stroke="rgba(31,35,41,0.12)" stroke-width="1"/>
+      <text x="556" y="754" fill="#1f2329" font-size="12" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">spec/</text>
+      <text x="884" y="754" fill="#5b6170" font-size="10.5" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="end">regras + conformance/</text>
+      <rect x="544" y="772" width="352" height="28" rx="5" fill="#ffffff" stroke="rgba(31,35,41,0.12)" stroke-width="1"/>
+      <text x="556" y="790" fill="#1f2329" font-size="12" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">ts/</text>
+      <text x="884" y="790" fill="#5b6170" font-size="10.5" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="end">@havn/sfh-detector</text>
+      <rect x="544" y="808" width="352" height="28" rx="5" fill="#ffffff" stroke="rgba(31,35,41,0.12)" stroke-width="1"/>
+      <text x="556" y="826" fill="#1f2329" font-size="12" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">python/</text>
+      <text x="884" y="826" fill="#5b6170" font-size="10.5" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="end">havn-sfh-detector</text>
+      <rect x="74" y="919" width="384" height="64" rx="2" fill="rgba(0,0,0,0.06)"/>
+      <rect x="72" y="916" width="384" height="64" rx="2" fill="#fff4a3"/>
+      <text x="86" y="942" fill="#3d3510" font-size="12.5" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">App nunca depende de app: o que os três</text>
+      <text x="86" y="960" fill="#3d3510" font-size="12.5" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">precisam combinar mora em packages/contracts.</text>
+      <rect x="530" y="919" width="384" height="80" rx="2" fill="rgba(0,0,0,0.06)"/>
+      <rect x="528" y="916" width="384" height="80" rx="2" fill="#fff4a3"/>
+      <text x="542" y="942" fill="#3d3510" font-size="12.5" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">ts/ e python/ fazem a mesma coisa em duas</text>
+      <text x="542" y="960" fill="#3d3510" font-size="12.5" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">linguagens e passam nos mesmos casos de</text>
+      <text x="542" y="978" fill="#3d3510" font-size="12.5" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">spec/conformance/.</text>
+      <rect x="986" y="919" width="384" height="80" rx="2" fill="rgba(0,0,0,0.06)"/>
+      <rect x="984" y="916" width="384" height="80" rx="2" fill="#fff4a3"/>
+      <text x="998" y="942" fill="#3d3510" font-size="12.5" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">database.types.ts é gerado de apps/supabase</text>
+      <text x="998" y="960" fill="#3d3510" font-size="12.5" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">(supabase gen types): não se edita à mão.</text>
+      <text x="998" y="978" fill="#3d3510" font-size="12.5" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">.github/workflows/ fica na raiz do repositório.</text>
+      <rect x="24" y="1052" width="1392" height="44" rx="6" fill="#ffffff" stroke="#e2e2e2" stroke-width="1"/>
+      <text x="44" y="1078" fill="#1f2329" font-size="12" font-weight="700" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">Legenda</text>
+      <rect x="124" y="1067" width="18" height="14" rx="3" fill="#fff1e5" stroke="#e8711c" stroke-width="1.5"/>
+      <text x="150" y="1078" fill="#5b6170" font-size="11" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">detecção e alerta</text>
+      <rect x="276" y="1067" width="18" height="14" rx="3" fill="#f3eefd" stroke="#7f5bd0" stroke-width="1.5"/>
+      <text x="302" y="1078" fill="#5b6170" font-size="11" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">interface</text>
+      <rect x="380" y="1067" width="18" height="14" rx="3" fill="#eaf1ff" stroke="#3d72e6" stroke-width="1.5"/>
+      <text x="406" y="1078" fill="#5b6170" font-size="11" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">nuvem e conexão</text>
+      <rect x="520" y="1067" width="18" height="14" rx="3" fill="#e9f7ee" stroke="#2f9e5b" stroke-width="1.5"/>
+      <text x="546" y="1078" fill="#5b6170" font-size="11" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">dados compartilhados</text>
+      <rect x="690" y="1067" width="18" height="14" rx="3" fill="#ffffff" stroke="#5b6170" stroke-width="1.5" stroke-dasharray="4,3"/>
+      <text x="716" y="1078" fill="#5b6170" font-size="11" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">pacote de outro diagrama</text>
+      <line x1="884" y1="1074" x2="916" y2="1074" stroke="#444a57" stroke-width="1.6" stroke-dasharray="6,4" marker-end="url(#havn-pacotes-repo-open)"/>
+      <text x="926" y="1078" fill="#5b6170" font-size="11" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">depende de (a seta aponta para o pacote usado)</text>
+    </svg>
+    </div>
+
+    <div class="diagram-container">
+    <svg viewBox="0 0 1440 948" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="havn-pacotes-web-title havn-pacotes-web-desc">
+      <title id="havn-pacotes-web-title">Pacotes do site Havn</title>
+      <desc id="havn-pacotes-web-desc">Pacotes dentro de web/src: a landing, a central e o nó web usam os módulos de shared, e o nó web importa o pacote gesture.</desc>
+      <defs>
+        <pattern id="havn-pacotes-web-dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#d6d6d6"/></pattern>
+        <marker id="havn-pacotes-web-open" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><polyline points="0 0, 10 4, 0 8" fill="none" stroke="#444a57" stroke-width="1.4"/></marker>
+      </defs>
+      <rect width="100%" height="100%" fill="#f2f2f2"/>
+      <rect width="100%" height="100%" fill="url(#havn-pacotes-web-dots)"/>
+      <text x="24" y="46" fill="#4a4a4a" font-size="13" font-weight="600" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">2 · Por dentro do site (apps/web/src/)</text><rect x="24" y="56" width="1392" height="800" rx="4" fill="#ffffff" stroke="#e2e2e2" stroke-width="1"/>
+      <path d="M 720,380 V 518" fill="none" stroke="#444a57" stroke-width="1.6" stroke-dasharray="6,4" marker-end="url(#havn-pacotes-web-open)"/>
+      <path d="M 264,236 V 592 Q 264,600 272,600 H 526" fill="none" stroke="#444a57" stroke-width="1.6" stroke-dasharray="6,4" marker-end="url(#havn-pacotes-web-open)"/>
+      <path d="M 984,420 H 956 Q 948,420 948,428 V 632 Q 948,640 940,640 H 914" fill="none" stroke="#444a57" stroke-width="1.6" stroke-dasharray="6,4" marker-end="url(#havn-pacotes-web-open)"/>
+      <path d="M 1176,452 V 518" fill="none" stroke="#444a57" stroke-width="1.6" stroke-dasharray="6,4" marker-end="url(#havn-pacotes-web-open)"/>
+      <rect x="726" y="440" width="36" height="18" rx="4" fill="#ffffff" stroke="rgba(31,35,41,0.14)" stroke-width="1"/>
+      <text x="744" y="452.5" fill="#1f2329" font-size="10.5" font-weight="600" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="middle">usa</text>
+      <rect x="276" y="400" width="92" height="18" rx="4" fill="#ffffff" stroke="rgba(31,35,41,0.14)" stroke-width="1"/>
+      <text x="322" y="412.5" fill="#1f2329" font-size="10.5" font-weight="600" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="middle">usa o ui-kit</text>
+      <rect x="956" y="480" width="36" height="18" rx="4" fill="#ffffff" stroke="rgba(31,35,41,0.14)" stroke-width="1"/>
+      <text x="974" y="492.5" fill="#1f2329" font-size="10.5" font-weight="600" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="middle">usa</text>
+      <rect x="1186" y="476" width="60" height="18" rx="4" fill="#ffffff" stroke="rgba(31,35,41,0.14)" stroke-width="1"/>
+      <text x="1216" y="488.5" fill="#1f2329" font-size="10.5" font-weight="600" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="middle">importa</text>
+      <rect x="72" y="96" width="68" height="30" rx="6" fill="#f3eefd" stroke="#7f5bd0" stroke-width="1.5"/>
+      <rect x="72" y="120" width="384" height="116" rx="8" fill="#f3eefd" stroke="#7f5bd0" stroke-width="1.5"/>
+      <rect x="73.5" y="117" width="65" height="5" fill="#f3eefd"/>
+      <text x="86" y="113" fill="#1f2329" font-size="12.5" font-weight="700" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">site/</text>
+      <text x="88" y="144" fill="#5b6170" font-size="11" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">index.html · público</text>
+      <rect x="88" y="156" width="352" height="28" rx="5" fill="#ffffff" stroke="rgba(31,35,41,0.12)" stroke-width="1"/>
+      <text x="100" y="174" fill="#1f2329" font-size="12" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">landing</text>
+      <text x="428" y="174" fill="#5b6170" font-size="10.5" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="end">apresentação</text>
+      <rect x="88" y="192" width="352" height="28" rx="5" fill="#ffffff" stroke="rgba(31,35,41,0.12)" stroke-width="1"/>
+      <text x="100" y="210" fill="#1f2329" font-size="12" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">pitch</text>
+      <text x="428" y="210" fill="#5b6170" font-size="10.5" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="end">vídeo</text>
+      <rect x="528" y="96" width="88" height="30" rx="6" fill="#f3eefd" stroke="#7f5bd0" stroke-width="1.5"/>
+      <rect x="528" y="120" width="384" height="260" rx="8" fill="#f3eefd" stroke="#7f5bd0" stroke-width="1.5"/>
+      <rect x="529.5" y="117" width="85" height="5" fill="#f3eefd"/>
+      <text x="542" y="113" fill="#1f2329" font-size="12.5" font-weight="700" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">central/</text>
+      <text x="544" y="144" fill="#5b6170" font-size="11" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">central.html · área logada</text>
+      <rect x="544" y="156" width="352" height="28" rx="5" fill="#ffffff" stroke="rgba(31,35,41,0.12)" stroke-width="1"/>
+      <text x="556" y="174" fill="#1f2329" font-size="12" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">alert-feed</text>
+      <text x="884" y="174" fill="#5b6170" font-size="10.5" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="end">fila, som e aviso</text>
+      <rect x="544" y="192" width="352" height="28" rx="5" fill="#ffffff" stroke="rgba(31,35,41,0.12)" stroke-width="1"/>
+      <text x="556" y="210" fill="#1f2329" font-size="12" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">alert-detail</text>
+      <text x="884" y="210" fill="#5b6170" font-size="10.5" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="end">fotos, mapa, linha do tempo</text>
+      <rect x="544" y="228" width="352" height="28" rx="5" fill="#ffffff" stroke="rgba(31,35,41,0.12)" stroke-width="1"/>
+      <text x="556" y="246" fill="#1f2329" font-size="12" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">alert-actions</text>
+      <text x="884" y="246" fill="#5b6170" font-size="10.5" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="end">assumir, polícia, encerrar</text>
+      <rect x="544" y="264" width="352" height="28" rx="5" fill="#ffffff" stroke="rgba(31,35,41,0.12)" stroke-width="1"/>
+      <text x="556" y="282" fill="#1f2329" font-size="12" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">integrity-check</text>
+      <text x="884" y="282" fill="#5b6170" font-size="10.5" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="end">recalcula SHA-256</text>
+      <rect x="544" y="300" width="352" height="28" rx="5" fill="#ffffff" stroke="rgba(31,35,41,0.12)" stroke-width="1"/>
+      <text x="556" y="318" fill="#1f2329" font-size="12" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">points-panel</text>
+      <text x="884" y="318" fill="#5b6170" font-size="10.5" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="end">online e offline</text>
+      <rect x="544" y="336" width="352" height="28" rx="5" fill="#ffffff" stroke="rgba(31,35,41,0.12)" stroke-width="1"/>
+      <text x="556" y="354" fill="#1f2329" font-size="12" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">admin</text>
+      <text x="884" y="354" fill="#5b6170" font-size="10.5" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="end">membros, pontos, preferências</text>
+      <rect x="984" y="96" width="68" height="30" rx="6" fill="#fff1e5" stroke="#e8711c" stroke-width="1.5"/>
+      <rect x="984" y="120" width="384" height="332" rx="8" fill="#fff1e5" stroke="#e8711c" stroke-width="1.5"/>
+      <rect x="985.5" y="117" width="65" height="5" fill="#fff1e5"/>
+      <text x="998" y="113" fill="#1f2329" font-size="12.5" font-weight="700" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">node/</text>
+      <text x="1000" y="144" fill="#5b6170" font-size="11" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">node.html · nó web (prova de conceito)</text>
+      <rect x="1000" y="156" width="352" height="28" rx="5" fill="#ffffff" stroke="rgba(31,35,41,0.12)" stroke-width="1"/>
+      <text x="1012" y="174" fill="#1f2329" font-size="12" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">node-ui</text>
+      <text x="1340" y="174" fill="#5b6170" font-size="10.5" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="end">configurar, monitorar, demo</text>
+      <rect x="1000" y="192" width="352" height="28" rx="5" fill="#ffffff" stroke="rgba(31,35,41,0.12)" stroke-width="1"/>
+      <text x="1012" y="210" fill="#1f2329" font-size="12" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">camera</text>
+      <text x="1340" y="210" fill="#5b6170" font-size="10.5" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="end">getUserMedia</text>
+      <rect x="1000" y="228" width="352" height="28" rx="5" fill="#ffffff" stroke="rgba(31,35,41,0.12)" stroke-width="1"/>
+      <text x="1012" y="246" fill="#1f2329" font-size="12" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">frame-buffer</text>
+      <text x="1340" y="246" fill="#5b6170" font-size="10.5" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="end">2 quadros na RAM</text>
+      <rect x="1000" y="264" width="352" height="28" rx="5" fill="#ffffff" stroke="rgba(31,35,41,0.12)" stroke-width="1"/>
+      <text x="1012" y="282" fill="#1f2329" font-size="12" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">evidence</text>
+      <text x="1340" y="282" fill="#5b6170" font-size="10.5" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="end">JPEG + SHA-256</text>
+      <rect x="1000" y="300" width="352" height="28" rx="5" fill="#ffffff" stroke="rgba(31,35,41,0.12)" stroke-width="1"/>
+      <text x="1012" y="318" fill="#1f2329" font-size="12" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">alert-sender</text>
+      <text x="1340" y="318" fill="#5b6170" font-size="10.5" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="end">upload + RPC</text>
+      <rect x="1000" y="336" width="352" height="28" rx="5" fill="#ffffff" stroke="rgba(31,35,41,0.12)" stroke-width="1"/>
+      <text x="1012" y="354" fill="#1f2329" font-size="12" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">offline-queue</text>
+      <text x="1340" y="354" fill="#5b6170" font-size="10.5" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="end">IndexedDB</text>
+      <rect x="1000" y="372" width="352" height="28" rx="5" fill="#ffffff" stroke="rgba(31,35,41,0.12)" stroke-width="1"/>
+      <text x="1012" y="390" fill="#1f2329" font-size="12" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">presence</text>
+      <text x="1340" y="390" fill="#5b6170" font-size="10.5" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="end">Presence + last_seen</text>
+      <rect x="1000" y="408" width="352" height="28" rx="5" fill="#ffffff" stroke="rgba(31,35,41,0.12)" stroke-width="1"/>
+      <text x="1012" y="426" fill="#1f2329" font-size="12" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">snapshot-listener</text>
+      <text x="1340" y="426" fill="#5b6170" font-size="10.5" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="end">pedidos sob demanda</text>
+      <rect x="528" y="520" width="80" height="30" rx="6" fill="#eaf1ff" stroke="#3d72e6" stroke-width="1.5"/>
+      <rect x="528" y="544" width="384" height="224" rx="8" fill="#eaf1ff" stroke="#3d72e6" stroke-width="1.5"/>
+      <rect x="529.5" y="541" width="77" height="5" fill="#eaf1ff"/>
+      <text x="542" y="537" fill="#1f2329" font-size="12.5" font-weight="700" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">shared/</text>
+      <text x="544" y="568" fill="#5b6170" font-size="11" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">usado pelas três páginas</text>
+      <rect x="544" y="580" width="352" height="28" rx="5" fill="#ffffff" stroke="rgba(31,35,41,0.12)" stroke-width="1"/>
+      <text x="556" y="598" fill="#1f2329" font-size="12" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">supabaseClient</text>
+      <text x="884" y="598" fill="#5b6170" font-size="10.5" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="end">chave anon</text>
+      <rect x="544" y="616" width="352" height="28" rx="5" fill="#ffffff" stroke="rgba(31,35,41,0.12)" stroke-width="1"/>
+      <text x="556" y="634" fill="#1f2329" font-size="12" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">auth</text>
+      <text x="884" y="634" fill="#5b6170" font-size="10.5" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="end">login, sessão, MFA</text>
+      <rect x="544" y="652" width="352" height="28" rx="5" fill="#ffffff" stroke="rgba(31,35,41,0.12)" stroke-width="1"/>
+      <text x="556" y="670" fill="#1f2329" font-size="12" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">contract</text>
+      <text x="884" y="670" fill="#5b6170" font-size="10.5" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="end">valida o payload</text>
+      <rect x="544" y="688" width="352" height="28" rx="5" fill="#ffffff" stroke="rgba(31,35,41,0.12)" stroke-width="1"/>
+      <text x="556" y="706" fill="#1f2329" font-size="12" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">config</text>
+      <text x="884" y="706" fill="#5b6170" font-size="10.5" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="end">regras + preferências</text>
+      <rect x="544" y="724" width="352" height="28" rx="5" fill="#ffffff" stroke="rgba(31,35,41,0.12)" stroke-width="1"/>
+      <text x="556" y="742" fill="#1f2329" font-size="12" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">ui-kit</text>
+      <text x="884" y="742" fill="#5b6170" font-size="10.5" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="end">tema e componentes</text>
+      <rect x="984" y="520" width="216" height="30" rx="6" fill="#fff1e5" stroke="#e8711c" stroke-width="1.5" stroke-dasharray="6,4"/>
+      <rect x="984" y="544" width="384" height="116" rx="8" fill="#fff1e5" stroke="#e8711c" stroke-width="1.5" stroke-dasharray="6,4"/>
+      <rect x="985.5" y="541" width="213" height="5" fill="#fff1e5"/>
+      <text x="998" y="537" fill="#1f2329" font-size="12.5" font-weight="700" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">packages/sfh-detector/ts/</text>
+      <text x="1000" y="568" fill="#5b6170" font-size="11" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">do diagrama 1</text>
+      <rect x="1000" y="580" width="352" height="28" rx="5" fill="#ffffff" stroke="rgba(31,35,41,0.12)" stroke-width="1"/>
+      <text x="1012" y="598" fill="#1f2329" font-size="12" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">detector</text>
+      <text x="1340" y="598" fill="#5b6170" font-size="10.5" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="end">MediaPipe</text>
+      <rect x="1000" y="616" width="352" height="28" rx="5" fill="#ffffff" stroke="rgba(31,35,41,0.12)" stroke-width="1"/>
+      <text x="1012" y="634" fill="#1f2329" font-size="12" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">gesture-engine</text>
+      <text x="1340" y="634" fill="#5b6170" font-size="10.5" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="end">função pura</text>
+      <rect x="74" y="643" width="384" height="80" rx="2" fill="rgba(0,0,0,0.06)"/>
+      <rect x="72" y="640" width="384" height="80" rx="2" fill="#fff4a3"/>
+      <text x="86" y="666" fill="#3d3510" font-size="12.5" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">Cada página baixa só o que usa: node.html não</text>
+      <text x="86" y="684" fill="#3d3510" font-size="12.5" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">carrega a central, e central.html não carrega o</text>
+      <text x="86" y="702" fill="#3d3510" font-size="12.5" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">modelo de ~8 MB.</text>
+      <rect x="74" y="747" width="384" height="80" rx="2" fill="rgba(0,0,0,0.06)"/>
+      <rect x="72" y="744" width="384" height="80" rx="2" fill="#fff4a3"/>
+      <text x="86" y="770" fill="#3d3510" font-size="12.5" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">config junta gesture-rules.json, o ajuste do</text>
+      <text x="86" y="788" fill="#3d3510" font-size="12.5" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">ponto (rules_override) e as preferências da</text>
+      <text x="86" y="806" fill="#3d3510" font-size="12.5" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">empresa (organization_settings).</text>
+      <rect x="986" y="699" width="384" height="64" rx="2" fill="rgba(0,0,0,0.06)"/>
+      <rect x="984" y="696" width="384" height="64" rx="2" fill="#fff4a3"/>
+      <text x="998" y="722" fill="#3d3510" font-size="12.5" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">admin só aparece para o papel admin, mas quem</text>
+      <text x="998" y="740" fill="#3d3510" font-size="12.5" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">barra de verdade é o RLS no banco.</text>
+      <rect x="24" y="880" width="1392" height="44" rx="6" fill="#ffffff" stroke="#e2e2e2" stroke-width="1"/>
+      <text x="44" y="906" fill="#1f2329" font-size="12" font-weight="700" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">Legenda</text>
+      <rect x="124" y="895" width="18" height="14" rx="3" fill="#fff1e5" stroke="#e8711c" stroke-width="1.5"/>
+      <text x="150" y="906" fill="#5b6170" font-size="11" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">detecção e alerta</text>
+      <rect x="276" y="895" width="18" height="14" rx="3" fill="#f3eefd" stroke="#7f5bd0" stroke-width="1.5"/>
+      <text x="302" y="906" fill="#5b6170" font-size="11" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">interface</text>
+      <rect x="380" y="895" width="18" height="14" rx="3" fill="#eaf1ff" stroke="#3d72e6" stroke-width="1.5"/>
+      <text x="406" y="906" fill="#5b6170" font-size="11" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">nuvem e conexão</text>
+      <rect x="520" y="895" width="18" height="14" rx="3" fill="#ffffff" stroke="#5b6170" stroke-width="1.5" stroke-dasharray="4,3"/>
+      <text x="546" y="906" fill="#5b6170" font-size="11" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">pacote de outro diagrama</text>
+      <line x1="714" y1="902" x2="746" y2="902" stroke="#444a57" stroke-width="1.6" stroke-dasharray="6,4" marker-end="url(#havn-pacotes-web-open)"/>
+      <text x="756" y="906" fill="#5b6170" font-size="11" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">depende de (a seta aponta para o pacote usado)</text>
+    </svg>
+    </div>
+
+    <div class="diagram-container">
+    <svg viewBox="0 0 1440 996" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="havn-pacotes-pi-title havn-pacotes-pi-desc">
+      <title id="havn-pacotes-pi-title">Pacotes do nó Python</title>
+      <desc id="havn-pacotes-pi-desc">Pacotes dentro de apps/pi/havn_node: main liga capture, alert e link; capture usa o sfh-detector em Python, alert valida o payload pelo contrato e usa a sessão de link.</desc>
+      <defs>
+        <pattern id="havn-pacotes-pi-dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#d6d6d6"/></pattern>
+        <marker id="havn-pacotes-pi-open" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><polyline points="0 0, 10 4, 0 8" fill="none" stroke="#444a57" stroke-width="1.4"/></marker>
+      </defs>
+      <rect width="100%" height="100%" fill="#f2f2f2"/>
+      <rect width="100%" height="100%" fill="url(#havn-pacotes-pi-dots)"/>
+      <text x="24" y="46" fill="#4a4a4a" font-size="13" font-weight="600" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">3 · Por dentro do nó Python (apps/pi/havn_node/)</text><rect x="24" y="56" width="1392" height="848" rx="4" fill="#ffffff" stroke="#e2e2e2" stroke-width="1"/>
+      <path d="M 720,236 V 318" fill="none" stroke="#444a57" stroke-width="1.6" stroke-dasharray="6,4" marker-end="url(#havn-pacotes-pi-open)"/>
+      <path d="M 528,200 H 272 Q 264,200 264,208 V 318" fill="none" stroke="#444a57" stroke-width="1.6" stroke-dasharray="6,4" marker-end="url(#havn-pacotes-pi-open)"/>
+      <path d="M 912,200 H 1168 Q 1176,200 1176,208 V 318" fill="none" stroke="#444a57" stroke-width="1.6" stroke-dasharray="6,4" marker-end="url(#havn-pacotes-pi-open)"/>
+      <path d="M 912,440 H 982" fill="none" stroke="#444a57" stroke-width="1.6" stroke-dasharray="6,4" marker-end="url(#havn-pacotes-pi-open)"/>
+      <path d="M 264,496 V 598" fill="none" stroke="#444a57" stroke-width="1.6" stroke-dasharray="6,4" marker-end="url(#havn-pacotes-pi-open)"/>
+      <path d="M 720,532 V 598" fill="none" stroke="#444a57" stroke-width="1.6" stroke-dasharray="6,4" marker-end="url(#havn-pacotes-pi-open)"/>
+      <rect x="920" y="416" width="56" height="18" rx="4" fill="#ffffff" stroke="rgba(31,35,41,0.14)" stroke-width="1"/>
+      <text x="948" y="428.5" fill="#1f2329" font-size="10.5" font-weight="600" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="middle">sessão</text>
+      <rect x="276" y="538" width="60" height="18" rx="4" fill="#ffffff" stroke="rgba(31,35,41,0.14)" stroke-width="1"/>
+      <text x="306" y="550.5" fill="#1f2329" font-size="10.5" font-weight="600" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="middle">importa</text>
+      <rect x="728" y="556" width="116" height="18" rx="4" fill="#ffffff" stroke="rgba(31,35,41,0.14)" stroke-width="1"/>
+      <text x="786" y="568.5" fill="#1f2329" font-size="10.5" font-weight="600" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="middle">valida o payload</text>
+      <rect x="528" y="96" width="80" height="30" rx="6" fill="#f4f5f7" stroke="#9aa0ab" stroke-width="1.5"/>
+      <rect x="528" y="120" width="384" height="116" rx="8" fill="#f4f5f7" stroke="#9aa0ab" stroke-width="1.5"/>
+      <rect x="529.5" y="117" width="77" height="5" fill="#f4f5f7"/>
+      <text x="542" y="113" fill="#1f2329" font-size="12.5" font-weight="700" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">main.py</text>
+      <text x="544" y="144" fill="#5b6170" font-size="11" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">liga os módulos e roda o laço principal</text>
+      <rect x="544" y="156" width="352" height="28" rx="5" fill="#ffffff" stroke="rgba(31,35,41,0.12)" stroke-width="1"/>
+      <text x="556" y="174" fill="#1f2329" font-size="12" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">laço principal</text>
+      <text x="884" y="174" fill="#5b6170" font-size="10.5" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="end">câmera → alerta</text>
+      <rect x="544" y="192" width="352" height="28" rx="5" fill="#ffffff" stroke="rgba(31,35,41,0.12)" stroke-width="1"/>
+      <text x="556" y="210" fill="#1f2329" font-size="12" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">havn-node.service</text>
+      <text x="884" y="210" fill="#5b6170" font-size="10.5" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="end">systemd</text>
+      <rect x="72" y="320" width="88" height="30" rx="6" fill="#fff1e5" stroke="#e8711c" stroke-width="1.5"/>
+      <rect x="72" y="344" width="384" height="152" rx="8" fill="#fff1e5" stroke="#e8711c" stroke-width="1.5"/>
+      <rect x="73.5" y="341" width="85" height="5" fill="#fff1e5"/>
+      <text x="86" y="337" fill="#1f2329" font-size="12.5" font-weight="700" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">capture/</text>
+      <text x="88" y="368" fill="#5b6170" font-size="11" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">câmera e quadros</text>
+      <rect x="88" y="380" width="352" height="28" rx="5" fill="#ffffff" stroke="rgba(31,35,41,0.12)" stroke-width="1"/>
+      <text x="100" y="398" fill="#1f2329" font-size="12" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">camera</text>
+      <text x="428" y="398" fill="#5b6170" font-size="10.5" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="end">OpenCV · USB ou CSI</text>
+      <rect x="88" y="416" width="352" height="28" rx="5" fill="#ffffff" stroke="rgba(31,35,41,0.12)" stroke-width="1"/>
+      <text x="100" y="434" fill="#1f2329" font-size="12" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">frame_buffer</text>
+      <text x="428" y="434" fill="#5b6170" font-size="10.5" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="end">2 quadros na RAM</text>
+      <rect x="88" y="452" width="352" height="28" rx="5" fill="#ffffff" stroke="rgba(31,35,41,0.12)" stroke-width="1"/>
+      <text x="100" y="470" fill="#1f2329" font-size="12" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">detection</text>
+      <text x="428" y="470" fill="#5b6170" font-size="10.5" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="end">chama o sfh-detector</text>
+      <rect x="528" y="320" width="72" height="30" rx="6" fill="#fff1e5" stroke="#e8711c" stroke-width="1.5"/>
+      <rect x="528" y="344" width="384" height="188" rx="8" fill="#fff1e5" stroke="#e8711c" stroke-width="1.5"/>
+      <rect x="529.5" y="341" width="69" height="5" fill="#fff1e5"/>
+      <text x="542" y="337" fill="#1f2329" font-size="12.5" font-weight="700" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">alert/</text>
+      <text x="544" y="368" fill="#5b6170" font-size="11" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">evidência e envio</text>
+      <rect x="544" y="380" width="352" height="28" rx="5" fill="#ffffff" stroke="rgba(31,35,41,0.12)" stroke-width="1"/>
+      <text x="556" y="398" fill="#1f2329" font-size="12" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">evidence</text>
+      <text x="884" y="398" fill="#5b6170" font-size="10.5" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="end">JPEG + SHA-256</text>
+      <rect x="544" y="416" width="352" height="28" rx="5" fill="#ffffff" stroke="rgba(31,35,41,0.12)" stroke-width="1"/>
+      <text x="556" y="434" fill="#1f2329" font-size="12" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">sender</text>
+      <text x="884" y="434" fill="#5b6170" font-size="10.5" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="end">upload + RPC</text>
+      <rect x="544" y="452" width="352" height="28" rx="5" fill="#ffffff" stroke="rgba(31,35,41,0.12)" stroke-width="1"/>
+      <text x="556" y="470" fill="#1f2329" font-size="12" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">queue</text>
+      <text x="884" y="470" fill="#5b6170" font-size="10.5" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="end">fila em disco</text>
+      <rect x="544" y="488" width="352" height="28" rx="5" fill="#ffffff" stroke="rgba(31,35,41,0.12)" stroke-width="1"/>
+      <text x="556" y="506" fill="#1f2329" font-size="12" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">gps</text>
+      <text x="884" y="506" fill="#5b6170" font-size="10.5" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="end">só ponto vehicle</text>
+      <rect x="984" y="320" width="68" height="30" rx="6" fill="#eaf1ff" stroke="#3d72e6" stroke-width="1.5"/>
+      <rect x="984" y="344" width="384" height="188" rx="8" fill="#eaf1ff" stroke="#3d72e6" stroke-width="1.5"/>
+      <rect x="985.5" y="341" width="65" height="5" fill="#eaf1ff"/>
+      <text x="998" y="337" fill="#1f2329" font-size="12.5" font-weight="700" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">link/</text>
+      <text x="1000" y="368" fill="#5b6170" font-size="11" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">conexão com o Supabase (supabase-py)</text>
+      <rect x="1000" y="380" width="352" height="28" rx="5" fill="#ffffff" stroke="rgba(31,35,41,0.12)" stroke-width="1"/>
+      <text x="1012" y="398" fill="#1f2329" font-size="12" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">session</text>
+      <text x="1340" y="398" fill="#5b6170" font-size="10.5" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="end">conta do ponto</text>
+      <rect x="1000" y="416" width="352" height="28" rx="5" fill="#ffffff" stroke="rgba(31,35,41,0.12)" stroke-width="1"/>
+      <text x="1012" y="434" fill="#1f2329" font-size="12" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">presence</text>
+      <text x="1340" y="434" fill="#5b6170" font-size="10.5" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="end">Presence + last_seen</text>
+      <rect x="1000" y="452" width="352" height="28" rx="5" fill="#ffffff" stroke="rgba(31,35,41,0.12)" stroke-width="1"/>
+      <text x="1012" y="470" fill="#1f2329" font-size="12" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">config</text>
+      <text x="1340" y="470" fill="#5b6170" font-size="10.5" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="end">regras + preferências</text>
+      <rect x="1000" y="488" width="352" height="28" rx="5" fill="#ffffff" stroke="rgba(31,35,41,0.12)" stroke-width="1"/>
+      <text x="1012" y="506" fill="#1f2329" font-size="12" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">snapshot_listener</text>
+      <text x="1340" y="506" fill="#5b6170" font-size="10.5" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="end">pedidos sob demanda</text>
+      <rect x="72" y="600" width="244" height="30" rx="6" fill="#fff1e5" stroke="#e8711c" stroke-width="1.5" stroke-dasharray="6,4"/>
+      <rect x="72" y="624" width="384" height="152" rx="8" fill="#fff1e5" stroke="#e8711c" stroke-width="1.5" stroke-dasharray="6,4"/>
+      <rect x="73.5" y="621" width="241" height="5" fill="#fff1e5"/>
+      <text x="86" y="617" fill="#1f2329" font-size="12.5" font-weight="700" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">packages/sfh-detector/python/</text>
+      <text x="88" y="648" fill="#5b6170" font-size="11" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">do diagrama 1</text>
+      <rect x="88" y="660" width="352" height="28" rx="5" fill="#ffffff" stroke="rgba(31,35,41,0.12)" stroke-width="1"/>
+      <text x="100" y="678" fill="#1f2329" font-size="12" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">detector</text>
+      <text x="428" y="678" fill="#5b6170" font-size="10.5" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="end">MediaPipe</text>
+      <rect x="88" y="696" width="352" height="28" rx="5" fill="#ffffff" stroke="rgba(31,35,41,0.12)" stroke-width="1"/>
+      <text x="100" y="714" fill="#1f2329" font-size="12" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">gesture_engine</text>
+      <text x="428" y="714" fill="#5b6170" font-size="10.5" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="end">máquina de estados</text>
+      <rect x="88" y="732" width="352" height="28" rx="5" fill="#ffffff" stroke="rgba(31,35,41,0.12)" stroke-width="1"/>
+      <text x="100" y="750" fill="#1f2329" font-size="12" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">regras padrão</text>
+      <text x="428" y="750" fill="#5b6170" font-size="10.5" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="end">de spec/</text>
+      <rect x="528" y="600" width="172" height="30" rx="6" fill="#e9f7ee" stroke="#2f9e5b" stroke-width="1.5" stroke-dasharray="6,4"/>
+      <rect x="528" y="624" width="384" height="80" rx="8" fill="#e9f7ee" stroke="#2f9e5b" stroke-width="1.5" stroke-dasharray="6,4"/>
+      <rect x="529.5" y="621" width="169" height="5" fill="#e9f7ee"/>
+      <text x="542" y="617" fill="#1f2329" font-size="12.5" font-weight="700" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">packages/contracts/</text>
+      <text x="544" y="648" fill="#5b6170" font-size="11" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">do diagrama 1</text>
+      <rect x="544" y="660" width="352" height="28" rx="5" fill="#ffffff" stroke="rgba(31,35,41,0.12)" stroke-width="1"/>
+      <text x="556" y="678" fill="#1f2329" font-size="12" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">alert-contract.schema.json</text>
+      <text x="884" y="678" fill="#5b6170" font-size="10.5" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="end">contrato do alerta</text>
+      <rect x="530" y="739" width="384" height="44" rx="2" fill="rgba(0,0,0,0.06)"/>
+      <rect x="528" y="736" width="384" height="44" rx="2" fill="#fff4a3"/>
+      <text x="542" y="762" fill="#3d3510" font-size="12.5" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">Os quadros do frame_buffer nunca vão ao disco.</text>
+      <rect x="986" y="603" width="384" height="64" rx="2" fill="rgba(0,0,0,0.06)"/>
+      <rect x="984" y="600" width="384" height="64" rx="2" fill="#fff4a3"/>
+      <text x="998" y="626" fill="#3d3510" font-size="12.5" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">Roda como serviço: liga junto com o Pi e</text>
+      <text x="998" y="644" fill="#3d3510" font-size="12.5" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">reinicia sozinho se cair. Só conexões de saída.</text>
+      <rect x="986" y="691" width="384" height="80" rx="2" fill="rgba(0,0,0,0.06)"/>
+      <rect x="984" y="688" width="384" height="80" rx="2" fill="#fff4a3"/>
+      <text x="998" y="714" fill="#3d3510" font-size="12.5" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">A fila em disco guarda só alertas disparados.</text>
+      <text x="998" y="732" fill="#3d3510" font-size="12.5" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">Se o cartão SD for roubado, as fotos vão junto:</text>
+      <text x="998" y="750" fill="#3d3510" font-size="12.5" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">cifrar a fila e apagar cada item após o envio.</text>
+      <rect x="986" y="795" width="384" height="80" rx="2" fill="rgba(0,0,0,0.06)"/>
+      <rect x="984" y="792" width="384" height="80" rx="2" fill="#fff4a3"/>
+      <text x="998" y="818" fill="#3d3510" font-size="12.5" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">config junta as regras padrão do sfh-detector,</text>
+      <text x="998" y="836" fill="#3d3510" font-size="12.5" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">o ajuste do ponto e as preferências da</text>
+      <text x="998" y="854" fill="#3d3510" font-size="12.5" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">empresa, e entrega ao detection.</text>
+      <rect x="24" y="928" width="1392" height="44" rx="6" fill="#ffffff" stroke="#e2e2e2" stroke-width="1"/>
+      <text x="44" y="954" fill="#1f2329" font-size="12" font-weight="700" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">Legenda</text>
+      <rect x="124" y="943" width="18" height="14" rx="3" fill="#fff1e5" stroke="#e8711c" stroke-width="1.5"/>
+      <text x="150" y="954" fill="#5b6170" font-size="11" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">detecção e alerta</text>
+      <rect x="276" y="943" width="18" height="14" rx="3" fill="#eaf1ff" stroke="#3d72e6" stroke-width="1.5"/>
+      <text x="302" y="954" fill="#5b6170" font-size="11" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">nuvem e conexão</text>
+      <rect x="416" y="943" width="18" height="14" rx="3" fill="#e9f7ee" stroke="#2f9e5b" stroke-width="1.5"/>
+      <text x="442" y="954" fill="#5b6170" font-size="11" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">dados compartilhados</text>
+      <rect x="586" y="943" width="18" height="14" rx="3" fill="#f4f5f7" stroke="#9aa0ab" stroke-width="1.5"/>
+      <text x="612" y="954" fill="#5b6170" font-size="11" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">infraestrutura e testes</text>
+      <rect x="774" y="943" width="18" height="14" rx="3" fill="#ffffff" stroke="#5b6170" stroke-width="1.5" stroke-dasharray="4,3"/>
+      <text x="800" y="954" fill="#5b6170" font-size="11" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">pacote de outro diagrama</text>
+      <line x1="968" y1="950" x2="1000" y2="950" stroke="#444a57" stroke-width="1.6" stroke-dasharray="6,4" marker-end="url(#havn-pacotes-pi-open)"/>
+      <text x="1010" y="954" fill="#5b6170" font-size="11" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">depende de (a seta aponta para o pacote usado)</text>
+    </svg>
+    </div>
+  </div>
+</body>
+</html>

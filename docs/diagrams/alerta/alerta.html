@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fluxo do alerta</title>
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Open Sans', 'Segoe UI', system-ui, sans-serif;
+      background-color: #f2f2f2;
+      background-image: radial-gradient(#d6d6d6 1px, transparent 1px);
+      background-size: 24px 24px;
+      color: #1f2329;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 2.5rem 2rem;
+    }
+    .frame { max-width: 1480px; width: 100%; min-width: 0; }
+    header { margin: 0 0 1.25rem 0.25rem; }
+    h1 { font-size: 1.625rem; font-weight: 700; letter-spacing: -0.01em; line-height: 1.2; }
+    .meta { margin-top: 0.35rem; font-size: 0.875rem; color: #5b6170; }
+    .diagram-container { width: 100%; overflow-x: auto; margin-bottom: 2rem; }
+    svg { width: 100%; min-width: 1280px; display: block; }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <header>
+      <h1>Fluxo do alerta</h1>
+      <p class="meta">Diagrama de sequência</p>
+    </header>
+
+    <div class="diagram-container">
+    <svg viewBox="0 0 1440 892" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="havn-alerta-disparo-title havn-alerta-disparo-desc">
+      <title id="havn-alerta-disparo-title">Havn · alerta: disparo</title>
+      <desc id="havn-alerta-disparo-desc">Sequência do disparo: o ponto envia o primeiro snapshot e chama submit_alert, o Realtime avisa a central, e os snapshots 2 a 5 chegam em seguida pelo mesmo caminho.</desc>
+      <defs>
+        <pattern id="havn-alerta-disparo-dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#d6d6d6"/></pattern>
+        <marker id="havn-alerta-disparo-arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><polygon points="0 0, 10 4, 0 8" fill="#444a57"/></marker>
+        <marker id="havn-alerta-disparo-arrow-alert" markerWidth="8" markerHeight="7" refX="7" refY="3.5" orient="auto"><polygon points="0 0, 8 3.5, 0 7" fill="#e8711c"/></marker>
+        <marker id="havn-alerta-disparo-open" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><polyline points="0 0, 10 4, 0 8" fill="none" stroke="#444a57" stroke-width="1.4"/></marker>
+      </defs>
+      <rect width="100%" height="100%" fill="#f2f2f2"/>
+      <rect width="100%" height="100%" fill="url(#havn-alerta-disparo-dots)"/>
+      <text x="24" y="46" fill="#4a4a4a" font-size="13" font-weight="600" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">1 · Disparo: do gesto ao aviso na central</text><rect x="24" y="56" width="1392" height="744" rx="4" fill="#ffffff" stroke="#e2e2e2" stroke-width="1"/>
+      <line x1="1040" y1="140" x2="1040" y2="776" stroke="rgba(31,35,41,0.28)" stroke-width="1" stroke-dasharray="3,4"/>
+      <line x1="816" y1="140" x2="816" y2="776" stroke="rgba(31,35,41,0.28)" stroke-width="1" stroke-dasharray="3,4"/>
+      <line x1="592" y1="140" x2="592" y2="776" stroke="rgba(31,35,41,0.28)" stroke-width="1" stroke-dasharray="3,4"/>
+      <line x1="368" y1="140" x2="368" y2="776" stroke="rgba(31,35,41,0.28)" stroke-width="1" stroke-dasharray="3,4"/>
+      <line x1="144" y1="140" x2="144" y2="776" stroke="rgba(31,35,41,0.28)" stroke-width="1" stroke-dasharray="3,4"/>
+      <path d="M 144,176 H 176 Q 184,176 184,184 V 196 Q 184,204 176,204 H 147" fill="none" stroke="#444a57" stroke-width="1.6" marker-end="url(#havn-alerta-disparo-arrow)"/>
+      <line x1="144" y1="264" x2="366" y2="264" stroke="#444a57" stroke-width="1.6" marker-end="url(#havn-alerta-disparo-arrow)"/>
+      <line x1="144" y1="320" x2="590" y2="320" stroke="#e8711c" stroke-width="2.4" marker-end="url(#havn-alerta-disparo-arrow-alert)"/>
+      <line x1="592" y1="376" x2="146" y2="376" stroke="#444a57" stroke-width="1.6" stroke-dasharray="6,4" marker-end="url(#havn-alerta-disparo-arrow)"/>
+      <line x1="592" y1="432" x2="814" y2="432" stroke="#444a57" stroke-width="1.6" stroke-dasharray="6,4" marker-end="url(#havn-alerta-disparo-open)"/>
+      <line x1="816" y1="488" x2="1038" y2="488" stroke="#e8711c" stroke-width="2.4" marker-end="url(#havn-alerta-disparo-arrow-alert)"/>
+      <rect x="112" y="528" width="960" height="240" rx="4" fill="rgba(31,35,41,0.025)" stroke="rgba(31,35,41,0.26)" stroke-width="1"/>
+      <line x1="144" y1="592" x2="366" y2="592" stroke="#444a57" stroke-width="1.6" marker-end="url(#havn-alerta-disparo-arrow)"/>
+      <line x1="144" y1="648" x2="590" y2="648" stroke="#444a57" stroke-width="1.6" marker-end="url(#havn-alerta-disparo-arrow)"/>
+      <line x1="592" y1="704" x2="814" y2="704" stroke="#444a57" stroke-width="1.6" stroke-dasharray="6,4" marker-end="url(#havn-alerta-disparo-open)"/>
+      <line x1="816" y1="744" x2="1038" y2="744" stroke="#444a57" stroke-width="1.6" marker-end="url(#havn-alerta-disparo-arrow)"/>
+      <rect x="192" y="181" width="152" height="18" rx="4" fill="#ffffff" stroke="rgba(31,35,41,0.14)" stroke-width="1"/>
+      <text x="268" y="193.5" fill="#1f2329" font-size="10.5" font-weight="600" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="middle">1 · gesto + snapshot 1</text>
+      <rect x="182" y="238" width="148" height="18" rx="4" fill="#ffffff" stroke="rgba(31,35,41,0.14)" stroke-width="1"/>
+      <text x="256" y="250.5" fill="#1f2329" font-size="10.5" font-weight="600" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="middle">2 · upload snapshot 1</text>
+      <rect x="180" y="294" width="152" height="18" rx="4" fill="#ffffff" stroke="rgba(31,35,41,0.14)" stroke-width="1"/>
+      <text x="256" y="306.5" fill="#b0490c" font-size="10.5" font-weight="600" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="middle">3 · submit_alert · RPC</text>
+      <rect x="400" y="350" width="160" height="18" rx="4" fill="#ffffff" stroke="rgba(31,35,41,0.14)" stroke-width="1"/>
+      <text x="480" y="362.5" fill="#1f2329" font-size="10.5" font-weight="600" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="middle">4 · alerta criado (new)</text>
+      <rect x="634" y="406" width="140" height="18" rx="4" fill="#ffffff" stroke="rgba(31,35,41,0.14)" stroke-width="1"/>
+      <text x="704" y="418.5" fill="#1f2329" font-size="10.5" font-weight="600" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="middle">5 · INSERT em alerts</text>
+      <rect x="854" y="462" width="148" height="18" rx="4" fill="#ffffff" stroke="rgba(31,35,41,0.14)" stroke-width="1"/>
+      <text x="928" y="474.5" fill="#b0490c" font-size="10.5" font-weight="600" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="middle">6 · novo alerta · WSS</text>
+      <path d="M 116,528 H 160 V 542 L 154,548 H 112 V 532 Q 112,528 116,528 Z" fill="#ffffff" stroke="rgba(31,35,41,0.26)" stroke-width="1"/>
+      <text x="133" y="542" fill="#5b6170" font-size="9.5" font-weight="700" letter-spacing="0.08em" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="middle">LOOP</text>
+      <text x="170" y="542" fill="#5b6170" font-size="11" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">[2 de antes (já prontos na memória), depois 2 de depois, a cada ~2 s]</text>
+      <rect x="182" y="566" width="148" height="18" rx="4" fill="#ffffff" stroke="rgba(31,35,41,0.14)" stroke-width="1"/>
+      <text x="256" y="578.5" fill="#1f2329" font-size="10.5" font-weight="600" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="middle">7 · upload snapshot n</text>
+      <rect x="160" y="622" width="192" height="18" rx="4" fill="#ffffff" stroke="rgba(31,35,41,0.14)" stroke-width="1"/>
+      <text x="256" y="634.5" fill="#1f2329" font-size="10.5" font-weight="600" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="middle">8 · add_alert_snapshot · RPC</text>
+      <rect x="606" y="678" width="196" height="18" rx="4" fill="#ffffff" stroke="rgba(31,35,41,0.14)" stroke-width="1"/>
+      <text x="704" y="690.5" fill="#1f2329" font-size="10.5" font-weight="600" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="middle">9 · INSERT em alert_snapshots</text>
+      <rect x="852" y="718" width="152" height="18" rx="4" fill="#ffffff" stroke="rgba(31,35,41,0.14)" stroke-width="1"/>
+      <text x="928" y="730.5" fill="#1f2329" font-size="10.5" font-weight="600" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="middle">10 · nova imagem · WSS</text>
+      <rect x="1170" y="179" width="224" height="100" rx="2" fill="rgba(0,0,0,0.06)"/>
+      <rect x="1168" y="176" width="224" height="100" rx="2" fill="#fff4a3"/>
+      <text x="1182" y="202" fill="#3d3510" font-size="12.5" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">submit_alert leva id, path,</text>
+      <text x="1182" y="220" fill="#3d3510" font-size="12.5" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">hash e detected_at. Ponto</text>
+      <text x="1182" y="238" fill="#3d3510" font-size="12.5" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">vehicle manda também o GPS</text>
+      <text x="1182" y="256" fill="#3d3510" font-size="12.5" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">do momento, sem histórico.</text>
+      <rect x="1170" y="319" width="224" height="80" rx="2" fill="rgba(0,0,0,0.06)"/>
+      <rect x="1168" y="316" width="224" height="80" rx="2" fill="#fff4a3"/>
+      <text x="1182" y="342" fill="#3d3510" font-size="12.5" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">Numa transação: alerta new,</text>
+      <text x="1182" y="360" fill="#3d3510" font-size="12.5" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">evento gesture_detected e</text>
+      <text x="1182" y="378" fill="#3d3510" font-size="12.5" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">snapshot seq 1.</text>
+      <rect x="1170" y="459" width="224" height="100" rx="2" fill="rgba(0,0,0,0.06)"/>
+      <rect x="1168" y="456" width="224" height="100" rx="2" fill="#fff4a3"/>
+      <text x="1182" y="482" fill="#3d3510" font-size="12.5" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">Na central: som, aviso do</text>
+      <text x="1182" y="500" fill="#3d3510" font-size="12.5" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">sistema e título da aba</text>
+      <text x="1182" y="518" fill="#3d3510" font-size="12.5" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">piscando. Permissões são</text>
+      <text x="1182" y="536" fill="#3d3510" font-size="12.5" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">pedidas ao entrar.</text>
+      <rect x="1170" y="595" width="224" height="100" rx="2" fill="rgba(0,0,0,0.06)"/>
+      <rect x="1168" y="592" width="224" height="100" rx="2" fill="#fff4a3"/>
+      <text x="1182" y="618" fill="#3d3510" font-size="12.5" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">Os 2 de antes vêm de um</text>
+      <text x="1182" y="636" fill="#3d3510" font-size="12.5" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">buffer só na RAM do ponto.</text>
+      <text x="1182" y="654" fill="#3d3510" font-size="12.5" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">Na tela, por captured_at:</text>
+      <text x="1182" y="672" fill="#3d3510" font-size="12.5" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">−4s, −2s, sinal, +2s, +4s.</text>
+      <rect x="48" y="84" width="192" height="56" rx="8" fill="#fff1e5" stroke="#e8711c" stroke-width="2"/>
+      <text x="144" y="108" fill="#1f2329" font-size="13" font-weight="700" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="middle">Ponto</text>
+      <text x="144" y="126" fill="#5b6170" font-size="11" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="middle">Raspberry Pi ou nó web</text>
+      <rect x="272" y="84" width="192" height="56" rx="8" fill="#eaf1ff" stroke="#3d72e6" stroke-width="1.5"/>
+      <text x="368" y="108" fill="#1f2329" font-size="13" font-weight="700" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="middle">Storage</text>
+      <text x="368" y="126" fill="#5b6170" font-size="11" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="middle">bucket privado snapshots</text>
+      <rect x="496" y="84" width="192" height="56" rx="8" fill="#eaf1ff" stroke="#3d72e6" stroke-width="1.5"/>
+      <text x="592" y="108" fill="#1f2329" font-size="13" font-weight="700" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="middle">Postgres</text>
+      <text x="592" y="126" fill="#5b6170" font-size="11" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="middle">tabelas + funções RPC</text>
+      <rect x="720" y="84" width="192" height="56" rx="8" fill="#eaf1ff" stroke="#3d72e6" stroke-width="1.5"/>
+      <text x="816" y="108" fill="#1f2329" font-size="13" font-weight="700" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="middle">Realtime</text>
+      <text x="816" y="126" fill="#5b6170" font-size="11" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="middle">WebSocket (WSS)</text>
+      <rect x="944" y="84" width="192" height="56" rx="8" fill="#f3eefd" stroke="#7f5bd0" stroke-width="1.5"/>
+      <text x="1040" y="108" fill="#1f2329" font-size="13" font-weight="700" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="middle">Site Havn</text>
+      <text x="1040" y="126" fill="#5b6170" font-size="11" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="middle">central da operadora</text>
+      <rect x="24" y="824" width="1392" height="44" rx="6" fill="#ffffff" stroke="#e2e2e2" stroke-width="1"/>
+      <text x="44" y="850" fill="#1f2329" font-size="12" font-weight="700" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">Legenda</text>
+      <line x1="124" y1="846" x2="156" y2="846" stroke="#e8711c" stroke-width="2.4" marker-end="url(#havn-alerta-disparo-arrow-alert)"/>
+      <text x="166" y="850" fill="#5b6170" font-size="11" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">caminho do alerta</text>
+      <line x1="302" y1="846" x2="334" y2="846" stroke="#444a57" stroke-width="1.6" marker-end="url(#havn-alerta-disparo-arrow)"/>
+      <text x="344" y="850" fill="#5b6170" font-size="11" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">chamada</text>
+      <line x1="421" y1="846" x2="453" y2="846" stroke="#444a57" stroke-width="1.6" stroke-dasharray="6,4" marker-end="url(#havn-alerta-disparo-arrow)"/>
+      <text x="463" y="850" fill="#5b6170" font-size="11" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">resposta</text>
+      <line x1="546" y1="846" x2="578" y2="846" stroke="#444a57" stroke-width="1.6" stroke-dasharray="6,4" marker-end="url(#havn-alerta-disparo-open)"/>
+      <text x="588" y="850" fill="#5b6170" font-size="11" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">aviso assíncrono (sem resposta)</text>
+      <text x="1396" y="850" fill="#5b6170" font-size="11" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="end">Ponto → Supabase: HTTPS · Realtime: WSS · tudo na porta 443</text>
+    </svg>
+    </div>
+
+    <div class="diagram-container">
+    <svg viewBox="0 0 1440 972" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="havn-alerta-atendimento-title havn-alerta-atendimento-desc">
+      <title id="havn-alerta-atendimento-title">Havn · alerta: atendimento</title>
+      <desc id="havn-alerta-atendimento-desc">Sequência do atendimento: a operadora assume o alerta, vê os snapshots por URLs assinadas, pode pedir uma imagem nova ao ponto e registrar a ligação à polícia, e encerra ou descarta o alerta.</desc>
+      <defs>
+        <pattern id="havn-alerta-atendimento-dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#d6d6d6"/></pattern>
+        <marker id="havn-alerta-atendimento-arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><polygon points="0 0, 10 4, 0 8" fill="#444a57"/></marker>
+        <marker id="havn-alerta-atendimento-arrow-alert" markerWidth="8" markerHeight="7" refX="7" refY="3.5" orient="auto"><polygon points="0 0, 8 3.5, 0 7" fill="#e8711c"/></marker>
+        <marker id="havn-alerta-atendimento-open" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><polyline points="0 0, 10 4, 0 8" fill="none" stroke="#444a57" stroke-width="1.4"/></marker>
+      </defs>
+      <rect width="100%" height="100%" fill="#f2f2f2"/>
+      <rect width="100%" height="100%" fill="url(#havn-alerta-atendimento-dots)"/>
+      <text x="24" y="46" fill="#4a4a4a" font-size="13" font-weight="600" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">2 · Atendimento: o que a operadora faz</text><rect x="24" y="56" width="1392" height="824" rx="4" fill="#ffffff" stroke="#e2e2e2" stroke-width="1"/>
+      <line x1="1040" y1="140" x2="1040" y2="856" stroke="rgba(31,35,41,0.28)" stroke-width="1" stroke-dasharray="3,4"/>
+      <line x1="816" y1="140" x2="816" y2="856" stroke="rgba(31,35,41,0.28)" stroke-width="1" stroke-dasharray="3,4"/>
+      <line x1="592" y1="140" x2="592" y2="856" stroke="rgba(31,35,41,0.28)" stroke-width="1" stroke-dasharray="3,4"/>
+      <line x1="368" y1="140" x2="368" y2="856" stroke="rgba(31,35,41,0.28)" stroke-width="1" stroke-dasharray="3,4"/>
+      <line x1="144" y1="140" x2="144" y2="856" stroke="rgba(31,35,41,0.28)" stroke-width="1" stroke-dasharray="3,4"/>
+      <line x1="1040" y1="200" x2="594" y2="200" stroke="#444a57" stroke-width="1.6" marker-end="url(#havn-alerta-atendimento-arrow)"/>
+      <line x1="1040" y1="256" x2="370" y2="256" stroke="#444a57" stroke-width="1.6" marker-end="url(#havn-alerta-atendimento-arrow)"/>
+      <line x1="368" y1="312" x2="1038" y2="312" stroke="#444a57" stroke-width="1.6" stroke-dasharray="6,4" marker-end="url(#havn-alerta-atendimento-arrow)"/>
+      <line x1="1040" y1="368" x2="594" y2="368" stroke="#444a57" stroke-width="1.6" marker-end="url(#havn-alerta-atendimento-arrow)"/>
+      <rect x="112" y="408" width="960" height="240" rx="4" fill="rgba(31,35,41,0.025)" stroke="rgba(31,35,41,0.26)" stroke-width="1"/>
+      <line x1="1040" y1="472" x2="594" y2="472" stroke="#444a57" stroke-width="1.6" marker-end="url(#havn-alerta-atendimento-arrow)"/>
+      <line x1="592" y1="528" x2="814" y2="528" stroke="#444a57" stroke-width="1.6" stroke-dasharray="6,4" marker-end="url(#havn-alerta-atendimento-open)"/>
+      <line x1="816" y1="584" x2="146" y2="584" stroke="#444a57" stroke-width="1.6" marker-end="url(#havn-alerta-atendimento-arrow)"/>
+      <line x1="144" y1="624" x2="366" y2="624" stroke="#444a57" stroke-width="1.6" marker-end="url(#havn-alerta-atendimento-arrow)"/>
+      <rect x="560" y="680" width="512" height="104" rx="4" fill="rgba(31,35,41,0.025)" stroke="rgba(31,35,41,0.26)" stroke-width="1"/>
+      <line x1="1040" y1="752" x2="594" y2="752" stroke="#444a57" stroke-width="1.6" marker-end="url(#havn-alerta-atendimento-arrow)"/>
+      <line x1="1040" y1="840" x2="594" y2="840" stroke="#e8711c" stroke-width="2.4" marker-end="url(#havn-alerta-atendimento-arrow-alert)"/>
+      <rect x="838" y="174" width="180" height="18" rx="4" fill="#ffffff" stroke="rgba(31,35,41,0.14)" stroke-width="1"/>
+      <text x="928" y="186.5" fill="#1f2329" font-size="10.5" font-weight="600" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="middle">1 · assumir (acknowledged)</text>
+      <rect x="842" y="230" width="172" height="18" rx="4" fill="#ffffff" stroke="rgba(31,35,41,0.14)" stroke-width="1"/>
+      <text x="928" y="242.5" fill="#1f2329" font-size="10.5" font-weight="600" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="middle">2 · URLs assinadas (60 s)</text>
+      <rect x="436" y="286" width="88" height="18" rx="4" fill="#ffffff" stroke="rgba(31,35,41,0.14)" stroke-width="1"/>
+      <text x="480" y="298.5" fill="#1f2329" font-size="10.5" font-weight="600" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="middle">3 · imagens</text>
+      <rect x="858" y="342" width="140" height="18" rx="4" fill="#ffffff" stroke="rgba(31,35,41,0.14)" stroke-width="1"/>
+      <text x="928" y="354.5" fill="#1f2329" font-size="10.5" font-weight="600" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="middle">4 · snapshots_viewed</text>
+      <path d="M 116,408 H 160 V 422 L 154,428 H 112 V 412 Q 112,408 116,408 Z" fill="#ffffff" stroke="rgba(31,35,41,0.26)" stroke-width="1"/>
+      <text x="133" y="422" fill="#5b6170" font-size="9.5" font-weight="700" letter-spacing="0.08em" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="middle">OPT</text>
+      <text x="170" y="422" fill="#5b6170" font-size="11" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">[operadora pede uma imagem nova]</text>
+      <rect x="838" y="446" width="180" height="18" rx="4" fill="#ffffff" stroke="rgba(31,35,41,0.14)" stroke-width="1"/>
+      <text x="928" y="458.5" fill="#1f2329" font-size="10.5" font-weight="600" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="middle">5 · request_snapshot · RPC</text>
+      <rect x="606" y="502" width="196" height="18" rx="4" fill="#ffffff" stroke="rgba(31,35,41,0.14)" stroke-width="1"/>
+      <text x="704" y="514.5" fill="#1f2329" font-size="10.5" font-weight="600" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="middle">6 · INSERT snapshot_requested</text>
+      <rect x="646" y="558" width="116" height="18" rx="4" fill="#ffffff" stroke="rgba(31,35,41,0.14)" stroke-width="1"/>
+      <text x="704" y="570.5" fill="#1f2329" font-size="10.5" font-weight="600" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="middle">7 · pedido · WSS</text>
+      <rect x="182" y="598" width="148" height="18" rx="4" fill="#ffffff" stroke="rgba(31,35,41,0.14)" stroke-width="1"/>
+      <text x="256" y="610.5" fill="#1f2329" font-size="10.5" font-weight="600" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="middle">8 · upload snapshot n</text>
+      <path d="M 564,680 H 608 V 694 L 602,700 H 560 V 684 Q 560,680 564,680 Z" fill="#ffffff" stroke="rgba(31,35,41,0.26)" stroke-width="1"/>
+      <text x="581" y="694" fill="#5b6170" font-size="9.5" font-weight="700" letter-spacing="0.08em" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="middle">OPT</text>
+      <text x="618" y="694" fill="#5b6170" font-size="11" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">[precisa de socorro]</text>
+      <rect x="866" y="726" width="124" height="18" rx="4" fill="#ffffff" stroke="rgba(31,35,41,0.14)" stroke-width="1"/>
+      <text x="928" y="738.5" fill="#1f2329" font-size="10.5" font-weight="600" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="middle">9 · police_called</text>
+      <rect x="848" y="814" width="160" height="18" rx="4" fill="#ffffff" stroke="rgba(31,35,41,0.14)" stroke-width="1"/>
+      <text x="928" y="826.5" fill="#b0490c" font-size="10.5" font-weight="600" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="middle">10 · ended ou dismissed</text>
+      <rect x="1170" y="179" width="224" height="64" rx="2" fill="rgba(0,0,0,0.06)"/>
+      <rect x="1168" y="176" width="224" height="64" rx="2" fill="#fff4a3"/>
+      <text x="1182" y="202" fill="#3d3510" font-size="12.5" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">Cada ação vira um evento em</text>
+      <text x="1182" y="220" fill="#3d3510" font-size="12.5" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">alert_events: quem e quando.</text>
+      <rect x="1170" y="411" width="224" height="116" rx="2" fill="rgba(0,0,0,0.06)"/>
+      <rect x="1168" y="408" width="224" height="116" rx="2" fill="#fff4a3"/>
+      <text x="1182" y="434" fill="#3d3510" font-size="12.5" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">O pedido só vale com o</text>
+      <text x="1182" y="452" fill="#3d3510" font-size="12.5" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">alerta aberto e até um</text>
+      <text x="1182" y="470" fill="#3d3510" font-size="12.5" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">limite de imagens extras.</text>
+      <text x="1182" y="488" fill="#3d3510" font-size="12.5" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">Fora disso, seria</text>
+      <text x="1182" y="506" fill="#3d3510" font-size="12.5" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">vigilância remota.</text>
+      <rect x="1170" y="571" width="224" height="100" rx="2" fill="rgba(0,0,0,0.06)"/>
+      <rect x="1168" y="568" width="224" height="100" rx="2" fill="#fff4a3"/>
+      <text x="1182" y="594" fill="#3d3510" font-size="12.5" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">Depois do upload, o ponto</text>
+      <text x="1182" y="612" fill="#3d3510" font-size="12.5" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">chama add_alert_snapshot e</text>
+      <text x="1182" y="630" fill="#3d3510" font-size="12.5" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">a imagem chega como nos</text>
+      <text x="1182" y="648" fill="#3d3510" font-size="12.5" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">passos 8 a 10 do disparo.</text>
+      <rect x="1170" y="703" width="224" height="80" rx="2" fill="rgba(0,0,0,0.06)"/>
+      <rect x="1168" y="700" width="224" height="80" rx="2" fill="#fff4a3"/>
+      <text x="1182" y="726" fill="#3d3510" font-size="12.5" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">A operadora liga: 190, 193</text>
+      <text x="1182" y="744" fill="#3d3510" font-size="12.5" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">ou 192, com os dados do</text>
+      <text x="1182" y="762" fill="#3d3510" font-size="12.5" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">local na tela.</text>
+      <rect x="48" y="84" width="192" height="56" rx="8" fill="#fff1e5" stroke="#e8711c" stroke-width="2"/>
+      <text x="144" y="108" fill="#1f2329" font-size="13" font-weight="700" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="middle">Ponto</text>
+      <text x="144" y="126" fill="#5b6170" font-size="11" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="middle">Raspberry Pi ou nó web</text>
+      <rect x="272" y="84" width="192" height="56" rx="8" fill="#eaf1ff" stroke="#3d72e6" stroke-width="1.5"/>
+      <text x="368" y="108" fill="#1f2329" font-size="13" font-weight="700" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="middle">Storage</text>
+      <text x="368" y="126" fill="#5b6170" font-size="11" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="middle">bucket privado snapshots</text>
+      <rect x="496" y="84" width="192" height="56" rx="8" fill="#eaf1ff" stroke="#3d72e6" stroke-width="1.5"/>
+      <text x="592" y="108" fill="#1f2329" font-size="13" font-weight="700" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="middle">Postgres</text>
+      <text x="592" y="126" fill="#5b6170" font-size="11" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="middle">tabelas + funções RPC</text>
+      <rect x="720" y="84" width="192" height="56" rx="8" fill="#eaf1ff" stroke="#3d72e6" stroke-width="1.5"/>
+      <text x="816" y="108" fill="#1f2329" font-size="13" font-weight="700" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="middle">Realtime</text>
+      <text x="816" y="126" fill="#5b6170" font-size="11" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="middle">WebSocket (WSS)</text>
+      <rect x="944" y="84" width="192" height="56" rx="8" fill="#f3eefd" stroke="#7f5bd0" stroke-width="1.5"/>
+      <text x="1040" y="108" fill="#1f2329" font-size="13" font-weight="700" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="middle">Site Havn</text>
+      <text x="1040" y="126" fill="#5b6170" font-size="11" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="middle">central da operadora</text>
+      <rect x="24" y="904" width="1392" height="44" rx="6" fill="#ffffff" stroke="#e2e2e2" stroke-width="1"/>
+      <text x="44" y="930" fill="#1f2329" font-size="12" font-weight="700" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">Legenda</text>
+      <line x1="124" y1="926" x2="156" y2="926" stroke="#e8711c" stroke-width="2.4" marker-end="url(#havn-alerta-atendimento-arrow-alert)"/>
+      <text x="166" y="930" fill="#5b6170" font-size="11" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">caminho do alerta</text>
+      <line x1="302" y1="926" x2="334" y2="926" stroke="#444a57" stroke-width="1.6" marker-end="url(#havn-alerta-atendimento-arrow)"/>
+      <text x="344" y="930" fill="#5b6170" font-size="11" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">chamada</text>
+      <line x1="421" y1="926" x2="453" y2="926" stroke="#444a57" stroke-width="1.6" stroke-dasharray="6,4" marker-end="url(#havn-alerta-atendimento-arrow)"/>
+      <text x="463" y="930" fill="#5b6170" font-size="11" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">resposta</text>
+      <line x1="546" y1="926" x2="578" y2="926" stroke="#444a57" stroke-width="1.6" stroke-dasharray="6,4" marker-end="url(#havn-alerta-atendimento-open)"/>
+      <text x="588" y="930" fill="#5b6170" font-size="11" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">aviso assíncrono (sem resposta)</text>
+      <text x="1396" y="930" fill="#5b6170" font-size="11" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="end">Ponto → Supabase: HTTPS · Realtime: WSS · tudo na porta 443</text>
+    </svg>
+    </div>
+
+    <div class="diagram-container">
+    <svg viewBox="0 0 1440 916" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="havn-alerta-falhas-title havn-alerta-falhas-desc">
+      <title id="havn-alerta-falhas-title">Havn · alerta: falhas e reenvio</title>
+      <desc id="havn-alerta-falhas-desc">Sequência das falhas: sem rede, o ponto guarda o alerta numa fila local e reenvia com o mesmo id; quando a conexão da central cai, ela busca os alertas abertos ao reconectar.</desc>
+      <defs>
+        <pattern id="havn-alerta-falhas-dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#d6d6d6"/></pattern>
+        <marker id="havn-alerta-falhas-arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><polygon points="0 0, 10 4, 0 8" fill="#444a57"/></marker>
+        <marker id="havn-alerta-falhas-arrow-alert" markerWidth="8" markerHeight="7" refX="7" refY="3.5" orient="auto"><polygon points="0 0, 8 3.5, 0 7" fill="#e8711c"/></marker>
+        <marker id="havn-alerta-falhas-open" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><polyline points="0 0, 10 4, 0 8" fill="none" stroke="#444a57" stroke-width="1.4"/></marker>
+      </defs>
+      <rect width="100%" height="100%" fill="#f2f2f2"/>
+      <rect width="100%" height="100%" fill="url(#havn-alerta-falhas-dots)"/>
+      <text x="24" y="46" fill="#4a4a4a" font-size="13" font-weight="600" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">3 · Falhas: ponto sem rede e central desconectada</text><rect x="24" y="56" width="1392" height="768" rx="4" fill="#ffffff" stroke="#e2e2e2" stroke-width="1"/>
+      <line x1="1040" y1="140" x2="1040" y2="800" stroke="rgba(31,35,41,0.28)" stroke-width="1" stroke-dasharray="3,4"/>
+      <line x1="816" y1="140" x2="816" y2="800" stroke="rgba(31,35,41,0.28)" stroke-width="1" stroke-dasharray="3,4"/>
+      <line x1="592" y1="140" x2="592" y2="800" stroke="rgba(31,35,41,0.28)" stroke-width="1" stroke-dasharray="3,4"/>
+      <line x1="368" y1="140" x2="368" y2="800" stroke="rgba(31,35,41,0.28)" stroke-width="1" stroke-dasharray="3,4"/>
+      <line x1="144" y1="140" x2="144" y2="800" stroke="rgba(31,35,41,0.28)" stroke-width="1" stroke-dasharray="3,4"/>
+      <line x1="144" y1="200" x2="590" y2="200" stroke="#444a57" stroke-width="1.6" marker-end="url(#havn-alerta-falhas-arrow)"/>
+      <line x1="592" y1="256" x2="146" y2="256" stroke="#444a57" stroke-width="1.6" stroke-dasharray="6,4" marker-end="url(#havn-alerta-falhas-arrow)"/>
+      <path d="M 144,288 H 176 Q 184,288 184,296 V 308 Q 184,316 176,316 H 147" fill="none" stroke="#444a57" stroke-width="1.6" marker-end="url(#havn-alerta-falhas-arrow)"/>
+      <rect x="112" y="352" width="512" height="184" rx="4" fill="rgba(31,35,41,0.025)" stroke="rgba(31,35,41,0.26)" stroke-width="1"/>
+      <line x1="144" y1="416" x2="366" y2="416" stroke="#444a57" stroke-width="1.6" marker-end="url(#havn-alerta-falhas-arrow)"/>
+      <line x1="144" y1="472" x2="590" y2="472" stroke="#e8711c" stroke-width="2.4" marker-end="url(#havn-alerta-falhas-arrow-alert)"/>
+      <line x1="592" y1="520" x2="146" y2="520" stroke="#444a57" stroke-width="1.6" stroke-dasharray="6,4" marker-end="url(#havn-alerta-falhas-arrow)"/>
+      <rect x="560" y="576" width="512" height="208" rx="4" fill="rgba(31,35,41,0.025)" stroke="rgba(31,35,41,0.26)" stroke-width="1"/>
+      <path d="M 1040,624 H 1008 Q 1000,624 1000,632 V 644 Q 1000,652 1008,652 H 1037" fill="none" stroke="#444a57" stroke-width="1.6" marker-end="url(#havn-alerta-falhas-arrow)"/>
+      <line x1="1040" y1="712" x2="594" y2="712" stroke="#444a57" stroke-width="1.6" marker-end="url(#havn-alerta-falhas-arrow)"/>
+      <line x1="592" y1="768" x2="1038" y2="768" stroke="#444a57" stroke-width="1.6" stroke-dasharray="6,4" marker-end="url(#havn-alerta-falhas-arrow)"/>
+      <rect x="180" y="174" width="152" height="18" rx="4" fill="#ffffff" stroke="rgba(31,35,41,0.14)" stroke-width="1"/>
+      <text x="256" y="186.5" fill="#1f2329" font-size="10.5" font-weight="600" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="middle">1 · submit_alert · RPC</text>
+      <rect x="400" y="230" width="160" height="18" rx="4" fill="#ffffff" stroke="rgba(31,35,41,0.14)" stroke-width="1"/>
+      <text x="480" y="242.5" fill="#1f2329" font-size="10.5" font-weight="600" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="middle">2 · sem rede ou timeout</text>
+      <rect x="192" y="293" width="164" height="18" rx="4" fill="#ffffff" stroke="rgba(31,35,41,0.14)" stroke-width="1"/>
+      <text x="274" y="305.5" fill="#1f2329" font-size="10.5" font-weight="600" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="middle">3 · guarda na fila local</text>
+      <path d="M 116,352 H 160 V 366 L 154,372 H 112 V 356 Q 112,352 116,352 Z" fill="#ffffff" stroke="rgba(31,35,41,0.26)" stroke-width="1"/>
+      <text x="133" y="366" fill="#5b6170" font-size="9.5" font-weight="700" letter-spacing="0.08em" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="middle">LOOP</text>
+      <text x="170" y="366" fill="#5b6170" font-size="11" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">[com rede · espera até 60 s · por até 24 h (config. da empresa)]</text>
+      <rect x="182" y="390" width="148" height="18" rx="4" fill="#ffffff" stroke="rgba(31,35,41,0.14)" stroke-width="1"/>
+      <text x="256" y="402.5" fill="#1f2329" font-size="10.5" font-weight="600" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="middle">4 · upload snapshot 1</text>
+      <rect x="164" y="446" width="184" height="18" rx="4" fill="#ffffff" stroke="rgba(31,35,41,0.14)" stroke-width="1"/>
+      <text x="256" y="458.5" fill="#b0490c" font-size="10.5" font-weight="600" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="middle">5 · submit_alert (mesmo id)</text>
+      <rect x="384" y="494" width="192" height="18" rx="4" fill="#ffffff" stroke="rgba(31,35,41,0.14)" stroke-width="1"/>
+      <text x="480" y="506.5" fill="#1f2329" font-size="10.5" font-weight="600" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="middle">6 · ok · repetido é ignorado</text>
+      <path d="M 564,576 H 608 V 590 L 602,596 H 560 V 580 Q 560,576 564,576 Z" fill="#ffffff" stroke="rgba(31,35,41,0.26)" stroke-width="1"/>
+      <text x="581" y="590" fill="#5b6170" font-size="9.5" font-weight="700" letter-spacing="0.08em" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="middle">OPT</text>
+      <text x="618" y="590" fill="#5b6170" font-size="11" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">[conexão WSS caiu e voltou]</text>
+      <rect x="892" y="629" width="100" height="18" rx="4" fill="#ffffff" stroke="rgba(31,35,41,0.14)" stroke-width="1"/>
+      <text x="942" y="641.5" fill="#1f2329" font-size="10.5" font-weight="600" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="middle">7 · reconecta</text>
+      <rect x="820" y="686" width="216" height="18" rx="4" fill="#ffffff" stroke="rgba(31,35,41,0.14)" stroke-width="1"/>
+      <text x="928" y="698.5" fill="#1f2329" font-size="10.5" font-weight="600" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="middle">8 · busca alertas abertos · REST</text>
+      <rect x="608" y="742" width="192" height="18" rx="4" fill="#ffffff" stroke="rgba(31,35,41,0.14)" stroke-width="1"/>
+      <text x="704" y="754.5" fill="#1f2329" font-size="10.5" font-weight="600" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="middle">9 · lista new e acknowledged</text>
+      <rect x="1170" y="179" width="224" height="80" rx="2" fill="rgba(0,0,0,0.06)"/>
+      <rect x="1168" y="176" width="224" height="80" rx="2" fill="#fff4a3"/>
+      <text x="1182" y="202" fill="#3d3510" font-size="12.5" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">Ponto com status disabled</text>
+      <text x="1182" y="220" fill="#3d3510" font-size="12.5" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">(aparelho roubado): o</text>
+      <text x="1182" y="238" fill="#3d3510" font-size="12.5" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">submit_alert recusa.</text>
+      <rect x="1170" y="355" width="224" height="116" rx="2" fill="rgba(0,0,0,0.06)"/>
+      <rect x="1168" y="352" width="224" height="116" rx="2" fill="#fff4a3"/>
+      <text x="1182" y="378" fill="#3d3510" font-size="12.5" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">O id do alerta nasce no</text>
+      <text x="1182" y="396" fill="#3d3510" font-size="12.5" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">ponto: reenviar não cria</text>
+      <text x="1182" y="414" fill="#3d3510" font-size="12.5" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">um alerta duplicado.</text>
+      <text x="1182" y="432" fill="#3d3510" font-size="12.5" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">detected_at é a hora da</text>
+      <text x="1182" y="450" fill="#3d3510" font-size="12.5" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">detecção, não do envio.</text>
+      <rect x="1170" y="499" width="224" height="100" rx="2" fill="rgba(0,0,0,0.06)"/>
+      <rect x="1168" y="496" width="224" height="100" rx="2" fill="#fff4a3"/>
+      <text x="1182" y="522" fill="#3d3510" font-size="12.5" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">Mais de 5 min de atraso:</text>
+      <text x="1182" y="540" fill="#3d3510" font-size="12.5" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">a central marca "atrasado"</text>
+      <text x="1182" y="558" fill="#3d3510" font-size="12.5" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">e não toca o som de</text>
+      <text x="1182" y="576" fill="#3d3510" font-size="12.5" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">emergência.</text>
+      <rect x="1170" y="627" width="224" height="80" rx="2" fill="rgba(0,0,0,0.06)"/>
+      <rect x="1168" y="624" width="224" height="80" rx="2" fill="#fff4a3"/>
+      <text x="1182" y="650" fill="#3d3510" font-size="12.5" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">Com a central fechada não</text>
+      <text x="1182" y="668" fill="#3d3510" font-size="12.5" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">há aviso. Web Push fica</text>
+      <text x="1182" y="686" fill="#3d3510" font-size="12.5" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">como evolução.</text>
+      <rect x="48" y="84" width="192" height="56" rx="8" fill="#fff1e5" stroke="#e8711c" stroke-width="2"/>
+      <text x="144" y="108" fill="#1f2329" font-size="13" font-weight="700" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="middle">Ponto</text>
+      <text x="144" y="126" fill="#5b6170" font-size="11" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="middle">Raspberry Pi ou nó web</text>
+      <rect x="272" y="84" width="192" height="56" rx="8" fill="#eaf1ff" stroke="#3d72e6" stroke-width="1.5"/>
+      <text x="368" y="108" fill="#1f2329" font-size="13" font-weight="700" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="middle">Storage</text>
+      <text x="368" y="126" fill="#5b6170" font-size="11" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="middle">bucket privado snapshots</text>
+      <rect x="496" y="84" width="192" height="56" rx="8" fill="#eaf1ff" stroke="#3d72e6" stroke-width="1.5"/>
+      <text x="592" y="108" fill="#1f2329" font-size="13" font-weight="700" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="middle">Postgres</text>
+      <text x="592" y="126" fill="#5b6170" font-size="11" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="middle">tabelas + funções RPC</text>
+      <rect x="720" y="84" width="192" height="56" rx="8" fill="#eaf1ff" stroke="#3d72e6" stroke-width="1.5"/>
+      <text x="816" y="108" fill="#1f2329" font-size="13" font-weight="700" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="middle">Realtime</text>
+      <text x="816" y="126" fill="#5b6170" font-size="11" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="middle">WebSocket (WSS)</text>
+      <rect x="944" y="84" width="192" height="56" rx="8" fill="#f3eefd" stroke="#7f5bd0" stroke-width="1.5"/>
+      <text x="1040" y="108" fill="#1f2329" font-size="13" font-weight="700" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="middle">Site Havn</text>
+      <text x="1040" y="126" fill="#5b6170" font-size="11" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="middle">central da operadora</text>
+      <rect x="24" y="848" width="1392" height="44" rx="6" fill="#ffffff" stroke="#e2e2e2" stroke-width="1"/>
+      <text x="44" y="874" fill="#1f2329" font-size="12" font-weight="700" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">Legenda</text>
+      <line x1="124" y1="870" x2="156" y2="870" stroke="#e8711c" stroke-width="2.4" marker-end="url(#havn-alerta-falhas-arrow-alert)"/>
+      <text x="166" y="874" fill="#5b6170" font-size="11" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">caminho do alerta</text>
+      <line x1="302" y1="870" x2="334" y2="870" stroke="#444a57" stroke-width="1.6" marker-end="url(#havn-alerta-falhas-arrow)"/>
+      <text x="344" y="874" fill="#5b6170" font-size="11" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">chamada</text>
+      <line x1="421" y1="870" x2="453" y2="870" stroke="#444a57" stroke-width="1.6" stroke-dasharray="6,4" marker-end="url(#havn-alerta-falhas-arrow)"/>
+      <text x="463" y="874" fill="#5b6170" font-size="11" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">resposta</text>
+      <line x1="546" y1="870" x2="578" y2="870" stroke="#444a57" stroke-width="1.6" stroke-dasharray="6,4" marker-end="url(#havn-alerta-falhas-open)"/>
+      <text x="588" y="874" fill="#5b6170" font-size="11" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">aviso assíncrono (sem resposta)</text>
+      <text x="1396" y="874" fill="#5b6170" font-size="11" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="end">Ponto → Supabase: HTTPS · Realtime: WSS · tudo na porta 443</text>
+    </svg>
+    </div>
+  </div>
+</body>
+</html>

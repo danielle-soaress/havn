@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Modelo do banco de dados</title>
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Open Sans', 'Segoe UI', system-ui, sans-serif;
+      background-color: #f2f2f2;
+      background-image: radial-gradient(#d6d6d6 1px, transparent 1px);
+      background-size: 24px 24px;
+      color: #1f2329;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 2.5rem 2rem;
+    }
+    .frame { max-width: 1504px; width: 100%; min-width: 0; }
+    header { margin: 0 0 1.25rem 0.25rem; }
+    h1 { font-size: 1.625rem; font-weight: 700; letter-spacing: -0.01em; line-height: 1.2; }
+    .meta { margin-top: 0.35rem; font-size: 0.875rem; color: #5b6170; }
+    .diagram-container { width: 100%; overflow-x: auto; margin-bottom: 2rem; }
+    svg { width: 100%; min-width: 1280px; display: block; }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <header>
+      <h1>Modelo do banco de dados</h1>
+      <p class="meta">Diagrama de banco de dados</p>
+    </header>
+
+    <div class="diagram-container">
+    <svg viewBox="0 0 1464 1164" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="havn-banco-title havn-banco-desc">
+      <title id="havn-banco-title">Modelo do banco de dados</title>
+      <desc id="havn-banco-desc">Esquema físico das dez tabelas do Havn, com as preferências de cada empresa numa tabela própria e o status de aprovação de cada empresa: agrupamentos em árvore, locais, pontos e alertas em cadeia, vínculos de acesso (admin ou operator) apagados junto com o agrupamento, e snapshots e eventos apagados junto com o alerta.</desc>
+      <defs>
+        <pattern id="havn-banco-dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#d6d6d6"/></pattern>
+        <marker id="havn-banco-arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><polygon points="0 0, 10 4, 0 8" fill="#444a57"/></marker>
+        <marker id="havn-banco-arrow-alert" markerWidth="8" markerHeight="7" refX="7" refY="3.5" orient="auto"><polygon points="0 0, 8 3.5, 0 7" fill="#e8711c"/></marker>
+      </defs>
+      <rect width="100%" height="100%" fill="#f2f2f2"/>
+      <rect width="100%" height="100%" fill="url(#havn-banco-dots)"/>
+      <text x="24" y="46" fill="#4a4a4a" font-size="13" font-weight="600" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">Estrutura, acesso e alertas · 10 tabelas</text>
+      <rect x="24" y="56" width="1416" height="1016" rx="4" fill="#ffffff" stroke="#e2e2e2" stroke-width="1"/>
+      <path d="M 328,216 H 344 Q 352,216 352,208 V 172 Q 352,164 344,164 H 328" fill="none" stroke="#444a57" stroke-width="1.6" marker-end="url(#havn-banco-arrow)"/>
+      <path d="M 424,216 H 404 Q 396,216 396,208 V 148 Q 396,140 388,140 H 328" fill="none" stroke="#444a57" stroke-width="1.6" marker-end="url(#havn-banco-arrow)"/>
+      <path d="M 328,576 H 364 Q 372,576 372,568 V 160 Q 372,152 364,152 H 328" fill="none" stroke="#e8711c" stroke-width="2.4" marker-end="url(#havn-banco-arrow-alert)"/>
+      <path d="M 776,216 H 736 Q 728,216 728,208 V 160 Q 728,152 720,152 H 680" fill="none" stroke="#444a57" stroke-width="1.6" marker-end="url(#havn-banco-arrow)"/>
+      <path d="M 1128,216 H 1088 Q 1080,216 1080,208 V 160 Q 1080,152 1072,152 H 1032" fill="none" stroke="#444a57" stroke-width="1.6" marker-end="url(#havn-banco-arrow)"/>
+      <path d="M 1384,512 H 1396 Q 1404,512 1404,504 V 168 Q 1404,160 1396,160 H 1384" fill="none" stroke="#e8711c" stroke-width="2.4" marker-end="url(#havn-banco-arrow-alert)"/>
+      <path d="M 1384,872 H 1412 Q 1420,872 1420,864 V 152 Q 1420,144 1412,144 H 1384" fill="none" stroke="#e8711c" stroke-width="2.4" marker-end="url(#havn-banco-arrow-alert)"/>
+      <path d="M 1128,904 H 1088 Q 1080,904 1080,896 V 816 Q 1080,808 1072,808 H 1032" fill="none" stroke="#444a57" stroke-width="1.6" marker-end="url(#havn-banco-arrow)"/>
+      <rect x="380" y="416" width="60" height="16" rx="4" fill="#ffffff" stroke="rgba(31,35,41,0.14)" stroke-width="1"/>
+      <text x="410" y="427.5" fill="#b0490c" font-size="10" font-weight="600" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="middle">CASCADE</text>
+      <rect x="1336" y="416" width="60" height="16" rx="4" fill="#ffffff" stroke="rgba(31,35,41,0.14)" stroke-width="1"/>
+      <text x="1366" y="427.5" fill="#b0490c" font-size="10" font-weight="600" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="middle">CASCADE</text>
+      <rect x="1352" y="744" width="60" height="16" rx="4" fill="#ffffff" stroke="rgba(31,35,41,0.14)" stroke-width="1"/>
+      <text x="1382" y="755.5" fill="#b0490c" font-size="10" font-weight="600" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="middle">CASCADE</text>
+      <rect x="72" y="96" width="256" height="296" rx="8" fill="#ffffff"/>
+      <rect x="72" y="96" width="256" height="40" rx="8" fill="#eaf1ff"/>
+      <rect x="72" y="124" width="256" height="12" fill="#eaf1ff"/>
+      <text x="86" y="121" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" font-size="13"><tspan fill="#5b6170" font-weight="400">public.</tspan><tspan fill="#1f2329" font-weight="700">units</tspan></text>
+      <text x="86" y="156" fill="#1f2329" font-size="12" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">id</text>
+      <rect x="106" y="145" width="22" height="14" rx="3" fill="#2f5bbf" stroke="#2f5bbf" stroke-width="0.8"/>
+      <text x="117" y="155.5" fill="#ffffff" font-size="8.5" font-weight="700" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="middle">PK</text>
+      <text x="314" y="156" fill="#5b6170" font-size="11" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="end">uuid</text>
+      <rect x="73" y="168" width="254" height="32" fill="#f7f9fc"/>
+      <line x1="73" y1="168" x2="327" y2="168" stroke="rgba(31,35,41,0.06)" stroke-width="1"/>
+      <text x="86" y="188" fill="#1f2329" font-size="12" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">org_id</text>
+      <rect x="135" y="177" width="22" height="14" rx="3" fill="#eaf1ff" stroke="#3d72e6" stroke-width="0.8"/>
+      <text x="146" y="187.5" fill="#2f5bbf" font-size="8.5" font-weight="700" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="middle">FK</text>
+      <text x="314" y="188" fill="#5b6170" font-size="11" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="end">uuid</text>
+      <line x1="73" y1="200" x2="327" y2="200" stroke="rgba(31,35,41,0.06)" stroke-width="1"/>
+      <text x="86" y="220" fill="#1f2329" font-size="12" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">parent_id</text>
+      <rect x="157" y="209" width="22" height="14" rx="3" fill="#eaf1ff" stroke="#3d72e6" stroke-width="0.8"/>
+      <text x="168" y="219.5" fill="#2f5bbf" font-size="8.5" font-weight="700" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="middle">FK</text>
+      <text x="314" y="220" fill="#5b6170" font-size="11" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="end">uuid</text>
+      <rect x="73" y="232" width="254" height="32" fill="#f7f9fc"/>
+      <line x1="73" y1="232" x2="327" y2="232" stroke="rgba(31,35,41,0.06)" stroke-width="1"/>
+      <text x="86" y="252" fill="#1f2329" font-size="12" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">name</text>
+      <text x="314" y="252" fill="#5b6170" font-size="11" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="end">text</text>
+      <line x1="73" y1="264" x2="327" y2="264" stroke="rgba(31,35,41,0.06)" stroke-width="1"/>
+      <text x="86" y="284" fill="#1f2329" font-size="12" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">kind</text>
+      <text x="314" y="284" fill="#5b6170" font-size="11" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="end">text</text>
+      <rect x="73" y="296" width="254" height="32" fill="#f7f9fc"/>
+      <line x1="73" y1="296" x2="327" y2="296" stroke="rgba(31,35,41,0.06)" stroke-width="1"/>
+      <text x="86" y="316" fill="#1f2329" font-size="12" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">path</text>
+      <text x="314" y="316" fill="#5b6170" font-size="11" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="end">ltree</text>
+      <line x1="73" y1="328" x2="327" y2="328" stroke="rgba(31,35,41,0.06)" stroke-width="1"/>
+      <text x="86" y="348" fill="#1f2329" font-size="12" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">archived_at</text>
+      <text x="314" y="348" fill="#5b6170" font-size="11" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="end">timestamptz</text>
+      <line x1="73" y1="360" x2="327" y2="360" stroke="rgba(31,35,41,0.06)" stroke-width="1"/>
+      <text x="86" y="380" fill="#1f2329" font-size="12" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">created_at</text>
+      <text x="314" y="380" fill="#5b6170" font-size="11" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="end">timestamptz</text>
+      <line x1="72" y1="136" x2="328" y2="136" stroke="rgba(61,114,230,0.35)" stroke-width="1"/>
+      <rect x="72" y="96" width="256" height="296" rx="8" fill="none" stroke="#3d72e6" stroke-width="1.5"/>
+      <rect x="424" y="96" width="256" height="296" rx="8" fill="#ffffff"/>
+      <rect x="424" y="96" width="256" height="40" rx="8" fill="#eaf1ff"/>
+      <rect x="424" y="124" width="256" height="12" fill="#eaf1ff"/>
+      <text x="438" y="121" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" font-size="13"><tspan fill="#5b6170" font-weight="400">public.</tspan><tspan fill="#1f2329" font-weight="700">locations</tspan></text>
+      <text x="438" y="156" fill="#1f2329" font-size="12" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">id</text>
+      <rect x="458" y="145" width="22" height="14" rx="3" fill="#2f5bbf" stroke="#2f5bbf" stroke-width="0.8"/>
+      <text x="469" y="155.5" fill="#ffffff" font-size="8.5" font-weight="700" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="middle">PK</text>
+      <text x="666" y="156" fill="#5b6170" font-size="11" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="end">uuid</text>
+      <rect x="425" y="168" width="254" height="32" fill="#f7f9fc"/>
+      <line x1="425" y1="168" x2="679" y2="168" stroke="rgba(31,35,41,0.06)" stroke-width="1"/>
+      <text x="438" y="188" fill="#1f2329" font-size="12" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">org_id</text>
+      <rect x="487" y="177" width="22" height="14" rx="3" fill="#eaf1ff" stroke="#3d72e6" stroke-width="0.8"/>
+      <text x="498" y="187.5" fill="#2f5bbf" font-size="8.5" font-weight="700" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="middle">FK</text>
+      <text x="666" y="188" fill="#5b6170" font-size="11" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="end">uuid</text>
+      <line x1="425" y1="200" x2="679" y2="200" stroke="rgba(31,35,41,0.06)" stroke-width="1"/>
+      <text x="438" y="220" fill="#1f2329" font-size="12" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">unit_id</text>
+      <rect x="494" y="209" width="22" height="14" rx="3" fill="#eaf1ff" stroke="#3d72e6" stroke-width="0.8"/>
+      <text x="505" y="219.5" fill="#2f5bbf" font-size="8.5" font-weight="700" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="middle">FK</text>
+      <text x="666" y="220" fill="#5b6170" font-size="11" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="end">uuid</text>
+      <rect x="425" y="232" width="254" height="32" fill="#f7f9fc"/>
+      <line x1="425" y1="232" x2="679" y2="232" stroke="rgba(31,35,41,0.06)" stroke-width="1"/>
+      <text x="438" y="252" fill="#1f2329" font-size="12" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">name</text>
+      <text x="666" y="252" fill="#5b6170" font-size="11" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="end">text</text>
+      <line x1="425" y1="264" x2="679" y2="264" stroke="rgba(31,35,41,0.06)" stroke-width="1"/>
+      <text x="438" y="284" fill="#1f2329" font-size="12" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">location_type</text>
+      <text x="666" y="284" fill="#5b6170" font-size="11" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="end">text</text>
+      <rect x="425" y="296" width="254" height="32" fill="#f7f9fc"/>
+      <line x1="425" y1="296" x2="679" y2="296" stroke="rgba(31,35,41,0.06)" stroke-width="1"/>
+      <text x="438" y="316" fill="#1f2329" font-size="12" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">city</text>
+      <text x="666" y="316" fill="#5b6170" font-size="11" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="end">text</text>
+      <line x1="425" y1="328" x2="679" y2="328" stroke="rgba(31,35,41,0.06)" stroke-width="1"/>
+      <text x="438" y="348" fill="#1f2329" font-size="12" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">archived_at</text>
+      <text x="666" y="348" fill="#5b6170" font-size="11" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="end">timestamptz</text>
+      <line x1="425" y1="360" x2="679" y2="360" stroke="rgba(31,35,41,0.06)" stroke-width="1"/>
+      <text x="438" y="380" fill="#5b6170" font-size="11" font-style="italic" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">+ 4 colunas (UF, coordenadas…)</text>
+      <line x1="424" y1="136" x2="680" y2="136" stroke="rgba(61,114,230,0.35)" stroke-width="1"/>
+      <rect x="424" y="96" width="256" height="296" rx="8" fill="none" stroke="#3d72e6" stroke-width="1.5"/>
+      <rect x="776" y="96" width="256" height="296" rx="8" fill="#ffffff"/>
+      <rect x="776" y="96" width="256" height="40" rx="8" fill="#eaf1ff"/>
+      <rect x="776" y="124" width="256" height="12" fill="#eaf1ff"/>
+      <text x="790" y="121" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" font-size="13"><tspan fill="#5b6170" font-weight="400">public.</tspan><tspan fill="#1f2329" font-weight="700">points</tspan></text>
+      <text x="790" y="156" fill="#1f2329" font-size="12" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">id</text>
+      <rect x="810" y="145" width="22" height="14" rx="3" fill="#2f5bbf" stroke="#2f5bbf" stroke-width="0.8"/>
+      <text x="821" y="155.5" fill="#ffffff" font-size="8.5" font-weight="700" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="middle">PK</text>
+      <text x="1018" y="156" fill="#5b6170" font-size="11" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="end">uuid</text>
+      <rect x="777" y="168" width="254" height="32" fill="#f7f9fc"/>
+      <line x1="777" y1="168" x2="1031" y2="168" stroke="rgba(31,35,41,0.06)" stroke-width="1"/>
+      <text x="790" y="188" fill="#1f2329" font-size="12" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">org_id</text>
+      <rect x="839" y="177" width="22" height="14" rx="3" fill="#eaf1ff" stroke="#3d72e6" stroke-width="0.8"/>
+      <text x="850" y="187.5" fill="#2f5bbf" font-size="8.5" font-weight="700" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="middle">FK</text>
+      <text x="1018" y="188" fill="#5b6170" font-size="11" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="end">uuid</text>
+      <line x1="777" y1="200" x2="1031" y2="200" stroke="rgba(31,35,41,0.06)" stroke-width="1"/>
+      <text x="790" y="220" fill="#1f2329" font-size="12" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">location_id</text>
+      <rect x="875" y="209" width="22" height="14" rx="3" fill="#eaf1ff" stroke="#3d72e6" stroke-width="0.8"/>
+      <text x="886" y="219.5" fill="#2f5bbf" font-size="8.5" font-weight="700" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="middle">FK</text>
+      <text x="1018" y="220" fill="#5b6170" font-size="11" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="end">uuid</text>
+      <rect x="777" y="232" width="254" height="32" fill="#f7f9fc"/>
+      <line x1="777" y1="232" x2="1031" y2="232" stroke="rgba(31,35,41,0.06)" stroke-width="1"/>
+      <text x="790" y="252" fill="#1f2329" font-size="12" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">auth_user_id</text>
+      <rect x="882" y="241" width="22" height="14" rx="3" fill="#eaf1ff" stroke="#3d72e6" stroke-width="0.8"/>
+      <text x="893" y="251.5" fill="#2f5bbf" font-size="8.5" font-weight="700" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="middle">FK</text>
+      <rect x="908" y="241" width="22" height="14" rx="3" fill="#f3eefd" stroke="#7f5bd0" stroke-width="0.8"/>
+      <text x="919" y="251.5" fill="#5b3fb0" font-size="8.5" font-weight="700" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="middle">UQ</text>
+      <text x="1018" y="252" fill="#5b6170" font-size="11" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="end">uuid</text>
+      <line x1="777" y1="264" x2="1031" y2="264" stroke="rgba(31,35,41,0.06)" stroke-width="1"/>
+      <text x="790" y="284" fill="#1f2329" font-size="12" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">name</text>
+      <text x="1018" y="284" fill="#5b6170" font-size="11" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="end">text</text>
+      <rect x="777" y="296" width="254" height="32" fill="#f7f9fc"/>
+      <line x1="777" y1="296" x2="1031" y2="296" stroke="rgba(31,35,41,0.06)" stroke-width="1"/>
+      <text x="790" y="316" fill="#1f2329" font-size="12" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">status</text>
+      <text x="1018" y="316" fill="#5b6170" font-size="11" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="end">text</text>
+      <line x1="777" y1="328" x2="1031" y2="328" stroke="rgba(31,35,41,0.06)" stroke-width="1"/>
+      <text x="790" y="348" fill="#1f2329" font-size="12" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">last_seen_at</text>
+      <text x="1018" y="348" fill="#5b6170" font-size="11" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="end">timestamptz</text>
+      <line x1="777" y1="360" x2="1031" y2="360" stroke="rgba(31,35,41,0.06)" stroke-width="1"/>
+      <text x="790" y="380" fill="#5b6170" font-size="11" font-style="italic" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">+ 4 colunas (ver ADR-14)</text>
+      <line x1="776" y1="136" x2="1032" y2="136" stroke="rgba(61,114,230,0.35)" stroke-width="1"/>
+      <rect x="776" y="96" width="256" height="296" rx="8" fill="none" stroke="#3d72e6" stroke-width="1.5"/>
+      <rect x="1128" y="96" width="256" height="296" rx="8" fill="#ffffff"/>
+      <rect x="1128" y="96" width="256" height="40" rx="8" fill="#eaf1ff"/>
+      <rect x="1128" y="124" width="256" height="12" fill="#eaf1ff"/>
+      <text x="1142" y="121" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" font-size="13"><tspan fill="#5b6170" font-weight="400">public.</tspan><tspan fill="#1f2329" font-weight="700">alerts</tspan></text>
+      <text x="1142" y="156" fill="#1f2329" font-size="12" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">id</text>
+      <rect x="1162" y="145" width="22" height="14" rx="3" fill="#2f5bbf" stroke="#2f5bbf" stroke-width="0.8"/>
+      <text x="1173" y="155.5" fill="#ffffff" font-size="8.5" font-weight="700" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="middle">PK</text>
+      <text x="1370" y="156" fill="#5b6170" font-size="11" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="end">uuid</text>
+      <rect x="1129" y="168" width="254" height="32" fill="#f7f9fc"/>
+      <line x1="1129" y1="168" x2="1383" y2="168" stroke="rgba(31,35,41,0.06)" stroke-width="1"/>
+      <text x="1142" y="188" fill="#1f2329" font-size="12" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">org_id</text>
+      <rect x="1191" y="177" width="22" height="14" rx="3" fill="#eaf1ff" stroke="#3d72e6" stroke-width="0.8"/>
+      <text x="1202" y="187.5" fill="#2f5bbf" font-size="8.5" font-weight="700" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="middle">FK</text>
+      <text x="1370" y="188" fill="#5b6170" font-size="11" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="end">uuid</text>
+      <line x1="1129" y1="200" x2="1383" y2="200" stroke="rgba(31,35,41,0.06)" stroke-width="1"/>
+      <text x="1142" y="220" fill="#1f2329" font-size="12" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">point_id</text>
+      <rect x="1206" y="209" width="22" height="14" rx="3" fill="#eaf1ff" stroke="#3d72e6" stroke-width="0.8"/>
+      <text x="1217" y="219.5" fill="#2f5bbf" font-size="8.5" font-weight="700" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="middle">FK</text>
+      <text x="1370" y="220" fill="#5b6170" font-size="11" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="end">uuid</text>
+      <rect x="1129" y="232" width="254" height="32" fill="#f7f9fc"/>
+      <line x1="1129" y1="232" x2="1383" y2="232" stroke="rgba(31,35,41,0.06)" stroke-width="1"/>
+      <text x="1142" y="252" fill="#1f2329" font-size="12" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">status</text>
+      <text x="1370" y="252" fill="#5b6170" font-size="11" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="end">text</text>
+      <line x1="1129" y1="264" x2="1383" y2="264" stroke="rgba(31,35,41,0.06)" stroke-width="1"/>
+      <text x="1142" y="284" fill="#1f2329" font-size="12" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">trigger_type</text>
+      <text x="1370" y="284" fill="#5b6170" font-size="11" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="end">text</text>
+      <rect x="1129" y="296" width="254" height="32" fill="#f7f9fc"/>
+      <line x1="1129" y1="296" x2="1383" y2="296" stroke="rgba(31,35,41,0.06)" stroke-width="1"/>
+      <text x="1142" y="316" fill="#1f2329" font-size="12" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">rules_version</text>
+      <text x="1370" y="316" fill="#5b6170" font-size="11" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="end">text</text>
+      <line x1="1129" y1="328" x2="1383" y2="328" stroke="rgba(31,35,41,0.06)" stroke-width="1"/>
+      <text x="1142" y="348" fill="#1f2329" font-size="12" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">detected_at</text>
+      <text x="1370" y="348" fill="#5b6170" font-size="11" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="end">timestamptz</text>
+      <line x1="1129" y1="360" x2="1383" y2="360" stroke="rgba(31,35,41,0.06)" stroke-width="1"/>
+      <text x="1142" y="380" fill="#5b6170" font-size="11" font-style="italic" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">+ 6 colunas (datas, GPS)</text>
+      <line x1="1128" y1="136" x2="1384" y2="136" stroke="rgba(61,114,230,0.35)" stroke-width="1"/>
+      <rect x="1128" y="96" width="256" height="296" rx="8" fill="none" stroke="#3d72e6" stroke-width="1.5"/>
+      <rect x="72" y="456" width="256" height="232" rx="8" fill="#ffffff"/>
+      <rect x="72" y="456" width="256" height="40" rx="8" fill="#eaf1ff"/>
+      <rect x="72" y="484" width="256" height="12" fill="#eaf1ff"/>
+      <text x="86" y="481" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" font-size="13"><tspan fill="#5b6170" font-weight="400">public.</tspan><tspan fill="#1f2329" font-weight="700">memberships</tspan></text>
+      <text x="86" y="516" fill="#1f2329" font-size="12" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">id</text>
+      <rect x="106" y="505" width="22" height="14" rx="3" fill="#2f5bbf" stroke="#2f5bbf" stroke-width="0.8"/>
+      <text x="117" y="515.5" fill="#ffffff" font-size="8.5" font-weight="700" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="middle">PK</text>
+      <text x="314" y="516" fill="#5b6170" font-size="11" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="end">uuid</text>
+      <rect x="73" y="528" width="254" height="32" fill="#f7f9fc"/>
+      <line x1="73" y1="528" x2="327" y2="528" stroke="rgba(31,35,41,0.06)" stroke-width="1"/>
+      <text x="86" y="548" fill="#1f2329" font-size="12" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">org_id</text>
+      <rect x="135" y="537" width="22" height="14" rx="3" fill="#eaf1ff" stroke="#3d72e6" stroke-width="0.8"/>
+      <text x="146" y="547.5" fill="#2f5bbf" font-size="8.5" font-weight="700" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="middle">FK</text>
+      <text x="314" y="548" fill="#5b6170" font-size="11" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="end">uuid</text>
+      <line x1="73" y1="560" x2="327" y2="560" stroke="rgba(31,35,41,0.06)" stroke-width="1"/>
+      <text x="86" y="580" fill="#1f2329" font-size="12" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">unit_id</text>
+      <rect x="142" y="569" width="22" height="14" rx="3" fill="#eaf1ff" stroke="#3d72e6" stroke-width="0.8"/>
+      <text x="153" y="579.5" fill="#2f5bbf" font-size="8.5" font-weight="700" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="middle">FK</text>
+      <text x="314" y="580" fill="#5b6170" font-size="11" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="end">uuid</text>
+      <rect x="73" y="592" width="254" height="32" fill="#f7f9fc"/>
+      <line x1="73" y1="592" x2="327" y2="592" stroke="rgba(31,35,41,0.06)" stroke-width="1"/>
+      <text x="86" y="612" fill="#1f2329" font-size="12" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">user_id</text>
+      <rect x="142" y="601" width="22" height="14" rx="3" fill="#eaf1ff" stroke="#3d72e6" stroke-width="0.8"/>
+      <text x="153" y="611.5" fill="#2f5bbf" font-size="8.5" font-weight="700" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="middle">FK</text>
+      <text x="314" y="612" fill="#5b6170" font-size="11" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="end">uuid</text>
+      <line x1="73" y1="624" x2="327" y2="624" stroke="rgba(31,35,41,0.06)" stroke-width="1"/>
+      <text x="86" y="644" fill="#1f2329" font-size="12" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">role</text>
+      <text x="314" y="644" fill="#5b6170" font-size="11" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="end">text</text>
+      <line x1="73" y1="656" x2="327" y2="656" stroke="rgba(31,35,41,0.06)" stroke-width="1"/>
+      <text x="86" y="676" fill="#1f2329" font-size="12" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">created_at</text>
+      <text x="314" y="676" fill="#5b6170" font-size="11" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="end">timestamptz</text>
+      <line x1="72" y1="496" x2="328" y2="496" stroke="rgba(61,114,230,0.35)" stroke-width="1"/>
+      <rect x="72" y="456" width="256" height="232" rx="8" fill="none" stroke="#3d72e6" stroke-width="1.5"/>
+      <rect x="424" y="456" width="256" height="200" rx="8" fill="#ffffff"/>
+      <rect x="424" y="456" width="256" height="40" rx="8" fill="#eaf1ff"/>
+      <rect x="424" y="484" width="256" height="12" fill="#eaf1ff"/>
+      <text x="438" y="481" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" font-size="13"><tspan fill="#5b6170" font-weight="400">public.</tspan><tspan fill="#1f2329" font-weight="700">organizations</tspan></text>
+      <text x="438" y="516" fill="#1f2329" font-size="12" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">id</text>
+      <rect x="458" y="505" width="22" height="14" rx="3" fill="#2f5bbf" stroke="#2f5bbf" stroke-width="0.8"/>
+      <text x="469" y="515.5" fill="#ffffff" font-size="8.5" font-weight="700" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="middle">PK</text>
+      <text x="666" y="516" fill="#5b6170" font-size="11" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="end">uuid</text>
+      <rect x="425" y="528" width="254" height="32" fill="#f7f9fc"/>
+      <line x1="425" y1="528" x2="679" y2="528" stroke="rgba(31,35,41,0.06)" stroke-width="1"/>
+      <text x="438" y="548" fill="#1f2329" font-size="12" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">name</text>
+      <text x="666" y="548" fill="#5b6170" font-size="11" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="end">text</text>
+      <line x1="425" y1="560" x2="679" y2="560" stroke="rgba(31,35,41,0.06)" stroke-width="1"/>
+      <text x="438" y="580" fill="#1f2329" font-size="12" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">status</text>
+      <text x="666" y="580" fill="#5b6170" font-size="11" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="end">text</text>
+      <rect x="425" y="592" width="254" height="32" fill="#f7f9fc"/>
+      <line x1="425" y1="592" x2="679" y2="592" stroke="rgba(31,35,41,0.06)" stroke-width="1"/>
+      <text x="438" y="612" fill="#1f2329" font-size="12" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">is_demo</text>
+      <text x="666" y="612" fill="#5b6170" font-size="11" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="end">bool</text>
+      <line x1="425" y1="624" x2="679" y2="624" stroke="rgba(31,35,41,0.06)" stroke-width="1"/>
+      <text x="438" y="644" fill="#1f2329" font-size="12" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">created_at</text>
+      <text x="666" y="644" fill="#5b6170" font-size="11" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="end">timestamptz</text>
+      <line x1="424" y1="496" x2="680" y2="496" stroke="rgba(61,114,230,0.35)" stroke-width="1"/>
+      <rect x="424" y="456" width="256" height="200" rx="8" fill="none" stroke="#3d72e6" stroke-width="1.5"/>
+      <rect x="424" y="688" width="256" height="360" rx="8" fill="#ffffff"/>
+      <rect x="424" y="688" width="256" height="40" rx="8" fill="#eaf1ff"/>
+      <rect x="424" y="716" width="256" height="12" fill="#eaf1ff"/>
+      <text x="438" y="713" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" font-size="13"><tspan fill="#5b6170" font-weight="400">public.</tspan><tspan fill="#1f2329" font-weight="700">organization_settings</tspan></text>
+      <text x="438" y="748" fill="#1f2329" font-size="12" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">org_id</text>
+      <rect x="487" y="737" width="22" height="14" rx="3" fill="#2f5bbf" stroke="#2f5bbf" stroke-width="0.8"/>
+      <text x="498" y="747.5" fill="#ffffff" font-size="8.5" font-weight="700" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="middle">PK</text>
+      <rect x="513" y="737" width="22" height="14" rx="3" fill="#eaf1ff" stroke="#3d72e6" stroke-width="0.8"/>
+      <text x="524" y="747.5" fill="#2f5bbf" font-size="8.5" font-weight="700" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="middle">FK</text>
+      <text x="666" y="748" fill="#5b6170" font-size="11" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="end">uuid</text>
+      <rect x="425" y="760" width="254" height="32" fill="#f7f9fc"/>
+      <line x1="425" y1="760" x2="679" y2="760" stroke="rgba(31,35,41,0.06)" stroke-width="1"/>
+      <text x="438" y="780" fill="#1f2329" font-size="12" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">display_labels</text>
+      <text x="666" y="780" fill="#5b6170" font-size="11" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="end">jsonb</text>
+      <line x1="425" y1="792" x2="679" y2="792" stroke="rgba(31,35,41,0.06)" stroke-width="1"/>
+      <text x="438" y="812" fill="#1f2329" font-size="12" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">timezone</text>
+      <text x="666" y="812" fill="#5b6170" font-size="11" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="end">text</text>
+      <rect x="425" y="824" width="254" height="32" fill="#f7f9fc"/>
+      <line x1="425" y1="824" x2="679" y2="824" stroke="rgba(31,35,41,0.06)" stroke-width="1"/>
+      <text x="438" y="844" fill="#1f2329" font-size="12" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">retention_days</text>
+      <text x="666" y="844" fill="#5b6170" font-size="11" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="end">int</text>
+      <line x1="425" y1="856" x2="679" y2="856" stroke="rgba(31,35,41,0.06)" stroke-width="1"/>
+      <text x="438" y="876" fill="#1f2329" font-size="12" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">retry_window_hours</text>
+      <text x="666" y="876" fill="#5b6170" font-size="11" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="end">int</text>
+      <rect x="425" y="888" width="254" height="32" fill="#f7f9fc"/>
+      <line x1="425" y1="888" x2="679" y2="888" stroke="rgba(31,35,41,0.06)" stroke-width="1"/>
+      <text x="438" y="908" fill="#1f2329" font-size="12" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">extra_snapshots_max</text>
+      <text x="666" y="908" fill="#5b6170" font-size="11" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="end">int</text>
+      <line x1="425" y1="920" x2="679" y2="920" stroke="rgba(31,35,41,0.06)" stroke-width="1"/>
+      <text x="438" y="940" fill="#1f2329" font-size="12" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">late_alert_minutes</text>
+      <text x="666" y="940" fill="#5b6170" font-size="11" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="end">int</text>
+      <rect x="425" y="952" width="254" height="32" fill="#f7f9fc"/>
+      <line x1="425" y1="952" x2="679" y2="952" stroke="rgba(31,35,41,0.06)" stroke-width="1"/>
+      <text x="438" y="972" fill="#1f2329" font-size="12" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">confirmation_preset</text>
+      <text x="666" y="972" fill="#5b6170" font-size="11" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="end">text</text>
+      <line x1="425" y1="984" x2="679" y2="984" stroke="rgba(31,35,41,0.06)" stroke-width="1"/>
+      <text x="438" y="1004" fill="#1f2329" font-size="12" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">updated_at</text>
+      <text x="666" y="1004" fill="#5b6170" font-size="11" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="end">timestamptz</text>
+      <line x1="425" y1="1016" x2="679" y2="1016" stroke="rgba(31,35,41,0.06)" stroke-width="1"/>
+      <text x="438" y="1036" fill="#1f2329" font-size="12" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">updated_by</text>
+      <rect x="516" y="1025" width="22" height="14" rx="3" fill="#eaf1ff" stroke="#3d72e6" stroke-width="0.8"/>
+      <text x="527" y="1035.5" fill="#2f5bbf" font-size="8.5" font-weight="700" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="middle">FK</text>
+      <text x="666" y="1036" fill="#5b6170" font-size="11" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="end">uuid</text>
+      <line x1="424" y1="728" x2="680" y2="728" stroke="rgba(61,114,230,0.35)" stroke-width="1"/>
+      <rect x="424" y="688" width="256" height="360" rx="8" fill="none" stroke="#3d72e6" stroke-width="1.5"/>
+      <rect x="778" y="459" width="256" height="80" rx="2" fill="rgba(0,0,0,0.06)"/>
+      <rect x="776" y="456" width="256" height="80" rx="2" fill="#fff4a3"/>
+      <text x="790" y="482" fill="#3d3510" font-size="12.5" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">path aponta para o bucket</text>
+      <text x="790" y="500" fill="#3d3510" font-size="12.5" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">privado snapshots, pasta</text>
+      <text x="790" y="518" fill="#3d3510" font-size="12.5" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">{org_id}/{point_id}/{id do sinal}/.</text>
+      <rect x="778" y="563" width="256" height="80" rx="2" fill="rgba(0,0,0,0.06)"/>
+      <rect x="776" y="560" width="256" height="80" rx="2" fill="#fff4a3"/>
+      <text x="790" y="586" fill="#3d3510" font-size="12.5" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">profiles.id = auth.users.id.</text>
+      <text x="790" y="604" fill="#3d3510" font-size="12.5" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">actor_id nulo = ação do</text>
+      <text x="790" y="622" fill="#3d3510" font-size="12.5" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">próprio ponto.</text>
+      <rect x="1128" y="456" width="256" height="264" rx="8" fill="#ffffff"/>
+      <rect x="1128" y="456" width="256" height="40" rx="8" fill="#eaf1ff"/>
+      <rect x="1128" y="484" width="256" height="12" fill="#eaf1ff"/>
+      <text x="1142" y="481" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" font-size="13"><tspan fill="#5b6170" font-weight="400">public.</tspan><tspan fill="#1f2329" font-weight="700">alert_snapshots</tspan></text>
+      <text x="1142" y="516" fill="#1f2329" font-size="12" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">alert_id</text>
+      <rect x="1206" y="505" width="22" height="14" rx="3" fill="#2f5bbf" stroke="#2f5bbf" stroke-width="0.8"/>
+      <text x="1217" y="515.5" fill="#ffffff" font-size="8.5" font-weight="700" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="middle">PK</text>
+      <rect x="1232" y="505" width="22" height="14" rx="3" fill="#eaf1ff" stroke="#3d72e6" stroke-width="0.8"/>
+      <text x="1243" y="515.5" fill="#2f5bbf" font-size="8.5" font-weight="700" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="middle">FK</text>
+      <text x="1370" y="516" fill="#5b6170" font-size="11" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="end">uuid</text>
+      <rect x="1129" y="528" width="254" height="32" fill="#f7f9fc"/>
+      <line x1="1129" y1="528" x2="1383" y2="528" stroke="rgba(31,35,41,0.06)" stroke-width="1"/>
+      <text x="1142" y="548" fill="#1f2329" font-size="12" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">seq</text>
+      <rect x="1170" y="537" width="22" height="14" rx="3" fill="#2f5bbf" stroke="#2f5bbf" stroke-width="0.8"/>
+      <text x="1181" y="547.5" fill="#ffffff" font-size="8.5" font-weight="700" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="middle">PK</text>
+      <text x="1370" y="548" fill="#5b6170" font-size="11" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="end">smallint</text>
+      <line x1="1129" y1="560" x2="1383" y2="560" stroke="rgba(31,35,41,0.06)" stroke-width="1"/>
+      <text x="1142" y="580" fill="#1f2329" font-size="12" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">org_id</text>
+      <rect x="1191" y="569" width="22" height="14" rx="3" fill="#eaf1ff" stroke="#3d72e6" stroke-width="0.8"/>
+      <text x="1202" y="579.5" fill="#2f5bbf" font-size="8.5" font-weight="700" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="middle">FK</text>
+      <text x="1370" y="580" fill="#5b6170" font-size="11" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="end">uuid</text>
+      <rect x="1129" y="592" width="254" height="32" fill="#f7f9fc"/>
+      <line x1="1129" y1="592" x2="1383" y2="592" stroke="rgba(31,35,41,0.06)" stroke-width="1"/>
+      <text x="1142" y="612" fill="#1f2329" font-size="12" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">path</text>
+      <text x="1370" y="612" fill="#5b6170" font-size="11" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="end">text</text>
+      <line x1="1129" y1="624" x2="1383" y2="624" stroke="rgba(31,35,41,0.06)" stroke-width="1"/>
+      <text x="1142" y="644" fill="#1f2329" font-size="12" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">evidence_hash</text>
+      <text x="1370" y="644" fill="#5b6170" font-size="11" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="end">text</text>
+      <rect x="1129" y="656" width="254" height="32" fill="#f7f9fc"/>
+      <line x1="1129" y1="656" x2="1383" y2="656" stroke="rgba(31,35,41,0.06)" stroke-width="1"/>
+      <text x="1142" y="676" fill="#1f2329" font-size="12" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">captured_at</text>
+      <text x="1370" y="676" fill="#5b6170" font-size="11" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="end">timestamptz</text>
+      <line x1="1129" y1="688" x2="1383" y2="688" stroke="rgba(31,35,41,0.06)" stroke-width="1"/>
+      <text x="1142" y="708" fill="#1f2329" font-size="12" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">hand_box</text>
+      <text x="1370" y="708" fill="#5b6170" font-size="11" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="end">jsonb</text>
+      <line x1="1128" y1="496" x2="1384" y2="496" stroke="rgba(61,114,230,0.35)" stroke-width="1"/>
+      <rect x="1128" y="456" width="256" height="264" rx="8" fill="none" stroke="#3d72e6" stroke-width="1.5"/>
+      <rect x="74" y="755" width="256" height="80" rx="2" fill="rgba(0,0,0,0.06)"/>
+      <rect x="72" y="752" width="256" height="80" rx="2" fill="#fff4a3"/>
+      <text x="86" y="778" fill="#3d3510" font-size="12.5" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">Toda tabela tem org_id →</text>
+      <text x="86" y="796" fill="#3d3510" font-size="12.5" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">organizations (RESTRICT).</text>
+      <text x="86" y="814" fill="#3d3510" font-size="12.5" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">Setas omitidas.</text>
+      <rect x="74" y="859" width="256" height="80" rx="2" fill="rgba(0,0,0,0.06)"/>
+      <rect x="72" y="856" width="256" height="80" rx="2" fill="#fff4a3"/>
+      <text x="86" y="882" fill="#3d3510" font-size="12.5" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">user_id, auth_user_id e</text>
+      <text x="86" y="900" fill="#3d3510" font-size="12.5" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">updated_by → auth.users</text>
+      <text x="86" y="918" fill="#3d3510" font-size="12.5" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">(contas do Supabase Auth).</text>
+      <rect x="776" y="752" width="256" height="136" rx="8" fill="#ffffff"/>
+      <rect x="776" y="752" width="256" height="40" rx="8" fill="#eaf1ff"/>
+      <rect x="776" y="780" width="256" height="12" fill="#eaf1ff"/>
+      <text x="790" y="777" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" font-size="13"><tspan fill="#5b6170" font-weight="400">public.</tspan><tspan fill="#1f2329" font-weight="700">profiles</tspan></text>
+      <text x="790" y="812" fill="#1f2329" font-size="12" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">id</text>
+      <rect x="810" y="801" width="22" height="14" rx="3" fill="#2f5bbf" stroke="#2f5bbf" stroke-width="0.8"/>
+      <text x="821" y="811.5" fill="#ffffff" font-size="8.5" font-weight="700" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="middle">PK</text>
+      <rect x="836" y="801" width="22" height="14" rx="3" fill="#eaf1ff" stroke="#3d72e6" stroke-width="0.8"/>
+      <text x="847" y="811.5" fill="#2f5bbf" font-size="8.5" font-weight="700" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="middle">FK</text>
+      <text x="1018" y="812" fill="#5b6170" font-size="11" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="end">uuid</text>
+      <rect x="777" y="824" width="254" height="32" fill="#f7f9fc"/>
+      <line x1="777" y1="824" x2="1031" y2="824" stroke="rgba(31,35,41,0.06)" stroke-width="1"/>
+      <text x="790" y="844" fill="#1f2329" font-size="12" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">full_name</text>
+      <text x="1018" y="844" fill="#5b6170" font-size="11" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="end">text</text>
+      <line x1="777" y1="856" x2="1031" y2="856" stroke="rgba(31,35,41,0.06)" stroke-width="1"/>
+      <text x="790" y="876" fill="#1f2329" font-size="12" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">created_at</text>
+      <text x="1018" y="876" fill="#5b6170" font-size="11" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="end">timestamptz</text>
+      <line x1="776" y1="792" x2="1032" y2="792" stroke="rgba(61,114,230,0.35)" stroke-width="1"/>
+      <rect x="776" y="752" width="256" height="136" rx="8" fill="none" stroke="#3d72e6" stroke-width="1.5"/>
+      <rect x="1128" y="784" width="256" height="232" rx="8" fill="#ffffff"/>
+      <rect x="1128" y="784" width="256" height="40" rx="8" fill="#eaf1ff"/>
+      <rect x="1128" y="812" width="256" height="12" fill="#eaf1ff"/>
+      <text x="1142" y="809" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" font-size="13"><tspan fill="#5b6170" font-weight="400">public.</tspan><tspan fill="#1f2329" font-weight="700">alert_events</tspan></text>
+      <text x="1142" y="844" fill="#1f2329" font-size="12" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">id</text>
+      <rect x="1162" y="833" width="22" height="14" rx="3" fill="#2f5bbf" stroke="#2f5bbf" stroke-width="0.8"/>
+      <text x="1173" y="843.5" fill="#ffffff" font-size="8.5" font-weight="700" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="middle">PK</text>
+      <text x="1370" y="844" fill="#5b6170" font-size="11" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="end">bigint</text>
+      <rect x="1129" y="856" width="254" height="32" fill="#f7f9fc"/>
+      <line x1="1129" y1="856" x2="1383" y2="856" stroke="rgba(31,35,41,0.06)" stroke-width="1"/>
+      <text x="1142" y="876" fill="#1f2329" font-size="12" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">alert_id</text>
+      <rect x="1206" y="865" width="22" height="14" rx="3" fill="#eaf1ff" stroke="#3d72e6" stroke-width="0.8"/>
+      <text x="1217" y="875.5" fill="#2f5bbf" font-size="8.5" font-weight="700" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="middle">FK</text>
+      <text x="1370" y="876" fill="#5b6170" font-size="11" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="end">uuid</text>
+      <line x1="1129" y1="888" x2="1383" y2="888" stroke="rgba(31,35,41,0.06)" stroke-width="1"/>
+      <text x="1142" y="908" fill="#1f2329" font-size="12" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">actor_id</text>
+      <rect x="1206" y="897" width="22" height="14" rx="3" fill="#eaf1ff" stroke="#3d72e6" stroke-width="0.8"/>
+      <text x="1217" y="907.5" fill="#2f5bbf" font-size="8.5" font-weight="700" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="middle">FK</text>
+      <text x="1370" y="908" fill="#5b6170" font-size="11" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="end">uuid</text>
+      <rect x="1129" y="920" width="254" height="32" fill="#f7f9fc"/>
+      <line x1="1129" y1="920" x2="1383" y2="920" stroke="rgba(31,35,41,0.06)" stroke-width="1"/>
+      <text x="1142" y="940" fill="#1f2329" font-size="12" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">event_type</text>
+      <text x="1370" y="940" fill="#5b6170" font-size="11" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="end">text</text>
+      <line x1="1129" y1="952" x2="1383" y2="952" stroke="rgba(31,35,41,0.06)" stroke-width="1"/>
+      <text x="1142" y="972" fill="#1f2329" font-size="12" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">payload</text>
+      <text x="1370" y="972" fill="#5b6170" font-size="11" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="end">jsonb</text>
+      <line x1="1129" y1="984" x2="1383" y2="984" stroke="rgba(31,35,41,0.06)" stroke-width="1"/>
+      <text x="1142" y="1004" fill="#1f2329" font-size="12" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">recorded_at</text>
+      <text x="1370" y="1004" fill="#5b6170" font-size="11" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="end">timestamptz</text>
+      <line x1="1128" y1="824" x2="1384" y2="824" stroke="rgba(61,114,230,0.35)" stroke-width="1"/>
+      <rect x="1128" y="784" width="256" height="232" rx="8" fill="none" stroke="#3d72e6" stroke-width="1.5"/>
+      <rect x="24" y="1096" width="1416" height="44" rx="6" fill="#ffffff" stroke="#e2e2e2" stroke-width="1"/>
+      <text x="44" y="1122" fill="#1f2329" font-size="12" font-weight="700" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">Legenda</text>
+      <rect x="124" y="1111" width="22" height="14" rx="3" fill="#2f5bbf" stroke="#2f5bbf" stroke-width="0.8"/>
+      <text x="135" y="1121.5" fill="#ffffff" font-size="8.5" font-weight="700" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="middle">PK</text>
+      <text x="154" y="1122" fill="#5b6170" font-size="11" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">chave primária</text>
+      <rect x="270" y="1111" width="22" height="14" rx="3" fill="#eaf1ff" stroke="#3d72e6" stroke-width="0.8"/>
+      <text x="281" y="1121.5" fill="#2f5bbf" font-size="8.5" font-weight="700" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="middle">FK</text>
+      <text x="300" y="1122" fill="#5b6170" font-size="11" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">chave estrangeira</text>
+      <rect x="436" y="1111" width="22" height="14" rx="3" fill="#f3eefd" stroke="#7f5bd0" stroke-width="0.8"/>
+      <text x="447" y="1121.5" fill="#5b3fb0" font-size="8.5" font-weight="700" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="middle">UQ</text>
+      <text x="466" y="1122" fill="#5b6170" font-size="11" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">valor único</text>
+      <line x1="563" y1="1118" x2="591" y2="1118" stroke="#444a57" stroke-width="1.6" marker-end="url(#havn-banco-arrow)"/>
+      <text x="599" y="1122" fill="#5b6170" font-size="11" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">FK → coluna referenciada · sem rótulo = RESTRICT (impede apagar o pai)</text>
+      <line x1="1044" y1="1118" x2="1072" y2="1118" stroke="#e8711c" stroke-width="2.4" marker-end="url(#havn-banco-arrow-alert)"/>
+      <text x="1080" y="1122" fill="#5b6170" font-size="11" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">CASCADE: apaga junto com o pai</text>
+    </svg>
+    </div>
+  </div>
+</body>
+</html>
