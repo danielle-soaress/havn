@@ -1,29 +1,29 @@
-# Decisões de arquitetura (ADRs)
+# Architecture Decision Records (ADRs)
 
-Cada decisão de arquitetura do Havn fica num arquivo `XXX-descricao.md`, no modelo de [`000-modelo.md`](000-modelo.md): Status, Contexto, Opções consideradas, Decisão e Consequências.
+Each Havn architecture decision lives in its own `XXX-short-description.md` file, following [`000-template.md`](000-template.md): Status, Context, Options considered, Decision and Consequences.
 
-- **Aceita:** decidida, refinada e aceita por mim (Dani).
-- **Proposta:** são rascunhos que possuem um direcionamento técnico, mas que ainda não foram fechados 100%.
-- Uma ADR aceita não é reescrita. Se a decisão mudar, crie uma ADR nova e marque a antiga como "Substituída por ADR-XXX".
+- **Accepted:** decided, refined and accepted by me (Dani).
+- **Proposed:** drafts with a technical direction that has not been fully settled yet.
+- An accepted ADR is never rewritten. If the decision changes, create a new ADR and mark the old one as "Superseded by ADR-XXX".
 
-| ADR | Decisão | Status |
+| ADR | Decision | Status |
 |---|---|---|
-| [001](001-organizacao-do-front-end.md) | Organização do front-end: multi-page com Vite | Aceita |
-| [002](002-framework-de-ui.md) | Framework de UI: React + TypeScript | Aceita |
-| [003](003-envio-do-alerta.md) | Como o ponto envia o alerta: função `submit_alert` | Aceita |
-| [004](004-ordem-de-envio-snapshot-e-alerta.md) | Ordem de envio: upload primeiro, id gerado no ponto | Aceita |
-| [005](005-autenticacao-do-ponto.md) | Autenticação do ponto: conta própria com papel `node` | Aceita |
-| [006](006-tempo-real-na-central.md) | Tempo real na central: `postgres_changes` + busca ao reconectar | Aceita |
-| [007](007-status-online-do-ponto.md) | Status online do ponto: Presence + `last_seen_at` | Aceita |
-| [008](008-regras-do-gesto.md) | Regras do gesto: opções prontas por empresa, sinal repetido entra no alerta aberto | Aceita |
-| [009](009-funcionamento-offline-do-ponto.md) | Funcionamento offline do ponto | Proposta |
-| [010](010-integridade-da-evidencia.md) | Integridade da evidência: SHA-256 no ponto, verificação na central | Aceita |
-| [011](011-retencao-de-dados-e-keep-alive.md) | Retenção de dados (LGPD) e Supabase acordado | Proposta |
-| [012](012-estrutura-do-repositorio.md) | Estrutura do repositório: monorepo `apps/` + `packages/` | Aceita |
-| [013](013-detector-como-biblioteca.md) | Detector como biblioteca para outros apps | Proposta |
-| [014](014-hierarquia-de-organizacoes-locais-e-pontos.md) | Hierarquia de organizações, locais e pontos | Aceita (em parte substituída pela 018) |
-| [015](015-contas-cadastro-e-ambientes.md) | Contas, cadastro e ambientes | Aceita (em parte substituída pela 018 e pela 019) |
-| [016](016-fluxo-do-alerta-na-central.md) | Fluxo do alerta na central | Aceita (complementada pela 008) |
-| [017](017-ferramentas-repositorio-e-deploy.md) | Ferramentas, repositório e deploy: GitHub, pnpm, Vitest, pytest, GitHub Action | Aceita (em parte substituída pela 019) |
-| [018](018-papeis-aprovacao-de-empresas-e-contas-demo.md) | Papéis (`admin` e `operator`), aprovação de empresas e contas demo | Aceita |
-| [019](019-ambientes-dev-e-prod-hospedados.md) | Ambientes dev e prod hospedados, com promoção manual para prod | Aceita |
+| [001](001-frontend-organization.md) | Front-end organization: multi-page with Vite | Accepted |
+| [002](002-ui-framework.md) | UI framework: React + TypeScript | Accepted |
+| [003](003-alert-submission.md) | How a point submits an alert: `submit_alert` function | Accepted |
+| [004](004-snapshot-and-alert-upload-order.md) | Upload order: upload first, id generated on the point | Accepted |
+| [005](005-point-authentication.md) | Point authentication: its own account with the `node` role | Accepted |
+| [006](006-realtime-in-the-monitoring-center.md) | Realtime in the monitoring center: `postgres_changes` + fetch on reconnect | Accepted |
+| [007](007-point-online-status.md) | Point online status: Presence + `last_seen_at` | Accepted |
+| [008](008-gesture-rules.md) | Gesture rules: preset options per company, a repeated signal joins the open alert | Accepted |
+| [009](009-offline-point-operation.md) | Offline point operation | Proposed |
+| [010](010-evidence-integrity.md) | Evidence integrity: SHA-256 on the point, verification in the monitoring center | Accepted |
+| [011](011-data-retention-and-keep-alive.md) | Data retention (LGPD) and keeping Supabase awake | Proposed |
+| [012](012-repository-structure.md) | Repository structure: `apps/` + `packages/` monorepo | Accepted |
+| [013](013-detector-as-a-library.md) | Detector as a library for other apps | Proposed |
+| [014](014-organization-location-and-point-hierarchy.md) | Organization, location and point hierarchy | Accepted (partly superseded by 018) |
+| [015](015-accounts-sign-up-and-environments.md) | Accounts, sign-up and environments | Accepted (partly superseded by 018 and 019) |
+| [016](016-alert-flow-in-the-monitoring-center.md) | Alert flow in the monitoring center | Accepted (complemented by 008) |
+| [017](017-tooling-repository-and-deploy.md) | Tooling, repository and deploy: GitHub, pnpm, Vitest, pytest, GitHub Action | Accepted (partly superseded by 019) |
+| [018](018-roles-company-approval-and-demo-accounts.md) | Roles (`admin` and `operator`), company approval and demo accounts | Accepted |
+| [019](019-hosted-dev-and-prod-environments.md) | Hosted dev and prod environments, with manual promotion to prod | Accepted |
