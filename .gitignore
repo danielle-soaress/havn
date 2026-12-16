@@ -1,2 +1,3 @@
-# Contexto local dos agentes de IA (dados pessoais e da competição)
+# Arquivos locais, fora do repositório
 .agents/
+.diagram-design
