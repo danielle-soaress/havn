@@ -1,6 +1,6 @@
 # Contributing to Havn
 
-Thanks for helping out. This guide covers how changes reach `main`, how commits are written and how secrets are kept out of the repository.
+Thanks for helping! Here is how a change gets into Havn.
 
 ## Language
 
@@ -8,29 +8,28 @@ Everything that goes into the repository is written in English: code, comments, 
 
 ## Branches and pull requests
 
-`main` is protected. Every push to it is deployed to the dev environment (ADR-019), so changes reach it through a pull request.
+We use **trunk-based development** ([ADR-020](docs/adrs/020-branching-strategy.md)): short branches that go back into `main` quickly. Every push to `main` is deployed to dev, so `main` must always work.
 
-- Branch from `main` and name the branch `<type>/<short-description>`, with the same types as commits: `feat/detector-hold-timer`, `fix/central-reconnect`, `docs/adr-020`.
-- Open a pull request into `main` and fill in the template.
-- The pull request title becomes the commit on `main`, so it follows [Conventional Commits](#commit-messages).
-- A pull request needs **one approval from a code owner** (see [`.github/CODEOWNERS`](.github/CODEOWNERS)). A new push dismisses earlier approvals, and every review conversation must be resolved before merging.
-- Pull requests are merged with **squash** only, which keeps the history of `main` linear. The branch is deleted after the merge.
-- Nobody can force-push to `main` or delete it. Repository admins may push to `main` directly; contributors cannot.
+1. Branch from `main` and name it like a commit type: `feat/detector-hold-timer`, `fix/central-reconnect`.
+2. Open a pull request into `main` and fill in the template. Its title becomes the commit, so write it as a [commit message](#commit-messages).
+3. A maintainer reviews it. Resolve every conversation; a new push asks for a new approval.
+4. It is merged with **squash**, and the branch is deleted.
+
+Try to merge within days, not weeks. Nobody can force-push to `main` or delete it.
 
 ## Environments and secrets
 
-| Environment | Website | Supabase | Where the configuration lives |
+| Environment | Website | Supabase | Configuration |
 |---|---|---|---|
-| local | `pnpm dev` | Local Supabase (CLI + Docker) | `.env` files on your machine |
+| local | `pnpm dev` | Local (CLI + Docker) | your `.env` files |
 | dev | HostGator `/dev` | Dev project | GitHub Environment `dev` |
 | prod | HostGator root | Production project | GitHub Environment `production` |
 
-- Each app that needs configuration has a `.env.example`: [`apps/web/.env.example`](apps/web/.env.example) and [`apps/pi/.env.example`](apps/pi/.env.example). Copy it to `.env` next to it and fill it in. `.env` files are ignored by git; only the templates are committed.
-- `VITE_*` variables are bundled into the website and are public. Only the Supabase `anon` (publishable) key goes there.
-- The Supabase `service_role` (secret) key never goes into the repository, a `.env` file, the website build or a deploy workflow. It only exists as an Edge Function secret (ADR-015).
-- Deploying to `production` requires a maintainer's approval and only runs from `main`.
-- Secret scanning with push protection is on: a push that contains a known key is blocked. If a key leaks anyway, revoke it first, then remove it from the history.
-- Dependabot opens pull requests for dependencies with known vulnerabilities. They follow the same review rules.
+- To run locally, copy [`apps/web/.env.example`](apps/web/.env.example) (and [`apps/pi/.env.example`](apps/pi/.env.example) for the Pi) to `.env` next to it. Git ignores `.env` files.
+- Anything starting with `VITE_` ends up in the website and is public. Only the Supabase `anon` key goes there.
+- The `service_role` key never goes into the repository, a `.env` file or a workflow (ADR-015).
+- Deploying to prod needs a maintainer's approval (ADR-019).
+- GitHub blocks pushes that contain known keys. If one leaks anyway, revoke it first, then clean the history.
 
 ## Commit messages
 
@@ -100,7 +99,7 @@ fix(web): reconnect the monitoring center after a dropped WebSocket
 ```
 
 ```
-docs(adrs): add ADR-020 on snapshot retention
+docs(adrs): add ADR-020 on the branching strategy
 ```
 
 ```
@@ -116,4 +115,4 @@ One logical change per commit. If the description needs an "and", consider split
 
 ## Architecture decisions
 
-Decisions that shape the architecture are recorded as ADRs in [`docs/adrs/`](docs/adrs/README.md), following [`000-template.md`](docs/adrs/000-template.md). An accepted ADR is never rewritten: if a decision changes, add a new ADR and mark the old one as superseded.
+Decisions that shape the architecture live in [`docs/adrs/`](docs/adrs/README.md), using the [template](docs/adrs/000-template.md). If a decision changes, write a new ADR and mark the old one as superseded.
