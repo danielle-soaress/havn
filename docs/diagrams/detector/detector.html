@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fases de uma mão no detector do sinal</title>
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Open Sans', 'Segoe UI', system-ui, sans-serif;
+      background-color: #f2f2f2;
+      background-image: radial-gradient(#d6d6d6 1px, transparent 1px);
+      background-size: 24px 24px;
+      color: #1f2329;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2.5rem 2rem;
+    }
+    .frame { max-width: 1240px; width: 100%; min-width: 0; }
+    header { margin: 0 0 1.25rem 0.25rem; }
+    h1 { font-size: 1.625rem; font-weight: 700; letter-spacing: -0.01em; line-height: 1.2; }
+    .meta { margin-top: 0.35rem; font-size: 0.875rem; color: #5b6170; }
+    .diagram-container { width: 100%; overflow-x: auto; }
+    svg { width: 100%; min-width: 1184px; display: block; }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <header>
+      <h1>Fases de uma mão no detector do sinal</h1>
+      <p class="meta">Diagrama de estados</p>
+    </header>
+
+    <div class="diagram-container">
+    <svg viewBox="0 0 1184 716" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="detector-title detector-desc">
+      <title id="detector-title">Fases de uma mão no detector do sinal</title>
+      <desc id="detector-desc">Cada mão acompanhada pelo detector passa de aguardando para mão aberta quando segura a pose 1, e para punho fechado quando a pose 2 começa em até 1 s; do punho fechado volta a aguardar quando confirma o sinal, quando soma uma repetição ou quando o punho abre antes da hora.</desc>
+      <defs>
+        <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">
+          <circle cx="1" cy="1" r="1" fill="#d6d6d6"/>
+        </pattern>
+        <marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><polygon points="0 0, 10 4, 0 8" fill="#444a57"/></marker>
+        <marker id="arrow-alert" markerWidth="8" markerHeight="7" refX="7" refY="3.5" orient="auto"><polygon points="0 0, 8 3.5, 0 7" fill="#e8711c"/></marker>
+      </defs>
+
+      <rect width="100%" height="100%" fill="#f2f2f2"/>
+      <rect width="100%" height="100%" fill="url(#dots)"/>
+
+      <!-- Frame -->
+      <text x="40" y="62" fill="#4a4a4a" font-size="13" font-weight="600" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">Uma mão acompanhada pela engine (track)</text>
+      <rect x="40" y="72" width="1104" height="552" rx="4" fill="#ffffff" stroke="#e2e2e2" stroke-width="1"/>
+
+      <!-- Connectors (before the states) -->
+      <circle cx="88" cy="264" r="6" fill="#1f2329"/>
+      <line x1="94" y1="264" x2="160" y2="264" stroke="#444a57" stroke-width="1.6" marker-end="url(#arrow)"/>
+      <line x1="384" y1="264" x2="520" y2="264" stroke="#444a57" stroke-width="1.6" marker-end="url(#arrow)"/>
+      <line x1="744" y1="264" x2="880" y2="264" stroke="#444a57" stroke-width="1.6" marker-end="url(#arrow)"/>
+      <path d="M 1028,232 V 144 Q 1028,136 1020,136 H 244 Q 236,136 236,144 V 232" fill="none" stroke="#444a57" stroke-width="1.6" marker-end="url(#arrow)"/>
+      <path d="M 956,232 V 176 Q 956,168 948,168 H 316 Q 308,168 308,176 V 232" fill="none" stroke="#e8711c" stroke-width="2.4" marker-end="url(#arrow-alert)"/>
+      <path d="M 632,296 V 352 Q 632,360 624,360 H 316 Q 308,360 308,352 V 296" fill="none" stroke="#444a57" stroke-width="1.6" marker-end="url(#arrow)"/>
+      <path d="M 992,296 V 384 Q 992,392 984,392 H 244 Q 236,392 236,384 V 296" fill="none" stroke="#444a57" stroke-width="1.6" marker-end="url(#arrow)"/>
+
+      <!-- Connector captions -->
+      <rect x="96" y="240" width="62" height="16" rx="4" fill="#ffffff" stroke="rgba(31,35,41,0.14)" stroke-width="1"/>
+      <text x="127" y="251.5" fill="#1f2329" font-size="10" font-weight="600" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="middle">mão nova</text>
+      <rect x="400" y="240" width="104" height="16" rx="4" fill="#ffffff" stroke="rgba(31,35,41,0.14)" stroke-width="1"/>
+      <text x="452" y="251.5" fill="#1f2329" font-size="10" font-weight="600" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="middle">pose 1 segurada</text>
+      <rect x="752" y="240" width="120" height="16" rx="4" fill="#ffffff" stroke="rgba(31,35,41,0.14)" stroke-width="1"/>
+      <text x="812" y="251.5" fill="#1f2329" font-size="10" font-weight="600" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="middle">pose 2 em até 1 s</text>
+      <rect x="428" y="112" width="88" height="16" rx="4" fill="#ffffff" stroke="rgba(31,35,41,0.14)" stroke-width="1"/>
+      <text x="472" y="123.5" fill="#1f2329" font-size="10" font-weight="600" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="middle">+1 repetição</text>
+      <rect x="768" y="144" width="64" height="16" rx="4" fill="#ffffff" stroke="rgba(31,35,41,0.14)" stroke-width="1"/>
+      <text x="800" y="155.5" fill="#b0490c" font-size="10" font-weight="600" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="middle">confirma</text>
+      <rect x="420" y="368" width="100" height="16" rx="4" fill="#ffffff" stroke="rgba(31,35,41,0.14)" stroke-width="1"/>
+      <text x="470" y="379.5" fill="#1f2329" font-size="10" font-weight="600" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="middle">1 s sem pose 2</text>
+      <rect x="772" y="400" width="80" height="16" rx="4" fill="#ffffff" stroke="rgba(31,35,41,0.14)" stroke-width="1"/>
+      <text x="812" y="411.5" fill="#1f2329" font-size="10" font-weight="600" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="middle">punho abriu</text>
+
+      <!-- States -->
+      <rect x="160" y="232" width="224" height="64" rx="8" fill="#ffffff"/>
+      <rect x="160" y="232" width="224" height="64" rx="8" fill="#eaf1ff" stroke="#3d72e6" stroke-width="1.5"/>
+      <g transform="translate(174,245)" fill="none" stroke="#3d72e6" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10a7 7 0 1 0 14 0a7 7 0 1 0 -14 0"/><path d="M21 21l-6 -6"/></g>
+      <text x="206" y="259" fill="#1f2329" font-size="13" font-weight="700" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">Aguardando</text>
+      <text x="206" y="276" fill="#5b6170" font-size="11" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">idle · procura a pose 1</text>
+
+      <rect x="520" y="232" width="224" height="64" rx="8" fill="#ffffff"/>
+      <rect x="520" y="232" width="224" height="64" rx="8" fill="#eaf1ff" stroke="#3d72e6" stroke-width="1.5"/>
+      <g transform="translate(534,245)" fill="none" stroke="#3d72e6" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 13v-7.5a1.5 1.5 0 0 1 3 0v6.5"/><path d="M11 5.5v-2a1.5 1.5 0 1 1 3 0v8.5"/><path d="M14 5.5a1.5 1.5 0 0 1 3 0v6.5"/><path d="M17 7.5a1.5 1.5 0 0 1 3 0v8.5a6 6 0 0 1 -6 6h-2h.208a6 6 0 0 1 -5.012 -2.7a69.74 69.74 0 0 1 -.196 -.3c-.312 -.479 -1.407 -2.388 -3.286 -5.728a1.5 1.5 0 0 1 .536 -2.022a1.867 1.867 0 0 1 2.28 .28l1.47 1.47"/></g>
+      <text x="566" y="259" fill="#1f2329" font-size="13" font-weight="700" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">Mão aberta</text>
+      <text x="566" y="276" fill="#5b6170" font-size="11" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">open · espera a pose 2</text>
+
+      <rect x="880" y="232" width="224" height="64" rx="8" fill="#ffffff"/>
+      <rect x="880" y="232" width="224" height="64" rx="8" fill="#eaf1ff" stroke="#3d72e6" stroke-width="1.5"/>
+      <g transform="translate(894,245)" fill="none" stroke="#3d72e6" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 11v-3.5a1.5 1.5 0 0 1 3 0v2.5"/><path d="M11 9.5v-3a1.5 1.5 0 0 1 3 0v3.5"/><path d="M14 7.5a1.5 1.5 0 0 1 3 0v2.5"/><path d="M17 9.5a1.5 1.5 0 0 1 3 0v4.5a6 6 0 0 1 -6 6h-2h.208a6 6 0 0 1 -5.012 -2.7l-.196 -.3c-.312 -.479 -1.407 -2.388 -3.286 -5.728a1.5 1.5 0 0 1 .536 -2.022a1.867 1.867 0 0 1 2.28 .28l1.47 1.47"/></g>
+      <text x="926" y="259" fill="#1f2329" font-size="13" font-weight="700" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">Punho fechado</text>
+      <text x="926" y="276" fill="#5b6170" font-size="11" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">closed · conta o sinal</text>
+
+      <!-- Sticky notes -->
+      <rect x="162" y="443" width="224" height="80" rx="2" fill="rgba(0,0,0,0.06)"/>
+      <rect x="160" y="440" width="224" height="80" rx="2" fill="#fff4a3"/>
+      <text x="174" y="466" fill="#3d3510" font-size="12.5" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">Em qualquer fase: mão sumida</text>
+      <text x="174" y="484" fill="#3d3510" font-size="12.5" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">por mais de 1 s é esquecida,</text>
+      <text x="174" y="502" fill="#3d3510" font-size="12.5" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">junto com a contagem.</text>
+
+      <rect x="882" y="443" width="224" height="156" rx="2" fill="rgba(0,0,0,0.06)"/>
+      <rect x="880" y="440" width="224" height="156" rx="2" fill="#fff4a3"/>
+      <text x="894" y="466" fill="#3d3510" font-size="12.5" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">standard: confirma com o</text>
+      <text x="894" y="484" fill="#3d3510" font-size="12.5" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">punho fechado por 3 s.</text>
+      <text x="894" y="502" fill="#3d3510" font-size="12.5" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">repetitions: confirma com o</text>
+      <text x="894" y="520" fill="#3d3510" font-size="12.5" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">sinal feito 3 vezes, até 2 s</text>
+      <text x="894" y="538" fill="#3d3510" font-size="12.5" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">entre uma vez e outra.</text>
+      <text x="894" y="556" fill="#3d3510" font-size="12.5" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">Punho que segue fechado não</text>
+      <text x="894" y="574" fill="#3d3510" font-size="12.5" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">confirma de novo.</text>
+
+      <!-- Legend -->
+      <rect x="40" y="648" width="1104" height="44" rx="6" fill="#ffffff" stroke="#e2e2e2" stroke-width="1"/>
+      <text x="60" y="674" fill="#1f2329" font-size="12" font-weight="700" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">Legenda</text>
+      <rect x="140" y="663" width="18" height="14" rx="3" fill="#eaf1ff" stroke="#3d72e6" stroke-width="1.5"/>
+      <text x="166" y="674" fill="#5b6170" font-size="11" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">Fase da mão</text>
+      <circle cx="268" cy="670" r="5" fill="#1f2329"/>
+      <text x="282" y="674" fill="#5b6170" font-size="11" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">Início · mão nova</text>
+      <line x1="412" y1="670" x2="440" y2="670" stroke="#e8711c" stroke-width="2.4" marker-end="url(#arrow-alert)"/>
+      <text x="448" y="674" fill="#5b6170" font-size="11" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">Confirmação · emite signal_confirmed</text>
+      <line x1="696" y1="670" x2="724" y2="670" stroke="#444a57" stroke-width="1.6" marker-end="url(#arrow)"/>
+      <text x="732" y="674" fill="#5b6170" font-size="11" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">Transição</text>
+    </svg>
+    </div>
+  </div>
+</body>
+</html>
