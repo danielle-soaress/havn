@@ -27,3 +27,4 @@ Each Havn architecture decision lives in its own `XXX-short-description.md` file
 | [017](017-tooling-repository-and-deploy.md) | Tooling, repository and deploy: GitHub, pnpm, Vitest, pytest, GitHub Action | Accepted (partly superseded by 019) |
 | [018](018-roles-company-approval-and-demo-accounts.md) | Roles (`admin` and `operator`), company approval and demo accounts | Accepted |
 | [019](019-hosted-dev-and-prod-environments.md) | Hosted dev and prod environments, with manual promotion to prod | Accepted |
+| [020](020-branching-strategy.md) | Branching strategy: trunk-based now, GitFlow as the project grows | Accepted |
