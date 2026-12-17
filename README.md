@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/assets/banner.svg" alt="Havn: a system that detects the Signal for Help in public spaces to fight violence against women" width="100%">
+  <img src="assets/banner.svg" alt="Havn: a system that detects the Signal for Help in public spaces to fight violence against women" width="100%">
 </p>
 
 <p align="center">
@@ -167,5 +167,5 @@ pytest         # Python, from apps/pi or packages/sfh-detector/python
 - [Contributing](CONTRIBUTING.md): Conventional Commits, scopes and how ADRs are added.
 
 <p align="center">
-  <img src="docs/assets/brand/havn-app-icon.svg" alt="Havn" width="56">
+  <img src="assets/brand/havn-app-icon.svg" alt="Havn" width="56">
 </p>
