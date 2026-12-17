@@ -1,26 +1,32 @@
 # ADR-011: Data retention (LGPD) and keeping Supabase awake
 
-- **Status:** Proposed
-- **Date:** 2026-12-15
-- **Decided by:** open
+- **Status:** Accepted
+- **Date:** 2026-12-17
+- **Decided by:** Dani
 
 ## Context
 
-Images of people are personal data under the LGPD (Brazil's data protection law) and should not be kept forever. In addition, Supabase Free pauses a project after 7 days without use, and the system has to stay online until 2027-01-09.
+Alert images show people, so under the LGPD (Brazil's data protection law) they are personal data and cannot be kept forever. They may also become evidence, so they cannot be deleted too soon. Separately, Supabase Free pauses a project after 7 days without use, and the demo must be online for the judges.
+
+- **`pg_cron`:** a scheduler inside Postgres that runs a job at set times.
 
 ## Options considered
 
-- **Retention:** a `pg_cron` job that deletes snapshots and ended alerts after X days.
-- **Keep-alive:** a weekly GitHub Action that runs a light query against the project.
+- **What to delete:** only the images (the heavy, personal part), or the whole alert.
+- **Retention job:** `pg_cron` in the database, calling the Storage API to delete the files.
+- **Keep-alive:** a weekly GitHub Action that runs a light query on each project.
 
 ## Decision
 
-Open: this is a considered direction, but not yet refined.
-
-**Direction:** `pg_cron` with the period in `organization_settings.retention_days` (ADR-014), with a default value still to be defined (for example, 30 days), plus the weekly GitHub Action.
+- **Delete only the images.** After the retention period, an ended or dismissed alert loses its image files; the alert, its events and its hashes stay as history.
+- **Period per company:** `organization_settings.retention_days`, **default 30 days**, editable by the `admin` (ADR-014).
+- **Daily job:** `pg_cron` calls an Edge Function that deletes the files through the Storage API and marks the snapshots as deleted. Deleting the database rows alone does not remove the files.
+- **Keep-alive:** a weekly GitHub Action queries the dev and prod projects (ADR-019).
 
 ## Consequences
 
-- The job also cleans up orphaned uploads (ADR-004) and deletes the files in Storage, not just the rows.
-- Cleanup of the demo organization checks `org_id` and `is_demo = true` (ADR-014).
-- The Action lives in `.github/workflows/`, at the repository root (ADR-012).
+- Open alerts (`new`, `acknowledged`) are never cleaned up.
+- The history keeps `evidence_hash`, which still shows what was captured after the image is gone (ADR-010).
+- The job also removes orphaned uploads (ADR-004) and cleans demo companies, checking `org_id` and `is_demo = true` (ADR-018).
+- GitHub Actions are free on public repositories. Scheduled runs may be delayed, and GitHub disables them after 60 days without commits.
+- The Action lives in `.github/workflows/` (ADR-012).

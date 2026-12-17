@@ -18,7 +18,7 @@ Each Havn architecture decision lives in its own `XXX-short-description.md` file
 | [008](008-gesture-rules.md) | Gesture rules: preset options per company, a repeated signal joins the open alert | Accepted |
 | [009](009-offline-point-operation.md) | Offline point operation | Proposed |
 | [010](010-evidence-integrity.md) | Evidence integrity: SHA-256 on the point, verification in the monitoring center | Accepted |
-| [011](011-data-retention-and-keep-alive.md) | Data retention (LGPD) and keeping Supabase awake | Proposed |
+| [011](011-data-retention-and-keep-alive.md) | Data retention: images deleted after 30 days (per company), weekly keep-alive | Accepted |
 | [012](012-repository-structure.md) | Repository structure: `apps/` + `packages/` monorepo | Accepted |
 | [013](013-detector-as-a-library.md) | Detector as a library for other apps | Proposed |
 | [014](014-organization-location-and-point-hierarchy.md) | Organization, location and point hierarchy | Accepted (partly superseded by 018) |
