@@ -8,6 +8,7 @@
   <a href="https://github.com/danielle-soaress/havn"><img alt="Repository size" src="https://img.shields.io/github/repo-size/danielle-soaress/havn?style=flat-square&color=BB98FF&labelColor=16121F"></a>
   <a href="https://github.com/danielle-soaress/havn/issues"><img alt="Open issues" src="https://img.shields.io/github/issues/danielle-soaress/havn?style=flat-square&color=BB98FF&labelColor=16121F"></a>
   <a href="https://github.com/danielle-soaress/havn/stargazers"><img alt="Stars" src="https://img.shields.io/github/stars/danielle-soaress/havn?style=flat-square&color=BB98FF&labelColor=16121F"></a>
+  <a href="LICENSE"><img alt="License" src="https://img.shields.io/badge/license-Apache%202.0-BB98FF?style=flat-square&labelColor=16121F"></a>
   <a href="https://www.conventionalcommits.org/en/v1.0.0/"><img alt="Conventional Commits" src="https://img.shields.io/badge/Conventional%20Commits-1.0.0-BB98FF?style=flat-square&labelColor=16121F"></a>
   <a href="docs/adrs/README.md"><img alt="ADRs" src="https://img.shields.io/badge/ADRs-20-BB98FF?style=flat-square&labelColor=16121F"></a>
 </p>
@@ -36,6 +37,7 @@
 - [Requirements](#requirements)
 - [Installation](#installation)
 - [Documentation](#documentation)
+- [License](#license)
 
 ## Purpose
 
@@ -165,6 +167,10 @@ pytest         # Python, from apps/pi or packages/sfh-detector/python
 - [Architecture decision records](docs/adrs/README.md): every decision, the options considered and the consequences.
 - [Diagrams](docs/diagrams/): use cases, alert flow (trigger, handling and failures), database, packages and deployment.
 - [Contributing](CONTRIBUTING.md): Conventional Commits, scopes and how ADRs are added.
+
+## License
+
+Havn is open source under the [Apache License 2.0](LICENSE). You can use, change and share the code, keeping the license and the [notice](NOTICE). The name "Havn" and its logo are not covered by the license.
 
 <p align="center">
   <img src="assets/brand/havn-app-icon.svg" alt="Havn" width="56">
