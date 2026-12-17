@@ -19,7 +19,7 @@ On closed platforms, official video access is always through a server, which bre
 
 ## Options considered
 
-- **A) JS library (npm):** takes a `MediaStream` or `<video>` and emits `signal`, on the device. Fits web apps with their own video (telemedicine, Jitsi, Zoom Video SDK).
+- **A) JS library (npm):** takes a `MediaStream` or `<video>` and emits `signal_confirmed` when the signal is confirmed, on the device. Fits web apps with their own video (telemedicine, Jitsi, Zoom Video SDK).
 - **B) Virtual camera (desktop app):** sits between the webcam and any meeting app. Requires a native install.
 - **C) Chrome extension** for web Meet and Zoom: breaks when the sites change and asks for sensitive permissions.
 - **D) Official integrations** (Zoom RTMS, Teams bots): server-side, paid per use, needs every participant's consent.
