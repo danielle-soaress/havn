@@ -143,7 +143,7 @@ pnpm db:types
 
 **3. Configure the environment**
 
-Copy `.env.example` to `.env` and fill in the URL and `anon` key from the previous step. Never put the `service_role` key in a `.env` that the website reads.
+Copy `apps/web/.env.example` to `apps/web/.env` and fill in the URL and `anon` key from the previous step. The Pi node has its own `apps/pi/.env.example`. Never put the `service_role` key in a `.env` file: see [Contributing](CONTRIBUTING.md#environments-and-secrets).
 
 **4. Run the website**
 
