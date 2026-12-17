@@ -1,0 +1,171 @@
+<p align="center">
+  <img src="docs/assets/banner.svg" alt="Havn: a system that detects the Signal for Help in public spaces to fight violence against women" width="100%">
+</p>
+
+<p align="center">
+  <a href="https://github.com/danielle-soaress/havn/commits/main"><img alt="Last commit" src="https://img.shields.io/github/last-commit/danielle-soaress/havn?style=flat-square&color=BB98FF&labelColor=16121F"></a>
+  <a href="https://github.com/danielle-soaress/havn/graphs/commit-activity"><img alt="Commit activity" src="https://img.shields.io/github/commit-activity/m/danielle-soaress/havn?style=flat-square&color=BB98FF&labelColor=16121F"></a>
+  <a href="https://github.com/danielle-soaress/havn"><img alt="Repository size" src="https://img.shields.io/github/repo-size/danielle-soaress/havn?style=flat-square&color=BB98FF&labelColor=16121F"></a>
+  <a href="https://github.com/danielle-soaress/havn/issues"><img alt="Open issues" src="https://img.shields.io/github/issues/danielle-soaress/havn?style=flat-square&color=BB98FF&labelColor=16121F"></a>
+  <a href="https://github.com/danielle-soaress/havn/stargazers"><img alt="Stars" src="https://img.shields.io/github/stars/danielle-soaress/havn?style=flat-square&color=BB98FF&labelColor=16121F"></a>
+  <a href="https://www.conventionalcommits.org/en/v1.0.0/"><img alt="Conventional Commits" src="https://img.shields.io/badge/Conventional%20Commits-1.0.0-BB98FF?style=flat-square&labelColor=16121F"></a>
+  <a href="docs/adrs/README.md"><img alt="ADRs" src="https://img.shields.io/badge/ADRs-19-BB98FF?style=flat-square&labelColor=16121F"></a>
+</p>
+
+<p align="center">
+  <b>Live demo</b> <i>(coming soon)</i>
+  &nbsp;·&nbsp;
+  <b>Pitch video</b> <i>(coming soon)</i>
+  &nbsp;·&nbsp;
+  <a href="docs/adrs/README.md"><b>Architecture decisions</b></a>
+  &nbsp;·&nbsp;
+  <a href="docs/diagrams/"><b>Diagrams</b></a>
+  &nbsp;·&nbsp;
+  <a href="CONTRIBUTING.md"><b>Contributing</b></a>
+</p>
+
+> [!NOTE]
+> Havn is in active development. The architecture is settled in the [ADRs](docs/adrs/README.md) and the code is being written in `apps/` and `packages/`. Sections marked *planned* describe the setup those decisions define and will be confirmed as each part lands.
+
+## Contents
+
+- [Purpose](#purpose)
+- [The idea](#the-idea)
+- [Architecture](#architecture)
+- [Technologies](#technologies)
+- [Requirements](#requirements)
+- [Installation](#installation)
+- [Documentation](#documentation)
+
+## Purpose
+
+The **Signal for Help** is a one-handed gesture that someone can make in silence to ask for help: the open hand with the thumb folded over the palm, then the fingers closing over the thumb. It works only if someone sees it.
+
+Havn makes sure someone does. It turns the cameras of buses, subways and stores into points that recognize the signal and warn a monitoring center in real time, so a person in danger can ask for help without a phone, without speaking and without drawing attention.
+
+## The idea
+
+A woman on a bus feels unsafe. She can't make a call or say a word, but she can raise her hand and make the Signal for Help.
+
+1. **The camera notices.** The camera on the bus recognizes the gesture on its own. To avoid false alarms, the signal only counts when it is held or repeated.
+2. **Someone is warned.** Within seconds, an alert reaches a monitoring center, with a few photos of the moment.
+3. **Someone acts.** The operator sees what is happening and calls the police, an ambulance or the fire department, with the location in hand.
+
+Privacy comes first for everyone on board: the video never leaves the camera. Only the photos of an alert are sent, every view is recorded, and they are deleted after a while.
+
+## Architecture
+
+| Part | What it does | Where it runs |
+|---|---|---|
+| **Web node** | Reads the camera, detects the signal and sends the alert | Browser (laptop or Raspberry Pi with Chromium) |
+| **Pi node** | Same role as the web node, as a Python service | Raspberry Pi with a USB camera |
+| **Monitoring center** | Real-time alert queue, images, point status and actions | Operator's browser |
+| **Backend** | Auth, Postgres with RLS, Storage, Realtime | Supabase |
+| **Website** | Landing page and pitch | Static hosting (HostGator) |
+
+The repository is a monorepo where an app depends on packages, never on another app ([ADR-012](docs/adrs/012-repository-structure.md)):
+
+```
+havn/
+├── apps/
+│   ├── web/            React + TypeScript, Vite multi-page (landing, monitoring center, node)
+│   ├── supabase/       migrations, RLS, SQL functions, Edge Function, tests
+│   └── pi/             Python node for the Raspberry Pi
+├── packages/
+│   ├── sfh-detector/   Signal for Help detector: spec + TypeScript and Python implementations
+│   └── contracts/      alert contract and generated database types
+└── docs/
+    ├── adrs/           architecture decision records
+    └── diagrams/       use cases, alert flow, database, packages, deployment
+```
+
+## Technologies
+
+<p>
+  <img alt="React" src="https://img.shields.io/badge/React-20232A?style=flat-square&logo=react&logoColor=61DAFB">
+  <img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white">
+  <img alt="Vite" src="https://img.shields.io/badge/Vite-646CFF?style=flat-square&logo=vite&logoColor=white">
+  <img alt="Supabase" src="https://img.shields.io/badge/Supabase-1C1C1C?style=flat-square&logo=supabase&logoColor=3FCF8E">
+  <img alt="PostgreSQL" src="https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white">
+  <img alt="MediaPipe" src="https://img.shields.io/badge/MediaPipe-0097A7?style=flat-square&logo=google&logoColor=white">
+  <img alt="Python" src="https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white">
+  <img alt="Raspberry Pi" src="https://img.shields.io/badge/Raspberry%20Pi-A22846?style=flat-square&logo=raspberrypi&logoColor=white">
+  <img alt="pnpm" src="https://img.shields.io/badge/pnpm-F69220?style=flat-square&logo=pnpm&logoColor=white">
+  <img alt="Vitest" src="https://img.shields.io/badge/Vitest-6E9F18?style=flat-square&logo=vitest&logoColor=white">
+  <img alt="pytest" src="https://img.shields.io/badge/pytest-0A9EDC?style=flat-square&logo=pytest&logoColor=white">
+  <img alt="GitHub Actions" src="https://img.shields.io/badge/GitHub%20Actions-2088FF?style=flat-square&logo=githubactions&logoColor=white">
+</p>
+
+| Area | Choice | Why |
+|---|---|---|
+| Front end | React + TypeScript, Vite multi-page | Each page loads only its own code; one build, one deploy. [ADR-001](docs/adrs/001-frontend-organization.md) · [ADR-002](docs/adrs/002-ui-framework.md) |
+| Detection | MediaPipe HandLandmarker + geometry rules | Runs on the device, with no large dataset; same spec in TypeScript and Python. [ADR-012](docs/adrs/012-repository-structure.md) |
+| Backend | Supabase: Postgres + RLS, Auth, Storage, Realtime | Validation lives in the database; realtime alerts over WebSocket. [ADR-003](docs/adrs/003-alert-submission.md) · [ADR-006](docs/adrs/006-realtime-in-the-monitoring-center.md) |
+| Pi node | Python, MediaPipe, OpenCV, supabase-py | Same alert contract as the web node. [ADR-012](docs/adrs/012-repository-structure.md) |
+| Tooling | pnpm workspaces, Vitest, pytest | [ADR-017](docs/adrs/017-tooling-repository-and-deploy.md) |
+| Deploy | GitHub Actions → HostGator (rsync over SSH), dev first, prod by promotion | [ADR-019](docs/adrs/019-hosted-dev-and-prod-environments.md) |
+
+## Requirements
+
+**To run the website and the backend locally**
+
+- [Git](https://git-scm.com/)
+- [Node.js](https://nodejs.org/) (current LTS)
+- [pnpm](https://pnpm.io/installation)
+- [Docker](https://docs.docker.com/get-docker/), for the local Supabase
+- [Supabase CLI](https://supabase.com/docs/guides/local-development/cli/getting-started)
+- A browser with camera access (Chrome, Edge or Firefox). The camera only works on `localhost` or over HTTPS.
+
+**To run the Pi node** *(planned)*
+
+- Raspberry Pi 3B or newer, with Raspberry Pi OS Lite
+- A USB camera
+- Python 3.11 or later
+
+## Installation
+
+**1. Clone the repository and install the dependencies**
+
+```bash
+git clone https://github.com/danielle-soaress/havn.git
+cd havn
+pnpm install
+```
+
+**2. Start the local Supabase** (Docker must be running)
+
+```bash
+pnpm db:start
+pnpm db:types
+```
+
+`db:start` applies the migrations in `apps/supabase/` and prints the local API URL and `anon` key. `db:types` regenerates the database types in `packages/contracts/`.
+
+**3. Configure the environment**
+
+Copy `.env.example` to `.env` and fill in the URL and `anon` key from the previous step. Never put the `service_role` key in a `.env` that the website reads.
+
+**4. Run the website**
+
+```bash
+pnpm dev
+```
+
+Open the address Vite prints: the landing page, the monitoring center and the web node are served from there.
+
+**5. Run the tests**
+
+```bash
+pnpm test      # TypeScript (Vitest)
+pytest         # Python, from apps/pi or packages/sfh-detector/python
+```
+
+## Documentation
+
+- [Architecture decision records](docs/adrs/README.md): every decision, the options considered and the consequences.
+- [Diagrams](docs/diagrams/): use cases, alert flow (trigger, handling and failures), database, packages and deployment.
+- [Contributing](CONTRIBUTING.md): Conventional Commits, scopes and how ADRs are added.
+
+<p align="center">
+  <img src="docs/assets/brand/havn-app-icon.svg" alt="Havn" width="56">
+</p>
