@@ -24,7 +24,7 @@ The signal has two poses: (1) open hand with the thumb folded over the palm; (2)
 - **Fixed algorithm:** pose geometry, minimum confidence and time between poses live in `packages/sfh-detector/spec/`, covered by the conformance tests. Never configurable.
 - **Confirmation policy per company:** the `admin` picks a preset option, with values within ranges checked by the schema:
   - **Standard:** 1 signal + fist held for **3 s**.
-  - **Repetitions:** **3 signals**, at most **2 s** apart; otherwise the count resets. Only repetitions count here.
+  - **Repetitions:** the signal made **3 times**, at most **2 s** apart; otherwise the count resets. Only repetitions count here.
 - **Record:** each alert stores the rules version and option that fired it (`rules_version`).
 - **One incident, one alert:** while the point has an open alert, a new signal joins it as a `gesture_repeated` event, with new images, and the monitoring center is notified again. After the alert ends, the next signal opens a new one.
 - **Different people:** each signal stores the **hand position in the frame**, marked on the images. Two people signalling show two marks, and the operator judges. The system does not identify or count people.
@@ -35,5 +35,5 @@ The signal has two poses: (1) open hand with the thumb folded over the palm; (2)
 - **`submit_alert`:** with an alert already open, it records `gesture_repeated` and returns that alert's id; the new images continue its numbering.
 - **Abuse:** images per alert are capped; the alerts-per-minute limit only counts new alerts.
 - **Detector:** tracks several hands, with a separate count per hand. Measure the cost on the Pi 3B.
-- **Later:** per-point override, automatic people counting and a calibration screen.
+- **Later:** per-point override, automatic people counting, a calibration screen and a `standard` preset that also accepts the signal repeated (for people who make it quickly without holding the fist).
 - Calibration values are measured in the web node's test mode and recorded in the specification.

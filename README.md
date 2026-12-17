@@ -78,7 +78,7 @@ havn/
 │   └── contracts/      alert contract and generated database types
 └── docs/
     ├── adrs/           architecture decision records
-    └── diagrams/       use cases, alert flow, database, packages, deployment
+    └── diagrams/       use cases, alert flow, database, packages, deployment, detector states
 ```
 
 ## Technologies
@@ -165,7 +165,7 @@ pytest         # Python, from apps/pi or packages/sfh-detector/python
 ## Documentation
 
 - [Architecture decision records](docs/adrs/README.md): every decision, the options considered and the consequences.
-- [Diagrams](docs/diagrams/): use cases, alert flow (trigger, handling and failures), database, packages and deployment.
+- [Diagrams](docs/diagrams/): use cases, alert flow (trigger, handling and failures), database, packages, deployment and the detector's states.
 - [Contributing](CONTRIBUTING.md): Conventional Commits, scopes and how ADRs are added.
 
 ## License

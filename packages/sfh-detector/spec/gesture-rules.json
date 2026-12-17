@@ -1,0 +1,45 @@
+{
+  "$schema": "./gesture-rules.schema.json",
+  "version": "0.1.0",
+  "calibrated": false,
+  "mediapipe": {
+    "model": "hand_landmarker.task",
+    "num_hands": 2,
+    "min_hand_detection_confidence": 0.6,
+    "min_hand_presence_confidence": 0.6,
+    "min_tracking_confidence": 0.5
+  },
+  "hand": {
+    "min_scale": 0.04
+  },
+  "poses": {
+    "palm_thumb_in": {
+      "finger_extended_ratio_min": 1.15,
+      "thumb_across_min": 0.5,
+      "thumb_to_palm_center_max": 0.6
+    },
+    "fist_over_thumb": {
+      "finger_curled_ratio_max": 0.95,
+      "thumb_across_min": 0.5,
+      "thumb_to_palm_center_max": 0.6
+    }
+  },
+  "timing": {
+    "pose_min_hold_ms": 150,
+    "dropout_tolerance_ms": 200,
+    "transition_max_ms": 1000
+  },
+  "tracking": {
+    "match_max_wrist_shift": 1.0,
+    "track_lost_after_ms": 1000
+  },
+  "presets": {
+    "standard": {
+      "fist_hold_ms": 3000
+    },
+    "repetitions": {
+      "times": 3,
+      "max_gap_ms": 2000
+    }
+  }
+}
