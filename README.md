@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/banner.svg" alt="Havn: a system that detects the Signal for Help in public spaces to fight violence against women" width="100%">
+  <img src="docs/assets/banner.svg" alt="Havn: a system that detects the Signal for Help in public spaces to fight violence against women" width="100%">
 </p>
 
 <p align="center">
@@ -173,5 +173,5 @@ pytest         # Python, from apps/pi or packages/sfh-detector/python
 Havn is open source under the [Apache License 2.0](LICENSE). You can use, change and share the code, keeping the license and the [notice](NOTICE). The name "Havn" and its logo are not covered by the license.
 
 <p align="center">
-  <img src="assets/brand/havn-app-icon.svg" alt="Havn" width="56">
+  <img src="docs/assets/havn-app-icon.svg" alt="Havn" width="56">
 </p>
