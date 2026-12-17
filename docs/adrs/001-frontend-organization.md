@@ -6,21 +6,16 @@
 
 ## Context
 
-The Havn website has three parts: the landing page, the operator's monitoring center and the web node (detection through the browser camera). Hosting is HostGator Plan P, which only serves static files. The web node already loads about 8 MB of model.
+The website has three parts: the landing page, the monitoring center and the web node (camera detection). HostGator Plan P only serves static files, and the web node loads about 8 MB of model.
 
 ## Options considered
 
-- **A) A single SPA** with routes (`/node`, `/central`, `/pitch`) and a fallback in `.htaccess`.
-- **B) Multi-page with Vite** (`index.html`, `node.html`, `central.html`), each page with its own JS and shared modules.
-- **C) Two separate projects**, with two builds and two deploys.
+- **A) Single-page application (SPA):** one page that switches screens by route. Every page downloads all the code unless it is split, and HostGator needs an `.htaccess` fallback.
+- **B) Multi-page with Vite:** `index.html`, `central.html` and `node.html`, each with its own code and shared modules.
 
 ## Decision
 
-**B, multi-page with Vite.**
-
-- The node does not download the monitoring center's code, and the monitoring center does not download the node's.
-- No router and no fallback rule on the server.
-- A single build and a single deploy.
+**B, multi-page with Vite.** Each page only downloads its own code, with no router and no server fallback, in a single build and deploy.
 
 ## Consequences
 

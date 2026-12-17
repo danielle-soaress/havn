@@ -7,12 +7,12 @@
 
 ## Context
 
-ADR-015 only planned for local development and production, and ADR-017 published straight to production on every push. The browser camera requires HTTPS outside `localhost`: to test the web node on a phone, on someone else's laptop or on the Pi, a hosted website is needed. Testing straight in production puts the judges' demo at risk.
+The browser camera needs HTTPS outside `localhost`, so testing the web node on a phone or on the Pi needs a hosted website. Testing straight in production puts the judges' demo at risk.
 
 ## Options considered
 
-- **A) Local dev only** and deploy straight to production.
-- **B) Hosted dev:** a dev website and a dev Supabase project; production only receives what has gone through dev.
+- **A) Local dev only,** deploying straight to production.
+- **B) Hosted dev:** a dev website and a dev Supabase project; production only gets what passed through dev.
 
 ## Decision
 
@@ -20,18 +20,16 @@ ADR-015 only planned for local development and production, and ADR-017 published
 
 | Environment | Website | Supabase |
 |---|---|---|
-| **local** | `pnpm dev` on the machine | Local Supabase (CLI + Docker) |
-| **dev** | HostGator, `/dev` subfolder of the temporary domain; `dev.` subdomain once there is a custom domain | 2nd Supabase Free project (dev) |
-| **prod** | HostGator, domain root | Supabase Free production project (where the judges' demo lives) |
+| **local** | `pnpm dev` | Local Supabase (CLI + Docker) |
+| **dev** | HostGator `/dev` (later a `dev.` subdomain) | Dev project (Free) |
+| **prod** | HostGator root | Production project (Free), with the judges' demo |
 
-- Push to `main`: the Action runs the tests and publishes to **dev**.
-- **Promotion to prod:** manual (`workflow_dispatch`) in the GitHub Environment `production`, with required approval. It publishes the same commit that is already in dev.
-- Database migrations follow the same path: dev first, prod on promotion.
+- A push to `main` runs the tests and publishes to **dev**.
+- **Promotion to prod** is manual, in the GitHub Environment `production`, with required approval, and publishes the same commit already in dev. Migrations follow the same path.
 
 ## Consequences
 
-- The build receives, through environment variables, each environment's Supabase URL and `anon` key, and the base path (`/dev/` or `/`). Switching the subfolder to a subdomain later only means changing these variables.
-- Each environment has its own Secrets on GitHub (Environments `dev` and `production`). No prod data goes to dev.
-- The dev website must not be indexed (`noindex`) and only has test data.
-- Both Supabase Free projects pause after 7 days without use: the keep-alive (ADR-011) has to cover both.
-- Cost: two projects to keep in sync. The migrations versioned in the repository prevent drift between them.
+- The build gets each environment's Supabase URL, `anon` key and base path (`/dev/` or `/`) as variables, from the GitHub Environments `dev` and `production`.
+- No prod data goes to dev. The dev website is `noindex` and only has test data.
+- Both Free projects pause after 7 days unused, so the keep-alive (ADR-011) covers both.
+- Two projects to keep in sync; the versioned migrations prevent drift.

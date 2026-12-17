@@ -10,7 +10,7 @@ Buses lose signal often. An alert detected without internet must not be lost.
 
 ## Options considered
 
-- **A) Local queue** (on the web node, IndexedDB with the snapshot as a Blob and the payload), resent when the network comes back, with the same `alert_id`.
+- **A) Local queue:** the alert waits on the device (IndexedDB on the web node, a file on the Pi) and is resent with the same id when the network returns.
 - **B) No queue:** the alert is lost if the internet drops.
 - **C) Service Worker with Background Sync:** Chromium only, and more complex.
 
@@ -18,10 +18,10 @@ Buses lose signal often. An alert detected without internet must not be lost.
 
 Open: this is a considered direction, but not yet refined.
 
-**Direction: A.** It is simple and covers the case. The Service Worker is used only to cache the model and the WASM (PWA), not for the queue. On the Pi, the equivalent queue is a local file.
+**Direction: A.** Simple and covers the case. The Service Worker only caches the model and the WASM, not the queue.
 
 ## Consequences
 
-- The retry limits were already decided in ADR-016: up to 24 h by default (`organization_settings.retry_window_hours`), increasing backoff capped at 60 s, a queue with a maximum size.
-- **Security:** the queue stores images of people on the device. On the Pi, encrypt the queue on the SD card.
-- Depends on the UUID generated on the point (ADR-004) to avoid duplicate alerts.
+- Retry limits come from ADR-016: up to 24 h, backoff capped at 60 s, a queue with a maximum size.
+- **Security:** the queue holds images of people. On the Pi, encrypt it on the SD card.
+- The id generated on the point (ADR-004) prevents duplicate alerts.

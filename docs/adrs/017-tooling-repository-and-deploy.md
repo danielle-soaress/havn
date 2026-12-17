@@ -6,30 +6,26 @@
 
 ## Context
 
-The monorepo (ADR-012) has TypeScript and Python code. The rules require the code in a public GitHub repository, with a README, by 2027-01-09. The website is hosted on HostGator Plan P, which only serves static files. Publishing by manual FTP is slow and error-prone.
+The monorepo (ADR-012) has TypeScript and Python code, and must be in a public GitHub repository with a README by 2027-01-09. HostGator Plan P only serves static files, and manual FTP is slow and error-prone.
 
 ## Options considered
 
-- **Node packages:** npm (ships with Node) or pnpm (the monorepo standard, understands `workspace:*`).
-- **Tests:** Vitest or Jest (TypeScript); pytest or unittest (Python).
+- **Node packages:** npm or pnpm (understands `workspace:*`).
+- **Tests:** Vitest or Jest; pytest or unittest.
 - **Website deploy:** manual FTP or a GitHub Action.
 
 ## Decision
 
-- **Repository:** GitHub, public.
-- **Node packages:** pnpm, with workspaces (`pnpm-workspace.yaml` with `apps/*` and `packages/*`).
-- **Tests:** Vitest for TypeScript (native to Vite, which the website already uses) and pytest for Python.
-- **Website deploy:** GitHub Action. Manual FTP is discarded.
+- **Repository:** public on GitHub.
+- **Packages:** pnpm workspaces (`apps/*`, `packages/*`).
+- **Tests:** Vitest (native to Vite) and pytest.
+- **Deploy:** a GitHub Action that runs the tests, builds `apps/web` and uploads `dist/` over rsync + SSH. If a test fails, nothing is published.
 
 ## Consequences
 
-- **Deploy flow:** on every push to `main`, the Action installs dependencies, runs the tests (Vitest and pytest), builds `apps/web` and uploads `dist/` to HostGator. If a test fails, nothing is published.
-- **Upload protocol:** rsync over SSH (Plan P allows SSH access), on the port shown in the HostGator panel. FTP is discarded.
-- **Deploy key:** an SSH key pair (ed25519) created only for the Action, never a personal key. The private key lives in a GitHub Secret, and the public key is authorized in the HostGator panel. The server fingerprint is pinned (`known_hosts` in a Secret), so the Action does not accept a fake server. If the key leaks, revoke it in the panel and generate another.
-- **Public repository security:**
-  - HostGator credentials only in GitHub Secrets; the deploy uploads only `dist/` to the website folder.
-  - `.env` in `.gitignore` from the first commit; a `.env.example` without values documents the variables.
-  - The Supabase `anon` key goes into the build as an environment variable; the `service_role` never goes into the repository, the website build or the deploy Action.
-  - Turn on GitHub *secret scanning* with *push protection*, which blocks a commit with an exposed key.
-- The same `.github/workflows/` folder holds the Supabase keep-alive Action (ADR-011, still open).
-- Still open: how database migrations reach the production project (manual CLI or an Action).
+- **Deploy key:** an ed25519 key made only for the Action, stored in a GitHub Secret, with the server fingerprint pinned (`known_hosts`). If it leaks, revoke it in the HostGator panel.
+- **Secrets:** HostGator credentials only in GitHub Secrets. `.env` is ignored by git; `.env.example` documents the variables.
+- The `anon` key goes into the build; the `service_role` never goes into the repository, the build or the Action.
+- Secret scanning with push protection is on.
+- The Supabase keep-alive (ADR-011) lives in the same `.github/workflows/`.
+- Still open: how migrations reach the production project.

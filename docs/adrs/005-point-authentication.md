@@ -6,20 +6,22 @@
 
 ## Context
 
-A point (Raspberry Pi or web node) stays logged in all day, often in a public place such as a bus. If it is stolen, its account must not give access to anyone's alerts or images.
+A point stays logged in all day, often in a public place such as a bus. If it is stolen, its account must not open anyone's alerts or images.
 
 ## Options considered
 
-- **A) The point logs in with the location owner's account**, the same one used in the monitoring center.
-- **B) Each point has its own account** in Supabase Auth, with the `node` role.
-- **C) Anonymous point with its own key or token**, without Auth.
+- **A) The point uses the company's account:** a stolen device can read every alert of the company.
+- **B) Each point has its own account:** it logs in once and gets a Supabase Auth **JWT** (expires in about 1 h, renewed by a refresh token), so RLS knows which point is calling.
+- **C) A static secret key per point, without login:** our own authentication to build, ignored by RLS and Realtime, and valid until replaced.
 
 ## Decision
 
-**B.** Each surveillance point (`points`, ADR-014) has its own account with the `node` role. `points.auth_user_id` links the point to the account.
+**B.** Each surveillance point (`points`, ADR-014) has its own account with the `node` role and authenticates with a Supabase Auth JWT. `points.auth_user_id` links the point to the account.
 
 ## Consequences
 
-- RLS only lets the point's account insert alerts and upload snapshots for its own point. It cannot read the queue, the images or other points.
-- A stolen device is shut off with `points.status = disabled`, without affecting the others.
-- Cost: one account per point. Accounts are created by the company admin (ADR-015).
+- A leaked access token expires within the hour; the refresh token stays on the device.
+- The point's Realtime presence (ADR-007) works because the point is an authenticated user.
+- The point can only submit alerts (ADR-003) and upload images for itself. It cannot read the queue, the images or other points.
+- A stolen device is shut off with `points.status = disabled`.
+- One account per point, created by the company admin (ADR-015).

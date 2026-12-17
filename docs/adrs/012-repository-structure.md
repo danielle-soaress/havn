@@ -6,46 +6,42 @@
 
 ## Context
 
-Havn has a website (React + TypeScript), a Supabase backend and a Python node on the Raspberry Pi. The signal detector has to exist in TypeScript and in Python, with the same behavior, and may become a library later (ADR-013). The competition requires a single repository.
+Havn has a website (React + TypeScript), a Supabase backend and a Python node on the Raspberry Pi. The signal detector must exist in TypeScript and Python with the same behavior, and may become a library (ADR-013). The competition requires a single repository.
 
 ## Options considered
 
 - **A) Monorepo** with everything together.
-- **B) Two repositories** (web and Pi). Discarded: the alert contract and the gesture rules would be duplicated.
-- **Cross-platform detector:** a single core compiled to WebAssembly (discarded: too complex for the deadline) or a specification + two implementations + shared tests.
+- **B) Two repositories** (web and Pi): the alert contract and the gesture rules would be duplicated.
+- **Cross-platform detector:** one core compiled to WebAssembly (too complex for the deadline), or one specification + two implementations + shared tests.
 
 ## Decision
 
-**A, a monorepo with `apps/` and `packages/`**, the usual monorepo convention (Turborepo, Nx, pnpm). Rule: **an app depends on packages, never on another app.**
+**A, a monorepo with `apps/` and `packages/`.** Rule: **an app depends on packages, never on another app.**
 
 ```
 havn/
-├── README.md
 ├── apps/
-│   ├── web/                ← React + TypeScript, Vite multi-page (index, central, node)
-│   ├── supabase/           ← migrations/ (tables, RLS, functions), functions/ (create_member), tests/, seed.sql
-│   └── pi/                 ← Python node: havn_node/ (camera, queue, upload, connection, GPS), tests/, havn-node.service
+│   ├── web/                React + TypeScript, Vite multi-page (index, central, node)
+│   ├── supabase/           migrations/, functions/ (create_member), tests/, seed.sql
+│   └── pi/                 Python node: havn_node/, tests/, havn-node.service
 ├── packages/
 │   ├── sfh-detector/
-│   │   ├── spec/           ← gesture-rules.json, gesture-rules.schema.json, conformance/
-│   │   ├── ts/             ← @havn/sfh-detector (detector + gesture-engine)
-│   │   └── python/         ← havn-sfh-detector (same logic)
-│   └── contracts/          ← alert-contract.schema.json + database.types.ts (generated)
-├── docs/
-│   ├── adrs/
-│   └── diagrams/
-└── .github/workflows/      ← weekly keep-alive (must live at the root)
+│   │   ├── spec/           gesture rules, their schema and conformance/ cases
+│   │   ├── ts/             @havn/sfh-detector
+│   │   └── python/         havn-sfh-detector
+│   └── contracts/          alert contract + generated database types
+├── docs/                   adrs/, diagrams/
+└── .github/workflows/
 ```
 
-- **`sfh-detector`** (Signal for Help): only detects and notifies, sends nothing. It lives outside `web/` so it can become a library. It is cross-platform by specification (`spec/`) + two implementations (`ts/`, `python/`) that pass the same cases in `spec/conformance/`.
-- **`apps/supabase/`:** the folder holds the backend (SQL functions, RLS, Edge Functions, tests), so it sits next to `web`, not in `infra/`. It must be named `supabase`; commands use `--workdir apps`, in `package.json` scripts (`db:start`, `db:push`, `db:types`).
-- **`packages/contracts/`:** the alert contract and the generated database types. `web`, `pi` and `supabase` agree on the format without one app depending on another.
-- **`apps/pi/`:** a separate application that uses `sfh-detector/python`, just as `web` uses `ts/`.
+- **`sfh-detector`** only detects, it sends nothing. Specification + two implementations that pass the same `spec/conformance/` cases.
+- **`apps/supabase/`** holds backend code, so it sits next to `web`. It must be named `supabase`; scripts use `--workdir apps` (`db:start`, `db:push`, `db:types`).
+- **`contracts`** lets `web`, `pi` and `supabase` share the alert format without depending on each other.
 
 ## Consequences
 
-- Tooling: pnpm workspace (`"@havn/sfh-detector": "workspace:*"`, settled in ADR-017) and `pip install -e` on the Pi, to use the local packages without publishing them.
-- Writing order: first `sfh-detector/ts` + `spec/conformance`, then the port to `python/`, which must pass the same cases.
-- Two implementations require discipline: every rule change goes into `spec/` and the test cases first.
-- `infra/` only comes in if real infrastructure appears (for example, a script that sets up the Pi from scratch).
+- pnpm workspace (`workspace:*`, ADR-017) and `pip install -e` on the Pi use the local packages without publishing them.
+- Order: `sfh-detector/ts` and `spec/conformance` first, then the Python port, which must pass the same cases.
+- Every rule change goes into `spec/` and its test cases first.
+- `infra/` only comes in if real infrastructure appears.
 - Diagram: [packages](../diagrams/pacotes/pacotes.html).

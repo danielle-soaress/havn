@@ -2,31 +2,31 @@
 
 - **Status:** Accepted
 - **Date:** 2026-12-16
-- **Decided by:** Dani (settled based on the alert diagrams)
+- **Decided by:** Dani
 
 ## Context
 
-The web node and the Python node on the Raspberry Pi need to send alerts to Supabase through the same path. Alert validation cannot depend on the client.
+The web node and the Pi send alerts to Supabase through the same path, and validation cannot depend on the client.
 
 ## Options considered
 
-- **A) Direct insert into the** `alerts` **table** through supabase-js, protected by RLS.
-- **B) SQL function `submit_alert(...)`** (Postgres RPC, `security definer`), which validates the contract and writes everything in a single transaction.
-- **C) Edge Function** (Deno) `POST /submit-alert`.
+Sending an alert means three writes (alert, `gesture_detected` event, first snapshot) that must succeed or fail together.
+
+- **A) Insert straight into the tables:** three separate requests, so a failure can leave a half-written alert.
+- **B) SQL function `submit_alert(...)`:** Supabase exposes it as an HTTPS route, with no server of our own. It validates and writes all three in one transaction.
+- **C) Edge Function:** our own HTTP endpoint hosted by Supabase. A server in the middle that would still need a SQL function for the transaction.
 
 ## Decision
 
-**B, SQL function `submit_alert`**, called via RPC over HTTPS.
+**B, the SQL function `submit_alert`**, called by the point over HTTPS.
 
-- Receives the alert `id`, the path and hash of snapshot 1, `detected_at` and, for a point in a `vehicle` location, the GPS position at that moment.
-- In a single transaction: creates the alert with status `new`, the `gesture_detected` event and snapshot `seq 1` in `alert_snapshots`.
-- Later snapshots go through the `add_alert_snapshot()` function, along the same path.
-- Rejects: a `disabled` point, a `detected_at` in the future and more than N alerts per minute from the same point.
+- Receives the alert `id`, path and hash of snapshot 1, `detected_at` and, in a vehicle, the GPS position.
+- Creates the alert (`new`), the `gesture_detected` event and snapshot 1 in one transaction. Later snapshots go through `add_alert_snapshot()`.
+- Rejects a `disabled` point, a `detected_at` in the future and more than N alerts per minute per point.
 
 ## Consequences
 
-- A single entry point for the web node and for the Pi (`supabase-py` calls RPC just like supabase-js).
-- Validation lives in the database; the point's account gets no direct INSERT on `alerts`.
-- Alert submission does not use an Edge Function. The project's only Edge Function is `create_member` (ADR-015).
-- `security definer` functions must pin the `search_path` and identify the point from the session (`auth.uid()`), never from an id sent by the client.
+- One entry point for the web node and the Pi; the point's account has no direct INSERT on `alerts`.
+- The project's only Edge Function is `create_member` (ADR-015).
+- `security definer` functions pin the `search_path` and identify the point by `auth.uid()`, never by an id sent by the client.
 - Diagram: [alert, part 1 · trigger](../diagrams/alerta/alerta.html).

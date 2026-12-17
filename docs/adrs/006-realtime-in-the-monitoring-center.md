@@ -2,29 +2,32 @@
 
 - **Status:** Accepted
 - **Date:** 2026-12-16
-- **Decided by:** Dani (settled based on the alert diagrams)
+- **Decided by:** Dani
 
 ## Context
 
-The monitoring center needs to see an alert arrive immediately, without reloading the page, and must not lose an alert if the connection drops.
+When a point sends an alert, the operator must see it on screen within seconds, without reloading the page. If the operator's connection drops, no alert can be lost.
+
+- **WebSocket (`wss://`):** a connection that stays open, so Supabase can push data to the browser as soon as it happens.
+- **RLS (Row Level Security):** database rules on which rows each user can see, e.g. an operator only sees their company's alerts.
 
 ## Options considered
 
-- **A) Realtime `postgres_changes`** on the alert tables. It respects RLS, and the monitoring center is logged in.
-- **B) Realtime Broadcast** fired by a trigger.
-- **C) Polling** every 5 to 10 s.
+- **A) `postgres_changes`: Supabase watches the database** and pushes new rows over WebSocket, filtered by RLS. Little code, but heavier with many operators.
+- **B) Broadcast: the database tells Supabase**, the inverse of A. A trigger publishes to a channel the monitoring center listens to. Scales better, but more to build.
+- **C) Polling:** ask for new alerts every 5 to 10 s. Simplest, but up to 10 s late and many requests.
 
 ## Decision
 
-**A, `postgres_changes`, with a fetch on reconnect.**
+**A, `postgres_changes` over WebSocket, with a fetch on reconnect.**
 
-- Over WSS, the monitoring center listens to INSERTs on `alerts` and `alert_snapshots` and to status changes on `alerts` (for example, another operator took the alert).
-- When the WSS connection drops and comes back, the monitoring center fetches the `new` and `acknowledged` alerts over REST, so nothing from the disconnected period is lost.
+- It listens to new `alerts` and `alert_snapshots` and to alert status changes (e.g. another operator took the alert).
+- **Fetch on reconnect:** the WebSocket does not replay missed messages, so on reconnect it fetches every `new` and `acknowledged` alert.
 
 ## Consequences
 
-- It is the most direct path and shows the alert "arriving" in the demo.
-- RLS also applies to realtime: each operator only receives alerts for what they are allowed to see (ADR-014).
-- With the monitoring center closed there is no notification; Web Push is a future improvement.
-- The same mechanism delivers the request for a new image to the point (`snapshot_requested`, ADR-016).
+- The alert shows up live in the demo, and RLS keeps each company's alerts apart (ADR-014).
+- B is the path if operators grow; its Realtime Authorization already exists for point presence (ADR-007).
+- With the monitoring center closed, nobody is notified. Push notifications are a future improvement.
+- The point gets requests for a new image (ADR-016) over the same WebSocket.
 - Diagrams: [alert, parts 1, 2 and 3](../diagrams/alerta/alerta.html).

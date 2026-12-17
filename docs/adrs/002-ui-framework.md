@@ -10,9 +10,8 @@ Coding time until 2026-12-28 is short, and everything has to be explainable to t
 
 ## Options considered
 
-- **A) Plain JavaScript (ES modules) + Vite:** fewer dependencies.
-- **B) React + Vite:** helps with the monitoring center (lists, state, realtime).
-- **C) Mixed:** node in plain JS, monitoring center in React. Not recommended: two ways of thinking in the same repository.
+- **A) Plain JavaScript + Vite:** fewer dependencies, but the monitoring center's lists and state are handled by hand.
+- **B) React + Vite:** components and state fit the monitoring center.
 
 ## Decision
 
