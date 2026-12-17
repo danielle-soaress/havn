@@ -1,0 +1,10 @@
+interface ImportMetaEnv {
+  readonly VITE_APP_ENV: 'local' | 'dev' | 'prod'
+  readonly VITE_SUPABASE_URL: string
+  readonly VITE_SUPABASE_ANON_KEY: string
+  readonly VITE_BASE_PATH: string
+}
+
+interface ImportMeta {
+  readonly env: ImportMetaEnv
+}

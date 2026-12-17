@@ -1,0 +1,15 @@
+{
+  "name": "havn",
+  "private": true,
+  "license": "Apache-2.0",
+  "packageManager": "pnpm@11.25.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "pnpm --filter @havn/web dev",
+    "build": "pnpm --filter @havn/web build",
+    "test": "pnpm -r test",
+    "lint": "pnpm -r lint"
+  }
+}
