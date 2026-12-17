@@ -1,0 +1,21 @@
+# Normalize line endings to LF in the repository; the Pi and CI run Linux
+* text=auto eol=lf
+
+# Windows-only scripts keep CRLF
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.ps1 text eol=crlf
+
+# Binary files
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.ico binary
+*.task binary
+*.tflite binary
+*.wasm binary
+
+# Generated files: collapsed in diffs
+packages/contracts/database.types.ts linguist-generated=true
+pnpm-lock.yaml linguist-generated=true -diff

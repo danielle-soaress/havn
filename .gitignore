@@ -1,4 +1,43 @@
-# Arquivos locais, fora do repositório
+# Environment files: only the .env.example templates are committed
+.env
+.env.*
+!.env.example
+
+# Node
+node_modules/
+dist/
+coverage/
+*.tsbuildinfo
+.vite/
+.pnpm-store/
+npm-debug.log*
+pnpm-debug.log*
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Supabase CLI local state
+apps/supabase/.branches/
+apps/supabase/.temp/
+
+# Pi node runtime data (offline queue holds images of people)
+apps/pi/queue/
+
+# Editors and OS
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+Thumbs.db
+
+# Local only, never in the repository
 .agents/
 .diagram-design
 docs/issues/
