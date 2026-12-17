@@ -1,0 +1,159 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Signal for Help gesture rules",
+  "description": "Values for the rules in spec/README.md. The ranges keep every value safe and keep values from contradicting each other.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "calibrated", "mediapipe", "hand", "poses", "timing", "tracking", "presets"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "version": {
+      "description": "Stored with every alert as rules_version.",
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"
+    },
+    "calibrated": {
+      "description": "false while the values are first guesses; true once they are measured (1.0.0).",
+      "type": "boolean"
+    },
+    "mediapipe": {
+      "description": "Options both platforms pass to the MediaPipe HandLandmarker.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["model", "num_hands", "min_hand_detection_confidence", "min_hand_presence_confidence", "min_tracking_confidence"],
+      "properties": {
+        "model": { "type": "string", "pattern": "^[a-z0-9_]+\\.task$" },
+        "model_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+        "num_hands": { "type": "integer", "minimum": 1, "maximum": 4 },
+        "min_hand_detection_confidence": { "type": "number", "minimum": 0.3, "maximum": 0.95 },
+        "min_hand_presence_confidence": { "type": "number", "minimum": 0.3, "maximum": 0.95 },
+        "min_tracking_confidence": { "type": "number", "minimum": 0.3, "maximum": 0.95 }
+      }
+    },
+    "hand": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["min_scale"],
+      "properties": {
+        "min_scale": {
+          "description": "Smallest hand scale (wrist to middle MCP), in frame heights.",
+          "type": "number",
+          "minimum": 0.01,
+          "maximum": 0.2
+        }
+      }
+    },
+    "poses": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["palm_thumb_in", "fist_over_thumb"],
+      "properties": {
+        "palm_thumb_in": {
+          "description": "Pose 1: open hand, thumb folded across the palm.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["finger_extended_ratio_min", "thumb_across_min", "thumb_to_palm_center_max"],
+          "properties": {
+            "finger_extended_ratio_min": {
+              "description": "At least 1.05, so it never overlaps finger_curled_ratio_max (at most 1.0).",
+              "type": "number",
+              "minimum": 1.05,
+              "maximum": 1.6
+            },
+            "thumb_across_min": { "$ref": "#/$defs/thumb_across_min" },
+            "thumb_to_palm_center_max": { "$ref": "#/$defs/thumb_to_palm_center_max" }
+          }
+        },
+        "fist_over_thumb": {
+          "description": "Pose 2: fingers closed over the folded thumb.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["finger_curled_ratio_max", "thumb_across_min", "thumb_to_palm_center_max"],
+          "properties": {
+            "finger_curled_ratio_max": {
+              "type": "number",
+              "minimum": 0.6,
+              "maximum": 1.0
+            },
+            "thumb_across_min": { "$ref": "#/$defs/thumb_across_min" },
+            "thumb_to_palm_center_max": { "$ref": "#/$defs/thumb_to_palm_center_max" }
+          }
+        }
+      }
+    },
+    "timing": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["pose_min_hold_ms", "dropout_tolerance_ms", "transition_max_ms"],
+      "properties": {
+        "pose_min_hold_ms": { "type": "integer", "minimum": 50, "maximum": 500 },
+        "dropout_tolerance_ms": {
+          "description": "At most 400, so it stays below track_lost_after_ms (at least 500).",
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 400
+        },
+        "transition_max_ms": { "type": "integer", "minimum": 200, "maximum": 3000 }
+      }
+    },
+    "tracking": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["match_max_wrist_shift", "track_lost_after_ms"],
+      "properties": {
+        "match_max_wrist_shift": {
+          "description": "Largest wrist movement between frames, in hand scales.",
+          "type": "number",
+          "minimum": 0.2,
+          "maximum": 3.0
+        },
+        "track_lost_after_ms": { "type": "integer", "minimum": 500, "maximum": 2000 }
+      }
+    },
+    "presets": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["standard", "repetitions"],
+      "properties": {
+        "standard": {
+          "description": "One signal, then the fist held.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["fist_hold_ms"],
+          "properties": {
+            "fist_hold_ms": { "type": "integer", "minimum": 1000, "maximum": 10000 }
+          }
+        },
+        "repetitions": {
+          "description": "The signal repeated a number of times; a held fist adds nothing.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["times", "max_gap_ms"],
+          "properties": {
+            "times": {
+              "description": "How many times the signal is made, the first included.",
+              "type": "integer",
+              "minimum": 2,
+              "maximum": 5
+            },
+            "max_gap_ms": { "type": "integer", "minimum": 500, "maximum": 5000 }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "thumb_across_min": {
+      "description": "How far the thumb tip must cross the palm: 0 at the index MCP, 1 at the pinky MCP.",
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 0.9
+    },
+    "thumb_to_palm_center_max": {
+      "description": "Largest distance from the thumb tip to the palm center, in hand scales.",
+      "type": "number",
+      "minimum": 0.2,
+      "maximum": 1.2
+    }
+  }
+}

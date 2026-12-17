@@ -1,0 +1,105 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Signal for Help conformance case",
+  "description": "Frames in, expected confirmations out. Runs against the current gesture-rules.json (see spec/README.md).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["name", "description", "source", "preset", "frame_size", "frames", "expected"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "name": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+    "description": { "type": "string", "minLength": 1 },
+    "source": {
+      "description": "synthetic: built by tools/generate-synthetic-cases.mjs. recorded: landmarks recorded in the web node's test mode.",
+      "enum": ["synthetic", "recorded"]
+    },
+    "preset": { "enum": ["standard", "repetitions"] },
+    "frame_size": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["width", "height"],
+      "properties": {
+        "width": { "type": "integer", "minimum": 1 },
+        "height": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "mirrored": {
+      "description": "Optional, ignored by v0.1: whether the frames were mirrored (as a front camera preview usually is) before MediaPipe saw them.",
+      "type": "boolean"
+    },
+    "frames": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["t_ms", "hands"],
+        "properties": {
+          "t_ms": { "type": "integer", "minimum": 0 },
+          "hands": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["landmarks"],
+              "properties": {
+                "landmarks": { "$ref": "#/$defs/points21" },
+                "world_landmarks": {
+                  "description": "Optional, ignored by v0.1: MediaPipe's world landmarks, 21 points [x, y, z] in meters around the hand's center.",
+                  "$ref": "#/$defs/points21"
+                },
+                "handedness": {
+                  "description": "Optional, ignored by v0.1: MediaPipe's guess of which hand it is, with its score.",
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["label", "score"],
+                  "properties": {
+                    "label": { "enum": ["Left", "Right"] },
+                    "score": { "type": "number", "minimum": 0, "maximum": 1 }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "expected": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["type", "t_ms", "track_id", "hand_box"],
+        "properties": {
+          "type": { "const": "signal_confirmed" },
+          "t_ms": { "type": "integer", "minimum": 0 },
+          "track_id": { "type": "integer", "minimum": 0 },
+          "hand_box": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["x", "y", "w", "h"],
+            "properties": {
+              "x": { "type": "number", "minimum": 0, "maximum": 1 },
+              "y": { "type": "number", "minimum": 0, "maximum": 1 },
+              "w": { "type": "number", "minimum": 0, "maximum": 1 },
+              "h": { "type": "number", "minimum": 0, "maximum": 1 }
+            }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "points21": {
+      "type": "array",
+      "minItems": 21,
+      "maxItems": 21,
+      "items": {
+        "type": "array",
+        "minItems": 3,
+        "maxItems": 3,
+        "items": { "type": "number" }
+      }
+    }
+  }
+}
