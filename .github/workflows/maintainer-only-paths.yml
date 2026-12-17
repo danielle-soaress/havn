@@ -1,0 +1,43 @@
+# Blocks pull requests from contributors that change maintainer-only paths.
+#
+# pull_request_target runs this file as it is on main, so a pull request
+# cannot change the check that judges it. It never checks out or runs the
+# pull request's code: it only reads the list of changed files.
+name: Maintainer-only paths
+
+on:
+  pull_request_target:
+    types: [opened, synchronize, reopened]
+
+permissions:
+  contents: read
+  pull-requests: read
+
+jobs:
+  maintainer-only-paths:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check changed files
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          PR: ${{ github.event.pull_request.number }}
+          ASSOCIATION: ${{ github.event.pull_request.author_association }}
+          PROTECTED: '^apps/supabase/'
+        run: |
+          case "$ASSOCIATION" in
+            OWNER|MEMBER|COLLABORATOR)
+              echo "Opened by a maintainer: no restriction."
+              exit 0 ;;
+          esac
+
+          blocked=$(gh api --paginate "repos/$REPO/pulls/$PR/files" \
+            --jq '.[] | .filename, (.previous_filename // empty)' \
+            | grep -E "$PROTECTED" | sort -u || true)
+
+          if [ -n "$blocked" ]; then
+            echo "::error::Only maintainers can change apps/supabase/ for now. Please open an issue instead."
+            echo "$blocked"
+            exit 1
+          fi
+          echo "No maintainer-only files changed."

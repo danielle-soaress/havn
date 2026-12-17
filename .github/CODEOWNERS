@@ -1,3 +1,8 @@
 # Code owners review every pull request into main.
 # A pull request from a contributor needs an approval from one of them.
 * @danielle-soaress
+
+# Maintainer-only for now: database, RLS and Edge Functions.
+# Pull requests from contributors that touch it are blocked by the
+# "Maintainer-only paths" check.
+/apps/supabase/ @danielle-soaress

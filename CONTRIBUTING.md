@@ -17,6 +17,8 @@ We use **trunk-based development** ([ADR-020](docs/adrs/020-branching-strategy.m
 
 Try to merge within days, not weeks. Nobody can force-push to `main` or delete it.
 
+**`apps/supabase/` is maintainer-only for now.** The database, RLS and Edge Functions guard every alert and image, so a check blocks pull requests from contributors that touch them. If something there needs to change, open an issue.
+
 ## Environments and secrets
 
 | Environment | Website | Supabase | Configuration |
