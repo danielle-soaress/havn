@@ -19,7 +19,7 @@ Alert images show people, so under the LGPD (Brazil's data protection law) they 
 ## Decision
 
 - **Delete only the images.** After the retention period, an ended or dismissed alert loses its image files; the alert, its events and its hashes stay as history.
-- **Period per company:** `organization_settings.retention_days`, **default 30 days**, editable by the `admin` (ADR-014).
+- **Period per organization:** `organization_settings.retention_days`, **default 30 days**, editable by the `admin` (ADR-014).
 - **Daily job:** `pg_cron` calls an Edge Function that deletes the files through the Storage API and marks the snapshots as deleted. Deleting the database rows alone does not remove the files.
 - **Keep-alive:** a weekly GitHub Action queries the dev and prod projects (ADR-019).
 
@@ -27,6 +27,6 @@ Alert images show people, so under the LGPD (Brazil's data protection law) they 
 
 - Open alerts (`new`, `acknowledged`) are never cleaned up.
 - The history keeps `evidence_hash`, which still shows what was captured after the image is gone (ADR-010).
-- The job also removes orphaned uploads (ADR-004) and cleans demo companies, checking `org_id` and `is_demo = true` (ADR-018).
+- The job also removes orphaned uploads (ADR-004) and cleans demo organizations, checking `org_id` and `is_demo = true` (ADR-018).
 - GitHub Actions are free on public repositories. Scheduled runs may be delayed, and GitHub disables them after 60 days without commits.
 - The Action lives in `.github/workflows/` (ADR-012).

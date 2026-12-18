@@ -10,7 +10,7 @@ The web node and the Pi send alerts to Supabase through the same path, and valid
 
 ## Options considered
 
-Sending an alert means three writes (alert, `gesture_detected` event, first snapshot) that must succeed or fail together.
+Sending an alert means three writes (alert, `signal_confirmed` event, first snapshot) that must succeed or fail together.
 
 - **A) Insert straight into the tables:** three separate requests, so a failure can leave a half-written alert.
 - **B) SQL function `submit_alert(...)`:** Supabase exposes it as an HTTPS route, with no server of our own. It validates and writes all three in one transaction.
@@ -21,7 +21,7 @@ Sending an alert means three writes (alert, `gesture_detected` event, first snap
 **B, the SQL function `submit_alert`**, called by the point over HTTPS.
 
 - Receives the alert `id`, path and hash of snapshot 1, `detected_at` and, in a vehicle, the GPS position.
-- Creates the alert (`new`), the `gesture_detected` event and snapshot 1 in one transaction. Later snapshots go through `add_alert_snapshot()`.
+- Creates the alert (`new`), the `signal_confirmed` event and snapshot 1 in one transaction. Later snapshots go through `add_alert_snapshot()`.
 - Rejects a `disabled` point, a `detected_at` in the future and more than N alerts per minute per point.
 
 ## Consequences

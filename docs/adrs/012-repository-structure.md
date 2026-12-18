@@ -21,7 +21,7 @@ Havn has a website (React + TypeScript), a Supabase backend and a Python node on
 ```
 havn/
 ├── apps/
-│   ├── web/                React + TypeScript, Vite multi-page (index, central, node)
+│   ├── web/                React + TypeScript, Vite multi-page (index, monitoring-center, node)
 │   ├── supabase/           migrations/, functions/ (create_member), tests/, seed.sql
 │   └── pi/                 Python node: havn_node/, tests/, havn-node.service
 ├── packages/

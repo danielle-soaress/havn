@@ -6,11 +6,13 @@ Thanks for helping! Here is how a change gets into Havn.
 
 Everything that goes into the repository is written in English: code, comments, documentation, ADRs, commit messages and pull requests.
 
+Use the words of the [glossary](docs/glossary.md): one word for each concept. A new concept goes into the glossary before it gets a name in code.
+
 ## Branches and pull requests
 
 We use **trunk-based development** ([ADR-020](docs/adrs/020-branching-strategy.md)): short branches that go back into `main` quickly. Every push to `main` is deployed to dev, so `main` must always work.
 
-1. Branch from `main` and name it like a commit type: `feat/detector-hold-timer`, `fix/central-reconnect`.
+1. Branch from `main` and name it like a commit type: `feat/detector-hold-timer`, `fix/monitoring-center-reconnect`.
 2. Open a pull request into `main` and fill in the template. Its title becomes the commit, so write it as a [commit message](#commit-messages).
 3. A maintainer reviews it. Resolve every conversation; a new push asks for a new approval.
 4. It is merged with **squash**, and the branch is deleted.

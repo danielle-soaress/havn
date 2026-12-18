@@ -28,7 +28,7 @@ export default defineConfig(({ mode }) => {
       rollupOptions: {
         input: {
           landing: resolve(import.meta.dirname, 'index.html'),
-          central: resolve(import.meta.dirname, 'central.html'),
+          'monitoring-center': resolve(import.meta.dirname, 'monitoring-center.html'),
           node: resolve(import.meta.dirname, 'node.html'),
         },
       },

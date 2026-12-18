@@ -5,7 +5,7 @@ The Havn website: React + TypeScript on Vite, with one page per part ([ADR-001](
 | Page | Entry | Code |
 |---|---|---|
 | Landing | `index.html` | `src/main.tsx`, `src/App.tsx` |
-| Monitoring center | `central.html` | `src/central/` |
+| Monitoring center | `monitoring-center.html` | `src/monitoring-center/` |
 | Web node | `node.html` | `src/node/` |
 
 Copy `.env.example` to `.env`, then from the repository root:

@@ -1,12 +1,12 @@
 # ADR-014: Organization, location and point hierarchy
 
-- **Status:** Accepted · partly superseded by [ADR-018](018-roles-company-approval-and-demo-accounts.md) (`viewer` role removed)
+- **Status:** Accepted · partly superseded by [ADR-018](018-roles-organization-approval-and-demo-accounts.md) (`viewer` role removed)
 - **Date:** 2026-12-16
 - **Decided by:** Dani
 
 ## Context
 
-Companies have locations, and locations have surveillance points. The model must fit buses, subways, physical sites and remote posts, allow grouping (e.g. Subway X → Brasília branch → fleet → bus) and filtering by region.
+Organizations have locations, and locations have surveillance points. The model must fit buses, subways, physical sites and remote posts, allow grouping (e.g. Subway X → Brasília branch → fleet → bus) and filtering by region.
 
 ## Options considered
 

@@ -15,16 +15,16 @@ Each Havn architecture decision lives in its own `XXX-short-description.md` file
 | [005](005-point-authentication.md) | Point authentication: its own account with the `node` role | Accepted |
 | [006](006-realtime-in-the-monitoring-center.md) | Realtime in the monitoring center: `postgres_changes` + fetch on reconnect | Accepted |
 | [007](007-point-online-status.md) | Point online status: Presence + `last_seen_at` | Accepted |
-| [008](008-gesture-rules.md) | Gesture rules: preset options per company, a repeated signal joins the open alert | Accepted |
+| [008](008-gesture-rules.md) | Gesture rules: a preset per organization, a repeated signal joins the open alert | Accepted |
 | [009](009-offline-point-operation.md) | Offline point operation | Proposed |
 | [010](010-evidence-integrity.md) | Evidence integrity: SHA-256 on the point, verification in the monitoring center | Accepted |
-| [011](011-data-retention-and-keep-alive.md) | Data retention: images deleted after 30 days (per company), weekly keep-alive | Accepted |
+| [011](011-data-retention-and-keep-alive.md) | Data retention: images deleted after 30 days (per organization), weekly keep-alive | Accepted |
 | [012](012-repository-structure.md) | Repository structure: `apps/` + `packages/` monorepo | Accepted |
 | [013](013-detector-as-a-library.md) | Detector as a library for other apps | Proposed |
 | [014](014-organization-location-and-point-hierarchy.md) | Organization, location and point hierarchy | Accepted (partly superseded by 018) |
 | [015](015-accounts-sign-up-and-environments.md) | Accounts, sign-up and environments | Accepted (partly superseded by 018 and 019) |
 | [016](016-alert-flow-in-the-monitoring-center.md) | Alert flow in the monitoring center | Accepted (complemented by 008) |
 | [017](017-tooling-repository-and-deploy.md) | Tooling, repository and deploy: GitHub, pnpm, Vitest, pytest, GitHub Action | Accepted (partly superseded by 019) |
-| [018](018-roles-company-approval-and-demo-accounts.md) | Roles (`admin` and `operator`), company approval and demo accounts | Accepted |
+| [018](018-roles-organization-approval-and-demo-accounts.md) | Roles (`admin` and `operator`), organization approval and demo accounts | Accepted |
 | [019](019-hosted-dev-and-prod-environments.md) | Hosted dev and prod environments, with manual promotion to prod | Accepted |
 | [020](020-branching-strategy.md) | Branching strategy: trunk-based now, GitFlow as the project grows | Accepted |
