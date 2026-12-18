@@ -1,6 +1,6 @@
 # Signal for Help detector specification
 
-- **Version:** 0.1.0 (provisional)
+- **Version:** 0.1.1 (provisional)
 - **Decisions:** [ADR-008](../../../docs/adrs/008-gesture-rules.md) (gesture rules), [ADR-012](../../../docs/adrs/012-repository-structure.md) (one spec, two implementations)
 
 This is the contract that the TypeScript (`ts/`) and Python (`python/`) detectors implement. Both must produce the same output for the same input. When this text, the rules file and a conformance case disagree, the implementations wait until the spec is fixed.
@@ -11,9 +11,9 @@ This is the contract that the TypeScript (`ts/`) and Python (`python/`) detector
 
 The spec covers **landmarks → confirmed signal**: given the hand landmarks of each frame, decide when the Signal for Help is confirmed.
 
-It does not cover **image → landmarks**. MediaPipe produces the landmarks, and the web (WASM) and Python builds may give slightly different points for the same image. The Pi also runs at another resolution and frame rate. Conformance cases cannot catch that. To reduce the difference, both platforms load the same model file with the same options (`mediapipe` in the rules file). Reference videos run on both platforms check the end-to-end result by hand.
+It does not cover **image → landmarks**. MediaPipe produces the landmarks, and the web (WASM) and Python builds may give slightly different landmarks for the same image. The Pi also runs at another resolution and frame rate. Conformance cases cannot catch that. To reduce the difference, both platforms load the same model file with the same options (`mediapipe` in the rules file). Reference videos run on both platforms check the end-to-end result by hand.
 
-Out of scope as well: the camera, the image buffer, sending alerts and deciding whether a confirmation opens an alert or joins an open one (ADR-008, `gesture_repeated`). The detector only reports confirmations.
+Out of scope as well: the camera, the image buffer, sending alerts and deciding whether a confirmation opens an alert or joins an open one (ADR-008, `signal_repeated`). The detector only reports confirmations.
 
 ## Files
 
@@ -27,6 +27,8 @@ Out of scope as well: the camera, the image buffer, sending alerts and deciding 
 | `tools/generate-synthetic-cases.mjs` | Builds the synthetic cases in `conformance/synthetic/` |
 
 ## Terms
+
+The words in this spec follow the project [glossary](../../../docs/glossary.md).
 
 - **Pose 1** (`palm_thumb_in`): open hand, the thumb folded across the palm, its tip reaching the base of the ring finger or the pinky.
 - **Pose 2** (`fist_over_thumb`): the fingers closed over the folded thumb.
@@ -45,15 +47,15 @@ engine(rules, preset, frame_size, frames) -> confirmations
 - `frame_size`: `{ width, height }` in pixels, as the camera actually delivers them, read from the video. The resolution the node asks for (16:9 by default) may become a point setting, but a camera can deliver something else (many only give 4:3), and the wrong aspect ratio would distort every distance. Used only for the aspect ratio.
 - `frames`: in order, each `{ t_ms, hands }`:
   - `t_ms`: the frame's time in integer milliseconds, strictly increasing. Only the differences matter, so it is a monotonic time from any starting point (the timestamp passed to MediaPipe), not the wall clock, which can jump. The wall-clock time of an alert (`detected_at`) is the node's job. The node keeps this clock (`performance.now()` on the web, `time.monotonic()` in Python) and passes the same value to MediaPipe, which also requires it to increase. A camera that stops and restarts keeps the same clock: the gap just ends the runs and loses the tracks. A new engine (a reloaded page, a restarted service) may start a new clock. Frames with no hands still count, since they move time forward.
-  - `hands`: the hands MediaPipe returned for that frame, in its order. Each hand is `{ landmarks }`, 21 points `[x, y, z]` in MediaPipe's normalized image coordinates (`x` 0–1 across the width, `y` 0–1 down the height, `z` the depth relative to the wrist). `z` is estimated from a single image and is noisy, so v0.1 ignores it.
+  - `hands`: the hands MediaPipe returned for that frame, in its order. Each hand is `{ landmarks }`, 21 landmarks `[x, y, z]` in MediaPipe's normalized image coordinates (`x` 0–1 across the width, `y` 0–1 down the height, `z` the depth relative to the wrist). `z` is estimated from a single image and is noisy, so v0.1 ignores it.
 
-A hand may also carry `world_landmarks` (MediaPipe's 21 points in meters around the hand's center) and `handedness` (`Left` or `Right`, with a score), and a recording may say whether its frames were `mirrored`. v0.1 ignores all three. Recorded cases keep them, so a later version can tell the palm from the back of the hand (see the end of this document).
+A hand may also carry `world_landmarks` (MediaPipe's 21 landmarks in meters around the hand's center) and `handedness` (`Left` or `Right`, with a score), and a recording may say whether its frames were `mirrored`. v0.1 ignores all three. Recorded cases keep them, so a later version can tell the palm from the back of the hand (see the end of this document).
 
 The live detector processes one frame at a time. Implementations expose a streaming form (push a frame, get the confirmations of that frame). The function above is the same thing run over a list. The engine reads the time only from `t_ms`, never from a clock.
 
 Landmark indices (MediaPipe hand model):
 
-| Index | Point | Index | Point |
+| Index | Landmark | Index | Landmark |
 |---|---|---|---|
 | 0 | wrist | 9, 10, 11, 12 | middle: MCP, PIP, DIP, tip |
 | 1, 2, 3, 4 | thumb: CMC, MCP, IP, tip | 13, 14, 15, 16 | ring: MCP, PIP, DIP, tip |
@@ -129,11 +131,11 @@ For each track, in ascending id, first update both runs with the frame's class, 
    - `none` or absent: if `t_ms − open_last > timing.transition_max_ms`, go to `idle`.
 3. **`idle`:** if the pose 1 run is held, go to `open` with `open_last = last_P1`.
 
-Going back to `idle` keeps the runs as they are. A fist that is still closed after a confirmation does nothing until the hand shows pose 1 again, so a long fist confirms once. A new signal after that confirms again: the engine has no cooldown, and the node decides whether it is a new alert or a `gesture_repeated` (ADR-008).
+Going back to `idle` keeps the runs as they are. A fist that is still closed after a confirmation does nothing until the hand shows pose 1 again, so a long fist confirms once. A new signal after that confirms again: the engine has no cooldown, and the node decides whether it is a new alert or a `signal_repeated` (ADR-008).
 
 ## Presets
 
-The `admin` picks one per company (`organization_settings.confirmation_preset`, ADR-008).
+The `admin` picks one per organization (`organization_settings.confirmation_preset`, ADR-008).
 
 - **`standard`:** one signal, then the fist held. The signal itself is not reported. The confirmation comes when the pose 2 run that made the signal reaches `fist_hold_ms`. If that run ends first, nothing is confirmed.
 - **`repetitions`:** the signal repeated `times` times, each within `max_gap_ms` of the one before; a held fist adds nothing. `times` counts every signal, the first included: `times: 3` means the gesture made 3 times. At each signal:
@@ -184,6 +186,6 @@ So both implementations get the same result to the bit:
 - **Tracking:** `match_max_wrist_shift` depends on the frame rate, since a hand moves farther between frames at 10 fps. Check it on the Pi.
 - **Hands at the edge of the frame:** MediaPipe guesses the landmarks outside the frame. Decide whether to drop hands with landmarks too far outside.
 - **Model file:** pin the `.task` file's SHA-256 in `mediapipe` (ADR-013).
-- **Invalid input:** times that go backwards or a hand without 21 points. The implementations raise an error; there are no cases for it yet.
+- **Invalid input:** times that go backwards or a hand without 21 landmarks. The implementations raise an error; there are no cases for it yet.
 - **Trace for white-box checks:** an optional output with, per frame and per track, the class, the phase and the count, compared in the cases as `expected_trace`. Left for when the web node's test mode (H-08) needs it.
 - **`standard` also accepting repetitions:** a person who makes the signal quickly and repeatedly, without holding the fist, never confirms in `standard`. Accepting both forms there is left for later; it changes ADR-008.
