@@ -1,6 +1,6 @@
 import wordmark from '../assets/brand/havn-wordmark.svg'
 
-function Central() {
+function MonitoringCenter() {
   return (
     <main>
       <img src={wordmark} alt="Havn" width={160} />
@@ -9,4 +9,4 @@ function Central() {
   )
 }
 
-export default Central
+export default MonitoringCenter
