@@ -22,6 +22,8 @@
   &nbsp;·&nbsp;
   <a href="docs/diagrams/"><b>Diagrams</b></a>
   &nbsp;·&nbsp;
+  <a href="docs/glossary.md"><b>Glossary</b></a>
+  &nbsp;·&nbsp;
   <a href="CONTRIBUTING.md"><b>Contributing</b></a>
 </p>
 
@@ -78,6 +80,7 @@ havn/
 │   └── contracts/      alert contract and generated database types
 └── docs/
     ├── adrs/           architecture decision records
+    ├── glossary.md     the words the project uses, one for each concept
     └── diagrams/       use cases, alert flow, database, packages, deployment, detector states
 ```
 
