@@ -35,11 +35,11 @@ export function readHand(hand: Hand, frameSize: FrameSize, rules: GestureRules):
   const coords = toCoords(hand.landmarks, frameSize.width, frameSize.height);
   const scale = handScale(coords);
   if (scale < rules.hand.min_scale) return null;
-  return { hand, wrist: coordAt(coords, WRIST), scale, handClass: classify(coords, scale, rules.poses) };
+  return { hand, wrist: coordAt(coords, WRIST), scale, handClass: classifyHand(coords, scale, rules.poses) };
 }
 
 /** One class per hand per frame: pose 1, pose 2 or none. */
-function classify(coords: readonly Coord[], scale: number, poses: GestureRules['poses']): HandClass {
+function classifyHand(coords: readonly Coord[], scale: number, poses: GestureRules['poses']): HandClass {
   const ratios = fingerRatios(coords);
   const across = thumbAcross(coords);
   const toCenter = thumbToPalmCenter(coords, scale);
