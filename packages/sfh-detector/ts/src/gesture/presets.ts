@@ -4,7 +4,6 @@
 import type { GestureRules, Preset } from '../types.ts';
 
 export interface SignalOutcome {
-  /** This signal confirms. */
   confirmed: boolean;
   /** The track stays closed after the signal, waiting for the fist to be held. */
   waitForFist: boolean;

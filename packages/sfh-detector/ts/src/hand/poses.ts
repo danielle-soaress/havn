@@ -17,7 +17,6 @@ import {
 } from './geometry.ts';
 import type { FrameSize, GestureRules, Hand, HandClass } from '../types.ts';
 
-/** The two poses of the signal. */
 export type Pose = Exclude<HandClass, 'none'>;
 export const PALM_THUMB_IN: Pose = 'palm_thumb_in';
 export const FIST_OVER_THUMB: Pose = 'fist_over_thumb';

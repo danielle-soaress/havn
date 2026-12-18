@@ -61,7 +61,7 @@ export interface FrameSize {
 export type Landmark = readonly [x: number, y: number, z: number];
 
 export interface Hand {
-  /** The 21 points of MediaPipe's hand model, in its order. */
+  /** The 21 landmarks of MediaPipe's hand model, in its order. */
   landmarks: readonly Landmark[];
   /** Ignored by v0.1. */
   world_landmarks?: readonly Landmark[];

@@ -21,7 +21,6 @@ export class PoseRuns {
     this.#timing = timing;
   }
 
-  /** Updates both runs with this frame. */
   update(t: number, trackClass: TrackClass): void {
     this.#endedNow[PALM_THUMB_IN] = this.#updateRun(PALM_THUMB_IN, t, trackClass);
     this.#endedNow[FIST_OVER_THUMB] = this.#updateRun(FIST_OVER_THUMB, t, trackClass);
@@ -38,7 +37,7 @@ export class PoseRuns {
     return run ? run.last - run.start : 0;
   }
 
-  /** Whether there is a run and it lasted at least `pose_min_hold_ms`. */
+  /** At least `pose_min_hold_ms` from the run's first frame to its last. */
   isHeld(pose: Pose): boolean {
     return this.#runs[pose] !== null && this.durationMs(pose) >= this.#timing.pose_min_hold_ms;
   }

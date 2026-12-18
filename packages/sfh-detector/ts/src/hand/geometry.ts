@@ -22,7 +22,7 @@ export const FINGERS: readonly (readonly [pip: number, tip: number])[] = [
   [18, 20],
 ];
 
-/** A point in aspect-corrected coordinates: one unit is one frame height. */
+/** A landmark's position in aspect-corrected coordinates: one unit is one frame height. */
 export interface Coord {
   X: number;
   Y: number;

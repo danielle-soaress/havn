@@ -6,7 +6,6 @@
 import { dist, type Coord } from '../hand/geometry.ts';
 import type { GestureRules } from '../types.ts';
 
-/** What the tracker needs from a hand. */
 export interface PlacedHand {
   wrist: Coord;
   scale: number;
@@ -56,12 +55,12 @@ export class Tracker<S> {
     });
   }
 
-  /** Step 1: a track not seen for too long is gone, with its state. */
+  /** A track not seen for too long is gone, with its state. */
   #dropLost(t: number): void {
     this.#tracks = this.#tracks.filter((track) => t - track.lastSeen <= this.#rules.track_lost_after_ms);
   }
 
-  /** Steps 2–3: pairs close enough, matched greedily by shift, then track id, then hand position. */
+  /** Pairs close enough, matched greedily by shift, then track id, then hand position. */
   #match(hands: readonly PlacedHand[]): Map<Track<S>, number> {
     const pairs: { track: Track<S>; handIndex: number; shift: number }[] = [];
     for (const track of this.#tracks) {
@@ -82,7 +81,7 @@ export class Tracker<S> {
     return handOf;
   }
 
-  /** Step 4: each hand left free starts a new track, in the order of `hands`. Ids are never reused. */
+  /** Each hand left free starts a new track, in the order of `hands`. Ids are never reused. */
   #startNewTracks(t: number, hands: readonly PlacedHand[], handOf: Map<Track<S>, number>): void {
     const taken = new Set(handOf.values());
     hands.forEach((hand, handIndex) => {
