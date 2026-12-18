@@ -22,7 +22,7 @@ The alert arrives with sound and a visual cue; the operator sees the images and 
 - **Burst:** the moment the signal is confirmed, plus 2 images before and 2 after, ~2 s apart (−4, −2, 0, +2, +4 s). The operator can also request a new image.
 - **GPS:** a point in a vehicle sends latitude, longitude and accuracy with the alert. No location history.
 - **Calling the police:** the operator calls. The button shows 190 (police), 193 (fire department) and 192 (ambulance) with the location, opens `tel:190` on a phone and records `police_called`.
-- **Status:** `new → acknowledged → ended` or `dismissed`. Every action is an event in `alert_events` (`gesture_detected`, `acknowledged`, `snapshots_viewed`, `snapshot_requested`, `police_called`, `note`, `integrity_checked`, `dismissed`, `ended`).
+- **Status:** `new → acknowledged → ended` or `dismissed`. Every action is an event in `alert_events` (`signal_confirmed`, `acknowledged`, `snapshots_viewed`, `snapshot_requested`, `police_called`, `note`, `integrity_checked`, `dismissed`, `ended`).
 - **Retry:** the point keeps trying for up to **24 h** (`retry_window_hours`), then keeps a record of the unsent alert on the device.
 - **Late alert:** arriving more than **5 min** after `detected_at` (`late_alert_minutes`), it is flagged as late and plays no emergency sound.
 - **New image on demand:** `request_snapshot(alert_id)` records `snapshot_requested`; the point receives it over WebSocket (ADR-006) and uploads one more image. Only while the alert is open, up to `extra_snapshots_max` images. Anything more would be remote surveillance.
@@ -32,7 +32,7 @@ The alert arrives with sound and a visual cue; the operator sees the images and 
 - **Burst:** the point keeps the last 2 frames as JPEG in RAM, overwritten every ~2 s. Nothing goes to disk and nothing leaves without an alert. Each frame is hashed at capture (ADR-010).
 - **Retry:** backoff 2, 4, 8… s capped at 60 s with jitter, only when online, with a queue size limit. `submit_alert` rejects disabled points and more than N alerts per minute.
 - **Delay:** measured as `created_at − detected_at`, so the point needs NTP, and a `detected_at` in the future is rejected.
-- **Two clocks:** `detected_at` comes from the point's clock, which can be wrong; `created_at` comes from the server and is the reliable reference (the signal happened at that time or before). When the two are close, the central shows one time. When they differ, it shows both ("received at 15:40, detected at 14:10 by the point"). Correcting the point's clock (sending the time elapsed since detection, or checking the point's clock in the heartbeat) is left for later, if wrong clocks show up in practice.
+- **Two clocks:** `detected_at` comes from the point's clock, which can be wrong; `created_at` comes from the server and is the reliable reference (the signal happened at that time or before). When the two are close, the monitoring center shows one time. When they differ, it shows both ("received at 15:40, detected at 14:10 by the point"). Correcting the point's clock (sending the time elapsed since detection, or checking the point's clock in the heartbeat) is left for later, if wrong clocks show up in practice.
 - **Privacy:** the video never leaves the device; only an alert's images do, and every view is recorded.
 - GPS needs a USB module on the Pi; the web node uses the browser's Geolocation API.
 - The local queue's shape is still open (ADR-009).

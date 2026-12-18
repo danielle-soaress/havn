@@ -9,7 +9,7 @@
 When a point sends an alert, the operator must see it on screen within seconds, without reloading the page. If the operator's connection drops, no alert can be lost.
 
 - **WebSocket (`wss://`):** a connection that stays open, so Supabase can push data to the browser as soon as it happens.
-- **RLS (Row Level Security):** database rules on which rows each user can see, e.g. an operator only sees their company's alerts.
+- **RLS (Row Level Security):** database rules on which rows each user can see, e.g. an operator only sees their organization's alerts.
 
 ## Options considered
 
@@ -26,7 +26,7 @@ When a point sends an alert, the operator must see it on screen within seconds, 
 
 ## Consequences
 
-- The alert shows up live in the demo, and RLS keeps each company's alerts apart (ADR-014).
+- The alert shows up live in the demo, and RLS keeps each organization's alerts apart (ADR-014).
 - B is the path if operators grow; its Realtime Authorization already exists for point presence (ADR-007).
 - With the monitoring center closed, nobody is notified. Push notifications are a future improvement.
 - The point gets requests for a new image (ADR-016) over the same WebSocket.

@@ -11,7 +11,7 @@ The website has three parts: the landing page, the monitoring center and the web
 ## Options considered
 
 - **A) Single-page application (SPA):** one page that switches screens by route. Every page downloads all the code unless it is split, and HostGator needs an `.htaccess` fallback.
-- **B) Multi-page with Vite:** `index.html`, `central.html` and `node.html`, each with its own code and shared modules.
+- **B) Multi-page with Vite:** `index.html`, `monitoring-center.html` and `node.html`, each with its own code and shared modules.
 
 ## Decision
 

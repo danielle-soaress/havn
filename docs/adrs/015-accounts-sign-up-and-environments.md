@@ -1,23 +1,23 @@
 # ADR-015: Accounts, sign-up and environments
 
-- **Status:** Accepted · partly superseded by [ADR-018](018-roles-company-approval-and-demo-accounts.md) (company sign-up with approval and demo accounts) and by [ADR-019](019-hosted-dev-and-prod-environments.md) (hosted dev)
+- **Status:** Accepted · partly superseded by [ADR-018](018-roles-organization-approval-and-demo-accounts.md) (organization sign-up with approval and demo accounts) and by [ADR-019](019-hosted-dev-and-prod-environments.md) (hosted dev)
 - **Date:** 2026-12-16
 - **Decided by:** Dani
 
 ## Context
 
-Companies, operators and points need accounts. Creating someone else's account requires the Supabase `service_role` key, which bypasses RLS and must never be in the front end, on the Pi or in the repository. The `anon` key lives in the front end and can only do what RLS allows.
+Organizations, operators and points need accounts. Creating someone else's account requires the Supabase `service_role` key, which bypasses RLS and must never be in the front end, on the Pi or in the repository. The `anon` key lives in the front end and can only do what RLS allows.
 
 ## Options considered
 
-- **Who signs up:** everyone signs themselves up, or the company signs up and registers the rest.
+- **Who signs up:** everyone signs themselves up, or the organization signs up and registers the rest.
 - **Where accounts are created:** in the front end (would expose the `service_role`) or in a server-side function.
 - **Havn admin:** inside the app or outside it.
 
 ## Decision
 
-- The **company signs up**, and `create_organization()` creates the organization and its `admin` membership.
-- The **company admin registers operators and points** through the `create_member` Edge Function, which checks that the caller is an `admin` of that organization and creates the account with the `service_role` on the server.
+- The **organization signs up**, and `create_organization()` creates the organization and its `admin` membership.
+- The **organization admin registers operators and points** through the `create_member` Edge Function, which checks that the caller is an `admin` of that organization and creates the account with the `service_role` on the server.
 - The **Havn admin stays outside the app**, using the Supabase dashboard and scripts.
 - **Environments:** local (Supabase CLI + Docker) and prod. The same migrations apply to both.
 
