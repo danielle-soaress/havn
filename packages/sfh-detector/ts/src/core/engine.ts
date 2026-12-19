@@ -9,7 +9,7 @@ import { handBox } from '../hand/geometry.ts';
 import { readHand, type MeasuredHand } from '../hand/poses.ts';
 import { SignalStateMachine } from '../gesture/state-machine.ts';
 import { Tracker } from '../tracking/tracker.ts';
-import type { Confirmation, Frame, FrameSize, GestureRules, Preset } from '../types.ts';
+import type { Confirmation, Frame, FrameSize, GestureRules, Preset, TrackTrace } from '../types.ts';
 import { checkFrame, checkOptions } from './validation.ts';
 
 export class Engine {
@@ -17,6 +17,7 @@ export class Engine {
   readonly #frameSize: FrameSize;
   readonly #tracker: Tracker<SignalStateMachine>;
   #lastT: number | null = null;
+  #trace: TrackTrace[] = [];
 
   constructor(rules: GestureRules, preset: Preset, frameSize: FrameSize) {
     checkOptions(preset, frameSize);
@@ -36,8 +37,17 @@ export class Engine {
       .filter((hand): hand is MeasuredHand => hand !== null);
 
     const confirmations: Confirmation[] = [];
+    const trace: TrackTrace[] = [];
     for (const { track, hand } of this.#tracker.update(t, hands)) {
-      const confirmed = track.state.step(t, hand ? hand.handClass : 'absent');
+      const trackClass = hand ? hand.handClass : 'absent';
+      const confirmed = track.state.step(t, trackClass);
+      trace.push({
+        track_id: track.id,
+        track_class: trackClass,
+        phase: track.state.phase,
+        count: track.state.count,
+        measures: hand ? hand.measures : null,
+      });
       if (!confirmed) continue;
       // A confirmation only happens on a pose 2 frame, so the hand is there.
       if (!hand) throw new Error('internal: confirmation on a frame without the hand');
@@ -48,7 +58,13 @@ export class Engine {
         hand_box: handBox(hand.hand.landmarks),
       });
     }
+    this.#trace = trace;
     return confirmations;
+  }
+
+  /** What the detector saw in the last frame, for each live track in ascending id. Never changes a result. */
+  trace(): readonly TrackTrace[] {
+    return this.#trace;
   }
 }
 

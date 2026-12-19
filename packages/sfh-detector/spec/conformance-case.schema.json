@@ -24,7 +24,7 @@
       }
     },
     "mirrored": {
-      "description": "Optional, ignored by v0.1: whether the frames were mirrored (as a front camera preview usually is) before MediaPipe saw them.",
+      "description": "Optional, ignored by v0.2: whether the frames were mirrored (as a front camera preview usually is) before MediaPipe saw them.",
       "type": "boolean"
     },
     "frames": {
@@ -45,11 +45,11 @@
               "properties": {
                 "landmarks": { "$ref": "#/$defs/points21" },
                 "world_landmarks": {
-                  "description": "Optional, ignored by v0.1: MediaPipe's world landmarks, 21 points [x, y, z] in meters around the hand's center.",
+                  "description": "Optional, ignored by v0.2: MediaPipe's world landmarks, 21 points [x, y, z] in meters around the hand's center.",
                   "$ref": "#/$defs/points21"
                 },
                 "handedness": {
-                  "description": "Optional, ignored by v0.1: MediaPipe's guess of which hand it is, with its score.",
+                  "description": "Optional, ignored by v0.2: MediaPipe's guess of which hand it is, with its score.",
                   "type": "object",
                   "additionalProperties": false,
                   "required": ["label", "score"],

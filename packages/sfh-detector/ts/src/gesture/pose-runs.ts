@@ -2,10 +2,7 @@
 // A run is a stretch of frames in one pose that may skip a few frames.
 
 import { FIST_OVER_THUMB, PALM_THUMB_IN, type Pose } from '../hand/poses.ts';
-import type { GestureRules, HandClass } from '../types.ts';
-
-/** What a track shows in a frame: its hand's class, or `absent` when the hand is not in the frame. */
-export type TrackClass = HandClass | 'absent';
+import type { GestureRules, TrackClass } from '../types.ts';
 
 interface Run {
   start: number;

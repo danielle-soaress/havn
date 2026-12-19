@@ -1,6 +1,6 @@
 # @havn/sfh-detector
 
-The TypeScript implementation of the Signal for Help detector: given the hand landmarks MediaPipe finds in each camera frame, it tells when the signal is confirmed. It implements [spec v0.1](../spec/README.md) and passes the shared cases in [`spec/conformance/`](../spec/conformance/).
+The TypeScript implementation of the Signal for Help detector: given the hand landmarks MediaPipe finds in each camera frame, it tells when the signal is confirmed. It implements [spec v0.2](../spec/README.md) and passes the shared cases in [`spec/conformance/`](../spec/conformance/).
 
 It only detects. The camera, MediaPipe and sending alerts belong to the app that uses it (ADR-012).
 

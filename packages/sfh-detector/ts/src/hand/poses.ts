@@ -15,7 +15,7 @@ import {
   toCoords,
   type Coord,
 } from './geometry.ts';
-import type { FrameSize, GestureRules, Hand, HandClass } from '../types.ts';
+import type { FrameSize, GestureRules, Hand, HandClass, HandMeasures } from '../types.ts';
 
 export type Pose = Exclude<HandClass, 'none'>;
 export const PALM_THUMB_IN: Pose = 'palm_thumb_in';
@@ -26,6 +26,7 @@ export interface MeasuredHand {
   hand: Hand;
   wrist: Coord;
   scale: number;
+  measures: HandMeasures;
   handClass: HandClass;
 }
 
@@ -34,14 +35,21 @@ export function readHand(hand: Hand, frameSize: FrameSize, rules: GestureRules):
   const coords = toCoords(hand.landmarks, frameSize.width, frameSize.height);
   const scale = handScale(coords);
   if (scale < rules.hand.min_scale) return null;
-  return { hand, wrist: coordAt(coords, WRIST), scale, handClass: classifyHand(coords, scale, rules.poses) };
+  const measures = measureHand(coords, scale);
+  return { hand, wrist: coordAt(coords, WRIST), scale, measures, handClass: classifyHand(measures, rules.poses) };
+}
+
+function measureHand(coords: readonly Coord[], scale: number): HandMeasures {
+  return {
+    finger_ratios: fingerRatios(coords),
+    thumb_across: thumbAcross(coords),
+    thumb_to_palm_center: thumbToPalmCenter(coords, scale),
+  };
 }
 
 /** One class per hand per frame: pose 1, pose 2 or none. */
-function classifyHand(coords: readonly Coord[], scale: number, poses: GestureRules['poses']): HandClass {
-  const ratios = fingerRatios(coords);
-  const across = thumbAcross(coords);
-  const toCenter = thumbToPalmCenter(coords, scale);
+function classifyHand(measures: HandMeasures, poses: GestureRules['poses']): HandClass {
+  const { finger_ratios: ratios, thumb_across: across, thumb_to_palm_center: toCenter } = measures;
 
   const palm = poses.palm_thumb_in;
   const fingersExtended = ratios.every((r) => r >= palm.finger_extended_ratio_min);
@@ -49,11 +57,8 @@ function classifyHand(coords: readonly Coord[], scale: number, poses: GestureRul
     return 'palm_thumb_in';
   }
 
-  const fist = poses.fist_over_thumb;
-  const fingersCurled = ratios.every((r) => r <= fist.finger_curled_ratio_max);
-  if (fingersCurled && across >= fist.thumb_across_min && toCenter <= fist.thumb_to_palm_center_max) {
-    return 'fist_over_thumb';
-  }
+  // The thumb is hidden in the fist, so only the fingers count (spec/README.md, "Geometry").
+  if (ratios.every((r) => r <= poses.fist_over_thumb.finger_curled_ratio_max)) return 'fist_over_thumb';
 
   return 'none';
 }

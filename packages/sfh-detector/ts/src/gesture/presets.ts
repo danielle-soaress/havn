@@ -11,6 +11,8 @@ export interface SignalOutcome {
 
 /** One track's preset. It may keep state, such as a count of signals. */
 export interface TrackPreset {
+  /** Signals counted so far, for the trace. */
+  readonly count: number;
   /** Called once per signal: pose 1 held, then pose 2 held. */
   onSignal(t: number): SignalOutcome;
   /** Called after a signal while the fist stays closed: does it confirm now? */
@@ -28,6 +30,7 @@ export function createTrackPreset(preset: Preset, presets: GestureRules['presets
 
 /** One signal, then the fist held for `fist_hold_ms`. The signal itself is not reported. */
 class StandardPreset implements TrackPreset {
+  readonly count = 0;
   readonly #fistHoldMs: number;
 
   constructor(rules: GestureRules['presets']['standard']) {
@@ -53,6 +56,10 @@ class RepetitionsPreset implements TrackPreset {
   constructor(rules: GestureRules['presets']['repetitions']) {
     this.#times = rules.times;
     this.#maxGapMs = rules.max_gap_ms;
+  }
+
+  get count(): number {
+    return this.#count;
   }
 
   onSignal(t: number): SignalOutcome {

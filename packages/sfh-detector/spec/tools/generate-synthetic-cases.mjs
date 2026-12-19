@@ -43,6 +43,9 @@ const THUMB_TO_PINKY = { 1: [-0.25, 0.25], 2: [-0.33, 0.45], 3: [0.05, 0.55], 4:
 const THUMB_TO_MIDDLE = { 1: [-0.25, 0.25], 2: [-0.35, 0.45], 3: [-0.2, 0.55], 4: [-0.02, 0.6] };
 // Ordinary fist: the thumb outside, over the index and middle (~0.23).
 const THUMB_OVER_FINGERS = { 1: [-0.3, 0.25], 2: [-0.5, 0.45], 3: [-0.42, 0.75], 4: [-0.15, 0.85] };
+// A fist toward the camera: the thumb is hidden and MediaPipe guesses its tip
+// near the index (~0.13), as seen on camera.
+const THUMB_HIDDEN = { 1: [-0.3, 0.25], 2: [-0.45, 0.42], 3: [-0.4, 0.62], 4: [-0.25, 0.8] };
 
 function shape(...parts) {
   const points = Object.assign({}, PALM, ...parts);
@@ -64,8 +67,9 @@ const SHAPES = {
   palm_thumb_to_pinky: shape(FINGERS_EXTENDED, THUMB_TO_PINKY), // pose 1
   fist_over_thumb_to_pinky: shape(FINGERS_CURLED, THUMB_TO_PINKY), // pose 2
   palm_thumb_to_middle: shape(FINGERS_EXTENDED, THUMB_TO_MIDDLE), // none: thumb short of the ring finger
-  fist_over_thumb_to_middle: shape(FINGERS_CURLED, THUMB_TO_MIDDLE), // none
-  fist_thumb_outside: shape(FINGERS_CURLED, THUMB_OVER_FINGERS), // none: ordinary fist
+  fist_over_thumb_to_middle: shape(FINGERS_CURLED, THUMB_TO_MIDDLE), // pose 2: the thumb is not checked
+  fist_thumb_outside: shape(FINGERS_CURLED, THUMB_OVER_FINGERS), // pose 2: an ordinary fist looks the same
+  fist_thumb_hidden: shape(FINGERS_CURLED, THUMB_HIDDEN), // pose 2
 };
 
 // --- Placing a shape in the frame -----------------------------------------
@@ -206,10 +210,18 @@ const CASES = [
   },
   {
     name: 'standard-thumb-outside-fist',
-    description: 'Pose 1, then an ordinary fist with the thumb outside the fingers: not pose 2, nothing.',
+    description:
+      'Pose 1, then an ordinary fist with the thumb outside the fingers: in 2D it is pose 2, so it confirms (spec, "Geometry").',
     preset: 'standard',
     hands: [{ segments: [[P1, 600], [MID, 100], [FIST_OUT, 4000]] }],
-    expect: () => [],
+    expect: ({ frames_of }) => [confirmed(reached(frames_of(0, 2), FIST))],
+  },
+  {
+    name: 'standard-fist-thumb-hidden',
+    description: 'The full gesture with the fist toward the camera, the hidden thumb placed near the index: confirms.',
+    preset: 'standard',
+    hands: [{ segments: [[P1, 600], [MID, 100], ['fist_thumb_hidden', 3500]] }],
+    expect: ({ frames_of }) => [confirmed(reached(frames_of(0, 2), FIST))],
   },
   {
     name: 'standard-thumb-to-pinky',

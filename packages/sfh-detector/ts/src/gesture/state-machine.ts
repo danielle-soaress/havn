@@ -6,12 +6,10 @@
 // Each frame runs the phases in the spec's order (closed, open, idle), so a
 // track can move to a later phase in the same frame.
 
-import { PoseRuns, type TrackClass } from './pose-runs.ts';
+import { PoseRuns } from './pose-runs.ts';
 import { FIST_OVER_THUMB, PALM_THUMB_IN } from '../hand/poses.ts';
 import { createTrackPreset, type TrackPreset } from './presets.ts';
-import type { GestureRules, Preset } from '../types.ts';
-
-type Phase = 'idle' | 'open' | 'closed';
+import type { GestureRules, Phase, Preset, TrackClass } from '../types.ts';
 
 export class SignalStateMachine {
   readonly #transitionMaxMs: number;
@@ -28,6 +26,15 @@ export class SignalStateMachine {
     this.#transitionMaxMs = rules.timing.transition_max_ms;
     this.#runs = new PoseRuns(rules.timing);
     this.#preset = createTrackPreset(preset, rules.presets);
+  }
+
+  get phase(): Phase {
+    return this.#phase;
+  }
+
+  /** Signals counted by the preset; always 0 in `standard`. */
+  get count(): number {
+    return this.#preset.count;
   }
 
   /** Applies one frame. Returns true when this frame confirms the signal. */

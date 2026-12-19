@@ -65,18 +65,16 @@
           }
         },
         "fist_over_thumb": {
-          "description": "Pose 2: fingers closed over the folded thumb.",
+          "description": "Pose 2: fingers closed over the folded thumb. Only the fingers are checked: the thumb is hidden (spec/README.md, \"Classification\").",
           "type": "object",
           "additionalProperties": false,
-          "required": ["finger_curled_ratio_max", "thumb_across_min", "thumb_to_palm_center_max"],
+          "required": ["finger_curled_ratio_max"],
           "properties": {
             "finger_curled_ratio_max": {
               "type": "number",
               "minimum": 0.6,
               "maximum": 1.0
-            },
-            "thumb_across_min": { "$ref": "#/$defs/thumb_across_min" },
-            "thumb_to_palm_center_max": { "$ref": "#/$defs/thumb_to_palm_center_max" }
+            }
           }
         }
       }

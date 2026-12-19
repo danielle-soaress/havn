@@ -1,5 +1,5 @@
 // Rejects invalid input before it can change the engine's state
-// (spec/README.md, "Input" and "Open in v0.1": invalid input raises an error).
+// (spec/README.md, "Input" and "Open in v0.2": invalid input raises an error).
 
 import { LANDMARK_COUNT } from '../hand/geometry.ts';
 import type { Frame, FrameSize, Preset } from '../types.ts';

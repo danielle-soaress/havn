@@ -1,6 +1,6 @@
 {
   "$schema": "./gesture-rules.schema.json",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "calibrated": false,
   "mediapipe": {
     "model": "hand_landmarker.task",
@@ -19,9 +19,7 @@
       "thumb_to_palm_center_max": 0.6
     },
     "fist_over_thumb": {
-      "finger_curled_ratio_max": 0.95,
-      "thumb_across_min": 0.5,
-      "thumb_to_palm_center_max": 0.6
+      "finger_curled_ratio_max": 0.95
     }
   },
   "timing": {
