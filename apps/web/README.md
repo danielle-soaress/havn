@@ -4,9 +4,11 @@ The Havn website: React + TypeScript on Vite, with one page per part ([ADR-001](
 
 | Page | Entry | Code |
 |---|---|---|
-| Landing | `index.html` | `src/main.tsx`, `src/App.tsx` |
-| Monitoring center | `monitoring-center.html` | `src/monitoring-center/` |
-| Web node | `node.html` | `src/node/` |
+| Landing | `index.html` | `src/pages/home/` |
+| Monitoring center | `monitoring-center.html` | `src/pages/monitoring-center/` |
+| Web node | `node.html` | `src/pages/node/` |
+
+Screens live in `src/pages/`, the front end's logic in `src/domain/` and generic code in `src/shared/` ([ADR-021](../../docs/adrs/021-web-code-organization.md)).
 
 Copy `.env.example` to `.env`, then from the repository root:
 

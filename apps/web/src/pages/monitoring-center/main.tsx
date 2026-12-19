@@ -1,10 +1,10 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
-import '../index.css'
-import Node from './Node.tsx'
+import '@/shared/theme/index.css'
+import MonitoringCenter from './MonitoringCenter.tsx'
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <Node />
+    <MonitoringCenter />
   </StrictMode>,
 )

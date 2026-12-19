@@ -1,8 +1,8 @@
 import { resolve } from 'node:path'
+import tailwindcss from '@tailwindcss/vite'
 import react from '@vitejs/plugin-react'
 import { defineConfig, loadEnv, type Plugin } from 'vite'
 
-// Every environment except prod is kept out of search engines (ADR-019).
 function noindexOutsideProd(appEnv: string): Plugin {
   return {
     name: 'havn-noindex',
@@ -16,15 +16,16 @@ function noindexOutsideProd(appEnv: string): Plugin {
   }
 }
 
-// https://vite.dev/config/
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), 'VITE_')
 
   return {
     base: env.VITE_BASE_PATH || '/',
-    plugins: [react(), noindexOutsideProd(env.VITE_APP_ENV || 'local')],
+    plugins: [react(), tailwindcss(), noindexOutsideProd(env.VITE_APP_ENV || 'local')],
+    resolve: {
+      alias: { '@': resolve(import.meta.dirname, 'src') },
+    },
     build: {
-      // One entry per page: each page only downloads its own code (ADR-001).
       rollupOptions: {
         input: {
           landing: resolve(import.meta.dirname, 'index.html'),
