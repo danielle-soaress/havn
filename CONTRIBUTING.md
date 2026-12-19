@@ -14,7 +14,7 @@ We use **trunk-based development** ([ADR-020](docs/adrs/020-branching-strategy.m
 
 1. Branch from `main` and name it like a commit type: `feat/detector-hold-timer`, `fix/monitoring-center-reconnect`.
 2. Open a pull request into `main` and fill in the template. Write its title as a [commit message](#commit-messages).
-3. A maintainer reviews it. Resolve every conversation; a new push asks for a new approval.
+3. The Tests workflow runs Vitest and pytest on it, and both must pass. A maintainer reviews it. Resolve every conversation; a new push asks for a new approval.
 4. It is merged with **rebase**, and the branch is deleted. Every commit lands in `main` as it is, so each one must be a [commit message](#commit-messages) of its own: fold fixups into the commit they fix before the merge.
 
 Try to merge within days, not weeks. Nobody can force-push to `main` or delete it.
