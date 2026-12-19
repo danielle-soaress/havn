@@ -17,7 +17,7 @@ A new concept goes here first, before it gets a name in code.
 | **Admin** | Administrador | Handles alerts and manages operators, points, units, locations and the organization's settings | manager | `admin` |
 | **Operator** | Operador | Handles alerts | agent, attendant | `operator` |
 | **Super admin** | Super admin | Havn staff; approves organizations outside the app | | |
-| **Monitoring center** | Central de monitoramento | The page where operators handle alerts | central (in English) | `monitoring-center.html`, `src/monitoring-center/` |
+| **Monitoring center** | Central de monitoramento | The page where operators handle alerts | central (in English) | `monitoring-center.html`, `src/pages/monitoring-center/` |
 
 ## Alerts
 
@@ -52,6 +52,8 @@ A new concept goes here first, before it gets a name in code.
 | **Held** | Mantida | A pose run that lasted at least `pose_min_hold_ms` | | |
 | **Phase** | Fase | Where a track is in the gesture: `idle`, `open` or `closed` | state, step | `Phase` |
 | **Signal** | Sinal | Pose 1 held, then pose 2 held, on the same hand. Making it again is a **repetition** | gesture (in code and data) | `onSignal` |
-| **Confirmation** | Confirmação | The moment the preset is satisfied: the detector's only output, and the alert's first event | detection, trigger | `signal_confirmed` |
+| **Confirmation** | Confirmação | The moment the preset is satisfied: what the detector reports, and the alert's first event | detection, trigger | `signal_confirmed` |
+| **Measures** | Medidas | The numbers a hand's class comes from: the four finger ratios, how far the thumb crossed the palm and how close it is to the palm's center | metrics, features | `HandMeasures` |
+| **Trace** | Rastro | What the detector saw in the last frame, for each track: class, phase, count and measures. Only for testing and calibration: it never changes a result | debug, log | `TrackTrace`, `Engine.trace()` |
 
 **Gesture** stays only in plain prose about the movement ("the Signal for Help is a one-handed gesture") and in names that already hold it (`gesture-rules.json`, ADR-008's title). In code, data and event names, use **signal**.

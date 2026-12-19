@@ -8,7 +8,7 @@ Each Havn architecture decision lives in its own `XXX-short-description.md` file
 
 | ADR | Decision | Status |
 |---|---|---|
-| [001](001-frontend-organization.md) | Front-end organization: multi-page with Vite | Accepted |
+| [001](001-frontend-organization.md) | Front-end organization: multi-page with Vite | Accepted (complemented by 021) |
 | [002](002-ui-framework.md) | UI framework: React + TypeScript | Accepted |
 | [003](003-alert-submission.md) | How a point submits an alert: `submit_alert` function | Accepted |
 | [004](004-snapshot-and-alert-upload-order.md) | Upload order: upload first, id generated on the point | Accepted |
@@ -28,3 +28,4 @@ Each Havn architecture decision lives in its own `XXX-short-description.md` file
 | [018](018-roles-organization-approval-and-demo-accounts.md) | Roles (`admin` and `operator`), organization approval and demo accounts | Accepted |
 | [019](019-hosted-dev-and-prod-environments.md) | Hosted dev and prod environments, with manual promotion to prod | Accepted |
 | [020](020-branching-strategy.md) | Branching strategy: trunk-based now, GitFlow as the project grows | Accepted |
+| [021](021-web-code-organization.md) | Web code organization: `pages/` for screens, `domain/` for logic, `shared/` for generic code | Accepted |
