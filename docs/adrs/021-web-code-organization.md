@@ -1,6 +1,6 @@
 # ADR-021: Web code organization
 
-- **Status:** Accepted
+- **Status:** Accepted · partly superseded by [ADR-022](022-web-test-location.md) (tests in `apps/web/tests/`)
 - **Date:** 2026-12-18
 - **Decided by:** Dani
 
