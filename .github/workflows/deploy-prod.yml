@@ -41,6 +41,7 @@ jobs:
     name: Deploy
     needs: check
     uses: ./.github/workflows/deploy.yml
+    secrets: inherit
     with:
       environment: production
       path: public_html/
