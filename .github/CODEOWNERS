@@ -2,7 +2,9 @@
 # A pull request from a contributor needs an approval from one of them.
 * @danielle-soaress
 
-# Maintainer-only for now: database, RLS and Edge Functions.
-# Pull requests from contributors that touch it are blocked by the
+# Maintainer-only for now: database, RLS and Edge Functions, and the
+# workflows, which deploy with the SSH key.
+# Pull requests from contributors that touch them are blocked by the
 # "Maintainer-only paths" check.
 /apps/supabase/ @danielle-soaress
+/.github/ @danielle-soaress

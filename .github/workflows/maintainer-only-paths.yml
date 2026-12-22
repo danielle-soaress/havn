@@ -27,7 +27,7 @@ jobs:
           REPO: ${{ github.repository }}
           PR: ${{ github.event.pull_request.number }}
           ASSOCIATION: ${{ github.event.pull_request.author_association }}
-          PROTECTED: '^apps/supabase/'
+          PROTECTED: '^(apps/supabase|\.github)/'
         run: |
           case "$ASSOCIATION" in
             OWNER|MEMBER|COLLABORATOR)
@@ -40,7 +40,7 @@ jobs:
             | grep -E "$PROTECTED" | sort -u || true)
 
           if [ -n "$blocked" ]; then
-            echo "::error::Only maintainers can change apps/supabase/ for now. Please open an issue instead."
+            echo "::error::Only maintainers can change apps/supabase/ and .github/ for now. Please open an issue instead."
             echo "$blocked"
             exit 1
           fi
