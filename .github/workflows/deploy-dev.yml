@@ -20,6 +20,7 @@ jobs:
     name: Deploy
     needs: tests
     uses: ./.github/workflows/deploy.yml
+    secrets: inherit
     with:
       environment: dev
       path: public_html/dev/

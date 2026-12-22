@@ -20,6 +20,24 @@ jobs:
     timeout-minutes: 15
     environment: ${{ inputs.environment }}
     steps:
+      - name: Check the deploy secrets
+        env:
+          ENVIRONMENT: ${{ inputs.environment }}
+          SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+          SSH_KNOWN_HOSTS: ${{ secrets.SSH_KNOWN_HOSTS }}
+          SSH_HOST: ${{ secrets.SSH_HOST }}
+          SSH_PORT: ${{ secrets.SSH_PORT }}
+          SSH_USER: ${{ secrets.SSH_USER }}
+        run: |
+          missing=0
+          for name in SSH_PRIVATE_KEY SSH_KNOWN_HOSTS SSH_HOST SSH_PORT SSH_USER; do
+            if [ -z "${!name}" ]; then
+              echo "::error::$name is empty: add it to the $ENVIRONMENT Environment, and pass secrets: inherit to this workflow."
+              missing=1
+            fi
+          done
+          exit "$missing"
+
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
