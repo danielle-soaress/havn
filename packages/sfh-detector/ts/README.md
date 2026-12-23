@@ -2,7 +2,7 @@
 
 The TypeScript implementation of the Signal for Help detector: given the hand landmarks MediaPipe finds in each camera frame, it tells when the signal is confirmed. It implements [spec v0.2](../spec/README.md) and passes the shared cases in [`spec/conformance/`](../spec/conformance/).
 
-It only detects. The camera, MediaPipe and sending alerts belong to the app that uses it (ADR-012).
+It only detects. The camera and sending alerts belong to the app that uses it (ADR-012). The engine takes landmarks from any source; `@havn/sfh-detector/mediapipe` is an optional adapter for MediaPipe's HandLandmarker, so every app loads the same model with the same options.
 
 ## Usage
 
@@ -24,13 +24,31 @@ for (const c of confirmations) {
 - `runEngine(rules, preset, frameSize, frames)` runs the same engine over a list of frames, as the tests do.
 - An invalid frame throws and leaves the engine as it was.
 
+### With MediaPipe
+
+```ts
+import { landmarkerOptions, toHands } from '@havn/sfh-detector/mediapipe';
+import { HandLandmarker } from '@mediapipe/tasks-vision';
+
+const landmarker = await HandLandmarker.createFromOptions(fileset, landmarkerOptions('GPU'));
+
+// For each frame:
+const hands = toHands(landmarker.detectForVideo(video, timestamp));
+const confirmations = detector.push({ t_ms: timestamp, hands });
+```
+
+- `landmarkerOptions(delegate)` gives the options of `mediapipe` in the rules, in MediaPipe's names, with the model file.
+- `toHands(result)` turns a `HandLandmarkerResult` into a frame's `hands`, keeping `world_landmarks` and `handedness`.
+- The adapter does not depend on `@mediapipe/tasks-vision`: the app installs it and chooses its version and where its WASM files come from.
+
 ## How the code is organized
 
-`src/index.ts` is the public API: anything it does not export is internal and may change. Each folder is one stage of a frame, and each module follows one section of the spec:
+`src/index.ts` and `src/mediapipe.ts` are the public API: anything it does not export is internal and may change. Each folder is one stage of a frame, and each module follows one section of the spec:
 
 ```
 src/
 ├── index.ts               public API
+├── mediapipe.ts           optional adapter: MediaPipe's options and results (@havn/sfh-detector/mediapipe)
 ├── types.ts               input and output types, named as in the spec's JSON
 ├── core/                  runs each frame through the stages below
 │   ├── engine.ts          Engine: the entry point
