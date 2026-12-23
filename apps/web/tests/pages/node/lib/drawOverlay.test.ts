@@ -1,17 +1,24 @@
-import type { Confirmation, Hand } from '@havn/sfh-detector'
+import type { Confirmation, Hand, Landmark } from '@havn/sfh-detector'
 import { describe, expect, it } from 'vitest'
-import { drawOverlay } from '@/pages/node/lib/drawOverlay'
+import { drawOverlay, HAND_BONES } from '@/pages/node/lib/drawOverlay'
 
 function fakeCanvas() {
   const calls: { op: string; args: number[] }[] = []
+  const record =
+    (op: string) =>
+    (...args: number[]) =>
+      calls.push({ op, args })
   const ctx = {
     fillStyle: '',
     strokeStyle: '',
     lineWidth: 0,
     beginPath: () => {},
     fill: () => {},
-    arc: (...args: number[]) => calls.push({ op: 'arc', args }),
-    strokeRect: (...args: number[]) => calls.push({ op: 'strokeRect', args }),
+    stroke: () => {},
+    arc: record('arc'),
+    moveTo: record('moveTo'),
+    lineTo: record('lineTo'),
+    strokeRect: record('strokeRect'),
   }
   const canvas = { width: 0, height: 0, getContext: () => ctx }
   return { canvas: canvas as unknown as HTMLCanvasElement, calls }
@@ -29,6 +36,21 @@ describe('drawOverlay', () => {
     expect(canvas.width).toBe(1280)
     expect(canvas.height).toBe(720)
     expect(calls).toEqual([{ op: 'arc', args: [640, 180, 4, 0, Math.PI * 2] }])
+  })
+
+  it('draws every bone of a full hand', () => {
+    const { canvas, calls } = fakeCanvas()
+    const landmarks: Landmark[] = Array.from({ length: 21 }, (_, i) => [i / 20, 0.5, 0])
+
+    drawOverlay(canvas, video, [{ landmarks }], [])
+
+    const [a, b] = HAND_BONES[0]!
+    expect(calls.filter((c) => c.op === 'lineTo')).toHaveLength(HAND_BONES.length)
+    expect(calls.slice(0, 2)).toEqual([
+      { op: 'moveTo', args: [(a / 20) * 1280, 360] },
+      { op: 'lineTo', args: [(b / 20) * 1280, 360] },
+    ])
+    expect(calls.filter((c) => c.op === 'arc')).toHaveLength(21)
   })
 
   it('outlines each confirmed hand box', () => {
