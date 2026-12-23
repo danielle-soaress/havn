@@ -1,38 +1,11 @@
 import { Engine, gestureRules, type Confirmation, type Hand, type Preset, type TrackTrace } from '@havn/sfh-detector'
-import { FilesetResolver, HandLandmarker } from '@mediapipe/tasks-vision'
+import { landmarkerOptions, toHands, type Delegate } from '@havn/sfh-detector/mediapipe'
+import { HandLandmarker, type WasmFileset } from '@mediapipe/tasks-vision'
+import wasmBinaryPath from '@mediapipe/tasks-vision/vision_wasm_internal.wasm?url'
+import wasmLoaderPath from '@mediapipe/tasks-vision/vision_wasm_internal.js?url'
 
-const WASM_URL = 'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@1.4.0/wasm'
-const MODEL_URL =
-  'https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task'
-
-export async function loadHandLandmarker(): Promise<HandLandmarker> {
-  const fileset = await FilesetResolver.forVisionTasks(WASM_URL)
-  const options = gestureRules.mediapipe
-  return HandLandmarker.createFromOptions(fileset, {
-    baseOptions: { modelAssetPath: MODEL_URL, delegate: 'GPU' },
-    runningMode: 'VIDEO',
-    numHands: options.num_hands,
-    minHandDetectionConfidence: options.min_hand_detection_confidence,
-    minHandPresenceConfidence: options.min_hand_presence_confidence,
-    minTrackingConfidence: options.min_tracking_confidence,
-  })
-}
-
-export async function openCamera(video: HTMLVideoElement): Promise<MediaStream> {
-  const stream = await navigator.mediaDevices.getUserMedia({
-    video: { width: 1280, height: 720, facingMode: 'user' },
-    audio: false,
-  })
-  video.srcObject = stream
-  try {
-    await video.play()
-  } catch (e) {
-    stream.getTracks().forEach((track) => track.stop())
-    video.srcObject = null
-    throw e
-  }
-  return stream
-}
+// Served with the site from the installed package, so the WASM always matches its JS.
+const fileset: WasmFileset = { wasmLoaderPath, wasmBinaryPath }
 
 export interface FrameResult {
   t_ms: number
@@ -40,6 +13,16 @@ export interface FrameResult {
   confirmations: Confirmation[]
   trace: readonly TrackTrace[]
 }
+
+export async function loadHandLandmarker(): Promise<HandLandmarker> {
+  const create = (delegate: Delegate) => HandLandmarker.createFromOptions(fileset, landmarkerOptions(delegate))
+  try {
+    return await create('GPU')
+  } catch {
+    return create('CPU')
+  }
+}
+
 
 export function runDetection(
   video: HTMLVideoElement,
@@ -60,10 +43,7 @@ export function runDetection(
     const t = Math.max(Math.round(performance.now()), lastT + 1)
     lastT = t
 
-    const result = landmarker.detectForVideo(video, t)
-    const hands: Hand[] = result.landmarks.map((points) => ({
-      landmarks: points.map((p) => [p.x, p.y, p.z] as const),
-    }))
+    const hands = toHands(landmarker.detectForVideo(video, t))
     const confirmations = engine.push({ t_ms: t, hands })
     onFrame({ t_ms: t, hands, confirmations, trace: engine.trace() })
   }
