@@ -95,7 +95,7 @@ function Measure({ term, hint, children }: { term: string; hint: string; childre
 
 function fingerColor(ratio: number): string {
   if (ratio >= pose1.finger_extended_ratio_min) return 'text-success'
-  if (ratio <= pose2.finger_curled_ratio_max) return 'text-info'
+  if (ratio <= pose2.finger_curled_ratio_max) return 'text-brand'
   return 'text-muted-foreground'
 }
 
