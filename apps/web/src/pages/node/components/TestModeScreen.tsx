@@ -90,7 +90,7 @@ function TestModeScreen() {
       <div className="flex flex-wrap items-center gap-3">
         <h1 className="mr-auto flex items-center gap-2 text-lg font-semibold">
           Modo de teste
-          <span className="rounded-full bg-warning/15 px-2 py-0.5 text-xs font-medium text-warning-foreground">
+          <span className="rounded-full bg-brand/15 px-2 py-0.5 text-xs font-medium text-brand-light">
             só neste aparelho
           </span>
         </h1>
