@@ -100,7 +100,7 @@ function fingerColor(ratio: number): string {
 }
 
 function passColor(ok: boolean): string {
-  return ok ? 'text-success' : 'text-failure'
+  return ok ? 'text-success' : 'text-destructive'
 }
 
 export default TracePanel

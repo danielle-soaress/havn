@@ -27,7 +27,7 @@ const PRESETS: { value: Preset; label: string }[] = [
 function TestModeScreen() {
   const camera = useCamera()
   const canvasRef = useRef<HTMLCanvasElement>(null)
-  const [overlayColors] = useState(() => ({ hand: themeColor('brand'), mark: themeColor('detection-mark') }))
+  const [overlayColors] = useState(() => ({ hand: themeColor('brand'), mark: themeColor('destructive') }))
   const marksRef = useRef<Confirmation[]>([])
   const recorderRef = useRef<CaseRecorder | null>(null)
 
