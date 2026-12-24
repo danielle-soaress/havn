@@ -1,5 +1,15 @@
 import { describe, expect, it } from 'vitest'
-import { isLate, pointStatus, sortOpenAlerts, type OpenAlert, type OpenAlertStatus } from '@/domain/alerts/alerts'
+import {
+  isLate,
+  pointStatus,
+  secondsFromSignal,
+  showsBothTimes,
+  signalSnapshot,
+  sortOpenAlerts,
+  type OpenAlert,
+  type OpenAlertStatus,
+  type Snapshot,
+} from '@/domain/alerts/alerts'
 import type { Point } from '@/domain/points/points'
 
 const at = (minutes: number) => new Date(minutes * 60_000)
@@ -16,6 +26,33 @@ describe('isLate', () => {
   it('is late only when it took more than the limit to arrive', () => {
     expect(isLate(alert('a', 'new', 15, 10))).toBe(false)
     expect(isLate(alert('a', 'new', 16, 10))).toBe(true)
+  })
+})
+
+describe('showsBothTimes', () => {
+  it('shows both times only when they are a minute or more apart', () => {
+    expect(showsBothTimes(alert('a', 'new', 10.5, 10))).toBe(false)
+    expect(showsBothTimes(alert('a', 'new', 11, 10))).toBe(true)
+    expect(showsBothTimes(alert('a', 'new', 10, 11))).toBe(true)
+  })
+})
+
+describe('snapshots', () => {
+  const signal = alert('a', 'new', 10)
+  const snapshot = (seconds: number): Snapshot => ({
+    id: `${seconds}`,
+    url: '',
+    capturedAt: new Date(signal.detectedAt.getTime() + seconds * 1000),
+    handBox: null,
+  })
+
+  it('tells how far each one is from the signal', () => {
+    expect([-4, 0, 2].map((seconds) => secondsFromSignal(snapshot(seconds), signal))).toEqual([-4, 0, 2])
+  })
+
+  it('finds the one closest to the signal', () => {
+    expect(signalSnapshot([snapshot(-4), snapshot(0), snapshot(2)], signal)?.id).toBe('0')
+    expect(signalSnapshot([], signal)).toBeUndefined()
   })
 })
 
