@@ -8,7 +8,6 @@ export type SidebarItem = {
   label: string
   icon: Icon
   current?: boolean
-  /** A count in red next to the label, hidden at zero. `label` is read by screen readers. */
   badge?: { count: number; label: string }
 }
 

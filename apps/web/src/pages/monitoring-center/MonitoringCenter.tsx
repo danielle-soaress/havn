@@ -3,7 +3,6 @@ import Sidebar from '@/shared/components/Sidebar.tsx'
 import { useSection } from './hooks/useSection.ts'
 import { sectionsFor, type Role, type Section } from './navigation.ts'
 
-// Placeholders until sign-in and alerts exist (ADR-015, ADR-016).
 const user: { name: string; role: Role } = { name: 'Marina', role: 'admin' }
 const newAlerts: number = 2
 
