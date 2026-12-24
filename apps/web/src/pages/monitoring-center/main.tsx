@@ -1,6 +1,7 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import '@/shared/theme/index.css'
+import './monitoring-center.css'
 import MonitoringCenter from './MonitoringCenter.tsx'
 
 createRoot(document.getElementById('root')!).render(
