@@ -25,6 +25,7 @@ function AlertsSection({
   alerts,
   closedCount,
   now,
+  onOpenAlert,
 }: {
   title: string
   units: Unit[]
@@ -33,6 +34,7 @@ function AlertsSection({
   alerts: OpenAlert[]
   closedCount: number
   now: Date
+  onOpenAlert: (id: string) => void
 }) {
   const [unitId, setUnitId] = useState(ALL)
 
@@ -71,6 +73,7 @@ function AlertsSection({
           units={units}
           locations={locations}
           points={points}
+          onOpenAlert={onOpenAlert}
         />
       </div>
     </>
