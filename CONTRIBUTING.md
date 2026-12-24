@@ -10,7 +10,7 @@ Use the words of the [glossary](docs/glossary.md): one word for each concept. A 
 
 ## Branches and pull requests
 
-We use **trunk-based development** ([ADR-020](docs/adrs/020-branching-strategy.md)): short branches that go back into `main` quickly. Every push to `main` is deployed to dev, so `main` must always work.
+We use **trunk-based development** ([ADR-020](docs/adrs/020-branching-strategy.md)): short branches that go back into `main` quickly. Prod is deployed by hand from `main`, so `main` must always work.
 
 1. Branch from `main` and name it like a commit type: `feat/detector-hold-timer`, `fix/monitoring-center-reconnect`.
 2. Open a pull request into `main` and fill in the template. Write its title as a [commit message](#commit-messages).
@@ -26,13 +26,12 @@ Try to merge within days, not weeks. Nobody can force-push to `main` or delete i
 | Environment | Website | Supabase | Configuration |
 |---|---|---|---|
 | local | `pnpm dev` | Local (CLI + Docker) | your `.env` files |
-| dev | HostGator `/dev` | Dev project | GitHub Environment `dev` |
 | prod | HostGator root | Production project | GitHub Environment `production` |
 
 - To run locally, copy [`apps/web/.env.example`](apps/web/.env.example) (and [`apps/pi/.env.example`](apps/pi/.env.example) for the Pi) to `.env` next to it. Git ignores `.env` files.
 - Anything starting with `VITE_` ends up in the website and is public. Only the Supabase `anon` key goes there.
 - The `service_role` key never goes into the repository, a `.env` file or a workflow (ADR-015).
-- Deploying to prod needs a maintainer's approval (ADR-019).
+- Deploying to prod is started by hand and needs a maintainer's approval ([ADR-023](docs/adrs/023-local-dev-and-manual-prod-deploy.md)).
 - GitHub blocks pushes that contain known keys. If one leaks anyway, revoke it first, then clean the history.
 
 ## Commit messages

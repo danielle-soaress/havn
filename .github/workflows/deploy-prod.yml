@@ -5,41 +5,19 @@ on:
 
 permissions:
   contents: read
-  deployments: read
 
 concurrency:
   group: deploy-prod
   cancel-in-progress: false
 
 jobs:
-  check:
-    name: Check that dev has this commit
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
-    steps:
-      - name: Find a successful dev deploy of this commit
-        env:
-          GH_TOKEN: ${{ github.token }}
-          REPO: ${{ github.repository }}
-          SHA: ${{ github.sha }}
-        run: |
-          id=$(gh api "repos/$REPO/deployments?environment=dev&sha=$SHA&per_page=1" --jq '.[0].id // empty')
-          if [ -z "$id" ]; then
-            echo "::error::$SHA was never deployed to dev."
-            exit 1
-          fi
-
-          state=$(gh api "repos/$REPO/deployments/$id/statuses?per_page=1" --jq '.[0].state // empty')
-          if [ "$state" != "success" ]; then
-            echo "::error::The dev deploy of $SHA did not succeed (state: ${state:-none})."
-            exit 1
-          fi
-
-          echo "$SHA is live in dev."
+  tests:
+    name: Tests
+    uses: ./.github/workflows/tests.yml
 
   deploy:
     name: Deploy
-    needs: check
+    needs: tests
     uses: ./.github/workflows/deploy.yml
     secrets: inherit
     with:
