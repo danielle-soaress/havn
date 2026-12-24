@@ -5,11 +5,9 @@
   --brand-ground: #16121f;
 
   --success: oklch(76.5% 0.177 163.223);
-  --failure: oklch(71.2% 0.194 13.428);
   --info: oklch(74.6% 0.16 232.661);
   --warning: oklch(82.8% 0.189 84.429);
   --warning-foreground: oklch(87.9% 0.169 91.605);
-  --detection-mark: #ff5c7a;
 
   --background: oklch(1 0 0);
   --foreground: oklch(0.145 0.008 326);
@@ -84,11 +82,9 @@
   --color-brand-deep: var(--brand-deep);
   --color-brand-ground: var(--brand-ground);
   --color-success: var(--success);
-  --color-failure: var(--failure);
   --color-info: var(--info);
   --color-warning: var(--warning);
   --color-warning-foreground: var(--warning-foreground);
-  --color-detection-mark: var(--detection-mark);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
