@@ -3,13 +3,14 @@ import { countNew } from '@/domain/alerts/alerts.ts'
 import { describePoint } from '@/domain/points/points.ts'
 import PageHeader from '@/shared/components/PageHeader.tsx'
 import Sidebar from '@/shared/components/Sidebar.tsx'
+import AlertDialog from './components/AlertDialog.tsx'
 import AlertArrivalDialog from './components/AlertArrivalDialog.tsx'
 import AlertsSection from './components/AlertsSection.tsx'
 import { useFlashingTitle } from './hooks/useFlashingTitle.ts'
 import { useSampleAlerts } from './hooks/useSampleAlerts.ts'
 import { useSection } from './hooks/useSection.ts'
 import { sectionsFor, type Role, type Section } from './navigation.ts'
-import { closedCount, locations, now, points, units } from './sampleData.ts'
+import { locations, now, points, units } from './sampleData.ts'
 
 const user: { name: string; role: Role } = { name: 'Marina', role: 'admin' }
 
@@ -21,9 +22,12 @@ const sections: Record<Section, { label: string; title: string; icon: Icon }> = 
 
 function MonitoringCenter() {
   const current = useSection(user.role)
-  const { alerts, arriving, closeArrival } = useSampleAlerts()
+  const { alerts, closedCount, arriving, opened, openAlert, recordCall, finishAlert, closeAlert } = useSampleAlerts(
+    user.name,
+  )
   const newAlerts = countNew(alerts)
   const arrivingPoint = arriving && describePoint(arriving.pointId, { points, locations, units })
+  const openedPoint = opened && describePoint(opened.alert.pointId, { points, locations, units })
   useFlashingTitle(arriving ? `(${newAlerts}) Novo alerta · Havn` : null)
 
   const items = sectionsFor(user.role).map((section) => ({
@@ -50,17 +54,31 @@ function MonitoringCenter() {
             alerts={alerts}
             closedCount={closedCount}
             now={now}
+            onOpenAlert={openAlert}
           />
         ) : (
           <PageHeader title={sections[current].title} />
         )}
       </main>
+      {opened && openedPoint && (
+        <AlertDialog
+          key={opened.alert.id}
+          alert={opened.alert}
+          details={opened.details}
+          pointName={openedPoint.name}
+          place={openedPoint.place}
+          address={openedPoint.address}
+          onCall={recordCall}
+          onFinish={finishAlert}
+          onClose={closeAlert}
+        />
+      )}
       {arriving && arrivingPoint && (
         <AlertArrivalDialog
           pointName={arrivingPoint.name}
           place={arrivingPoint.place}
           receivedAt={arriving.createdAt}
-          onView={closeArrival}
+          onView={() => openAlert(arriving.id)}
         />
       )}
     </div>

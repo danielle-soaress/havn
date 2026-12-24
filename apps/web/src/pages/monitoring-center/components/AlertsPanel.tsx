@@ -10,6 +10,7 @@ function AlertsPanel({
   units,
   locations,
   points,
+  onOpenAlert,
   className,
 }: {
   alerts: OpenAlert[]
@@ -17,6 +18,7 @@ function AlertsPanel({
   units: Unit[]
   locations: Location[]
   points: Point[]
+  onOpenAlert: (id: string) => void
   className?: string
 }) {
   const items = sortOpenAlerts(alerts).map((alert) => ({
@@ -36,6 +38,7 @@ function AlertsPanel({
               status={alert.status}
               late={isLate(alert)}
               receivedAt={alert.createdAt}
+              onOpen={() => onOpenAlert(alert.id)}
             />
           ))}
         </div>
