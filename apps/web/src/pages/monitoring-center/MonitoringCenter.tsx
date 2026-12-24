@@ -1,10 +1,14 @@
 import { BellIcon, GearSixIcon, VideoCameraIcon, type Icon } from '@phosphor-icons/react'
+import { countNew } from '@/domain/alerts/alerts.ts'
+import PageHeader from '@/shared/components/PageHeader.tsx'
 import Sidebar from '@/shared/components/Sidebar.tsx'
+import AlertsSection from './components/AlertsSection.tsx'
 import { useSection } from './hooks/useSection.ts'
 import { sectionsFor, type Role, type Section } from './navigation.ts'
+import { closedCount, locations, now, openAlerts, points, units } from './sampleData.ts'
 
 const user: { name: string; role: Role } = { name: 'Marina', role: 'admin' }
-const newAlerts: number = 2
+const newAlerts = countNew(openAlerts)
 
 const sections: Record<Section, { label: string; title: string; icon: Icon }> = {
   alerts: { label: 'Central', title: 'Central de monitoramento', icon: BellIcon },
@@ -28,8 +32,20 @@ function MonitoringCenter() {
   return (
     <div className="flex min-h-dvh bg-sidebar font-app">
       <Sidebar items={items} userName={user.name} signOutHref={import.meta.env.BASE_URL} />
-      <main className="my-3 mr-3 min-w-0 flex-1 rounded-[1.75rem] bg-background px-6 py-8 md:px-10 md:py-11">
-        <h1 className="text-2xl leading-tight font-semibold tracking-[-0.02em] md:text-[2.5rem]">{sections[current].title}</h1>
+      <main className="my-3 mr-3 flex min-w-0 flex-1 flex-col gap-8 rounded-[1.75rem] bg-background px-4 py-8 md:px-10 md:pt-11 md:pb-10 xl:h-[calc(100dvh-1.5rem)] xl:min-h-160">
+        {current === 'alerts' ? (
+          <AlertsSection
+            title={sections.alerts.title}
+            units={units}
+            locations={locations}
+            points={points}
+            alerts={openAlerts}
+            closedCount={closedCount}
+            now={now}
+          />
+        ) : (
+          <PageHeader title={sections[current].title} />
+        )}
       </main>
     </div>
   )
