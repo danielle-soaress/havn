@@ -1,19 +1,19 @@
 import { useEffect, useState } from 'react'
 import { isLate, type AlertEvent, type AlertOutcome, type OpenAlert } from '@/domain/alerts/alerts.ts'
-import { wantsSampleArrival } from '../config.ts'
+import { sampleArrival } from '../config.ts'
 import { alertDetails, arrivingAlert, closedCount as sampleClosedCount, now, openAlerts } from '../sampleData.ts'
 
 const ARRIVAL_DELAY_MS = 1500
 
 export function useSampleAlerts(userName: string) {
-  const [simulating] = useState(
-    () => import.meta.env.VITE_APP_ENV !== 'prod' && wantsSampleArrival(window.location.search),
+  const [simulating] = useState(() =>
+    import.meta.env.VITE_APP_ENV === 'prod' ? null : sampleArrival(window.location.search),
   )
   const [alerts, setAlerts] = useState<OpenAlert[]>(simulating ? openAlerts : [arrivingAlert, ...openAlerts])
   const [details, setDetails] = useState(alertDetails)
   const [closedCount, setClosedCount] = useState(sampleClosedCount)
   const [arriving, setArriving] = useState<OpenAlert | null>(null)
-  const [openedId, setOpenedId] = useState<string | null>(null)
+  const [openedId, setOpenedId] = useState<string | null>(simulating === 'during-another' ? 'alert-3' : null)
 
   useEffect(() => {
     if (!simulating) return

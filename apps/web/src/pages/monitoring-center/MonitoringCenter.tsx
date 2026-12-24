@@ -4,6 +4,7 @@ import { describePoint } from '@/domain/points/points.ts'
 import PageHeader from '@/shared/components/PageHeader.tsx'
 import Sidebar from '@/shared/components/Sidebar.tsx'
 import AlertDialog from './components/AlertDialog.tsx'
+import AlertArrivalBanner from './components/AlertArrivalBanner.tsx'
 import AlertArrivalDialog from './components/AlertArrivalDialog.tsx'
 import AlertsSection from './components/AlertsSection.tsx'
 import { useFlashingTitle } from './hooks/useFlashingTitle.ts'
@@ -68,12 +69,18 @@ function MonitoringCenter() {
           pointName={openedPoint.name}
           place={openedPoint.place}
           address={openedPoint.address}
+          banner={
+            arriving &&
+            arrivingPoint && (
+              <AlertArrivalBanner pointName={arrivingPoint.name} onView={() => openAlert(arriving.id)} />
+            )
+          }
           onCall={recordCall}
           onFinish={finishAlert}
           onClose={closeAlert}
         />
       )}
-      {arriving && arrivingPoint && (
+      {!opened && arriving && arrivingPoint && (
         <AlertArrivalDialog
           pointName={arrivingPoint.name}
           place={arrivingPoint.place}
