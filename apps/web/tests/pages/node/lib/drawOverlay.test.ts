@@ -24,6 +24,7 @@ function fakeCanvas() {
   return { canvas: canvas as unknown as HTMLCanvasElement, calls }
 }
 
+const colors = { hand: 'lilac', mark: 'red' }
 const video = { videoWidth: 1280, videoHeight: 720 } as HTMLVideoElement
 
 describe('drawOverlay', () => {
@@ -31,7 +32,7 @@ describe('drawOverlay', () => {
     const { canvas, calls } = fakeCanvas()
     const hands: Hand[] = [{ landmarks: [[0.5, 0.25, 0]] }]
 
-    drawOverlay(canvas, video, hands, [])
+    drawOverlay(canvas, video, hands, [], colors)
 
     expect(canvas.width).toBe(1280)
     expect(canvas.height).toBe(720)
@@ -42,7 +43,7 @@ describe('drawOverlay', () => {
     const { canvas, calls } = fakeCanvas()
     const landmarks: Landmark[] = Array.from({ length: 21 }, (_, i) => [i / 20, 0.5, 0])
 
-    drawOverlay(canvas, video, [{ landmarks }], [])
+    drawOverlay(canvas, video, [{ landmarks }], [], colors)
 
     const [a, b] = HAND_BONES[0]!
     expect(calls.filter((c) => c.op === 'lineTo')).toHaveLength(HAND_BONES.length)
@@ -57,12 +58,12 @@ describe('drawOverlay', () => {
     const { canvas, calls } = fakeCanvas()
     const marks = [{ hand_box: { x: 0.1, y: 0.2, w: 0.25, h: 0.5 } }] as Confirmation[]
 
-    drawOverlay(canvas, video, [], marks)
+    drawOverlay(canvas, video, [], marks, colors)
 
     expect(calls).toEqual([{ op: 'strokeRect', args: [128, 144, 320, 360] }])
   })
 
   it('does nothing without a canvas', () => {
-    expect(() => drawOverlay(null, video, [], [])).not.toThrow()
+    expect(() => drawOverlay(null, video, [], [], colors)).not.toThrow()
   })
 })

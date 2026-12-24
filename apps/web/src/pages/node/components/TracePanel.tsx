@@ -94,13 +94,13 @@ function Measure({ term, hint, children }: { term: string; hint: string; childre
 }
 
 function fingerColor(ratio: number): string {
-  if (ratio >= pose1.finger_extended_ratio_min) return 'text-emerald-400'
-  if (ratio <= pose2.finger_curled_ratio_max) return 'text-sky-400'
+  if (ratio >= pose1.finger_extended_ratio_min) return 'text-success'
+  if (ratio <= pose2.finger_curled_ratio_max) return 'text-info'
   return 'text-muted-foreground'
 }
 
 function passColor(ok: boolean): string {
-  return ok ? 'text-emerald-400' : 'text-rose-400'
+  return ok ? 'text-success' : 'text-failure'
 }
 
 export default TracePanel

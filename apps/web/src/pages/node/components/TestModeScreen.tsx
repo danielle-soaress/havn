@@ -5,6 +5,7 @@ import { CaseRecorder } from '@/domain/detection/recording.ts'
 import { Select } from '@/shared/components/Select.tsx'
 import { Button } from '@/shared/components/ui/button.tsx'
 import { downloadJson } from '@/shared/lib/download.ts'
+import { themeColor } from '@/shared/theme/themeColor.ts'
 import { DEFAULT_PRESET } from '../config.ts'
 import { useCamera } from '../hooks/useCamera.ts'
 import { useDetection } from '../hooks/useDetection.ts'
@@ -26,6 +27,7 @@ const PRESETS: { value: Preset; label: string }[] = [
 function TestModeScreen() {
   const camera = useCamera()
   const canvasRef = useRef<HTMLCanvasElement>(null)
+  const [overlayColors] = useState(() => ({ hand: themeColor('brand'), mark: themeColor('detection-mark') }))
   const marksRef = useRef<Confirmation[]>([])
   const recorderRef = useRef<CaseRecorder | null>(null)
 
@@ -47,7 +49,7 @@ function TestModeScreen() {
     }
     marksRef.current = marksRef.current.filter((c) => t_ms - c.t_ms < MARK_MS)
     setTrace(trace)
-    drawOverlay(canvasRef.current, video, hands, marksRef.current)
+    drawOverlay(canvasRef.current, video, hands, marksRef.current, overlayColors)
 
     const recorder = recorderRef.current
     if (recorder) {
@@ -88,7 +90,7 @@ function TestModeScreen() {
       <div className="flex flex-wrap items-center gap-3">
         <h1 className="mr-auto flex items-center gap-2 text-lg font-semibold">
           Modo de teste
-          <span className="rounded-full bg-amber-400/15 px-2 py-0.5 text-xs font-medium text-amber-300">
+          <span className="rounded-full bg-warning/15 px-2 py-0.5 text-xs font-medium text-warning-foreground">
             só neste aparelho
           </span>
         </h1>

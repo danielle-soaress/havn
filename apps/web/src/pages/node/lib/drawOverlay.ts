@@ -1,5 +1,7 @@
 import type { Confirmation, Hand } from '@havn/sfh-detector'
 
+export type OverlayColors = { hand: string; mark: string }
+
 export const HAND_BONES: readonly (readonly [number, number])[] = [
   [0, 1], [1, 2], [2, 3], [3, 4],
   [0, 5], [5, 6], [6, 7], [7, 8],
@@ -13,6 +15,7 @@ export function drawOverlay(
   video: HTMLVideoElement,
   hands: Hand[],
   marks: Confirmation[],
+  colors: OverlayColors,
 ) {
   const ctx = canvas?.getContext('2d')
   if (!canvas || !ctx) return
@@ -22,7 +25,8 @@ export function drawOverlay(
   const { width, height } = canvas
 
   for (const { landmarks } of hands) {
-    ctx.strokeStyle = 'rgba(187, 152, 255, 0.7)'
+    ctx.globalAlpha = 0.7
+    ctx.strokeStyle = colors.hand
     ctx.lineWidth = 2
     for (const [a, b] of HAND_BONES) {
       const from = landmarks[a]
@@ -34,7 +38,8 @@ export function drawOverlay(
       ctx.stroke()
     }
 
-    ctx.fillStyle = '#bb98ff'
+    ctx.globalAlpha = 1
+    ctx.fillStyle = colors.hand
     for (const [x, y] of landmarks) {
       ctx.beginPath()
       ctx.arc(x * width, y * height, 4, 0, Math.PI * 2)
@@ -42,7 +47,7 @@ export function drawOverlay(
     }
   }
 
-  ctx.strokeStyle = '#ff5c7a'
+  ctx.strokeStyle = colors.mark
   ctx.lineWidth = 4
   for (const { hand_box: box } of marks) {
     ctx.strokeRect(box.x * width, box.y * height, box.w * width, box.h * height)
