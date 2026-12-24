@@ -26,7 +26,8 @@ Each Havn architecture decision lives in its own `XXX-short-description.md` file
 | [016](016-alert-flow-in-the-monitoring-center.md) | Alert flow in the monitoring center | Accepted (complemented by 008) |
 | [017](017-tooling-repository-and-deploy.md) | Tooling, repository and deploy: GitHub, pnpm, Vitest, pytest, GitHub Action | Accepted (partly superseded by 019) |
 | [018](018-roles-organization-approval-and-demo-accounts.md) | Roles (`admin` and `operator`), organization approval and demo accounts | Accepted |
-| [019](019-hosted-dev-and-prod-environments.md) | Hosted dev and prod environments, with manual promotion to prod | Accepted |
+| [019](019-hosted-dev-and-prod-environments.md) | Hosted dev and prod environments, with manual promotion to prod | Accepted (partly superseded by 023) |
 | [020](020-branching-strategy.md) | Branching strategy: trunk-based now, GitFlow as the project grows | Accepted |
 | [021](021-web-code-organization.md) | Web code organization: `pages/` for screens, `domain/` for logic, `shared/` for generic code | Accepted (partly superseded by 022) |
 | [022](022-web-test-location.md) | Web test location: `apps/web/tests/` mirroring `src/` | Accepted |
+| [023](023-local-dev-and-manual-prod-deploy.md) | Local dev for now, and a manual deploy to prod | Accepted |

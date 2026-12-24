@@ -1,6 +1,6 @@
 # ADR-019: Hosted dev and prod environments
 
-- **Status:** Accepted
+- **Status:** Accepted · partly superseded by [ADR-023](023-local-dev-and-manual-prod-deploy.md) (dev is local for now, and prod is deployed by hand from `main`)
 - **Date:** 2026-12-16
 - **Decided by:** Dani
 - **Partly supersedes:** ADR-015 (environments) and ADR-017 (deploy flow)

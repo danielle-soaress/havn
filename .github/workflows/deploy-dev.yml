@@ -1,8 +1,11 @@
 name: Deploy dev
 
+# Paused by ADR-023: dev is local for now. To publish every push to main again,
+# add back:
+#   push:
+#     branches: [main]
 on:
-  push:
-    branches: [main]
+  workflow_dispatch:
 
 permissions:
   contents: read

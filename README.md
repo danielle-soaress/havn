@@ -108,7 +108,7 @@ havn/
 | Backend | Supabase: Postgres + RLS, Auth, Storage, Realtime | Validation lives in the database; realtime alerts over WebSocket. [ADR-003](docs/adrs/003-alert-submission.md) · [ADR-006](docs/adrs/006-realtime-in-the-monitoring-center.md) |
 | Pi node | Python, MediaPipe, OpenCV, supabase-py | Same alert contract as the web node. [ADR-012](docs/adrs/012-repository-structure.md) |
 | Tooling | pnpm workspaces, Vitest, pytest | [ADR-017](docs/adrs/017-tooling-repository-and-deploy.md) |
-| Deploy | GitHub Actions → HostGator (rsync over SSH), dev first, prod by promotion | [ADR-019](docs/adrs/019-hosted-dev-and-prod-environments.md) |
+| Deploy | GitHub Actions → HostGator (rsync over SSH), started by hand | [ADR-023](docs/adrs/023-local-dev-and-manual-prod-deploy.md) |
 
 ## Requirements
 
