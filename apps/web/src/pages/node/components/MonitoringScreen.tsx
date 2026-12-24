@@ -40,7 +40,7 @@ function MonitoringScreen() {
 
       <div className="flex flex-wrap items-center gap-3">
         <p className="mr-auto inline-flex items-center gap-2 text-sm text-muted-foreground" role="status">
-          <span className={cn('size-2 rounded-full', watching ? 'bg-emerald-400' : 'bg-muted-foreground/50')} />
+          <span className={cn('size-2 rounded-full', watching ? 'bg-success' : 'bg-muted-foreground/50')} />
           {status}
         </p>
         <CameraPicker
