@@ -1,0 +1,24 @@
+.alert-pulse {
+  background: radial-gradient(
+    ellipse 75% 75% at 50% 50%,
+    color-mix(in oklch, var(--destructive) 55%, transparent),
+    var(--destructive)
+  );
+  opacity: 0.4;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .alert-pulse {
+    animation: alert-pulse 1.6s ease-in-out infinite;
+  }
+}
+
+@keyframes alert-pulse {
+  0%,
+  100% {
+    opacity: 0.5;
+  }
+  50% {
+    opacity: 0.12;
+  }
+}

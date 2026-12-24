@@ -1,14 +1,17 @@
 import { BellIcon, GearSixIcon, VideoCameraIcon, type Icon } from '@phosphor-icons/react'
 import { countNew } from '@/domain/alerts/alerts.ts'
+import { describePoint } from '@/domain/points/points.ts'
 import PageHeader from '@/shared/components/PageHeader.tsx'
 import Sidebar from '@/shared/components/Sidebar.tsx'
+import AlertArrivalDialog from './components/AlertArrivalDialog.tsx'
 import AlertsSection from './components/AlertsSection.tsx'
+import { useFlashingTitle } from './hooks/useFlashingTitle.ts'
+import { useSampleAlerts } from './hooks/useSampleAlerts.ts'
 import { useSection } from './hooks/useSection.ts'
 import { sectionsFor, type Role, type Section } from './navigation.ts'
-import { closedCount, locations, now, openAlerts, points, units } from './sampleData.ts'
+import { closedCount, locations, now, points, units } from './sampleData.ts'
 
 const user: { name: string; role: Role } = { name: 'Marina', role: 'admin' }
-const newAlerts = countNew(openAlerts)
 
 const sections: Record<Section, { label: string; title: string; icon: Icon }> = {
   alerts: { label: 'Central', title: 'Central de monitoramento', icon: BellIcon },
@@ -18,6 +21,11 @@ const sections: Record<Section, { label: string; title: string; icon: Icon }> = 
 
 function MonitoringCenter() {
   const current = useSection(user.role)
+  const { alerts, arriving, closeArrival } = useSampleAlerts()
+  const newAlerts = countNew(alerts)
+  const arrivingPoint = arriving && describePoint(arriving.pointId, { points, locations, units })
+  useFlashingTitle(arriving ? `(${newAlerts}) Novo alerta · Havn` : null)
+
   const items = sectionsFor(user.role).map((section) => ({
     href: `#${section}`,
     label: sections[section].label,
@@ -39,7 +47,7 @@ function MonitoringCenter() {
             units={units}
             locations={locations}
             points={points}
-            alerts={openAlerts}
+            alerts={alerts}
             closedCount={closedCount}
             now={now}
           />
@@ -47,6 +55,14 @@ function MonitoringCenter() {
           <PageHeader title={sections[current].title} />
         )}
       </main>
+      {arriving && arrivingPoint && (
+        <AlertArrivalDialog
+          pointName={arrivingPoint.name}
+          place={arrivingPoint.place}
+          receivedAt={arriving.createdAt}
+          onView={closeArrival}
+        />
+      )}
     </div>
   )
 }

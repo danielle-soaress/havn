@@ -34,8 +34,15 @@ export const points: Point[] = [
   { id: 'marina-laptop', name: 'Notebook da Marina', locationId: 'remote-test', online: true, lastSeenAt: now },
 ]
 
+export const arrivingAlert: OpenAlert = {
+  id: 'alert-1',
+  pointId: 'platform-3',
+  status: 'new',
+  detectedAt: at('15:52'),
+  createdAt: at('15:52'),
+}
+
 export const openAlerts: OpenAlert[] = [
-  { id: 'alert-1', pointId: 'platform-3', status: 'new', detectedAt: at('15:52'), createdAt: at('15:52') },
   { id: 'alert-2', pointId: 'bus-2041-rear', status: 'new', detectedAt: at('15:20'), createdAt: at('15:31') },
   { id: 'alert-3', pointId: 'bus-2041-front', status: 'acknowledged', detectedAt: at('15:40'), createdAt: at('15:40') },
 ]
