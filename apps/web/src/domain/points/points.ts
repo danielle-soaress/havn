@@ -8,6 +8,7 @@ export interface Location {
   id: string
   name: string
   unitId: string | null
+  address?: string
 }
 
 export interface Point {
@@ -46,9 +47,13 @@ export function countOnline(points: Point[]): number {
 export function describePoint(
   pointId: string,
   { points, locations, units }: { points: Point[]; locations: Location[]; units: Unit[] },
-): { name: string; place: string } {
+): { name: string; place: string; address?: string } {
   const point = points.find(({ id }) => id === pointId)
   const location = locations.find(({ id }) => id === point?.locationId)
   const unit = units.find(({ id }) => id === location?.unitId)
-  return { name: point?.name ?? '', place: [location?.name, unit?.name].filter(Boolean).join(' · ') }
+  return {
+    name: point?.name ?? '',
+    place: [location?.name, unit?.name].filter(Boolean).join(' · '),
+    address: location?.address,
+  }
 }
