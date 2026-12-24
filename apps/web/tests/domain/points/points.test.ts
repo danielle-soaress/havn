@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { countOnline, locationsInUnit, pointsInLocations, unitTree, type Location, type Point, type Unit } from '@/domain/points/points'
+import { countOnline, describePoint, locationsInUnit, pointsInLocations, unitTree, type Location, type Point, type Unit } from '@/domain/points/points'
 
 const units: Unit[] = [
   { id: 'north', name: 'North', parentId: null },
@@ -30,6 +30,12 @@ describe('locationsInUnit', () => {
 
   it('returns every location when no unit is chosen', () => {
     expect(locationsInUnit(locations, units, null)).toEqual(locations)
+  })
+})
+
+describe('describePoint', () => {
+  it('names the point, its location and its unit', () => {
+    expect(describePoint('front', { points, locations, units })).toEqual({ name: 'Front', place: 'Bus · Line 1' })
   })
 })
 
