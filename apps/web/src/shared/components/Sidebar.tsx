@@ -34,7 +34,7 @@ function Sidebar({
             href={href}
             aria-current={current ? 'page' : undefined}
             className={cn(
-              'relative flex h-12 w-12 items-center justify-center gap-3 rounded-full text-sm font-medium transition-colors md:w-auto md:justify-start md:pr-2.5 md:pl-4',
+              'relative flex h-12 w-12 items-center justify-center gap-3 rounded-full text-sm font-semibold transition-colors md:w-auto md:justify-start md:pr-2.5 md:pl-4',
               focusRing,
               current
                 ? 'bg-sidebar-accent text-sidebar-accent-foreground'
@@ -60,7 +60,7 @@ function Sidebar({
         >
           {userName.charAt(0).toUpperCase()}
         </span>
-        <span className="sr-only min-w-0 flex-1 truncate text-sm font-medium text-sidebar-foreground md:not-sr-only md:truncate">
+        <span className="sr-only min-w-0 flex-1 truncate text-sm font-semibold text-sidebar-foreground md:not-sr-only md:truncate">
           {userName}
         </span>
         <a

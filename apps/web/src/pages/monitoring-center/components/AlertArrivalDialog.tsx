@@ -32,8 +32,8 @@ function AlertArrivalDialog({
               className="mt-7 flex w-full flex-wrap items-center justify-between gap-x-6 gap-y-2 rounded-[1.25rem] bg-muted px-6 py-5 text-left"
             >
               <span>
-                <span className="block text-lg leading-snug font-semibold">{pointName}</span>
-                <span className="mt-0.5 block text-base font-medium">{place}</span>
+                <span className="block text-lg leading-snug font-bold">{pointName}</span>
+                <span className="mt-0.5 block text-base font-semibold">{place}</span>
               </span>
               <time
                 dateTime={receivedAt.toISOString()}

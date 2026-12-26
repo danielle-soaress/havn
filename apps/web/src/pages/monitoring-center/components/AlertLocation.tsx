@@ -15,7 +15,7 @@ function AlertLocation({ place, address, gps }: { place: string; address?: strin
       {rows.map(({ label, value }) => (
         <div key={label}>
           <dt className="text-xs text-muted-foreground">{label}</dt>
-          <dd className="mt-0.5 font-medium select-text">{value}</dd>
+          <dd className="mt-0.5 font-semibold select-text">{value}</dd>
         </div>
       ))}
     </dl>

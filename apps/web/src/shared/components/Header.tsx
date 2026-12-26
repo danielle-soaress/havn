@@ -25,7 +25,7 @@ function Header({ current }: { current: Page }) {
               href={link.href}
               aria-current={current === link.page ? 'page' : undefined}
               className={cn(
-                'text-sm font-medium text-muted-foreground transition-colors hover:text-foreground',
+                'text-sm font-semibold text-muted-foreground transition-colors hover:text-foreground',
                 current === link.page && 'text-foreground',
               )}
             >
@@ -36,7 +36,7 @@ function Header({ current }: { current: Page }) {
 
         <a
           href={`${base}monitoring-center.html`}
-          className="col-start-3 inline-flex h-10 items-center justify-self-end rounded-full bg-foreground px-5 text-sm font-medium text-background transition-opacity hover:opacity-90"
+          className="col-start-3 inline-flex h-10 items-center justify-self-end rounded-full bg-foreground px-5 text-sm font-semibold text-background transition-opacity hover:opacity-90"
         >
           Entrar
         </a>
