@@ -1,15 +1,21 @@
-import wordmark from '@/shared/brand/havn-wordmark.svg'
-import Header from '@/shared/components/Header.tsx'
+import SiteContainer from '@/shared/components/SiteContainer.tsx'
+import SitePage from '@/shared/components/SitePage.tsx'
+import AudienceSection from './components/AudienceSection.tsx'
+import HomeHero from './components/HomeHero.tsx'
+import HowItWorksSection from './components/HowItWorksSection.tsx'
+import ProblemSection from './components/ProblemSection.tsx'
+import SolutionSection from './components/SolutionSection.tsx'
 
 function Home() {
   return (
-    <>
-      <Header current="home" />
-      <main className="flex flex-1 flex-col items-center justify-center">
-        <img src={wordmark} alt="Havn" width={160} />
-        <p>Landing pageee ihuu :)</p>
-      </main>
-    </>
+    <SitePage current="home" hero={<HomeHero />}>
+      <ProblemSection />
+      <SolutionSection />
+      <SiteContainer>
+        <HowItWorksSection />
+      </SiteContainer>
+      <AudienceSection />
+    </SitePage>
   )
 }
 
