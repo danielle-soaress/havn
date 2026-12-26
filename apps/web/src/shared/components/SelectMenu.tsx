@@ -39,7 +39,7 @@ function SelectMenu({
 
       <Select.Portal>
         <Select.Positioner align={align} sideOffset={10} alignItemWithTrigger={false} className="z-50 outline-none">
-          <Select.Popup className="max-h-(--available-height) w-81 max-w-(--available-width) overflow-y-auto rounded-[1.25rem] border border-border bg-muted p-2.5 font-app text-foreground shadow-2xl shadow-black/60 outline-none">
+          <Select.Popup className="max-h-(--available-height) w-81 max-w-(--available-width) overflow-y-auto rounded-[1.25rem] bg-muted p-2.5 font-app text-foreground shadow-2xl shadow-black/60 outline-none">
             <Select.List className="flex flex-col gap-0.5">
               {options.map((option) => (
                 <Select.Item
