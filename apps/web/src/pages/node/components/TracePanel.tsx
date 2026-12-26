@@ -37,7 +37,7 @@ function TracePanel({ trace, showCount }: { trace: readonly TrackTrace[]; showCo
           key={t.track_id}
           className={cn('rounded-xl border-l-4 bg-muted/40 px-4 py-3', CLASS_ACCENTS[t.track_class])}
         >
-          <h3 className="text-sm font-medium">
+          <h3 className="text-sm font-semibold">
             Mão {t.track_id} · {CLASS_LABELS[t.track_class]}
           </h3>
           <p className="mt-0.5 text-sm text-muted-foreground">

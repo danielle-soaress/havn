@@ -9,7 +9,7 @@ function PointItem({ name, status, offlineFor }: { name: string; status: PointSt
       <StatusIcon status={status} size="lg" offlineFor={offlineFor} />
       <span
         className={cn(
-          'line-clamp-2 max-w-full text-sm leading-4.5 font-medium text-balance',
+          'line-clamp-2 max-w-full text-sm leading-4.5 font-semibold text-balance',
           status === 'offline' && 'text-muted-foreground',
         )}
       >

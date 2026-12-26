@@ -41,7 +41,7 @@ function AlertCard({
             {isNew && late && <ClockIcon aria-hidden className="size-3.5" />}
             {isNew ? (late ? 'Atrasado' : 'Novo') : 'Atendendo'}
           </span>
-          <time dateTime={receivedAt.toISOString()} className="font-medium">
+          <time dateTime={receivedAt.toISOString()} className="font-semibold">
             {formatTime(receivedAt)}
           </time>
         </p>

@@ -25,7 +25,7 @@ function SelectMenu({
     <Select.Root items={options} value={value} onValueChange={(next) => next !== null && onChange(next)}>
       <Select.Trigger
         aria-label={label}
-        className="group inline-flex h-12 max-w-full cursor-pointer items-center gap-3 rounded-full bg-muted pr-4.5 pl-5 text-base leading-none font-medium text-foreground outline-none hover:bg-[color-mix(in_oklch,var(--muted),var(--foreground)_6%)] focus-visible:ring-2 focus-visible:ring-ring data-popup-open:ring-2 data-popup-open:ring-ring"
+        className="group inline-flex h-12 max-w-full cursor-pointer items-center gap-3 rounded-full bg-muted pr-4.5 pl-5 text-base leading-none font-semibold text-foreground outline-none hover:bg-[color-mix(in_oklch,var(--muted),var(--foreground)_6%)] focus-visible:ring-2 focus-visible:ring-ring data-popup-open:ring-2 data-popup-open:ring-ring"
       >
         <TriggerIcon aria-hidden className="size-5 shrink-0" />
         <Select.Value className="truncate leading-normal" />
