@@ -15,7 +15,7 @@ function AlertHistory({ events }: { events: AlertEvent[] }) {
       {events.map((event, index) => (
         <li key={index} className="flex items-baseline justify-between gap-3">
           <span className="min-w-0">
-            <span className="font-medium">
+            <span className="font-semibold">
               {eventLabels[event.type]}
               {event.calledNumber && ` · ${event.calledNumber}`}
             </span>
