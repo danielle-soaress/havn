@@ -1,6 +1,6 @@
 import ActionButton from '@/shared/components/ActionButton.tsx'
-import SectionTitle from '@/shared/components/SectionTitle.tsx'
-import SiteContainer from '@/shared/components/SiteContainer.tsx'
+import SectionTitle from '@/pages/landing/components/SectionTitle.tsx'
+import SiteContainer from '@/pages/landing/components/SiteContainer.tsx'
 import { links } from '@/shared/lib/links.ts'
 import FloatingButterflies from './FloatingButterflies.tsx'
 

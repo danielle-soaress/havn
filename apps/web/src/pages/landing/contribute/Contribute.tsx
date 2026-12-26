@@ -1,8 +1,8 @@
 import ActionButton from '@/shared/components/ActionButton.tsx'
-import ComingSoon from '@/shared/components/ComingSoon.tsx'
-import PageHero from '@/shared/components/PageHero.tsx'
-import SiteContainer from '@/shared/components/SiteContainer.tsx'
-import SitePage from '@/shared/components/SitePage.tsx'
+import ComingSoon from '@/pages/landing/components/ComingSoon.tsx'
+import PageHero from '@/pages/landing/components/PageHero.tsx'
+import SiteContainer from '@/pages/landing/components/SiteContainer.tsx'
+import SitePage from '@/pages/landing/components/SitePage.tsx'
 import { GITHUB_URL } from '@/shared/lib/links.ts'
 import celebration from './assets/celebration.webp'
 

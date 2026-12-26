@@ -1,5 +1,5 @@
-import SiteContainer from '@/shared/components/SiteContainer.tsx'
-import SitePage from '@/shared/components/SitePage.tsx'
+import SiteContainer from '@/pages/landing/components/SiteContainer.tsx'
+import SitePage from '@/pages/landing/components/SitePage.tsx'
 import AudienceSection from './components/AudienceSection.tsx'
 import HomeHero from './components/HomeHero.tsx'
 import HowItWorksSection from './components/HowItWorksSection.tsx'

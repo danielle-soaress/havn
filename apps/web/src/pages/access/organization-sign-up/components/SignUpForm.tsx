@@ -3,7 +3,7 @@ import { useState, type FormEvent } from 'react'
 import { BRAZIL_TIME_ZONES, DEFAULT_TIME_ZONE, MIN_PASSWORD_LENGTH, requestOrganization } from '@/domain/accounts/accounts-service.ts'
 import ActionButton from '@/shared/components/ActionButton.tsx'
 import { SelectField, TextField } from '@/shared/components/Field.tsx'
-import SecurityCheck from '@/shared/components/SecurityCheck.tsx'
+import SecurityCheck from '@/pages/access/components/SecurityCheck.tsx'
 import { links } from '@/shared/lib/links.ts'
 
 const legend = 'mb-3 text-[0.6875rem] font-semibold tracking-[0.06em] text-muted-foreground uppercase'
