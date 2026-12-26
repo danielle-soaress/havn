@@ -10,7 +10,7 @@
   <a href="https://github.com/danielle-soaress/havn/stargazers"><img alt="Stars" src="https://img.shields.io/github/stars/danielle-soaress/havn?style=flat-square&color=BB98FF&labelColor=16121F"></a>
   <a href="LICENSE"><img alt="License" src="https://img.shields.io/badge/license-Apache%202.0-BB98FF?style=flat-square&labelColor=16121F"></a>
   <a href="https://www.conventionalcommits.org/en/v1.0.0/"><img alt="Conventional Commits" src="https://img.shields.io/badge/Conventional%20Commits-1.0.0-BB98FF?style=flat-square&labelColor=16121F"></a>
-  <a href="docs/adrs/README.md"><img alt="ADRs" src="https://img.shields.io/badge/ADRs-20-BB98FF?style=flat-square&labelColor=16121F"></a>
+  <a href="docs/adrs/README.md"><img alt="ADRs" src="https://img.shields.io/badge/ADRs-25-BB98FF?style=flat-square&labelColor=16121F"></a>
 </p>
 
 <p align="center">
@@ -61,11 +61,13 @@ Privacy comes first for everyone on board: the video never leaves the camera. On
 
 | Part | What it does | Where it runs |
 |---|---|---|
-| **Web node** | Reads the camera, detects the signal and sends the alert | Browser (laptop or Raspberry Pi with Chromium) |
-| **Pi node** | Same role as the web node, as a Python service | Raspberry Pi with a USB camera |
-| **Monitoring center** | Real-time alert queue, images, point status and actions | Operator's browser |
+| **Web node** | Reads the camera, detects the signal and sends the alert | Browser, on any computer with a camera |
+| **Python node** *(planned)* | Same role as the web node, as a Python service | Any computer that runs Python and MediaPipe |
+| **Monitoring center** | Real-time alert queue, images, point status and actions | Operator's browser, on the same computer or another |
 | **Backend** | Auth, Postgres with RLS, Storage, Realtime | Supabase |
 | **Website** | Landing page and pitch | Static hosting (HostGator) |
+
+**No specific hardware is required** ([ADR-025](docs/adrs/025-any-computer-as-the-device.md)). The device can be a laptop, a desktop, a mini PC or a single-board computer such as a Raspberry Pi. In a small place, one computer can watch the cameras and show the monitoring center. As an organization grows, one device per location is the recommended setup. The proof of concept uses one laptop with two cameras, simulating a location with two points.
 
 The repository is a monorepo where an app depends on packages, never on another app ([ADR-012](docs/adrs/012-repository-structure.md)):
 
@@ -74,7 +76,7 @@ havn/
 ├── apps/
 │   ├── web/            React + TypeScript, Vite multi-page (landing, monitoring center, node)
 │   ├── supabase/       migrations, RLS, SQL functions, Edge Function, tests
-│   └── pi/             Python node for the Raspberry Pi
+│   └── pi/             Python node, for any computer that runs Python
 ├── packages/
 │   ├── sfh-detector/   Signal for Help detector: spec + TypeScript and Python implementations
 │   └── contracts/      alert contract and generated database types
@@ -94,7 +96,6 @@ havn/
   <img alt="PostgreSQL" src="https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white">
   <img alt="MediaPipe" src="https://img.shields.io/badge/MediaPipe-0097A7?style=flat-square&logo=google&logoColor=white">
   <img alt="Python" src="https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white">
-  <img alt="Raspberry Pi" src="https://img.shields.io/badge/Raspberry%20Pi-A22846?style=flat-square&logo=raspberrypi&logoColor=white">
   <img alt="pnpm" src="https://img.shields.io/badge/pnpm-F69220?style=flat-square&logo=pnpm&logoColor=white">
   <img alt="Vitest" src="https://img.shields.io/badge/Vitest-6E9F18?style=flat-square&logo=vitest&logoColor=white">
   <img alt="pytest" src="https://img.shields.io/badge/pytest-0A9EDC?style=flat-square&logo=pytest&logoColor=white">
@@ -106,7 +107,7 @@ havn/
 | Front end | React + TypeScript, Vite multi-page | Each page loads only its own code; one build, one deploy. [ADR-001](docs/adrs/001-frontend-organization.md) · [ADR-002](docs/adrs/002-ui-framework.md) |
 | Detection | MediaPipe HandLandmarker + geometry rules | Runs on the device, with no large dataset; same spec in TypeScript and Python. [ADR-012](docs/adrs/012-repository-structure.md) |
 | Backend | Supabase: Postgres + RLS, Auth, Storage, Realtime | Validation lives in the database; realtime alerts over WebSocket. [ADR-003](docs/adrs/003-alert-submission.md) · [ADR-006](docs/adrs/006-realtime-in-the-monitoring-center.md) |
-| Pi node | Python, MediaPipe, OpenCV, supabase-py | Same alert contract as the web node. [ADR-012](docs/adrs/012-repository-structure.md) |
+| Python node | Python, MediaPipe, OpenCV, supabase-py | Same alert contract as the web node. [ADR-012](docs/adrs/012-repository-structure.md) |
 | Tooling | pnpm workspaces, Vitest, pytest | [ADR-017](docs/adrs/017-tooling-repository-and-deploy.md) |
 | Deploy | GitHub Actions → HostGator (rsync over SSH), started by hand | [ADR-023](docs/adrs/023-local-dev-and-manual-prod-deploy.md) |
 
@@ -121,10 +122,10 @@ havn/
 - [Supabase CLI](https://supabase.com/docs/guides/local-development/cli/getting-started)
 - A browser with camera access (Chrome, Edge or Firefox). The camera only works on `localhost` or over HTTPS.
 
-**To run the Pi node** *(planned)*
+**To run the Python node** *(planned)*
 
-- Raspberry Pi 3B or newer, with Raspberry Pi OS Lite
-- A USB camera
+- A computer that runs MediaPipe: a laptop, desktop, mini PC or single-board computer. Microcontrollers (ESP32, Raspberry Pi Pico) do not have enough memory.
+- At least one camera, built-in or USB
 - Python 3.11 or later
 
 ## Installation
@@ -148,7 +149,7 @@ pnpm db:types
 
 **3. Configure the environment**
 
-Copy `apps/web/.env.example` to `apps/web/.env` and fill in the URL and `anon` key from the previous step. The Pi node has its own `apps/pi/.env.example`. Never put the `service_role` key in a `.env` file: see [Contributing](CONTRIBUTING.md#environments-and-secrets).
+Copy `apps/web/.env.example` to `apps/web/.env` and fill in the URL and `anon` key from the previous step. The Python node has its own `apps/pi/.env.example`. Never put the `service_role` key in a `.env` file: see [Contributing](CONTRIBUTING.md#environments-and-secrets).
 
 **4. Run the website**
 

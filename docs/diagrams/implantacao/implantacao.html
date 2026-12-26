@@ -37,7 +37,7 @@
     <div class="diagram-container">
     <svg viewBox="0 0 1280 696" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="havn-implantacao-title havn-implantacao-desc">
       <title id="havn-implantacao-title">Havn · diagrama de implantação</title>
-      <desc id="havn-implantacao-desc">Os nós de câmera no local monitorado (Raspberry Pi com câmera e um notebook com o nó web de prova de conceito) enviam alertas por HTTPS ao Supabase, a HostGator entrega só os arquivos estáticos do site, e o site Havn, aberto no navegador do usuário, reúne a landing pública e a área logada, que lê e altera dados por HTTPS e recebe alertas por WebSocket.</desc>
+      <desc id="havn-implantacao-desc">Os nós de câmera no local monitorado (um notebook com o nó web e duas câmeras, a prova de conceito, e qualquer computador com o nó Python) enviam alertas por HTTPS ao Supabase, a HostGator entrega só os arquivos estáticos do site, e o site Havn, aberto no navegador do usuário, reúne a landing pública e a área logada, que lê e altera dados por HTTPS e recebe alertas por WebSocket.</desc>
       <defs>
         <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">
           <circle cx="1" cy="1" r="1" fill="#d6d6d6"/>
@@ -73,25 +73,33 @@
       <text x="866" y="411.5" fill="#1f2329" font-size="10" font-weight="600" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="middle">HTTPS · REST</text>
       <rect x="846" y="454" width="40" height="16" rx="4" fill="#ffffff" stroke="rgba(31,35,41,0.14)" stroke-width="1"/>
       <text x="866" y="465.5" fill="#1f2329" font-size="10" font-weight="600" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="middle">WSS</text>
-      <rect x="64" y="108" width="248" height="96" rx="8" fill="#ffffff"/>
-      <rect x="64" y="108" width="248" height="96" rx="8" fill="#fff9f3" stroke="#e8711c" stroke-width="1.5" stroke-dasharray="6,4"/>
+      <rect x="64" y="108" width="248" height="128" rx="8" fill="#ffffff"/>
+      <rect x="64" y="108" width="248" height="128" rx="8" fill="#fff9f3" stroke="#e8711c" stroke-width="1.5" stroke-dasharray="6,4"/>
       <g transform="translate(78,121)" fill="none" stroke="#e8711c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 19l18 0"/><path d="M5 7a1 1 0 0 1 1 -1h12a1 1 0 0 1 1 1v8a1 1 0 0 1 -1 1h-12a1 1 0 0 1 -1 -1l0 -8"/></g>
       <text x="110" y="135" fill="#1f2329" font-size="13" font-weight="700" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">Notebook · nó web</text>
-      <text x="110" y="152" fill="#5b6170" font-size="11" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">Chromium · webcam integrada</text>
+      <text x="110" y="152" fill="#5b6170" font-size="11" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">navegador · simula 2 pontos</text>
       <rect x="74" y="164" width="228" height="26" rx="5" fill="#ffffff" stroke="rgba(31,35,41,0.12)" stroke-width="1"/>
       <text x="84" y="181" fill="#1f2329" font-size="12" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">node.html + MediaPipe</text>
       <text x="292" y="181" fill="#5b6170" font-size="11" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="end">WASM</text>
+      <rect x="74" y="196" width="228" height="26" rx="5" fill="#ffffff" stroke="rgba(31,35,41,0.12)" stroke-width="1"/>
+      <text x="84" y="213" fill="#1f2329" font-size="12" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">2 câmeras</text>
+      <text x="292" y="213" fill="#5b6170" font-size="11" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="end">integrada + USB</text>
+      <rect x="66" y="255" width="248" height="82" rx="2" fill="rgba(0,0,0,0.06)"/>
+      <rect x="64" y="252" width="248" height="82" rx="2" fill="#fff4a3"/>
+      <text x="78" y="278" fill="#3d3510" font-size="12.5" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">Serve qualquer computador. Num</text>
+      <text x="78" y="296" fill="#3d3510" font-size="12.5" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">lugar simples, um só faz tudo,</text>
+      <text x="78" y="314" fill="#3d3510" font-size="12.5" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">inclusive abrir a central.</text>
       <rect x="64" y="356" width="248" height="128" rx="8" fill="#ffffff"/>
       <rect x="64" y="356" width="248" height="128" rx="8" fill="#fff1e5" stroke="#e8711c" stroke-width="2"/>
       <g transform="translate(78,369)" fill="none" stroke="#e8711c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 6a1 1 0 0 1 1 -1h12a1 1 0 0 1 1 1v12a1 1 0 0 1 -1 1h-12a1 1 0 0 1 -1 -1z"/><path d="M9 9h6v6h-6z"/><path d="M3 10h2"/><path d="M3 14h2"/><path d="M10 3v2"/><path d="M14 3v2"/><path d="M21 10h-2"/><path d="M21 14h-2"/><path d="M14 21v-2"/><path d="M10 21v-2"/></g>
-      <text x="110" y="383" fill="#1f2329" font-size="13" font-weight="700" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">Raspberry Pi · nó real</text>
-      <text x="110" y="400" fill="#5b6170" font-size="11" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">Pi OS Lite · serviço systemd</text>
+      <text x="110" y="383" fill="#1f2329" font-size="13" font-weight="700" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">Computador · nó Python</text>
+      <text x="110" y="400" fill="#5b6170" font-size="11" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">placa, mini PC, notebook...</text>
       <rect x="74" y="412" width="228" height="26" rx="5" fill="#ffffff" stroke="rgba(31,35,41,0.12)" stroke-width="1"/>
       <text x="84" y="429" fill="#1f2329" font-size="12" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">havn-node (Python)</text>
       <text x="292" y="429" fill="#5b6170" font-size="11" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="end">py 3.11</text>
       <rect x="74" y="444" width="228" height="26" rx="5" fill="#ffffff" stroke="rgba(31,35,41,0.12)" stroke-width="1"/>
-      <text x="84" y="461" fill="#1f2329" font-size="12" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">câmera USB / CSI</text>
-      <text x="292" y="461" fill="#5b6170" font-size="11" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="end">720p</text>
+      <text x="84" y="461" fill="#1f2329" font-size="12" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">câmeras do local</text>
+      <text x="292" y="461" fill="#5b6170" font-size="11" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="end">1 ou mais</text>
       <rect x="516" y="108" width="248" height="96" rx="8" fill="#ffffff"/>
       <rect x="516" y="108" width="248" height="96" rx="8" fill="#eaf1ff" stroke="#3d72e6" stroke-width="1.5"/>
       <g transform="translate(530,121)" fill="none" stroke="#3d72e6" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a3 3 0 0 1 3 -3h12a3 3 0 0 1 3 3v2a3 3 0 0 1 -3 3h-12a3 3 0 0 1 -3 -3"/><path d="M3 15a3 3 0 0 1 3 -3h12a3 3 0 0 1 3 3v2a3 3 0 0 1 -3 3h-12a3 3 0 0 1 -3 -3l0 -2"/><path d="M7 8l0 .01"/><path d="M7 16l0 .01"/></g>
@@ -130,7 +138,7 @@
       <text x="1196" y="429" fill="#5b6170" font-size="11" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="end">login</text>
       <rect x="66" y="519" width="248" height="64" rx="2" fill="rgba(0,0,0,0.06)"/>
       <rect x="64" y="516" width="248" height="64" rx="2" fill="#fff4a3"/>
-      <text x="78" y="542" fill="#3d3510" font-size="12.5" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">O Pi só abre conexões de</text>
+      <text x="78" y="542" fill="#3d3510" font-size="12.5" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">O aparelho só abre conexões de</text>
       <text x="78" y="560" fill="#3d3510" font-size="12.5" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">saída: nenhuma porta exposta.</text>
       <rect x="518" y="519" width="248" height="64" rx="2" fill="rgba(0,0,0,0.06)"/>
       <rect x="516" y="516" width="248" height="64" rx="2" fill="#fff4a3"/>

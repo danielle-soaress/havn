@@ -274,7 +274,7 @@ const CASES = [
   },
   {
     name: 'standard-low-fps',
-    description: 'The full gesture at 10 frames per second and 4:3, as on the Pi: confirms. The rules count milliseconds, not frames.',
+    description: 'The full gesture at 10 frames per second and 4:3, as on a modest device: confirms. The rules count milliseconds, not frames.',
     preset: 'standard',
     fps: 10,
     frame_size: { width: 640, height: 480 },

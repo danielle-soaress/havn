@@ -1,6 +1,6 @@
 # havn-sfh-detector
 
-The Python implementation of the Signal for Help detector, for the Pi node. It will implement the same [spec](../spec/README.md) as [`@havn/sfh-detector`](../ts/README.md) and pass the same cases in [`spec/conformance/`](../spec/conformance/) (ADR-012).
+The Python implementation of the Signal for Help detector, for the Python node. It will implement the same [spec](../spec/README.md) as [`@havn/sfh-detector`](../ts/README.md) and pass the same cases in [`spec/conformance/`](../spec/conformance/) (ADR-012).
 
 The port is not written yet: for now the package only holds its version, and the tests check that the shared spec can be read from here.
 

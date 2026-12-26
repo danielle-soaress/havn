@@ -27,7 +27,7 @@ venv/
 apps/supabase/.branches/
 apps/supabase/.temp/
 
-# Pi node runtime data (offline queue holds images of people)
+# Python node runtime data (offline queue holds images of people)
 apps/pi/queue/
 
 # Editors and OS
