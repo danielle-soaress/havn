@@ -23,6 +23,9 @@ const UNIT_NOTICE_MINUTES = 3
 const ORG_NOTICE_MINUTES = 5
 const RETURN_WARNING_MINUTES = 2
 
+const EXTRA_SNAPSHOTS_MAX = 3
+const SNAPSHOT_TIMEOUT_MS = 15_000
+
 export const RESOLVE_MINUTES = 10
 
 const minutesBetween = (start: Date, end: Date) => (end.getTime() - start.getTime()) / 60_000
@@ -144,6 +147,15 @@ export function handlingCheck(alert: Alert, now: Date): HandlingCheck | null {
   if (alert.helpCalledAt) return minutesLeft <= 0 ? { type: 'still-handling' } : null
   if (minutesLeft > RETURN_WARNING_MINUTES) return null
   return { type: 'returning', minutesLeft: Math.max(1, Math.ceil(minutesLeft)) }
+}
+
+export function canRequestSnapshot(snapshots: Snapshot[]): boolean {
+  return snapshots.filter(({ requested }) => requested).length < EXTRA_SNAPSHOTS_MAX
+}
+
+export function requestSnapshot(alert: Alert): Promise<Snapshot | null> {
+  const timeout = new Promise<null>((resolve) => setTimeout(() => resolve(null), SNAPSHOT_TIMEOUT_MS))
+  return Promise.race([alertsRepository.requestSnapshot(alert), timeout])
 }
 
 export function currentTime(): Date {

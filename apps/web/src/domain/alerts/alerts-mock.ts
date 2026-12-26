@@ -120,6 +120,7 @@ function sampleDetails(alert: Alert): AlertDetails {
       url,
       capturedAt: new Date(alert.detectedAt.getTime() + seconds * 1000),
       handBox: seconds === 0 ? handBox : null,
+      requested: false,
     })),
     events: [{ type: 'signal_confirmed', at: alert.detectedAt }, ...(laterEvents[alert.id] ?? [])],
     gps: alert.pointId.startsWith('bus-') ? busPosition : null,
@@ -141,6 +142,15 @@ export const mockScenes: Record<SampleScene, AlertsData> = {
   many: scene([...many, ...closed], arrivingAt('marina-laptop')),
   'taken-first': scene([{ ...handled, assignedTo: PAULA }, ...open, ...closed], takenFirst),
   'other-unit': scene([{ ...handled, assignedTo: PAULA }, ...open, ...closed], fromOtherUnit),
+}
+
+const ANSWER_DELAY_MS = 4000
+const silentPoints = ['platform-1']
+
+export function answerFromCamera({ pointId }: Alert): Promise<string> {
+  return new Promise((resolve) => {
+    if (!silentPoints.includes(pointId)) setTimeout(() => resolve(viewOf(pointId).url), ANSWER_DELAY_MS)
+  })
 }
 
 export const takenByOthers: Record<string, { id: string; name: string }> = {
