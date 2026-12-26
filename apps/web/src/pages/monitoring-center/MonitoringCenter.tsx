@@ -1,25 +1,26 @@
 import { BellIcon, GearSixIcon, VideoCameraIcon, type Icon } from '@phosphor-icons/react'
 import { Suspense, use, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { countNew, loadAlerts } from '@/domain/alerts/alerts-service.ts'
+import { countNew, loadAlerts, waitingAlerts } from '@/domain/alerts/alerts-service.ts'
+import type { Alert, Operator } from '@/domain/alerts/alerts.ts'
 import { describePoint, loadPoints } from '@/domain/points/points-service.ts'
 import PageHeader from '@/shared/components/PageHeader.tsx'
 import Sidebar from '@/shared/components/Sidebar.tsx'
-import AlertDialog from './components/AlertDialog.tsx'
-import AlertArrivalBanner from './components/AlertArrivalBanner.tsx'
 import AlertArrivalDialog from './components/AlertArrivalDialog.tsx'
+import AlertPage from './components/AlertPage.tsx'
 import AlertsSection from './components/AlertsSection.tsx'
 import EnableWarningsDialog from './components/EnableWarningsDialog.tsx'
 import PointsSection from './components/PointsSection.tsx'
+import WaitingAlerts from './components/WaitingAlerts.tsx'
 import { useAlarm } from './hooks/useAlarm.ts'
 import { useAlerts } from './hooks/useAlerts.ts'
 import { useFlashingTitle } from './hooks/useFlashingTitle.ts'
-import { useSection } from './hooks/useSection.ts'
+import { useHash } from './hooks/useHash.ts'
 import { useSystemNotification } from './hooks/useSystemNotification.ts'
 import { useWarningPermission } from './hooks/useWarningPermission.ts'
-import { sectionsFor, type Role, type Section } from './navigation.ts'
+import { sectionFromHash, sectionsFor, type Role, type Section } from './navigation.ts'
 
-const user: { name: string; role: Role } = { name: 'Marina', role: 'admin' }
+const user: Operator & { role: Role } = { id: 'marina', name: 'Marina', role: 'admin' }
 
 const sectionIcons: Record<Section, Icon> = { alerts: BellIcon, points: VideoCameraIcon, settings: GearSixIcon }
 
@@ -38,19 +39,68 @@ function MonitoringCenter() {
 function LoadedMonitoringCenter({ data }: { data: ReturnType<typeof loadData> }) {
   const [pointsData, alertsData] = use(data)
   const { t } = useTranslation()
-  const current = useSection(user.role)
+  const current = sectionFromHash(useHash(), user.role)
   const { audio, enable } = useWarningPermission()
-  const { alerts, closedCount, arriving, opened, openAlert, recordCall, finishAlert, closeAlert } = useAlerts(
+  const { alerts, arriving, inHands, opened, openAlert, continueAlert, recordCall, finishAlert } = useAlerts(
     alertsData,
-    user.name,
+    user,
     audio !== null,
   )
   const newAlerts = countNew(alerts)
   const arrivingPoint = arriving && describePoint(arriving.pointId, pointsData)
   const openedPoint = opened && describePoint(opened.alert.pointId, pointsData)
   useFlashingTitle(arriving ? t('monitoringCenter.newAlertTitle', { total: newAlerts }) : null)
-  useAlarm(audio, arriving?.id ?? null, opened ? 'brief' : 'repeating')
+  useAlarm(audio, arriving?.id ?? null, inHands ? 'brief' : 'repeating')
   useSystemNotification(arriving?.id ?? null, t('monitoringCenter.newAlert'), arrivingPoint ? `${arrivingPoint.name} · ${arrivingPoint.place}` : '')
+
+  const warnings = (
+    <>
+      {!audio && !arriving && <EnableWarningsDialog onEnable={enable} />}
+      {arriving && arrivingPoint && !inHands && (
+        <AlertArrivalDialog
+          pointName={arrivingPoint.name}
+          place={arrivingPoint.place}
+          receivedAt={arriving.createdAt}
+          onView={() => void openAlert(arriving)}
+        />
+      )}
+      <p role="status" className="sr-only">
+        {inHands && arrivingPoint && `${t('monitoringCenter.newAlert')}: ${arrivingPoint.name} · ${arrivingPoint.place}`}
+      </p>
+    </>
+  )
+
+  if (opened && openedPoint) {
+    const waiting = waitingAlerts(alerts).map((alert) => {
+      const { name, place, locationId } = describePoint(alert.pointId, pointsData)
+      return { alert, pointName: name, place, locationId }
+    })
+    const isHere = ({ locationId }: { locationId?: string }) => !!inHands && locationId === openedPoint.locationId
+
+    return (
+      <>
+        <AlertPage
+          key={opened.alert.id}
+          alert={opened.alert}
+          details={opened.details}
+          pointName={openedPoint.name}
+          place={openedPoint.place}
+          address={openedPoint.address}
+          waiting={
+            <WaitingAlerts
+              sameLocation={waiting.filter(isHere)}
+              others={waiting.filter((item) => !isHere(item))}
+              onOpenAlert={inHands ? undefined : (alert: Alert) => void openAlert(alert)}
+            />
+          }
+          onContinue={() => void continueAlert(opened.alert)}
+          onCall={(number) => recordCall(opened.alert, number)}
+          onFinish={(outcome) => void finishAlert(opened.alert, outcome)}
+        />
+        {warnings}
+      </>
+    )
+  }
 
   const items = sectionsFor(user.role).map((section) => ({
     href: `#${section}`,
@@ -72,9 +122,9 @@ function LoadedMonitoringCenter({ data }: { data: ReturnType<typeof loadData> })
             locations={pointsData.locations}
             points={pointsData.points}
             alerts={alerts}
-            closedCount={closedCount}
+            operatorId={user.id}
             now={pointsData.checkedAt}
-            onOpenAlert={openAlert}
+            onOpenAlert={(alert) => void openAlert(alert)}
           />
         ) : current === 'points' ? (
           <PointsSection data={pointsData} alerts={alerts} />
@@ -82,34 +132,7 @@ function LoadedMonitoringCenter({ data }: { data: ReturnType<typeof loadData> })
           <PageHeader title={t(`monitoringCenter.sections.${current}.title`)} />
         )}
       </main>
-      {!audio && !arriving && !opened && <EnableWarningsDialog onEnable={enable} />}
-      {opened && openedPoint && (
-        <AlertDialog
-          key={opened.alert.id}
-          alert={opened.alert}
-          details={opened.details}
-          pointName={openedPoint.name}
-          place={openedPoint.place}
-          address={openedPoint.address}
-          banner={
-            arriving &&
-            arrivingPoint && (
-              <AlertArrivalBanner pointName={arrivingPoint.name} onView={() => openAlert(arriving.id)} />
-            )
-          }
-          onCall={recordCall}
-          onFinish={finishAlert}
-          onClose={closeAlert}
-        />
-      )}
-      {!opened && arriving && arrivingPoint && (
-        <AlertArrivalDialog
-          pointName={arrivingPoint.name}
-          place={arrivingPoint.place}
-          receivedAt={arriving.createdAt}
-          onView={() => openAlert(arriving.id)}
-        />
-      )}
+      {warnings}
     </div>
   )
 }

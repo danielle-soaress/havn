@@ -270,27 +270,32 @@
     },
     "alerts": {
       "title": "Alertas",
-      "empty": "Nenhum alerta aberto.",
-      "closed": "Encerrados",
+      "empty": "Nenhum alerta aberto",
+      "keepOpen": "Mantenha esta aba aberta para ouvir o próximo.",
+      "waiting": "Esperando",
+      "sameLocation": "Neste local",
+      "noneWaiting": "Nenhum alerta esperando.",
       "new": "Novo",
       "late": "Atrasado",
-      "acknowledged": "Atendendo"
+      "acknowledged": "Atendendo",
+      "mine": "Você está atendendo",
+      "pending_close": "Falta encerrar",
+      "ended": "Atendido",
+      "dismissed": "Alarme falso"
     },
     "alert": {
       "received": "Recebido",
       "detected": "Detectado",
-      "location": "Localização",
-      "place": "Local",
       "address": "Endereço",
       "gps": "GPS",
       "history": "Histórico",
-      "by": "por {{name}}",
       "events": {
-        "signal_confirmed": "Sinal confirmado",
+        "signal_confirmed": "Sinal detectado",
         "signal_repeated": "Sinal repetido",
-        "acknowledged": "Alerta assumido",
-        "snapshots_viewed": "Imagens vistas",
-        "police_called": "Emergência acionada"
+        "acknowledged": "{{name}} atendeu",
+        "snapshots_viewed": "{{name}} viu as imagens",
+        "police_called": "{{name}} ligou para o {{number}}",
+        "operator_left": "{{name}} saiu"
       },
       "callPolice": "Acionar polícia",
       "ambulance": "Ambulância",
@@ -301,7 +306,11 @@
       "finish": "Encerrar alerta",
       "outcome": "Como terminou?",
       "dismissed": "Alarme falso",
-      "ended": "Foi atendido"
+      "ended": "Foi atendido",
+      "previous": "Alertas anteriores",
+      "backToCenter": "Voltar para a central",
+      "leftOpen": "{{name}} saiu sem encerrar",
+      "continue": "Continuar atendimento"
     }
   },
   "node": {

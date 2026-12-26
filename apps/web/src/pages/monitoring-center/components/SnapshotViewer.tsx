@@ -1,11 +1,11 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { secondsFromSignal, signalSnapshot } from '@/domain/alerts/alerts-service.ts'
-import type { OpenAlert, Snapshot } from '@/domain/alerts/alerts.ts'
+import type { Alert, Snapshot } from '@/domain/alerts/alerts.ts'
 import { formatOffset } from '@/shared/lib/time.ts'
 import HandMark from './HandMark.tsx'
 
-function SnapshotViewer({ alert, snapshots }: { alert: OpenAlert; snapshots: Snapshot[] }) {
+function SnapshotViewer({ alert, snapshots }: { alert: Alert; snapshots: Snapshot[] }) {
   const { t } = useTranslation()
   const [selectedId, setSelectedId] = useState<string | null>(null)
   const current = snapshots.find(({ id }) => id === selectedId) ?? signalSnapshot(snapshots, alert)

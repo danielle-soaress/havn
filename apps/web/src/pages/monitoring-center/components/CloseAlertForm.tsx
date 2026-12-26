@@ -10,7 +10,7 @@ function CloseAlertForm({ onFinish, onBack }: { onFinish: (outcome: AlertOutcome
 
   return (
     <div className="flex flex-col gap-2">
-      <div role="group" aria-labelledby={questionId} className="rounded-[1.75rem] bg-muted px-3 pt-5 pb-3">
+      <div role="group" aria-labelledby={questionId} className="rounded-[1.75rem] bg-card px-3 pt-5 pb-3">
         <p id={questionId} className="mb-4 text-center text-lg leading-tight font-bold">
           {t('monitoringCenter.alert.outcome')}
         </p>
@@ -32,7 +32,7 @@ function CloseAlertForm({ onFinish, onBack }: { onFinish: (outcome: AlertOutcome
         autoFocus
         variant="ghost"
         onClick={onBack}
-        className="h-13 rounded-full text-base font-semibold text-muted-foreground"
+        className="h-10 rounded-full font-semibold text-muted-foreground"
       >
         {t('common.back')}
       </Button>

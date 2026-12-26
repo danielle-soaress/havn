@@ -1,13 +1,28 @@
 import { describe, expect, it } from 'vitest'
-import { isLate, pointStatus, secondsFromSignal, showsBothTimes, signalSnapshot, sortOpenAlerts } from '@/domain/alerts/alerts-service'
-import type { OpenAlert, OpenAlertStatus, Snapshot } from '@/domain/alerts/alerts'
+import {
+  alertInHands,
+  alertsTimeline,
+  canOpen,
+  finishAlert,
+  hasOpenAlerts,
+  isLate,
+  lastOperatorName,
+  pointStatus,
+  secondsFromSignal,
+  showsBothTimes,
+  signalSnapshot,
+  takeAlert,
+  waitingAlerts,
+} from '@/domain/alerts/alerts-service'
+import type { Alert, AlertStatus, Snapshot } from '@/domain/alerts/alerts'
 import type { Point } from '@/domain/points/points'
 
 const at = (minutes: number) => new Date(minutes * 60_000)
-const alert = (id: string, status: OpenAlertStatus, created: number, detected = created): OpenAlert => ({
+const alert = (id: string, status: AlertStatus, created: number, detected = created, assignedTo: string | null = null): Alert => ({
   id,
   pointId: 'point',
   status,
+  assignedTo,
   createdAt: at(created),
   detectedAt: at(detected),
 })
@@ -47,10 +62,76 @@ describe('snapshots', () => {
   })
 })
 
-describe('sortOpenAlerts', () => {
-  it('puts new alerts first, the most recent at the top', () => {
-    const alerts = [alert('ack', 'acknowledged', 40), alert('old', 'new', 31), alert('recent', 'new', 52)]
-    expect(sortOpenAlerts(alerts).map(({ id }) => id)).toEqual(['recent', 'old', 'ack'])
+const taken = (id: string, assignedTo: string, created = 1) => alert(id, 'acknowledged', created, created, assignedTo)
+const idsOf = (alerts: Alert[]) => alerts.map(({ id }) => id)
+
+describe('alertsTimeline', () => {
+  it('shows alerts in any state, the most recent at the top', () => {
+    const alerts = [alert('ended', 'ended', 20), alert('new', 'new', 52), alert('pending', 'pending_close', 31)]
+    expect(idsOf(alertsTimeline(alerts))).toEqual(['new', 'pending', 'ended'])
+  })
+})
+
+describe('waitingAlerts', () => {
+  it('has only new alerts, the one that waits longest first', () => {
+    const alerts = [alert('recent', 'new', 52), taken('taken', 'paula', 10), alert('old', 'new', 31), alert('p', 'pending_close', 5)]
+    expect(idsOf(waitingAlerts(alerts))).toEqual(['old', 'recent'])
+  })
+})
+
+describe('canOpen', () => {
+  const all = {
+    fresh: alert('new', 'new', 5),
+    pending: alert('pending', 'pending_close', 4),
+    mine: taken('mine', 'marina'),
+    hers: taken('hers', 'paula'),
+    ended: alert('ended', 'ended', 2, 2, 'marina'),
+    dismissed: alert('dismissed', 'dismissed', 1, 1, 'marina'),
+  }
+
+  it('opens a new alert or one pending close when the operator is free', () => {
+    const { mine: _, ...others } = all
+    const alerts = Object.values(others)
+    expect(idsOf(alerts.filter((item) => canOpen(item, alerts, 'marina')))).toEqual(['new', 'pending'])
+  })
+
+  it('opens only the alert in hands while the operator handles one', () => {
+    const alerts = Object.values(all)
+    expect(idsOf(alerts.filter((item) => canOpen(item, alerts, 'marina')))).toEqual(['mine'])
+  })
+})
+
+describe('taking and finishing', () => {
+  it('puts the alert in the hands of who took it', async () => {
+    const alerts = [await takeAlert(alert('a', 'new', 1), { id: 'marina', name: 'Marina' }), taken('b', 'paula')]
+    expect(alertInHands(alerts, 'marina')?.id).toBe('a')
+    expect(alertInHands(alerts, 'ana')).toBeUndefined()
+  })
+
+  it('frees the operator when the alert ends', async () => {
+    const ended = await finishAlert(taken('a', 'marina'), 'ended')
+    expect(ended.status).toBe('ended')
+    expect(alertInHands([ended], 'marina')).toBeUndefined()
+  })
+})
+
+describe('hasOpenAlerts', () => {
+  it('counts an alert pending close as open', () => {
+    expect(hasOpenAlerts([alert('a', 'ended', 1), alert('b', 'dismissed', 2)])).toBe(false)
+    expect(hasOpenAlerts([alert('a', 'ended', 1), alert('b', 'pending_close', 2)])).toBe(true)
+  })
+})
+
+describe('lastOperatorName', () => {
+  it('finds who left last', () => {
+    expect(lastOperatorName([{ type: 'signal_confirmed', at: at(1) }])).toBeUndefined()
+    expect(
+      lastOperatorName([
+        { type: 'operator_left', at: at(2), userName: 'Paula' },
+        { type: 'acknowledged', at: at(3), userName: 'Ana' },
+        { type: 'operator_left', at: at(4), userName: 'Ana' },
+      ]),
+    ).toBe('Ana')
   })
 })
 
@@ -58,6 +139,10 @@ describe('pointStatus', () => {
   it('shows an open alert over the connection, and a new one over an acknowledged one', () => {
     expect(pointStatus(point(false), [alert('a', 'acknowledged', 1)])).toBe('acknowledged')
     expect(pointStatus(point(true), [alert('a', 'acknowledged', 1), alert('b', 'new', 2)])).toBe('new')
+  })
+
+  it('shows the connection when nobody is handling the alert left open', () => {
+    expect(pointStatus(point(true), [alert('a', 'pending_close', 1), alert('b', 'ended', 2)])).toBe('online')
   })
 
   it('shows the connection when there is no open alert', () => {

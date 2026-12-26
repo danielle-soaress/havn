@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import type { OpenAlert } from '@/domain/alerts/alerts.ts'
+import type { Alert } from '@/domain/alerts/alerts.ts'
 import { locationsInUnit } from '@/domain/points/points-service.ts'
 import type { Location, Point, Unit } from '@/domain/points/points.ts'
 import PageHeader from '@/shared/components/PageHeader.tsx'
@@ -13,7 +13,7 @@ function AlertsSection({
   locations,
   points,
   alerts,
-  closedCount,
+  operatorId,
   now,
   onOpenAlert,
 }: {
@@ -21,10 +21,10 @@ function AlertsSection({
   units: Unit[]
   locations: Location[]
   points: Point[]
-  alerts: OpenAlert[]
-  closedCount: number
+  alerts: Alert[]
+  operatorId: string
   now: Date
-  onOpenAlert: (id: string) => void
+  onOpenAlert: (alert: Alert) => void
 }) {
   const [unitId, setUnitId] = useState<string | null>(null)
 
@@ -45,7 +45,7 @@ function AlertsSection({
         <AlertsPanel
           className="max-xl:order-first"
           alerts={alerts}
-          closedCount={closedCount}
+          operatorId={operatorId}
           units={units}
           locations={locations}
           points={points}

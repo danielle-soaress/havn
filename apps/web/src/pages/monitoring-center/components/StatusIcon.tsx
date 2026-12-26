@@ -1,10 +1,13 @@
-import { BellIcon, HeadsetIcon, VideoCameraIcon, type Icon } from '@phosphor-icons/react'
-import type { PointStatus } from '@/domain/alerts/alerts.ts'
+import { BellIcon, CheckIcon, HeadsetIcon, HourglassIcon, VideoCameraIcon, XIcon, type Icon } from '@phosphor-icons/react'
+import type { AlertStatus, PointStatus } from '@/domain/alerts/alerts.ts'
 import { cn } from '@/shared/lib/utils.ts'
 
-const looks: Record<PointStatus, { icon: Icon | null; className: string }> = {
+const looks: Record<PointStatus | AlertStatus, { icon: Icon | null; className: string }> = {
   new: { icon: BellIcon, className: 'bg-destructive text-brand-ground' },
   acknowledged: { icon: HeadsetIcon, className: 'bg-success text-brand-ground' },
+  pending_close: { icon: HourglassIcon, className: 'bg-pending text-brand-ground' },
+  ended: { icon: CheckIcon, className: 'bg-foreground/10 text-muted-foreground' },
+  dismissed: { icon: XIcon, className: 'bg-foreground/10 text-muted-foreground' },
   online: { icon: VideoCameraIcon, className: 'bg-brand-medium/32 text-brand-light' },
   offline: { icon: null, className: 'border-dashed border-muted-foreground text-muted-foreground' },
 }
@@ -20,7 +23,7 @@ function StatusIcon({
   size = 'md',
   offlineFor,
 }: {
-  status: PointStatus
+  status: PointStatus | AlertStatus
   size?: keyof typeof sizes
   offlineFor?: string
 }) {

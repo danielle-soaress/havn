@@ -36,7 +36,7 @@ describe('locationsInUnit', () => {
 
 describe('describePoint', () => {
   it('names the point, its location and its unit', () => {
-    expect(describePoint('front', { points, locations, units })).toEqual({ name: 'Front', place: 'Bus · Line 1' })
+    expect(describePoint('front', { points, locations, units })).toEqual({ name: 'Front', place: 'Bus · Line 1', locationId: 'bus' })
   })
 })
 

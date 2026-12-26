@@ -8,6 +8,10 @@ export function formatTimeWithSeconds(date: Date): string {
   return new Intl.DateTimeFormat(i18n.language, { timeStyle: 'medium' }).format(date)
 }
 
+export function formatDay(date: Date): string {
+  return new Intl.DateTimeFormat(i18n.language, { day: '2-digit', month: '2-digit' }).format(date)
+}
+
 export function formatOffset(seconds: number): string {
   const sign = seconds > 0 ? '+' : seconds < 0 ? '−' : ''
   return `${sign}${Math.abs(seconds)} s`
