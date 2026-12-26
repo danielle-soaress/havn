@@ -1,7 +1,6 @@
 import { ClockIcon } from '@phosphor-icons/react'
 import { useState, type FormEvent } from 'react'
-import { BRAZIL_TIME_ZONES, DEFAULT_TIME_ZONE, MIN_PASSWORD_LENGTH } from '@/domain/accounts/accounts.ts'
-import { requestOrganization } from '@/domain/accounts/accounts-repository.ts'
+import { BRAZIL_TIME_ZONES, DEFAULT_TIME_ZONE, MIN_PASSWORD_LENGTH, requestOrganization } from '@/domain/accounts/accounts-service.ts'
 import ActionButton from '@/shared/components/ActionButton.tsx'
 import { SelectField, TextField } from '@/shared/components/Field.tsx'
 import SecurityCheck from '@/shared/components/SecurityCheck.tsx'

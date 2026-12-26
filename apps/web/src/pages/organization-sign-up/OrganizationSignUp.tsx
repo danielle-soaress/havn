@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { ACCESS_OPEN } from '@/domain/accounts/accounts.ts'
+import { ACCESS_OPEN } from '@/domain/accounts/accounts-service.ts'
 import AccessComingSoon from '@/shared/components/AccessComingSoon.tsx'
 import AccessPage from '@/shared/components/AccessPage.tsx'
 import SignUpForm from './components/SignUpForm.tsx'
