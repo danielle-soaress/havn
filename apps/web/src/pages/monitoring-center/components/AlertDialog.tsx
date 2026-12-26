@@ -1,6 +1,7 @@
 import { Dialog } from '@base-ui/react/dialog'
 import { CheckCircleIcon, XIcon } from '@phosphor-icons/react'
 import { useState, type ReactNode } from 'react'
+import { useTranslation } from 'react-i18next'
 import { showsBothTimes, type AlertDetails, type AlertOutcome, type OpenAlert } from '@/domain/alerts/alerts.ts'
 import InfoAccordion from '@/shared/components/InfoAccordion.tsx'
 import { Button } from '@/shared/components/ui/button.tsx'
@@ -34,12 +35,13 @@ function AlertDialog({
   onFinish: (outcome: AlertOutcome) => void
   onClose: () => void
 }) {
+  const { t } = useTranslation()
   const [openInfo, setOpenInfo] = useState<string | null>(null)
   const [step, setStep] = useState<'handling' | 'closing' | 'returned'>('handling')
 
   const times = [
-    { label: 'Recebido', at: alert.createdAt },
-    ...(showsBothTimes(alert) ? [{ label: 'Detectado', at: alert.detectedAt }] : []),
+    { label: t('monitoringCenter.alert.received'), at: alert.createdAt },
+    ...(showsBothTimes(alert) ? [{ label: t('monitoringCenter.alert.detected'), at: alert.detectedAt }] : []),
   ]
 
   const call = (number: string) => {
@@ -90,10 +92,10 @@ function AlertDialog({
                   items={[
                     {
                       value: 'location',
-                      label: 'Localização',
+                      label: t('monitoringCenter.alert.location'),
                       content: <AlertLocation place={place} address={address} gps={details.gps} />,
                     },
-                    { value: 'history', label: 'Histórico', content: <AlertHistory events={details.events} /> },
+                    { value: 'history', label: t('monitoringCenter.alert.history'), content: <AlertHistory events={details.events} /> },
                   ]}
                 />
                 {step === 'closing' ? (
@@ -109,7 +111,7 @@ function AlertDialog({
                       className="mt-auto h-10 self-start rounded-full font-semibold"
                     >
                       <CheckCircleIcon aria-hidden className="size-5" />
-                      Encerrar alerta
+                      {t('monitoringCenter.alert.finish')}
                     </Button>
                   </>
                 )}
@@ -118,7 +120,7 @@ function AlertDialog({
                 <SnapshotViewer alert={alert} snapshots={details.snapshots} />
               </div>
               <Dialog.Close
-                aria-label="Fechar"
+                aria-label={t('common.close')}
                 className="absolute top-6 right-6 grid size-11 place-items-center rounded-full bg-muted outline-none hover:bg-secondary focus-visible:ring-2 focus-visible:ring-ring md:top-8 md:right-8 min-[70rem]:top-0 min-[70rem]:-right-16 min-[70rem]:size-12"
               >
                 <XIcon aria-hidden className="size-5" />

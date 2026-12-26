@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next'
 import wordmark from '@/shared/brand/havn-wordmark-lilac.svg'
 import ActionButton from '@/shared/components/ActionButton.tsx'
 import { links } from '@/shared/lib/links.ts'
@@ -5,6 +6,7 @@ import station from '../assets/station.webp'
 import HandSignal from './HandSignal.tsx'
 
 function HomeHero() {
+  const { t } = useTranslation()
   return (
     <section className="home-hero relative isolate flex flex-col items-start gap-6 overflow-hidden rounded-lg bg-brand-ground px-4 py-6 md:p-10">
       <div aria-hidden className="absolute inset-0 -z-10 bg-brand">
@@ -21,10 +23,10 @@ function HomeHero() {
       </h1>
       <HandSignal className="home-hero-hand -mt-12 w-64 self-center md:-mt-24 md:w-90 lg:absolute lg:-bottom-4 lg:left-1/2 lg:mt-0 lg:-translate-x-1/2" />
       <p className="home-hero-text max-w-[26ch] text-2xl leading-[1.15] font-semibold tracking-[-0.01em] md:text-[2rem] lg:absolute lg:left-12">
-        Um sistema que detecta o Signal for Help em espaços públicos para combater a violência contra a mulher.
+        {t('common.claim')}
       </p>
       <ActionButton href={links.demoSignUp} className="home-hero-action lg:absolute lg:right-12">
-        Testar a Havn
+        {t('landing.home.hero.action')}
       </ActionButton>
     </section>
   )

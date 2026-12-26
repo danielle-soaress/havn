@@ -1,7 +1,9 @@
 import { ShieldCheckIcon } from '@phosphor-icons/react'
+import { useTranslation } from 'react-i18next'
 import { cn } from '@/shared/lib/utils.ts'
 
 function SecurityCheck({ className }: { className?: string }) {
+  const { t } = useTranslation()
   return (
     <p
       className={cn(
@@ -10,7 +12,7 @@ function SecurityCheck({ className }: { className?: string }) {
       )}
     >
       <ShieldCheckIcon aria-hidden className="size-5 shrink-0" />
-      Verificação de segurança em breve
+      {t('access.securityCheck')}
     </p>
   )
 }

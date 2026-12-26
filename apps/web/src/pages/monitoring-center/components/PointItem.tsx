@@ -1,9 +1,12 @@
+import { useTranslation } from 'react-i18next'
 import type { PointStatus } from '@/domain/alerts/alerts.ts'
 import { cn } from '@/shared/lib/utils.ts'
-import { statusLabels } from '../statusLabels.ts'
 import StatusIcon from './StatusIcon.tsx'
 
 function PointItem({ name, status, offlineFor }: { name: string; status: PointStatus; offlineFor?: string }) {
+  const { t } = useTranslation()
+  const label = t(`monitoringCenter.status.${status}`)
+
   return (
     <li className="flex min-w-0 flex-col items-center gap-2 text-center">
       <StatusIcon status={status} size="lg" offlineFor={offlineFor} />
@@ -15,8 +18,7 @@ function PointItem({ name, status, offlineFor }: { name: string; status: PointSt
       >
         {name}
         <span className="sr-only">
-          , {statusLabels[status]}
-          {offlineFor && ` há ${offlineFor}`}
+          , {offlineFor ? t('monitoringCenter.points.statusFor', { status: label, duration: offlineFor }) : label}
         </span>
       </span>
     </li>

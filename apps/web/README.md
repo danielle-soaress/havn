@@ -16,6 +16,8 @@ The Havn website: React + TypeScript on Vite, with one page per part ([ADR-001](
 
 Screens live in `src/pages/`, grouped by section ([ADR-027](../../docs/adrs/027-pages-grouped-by-section.md)), the front end's logic in `src/domain/` and generic code in `src/shared/` ([ADR-021](../../docs/adrs/021-web-code-organization.md), [ADR-026](../../docs/adrs/026-files-in-a-domain-subject.md)). Tests live in `tests/`, at the same path as the file they test ([ADR-022](../../docs/adrs/022-web-test-location.md)).
 
+Every text on screen lives in `src/shared/i18n/pt-BR.json`, never in a component ([ADR-028](../../docs/adrs/028-interface-texts-with-i18next.md)). Screens read it with `t('landing.home.hero.action')`, and the build fails on a key that does not exist. The title and description of each page stay in its `.html` file.
+
 Every color lives in `src/shared/theme/colors.css`. Screens use the names from there (`bg-success`, `text-brand`), never a hex value or a Tailwind palette color (`bg-emerald-400`).
 
 Copy `.env.example` to `.env`, then from the repository root:

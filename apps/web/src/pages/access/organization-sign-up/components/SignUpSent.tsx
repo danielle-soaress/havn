@@ -1,30 +1,16 @@
 import { ClockIcon } from '@phosphor-icons/react'
 import { useState } from 'react'
+import { Trans, useTranslation } from 'react-i18next'
 import { resendConfirmation } from '@/domain/accounts/accounts-service.ts'
 import ActionButton from '@/shared/components/ActionButton.tsx'
 import { links } from '@/shared/lib/links.ts'
 import { cn } from '@/shared/lib/utils.ts'
 
-const steps = [
-  { title: 'Confirmar o e-mail', text: 'Abra o link que enviamos para ativar a conta.' },
-  {
-    title: 'Aguardar a aprovação',
-    text: 'A equipe da Havn confere o cadastro e avisa por e-mail quando a empresa for aprovada.',
-  },
-  {
-    title: 'Entrar e criar os pontos',
-    text: 'Com a empresa aprovada, você entra na central e cadastra locais, pontos e operadores.',
-  },
-]
-
-const resendLabels = {
-  idle: 'Reenviar e-mail de confirmação',
-  sending: 'Reenviando…',
-  sent: 'E-mail reenviado',
-}
+const steps = ['confirm', 'approval', 'start'] as const
 
 function SignUpSent({ organizationName, email }: { organizationName: string; email: string }) {
-  const [resend, setResend] = useState<keyof typeof resendLabels>('idle')
+  const { t } = useTranslation()
+  const [resend, setResend] = useState<'idle' | 'sending' | 'sent'>('idle')
 
   async function resendEmail() {
     setResend('sending')
@@ -38,17 +24,22 @@ function SignUpSent({ organizationName, email }: { organizationName: string; ema
         <span className="mb-4 grid size-14 place-items-center rounded-full bg-brand/15">
           <ClockIcon aria-hidden className="size-6.5 text-brand-light" />
         </span>
-        <h1 className="text-[2rem] leading-[1.15] font-bold">Cadastro enviado</h1>
+        <h1 className="text-[2rem] leading-[1.15] font-bold">{t('access.organizationSignUp.sent.title')}</h1>
         <p className="mt-2 text-muted-foreground">
-          A empresa {organizationName} está pendente. Enviamos um link de confirmação para{' '}
-          <strong className="font-semibold break-words text-foreground">{email}</strong>.
+          <Trans
+            i18nKey="access.organizationSignUp.sent.text"
+            values={{ organizationName, email }}
+            components={{ email: <strong className="font-semibold break-words text-foreground" /> }}
+            tOptions={{ interpolation: { escapeValue: true } }}
+            shouldUnescape
+          />
         </p>
       </div>
       <ol className="rounded-lg bg-card py-1">
-        {steps.map(({ title, text }, index) => {
+        {steps.map((step, index) => {
           const now = index === 0
           return (
-            <li key={title} className="grid grid-cols-[1.75rem_1fr_auto] items-start gap-3 p-4">
+            <li key={step} className="grid grid-cols-[1.75rem_1fr_auto] items-start gap-3 p-4">
               <span
                 aria-hidden
                 className={cn(
@@ -59,11 +50,11 @@ function SignUpSent({ organizationName, email }: { organizationName: string; ema
                 {index + 1}
               </span>
               <div>
-                <p className="font-semibold">{title}</p>
-                <p className="mt-0.5 text-xs leading-[1.6] text-muted-foreground">{text}</p>
+                <p className="font-semibold">{t(`access.organizationSignUp.sent.steps.${step}.title`)}</p>
+                <p className="mt-0.5 text-xs leading-[1.6] text-muted-foreground">{t(`access.organizationSignUp.sent.steps.${step}.text`)}</p>
               </div>
               <span className={cn('pt-0.5 text-[0.6875rem]', now ? 'text-brand-light' : 'text-muted-foreground')}>
-                {now ? 'agora' : 'depois'}
+                {now ? t('access.organizationSignUp.sent.now') : t('access.organizationSignUp.sent.later')}
               </span>
             </li>
           )
@@ -71,13 +62,13 @@ function SignUpSent({ organizationName, email }: { organizationName: string; ema
       </ol>
       <div className="flex flex-wrap items-center gap-x-3 gap-y-4">
         <ActionButton type="button" variant="soft" size="sm" disabled={resend !== 'idle'} onClick={resendEmail}>
-          {resendLabels[resend]}
+          {t(`access.organizationSignUp.sent.resend.${resend}`)}
         </ActionButton>
         <a
           href={links.signIn}
           className="rounded-sm text-muted-foreground outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
         >
-          Voltar para Entrar
+          {t('access.organizationSignUp.sent.backToSignIn')}
         </a>
       </div>
     </div>

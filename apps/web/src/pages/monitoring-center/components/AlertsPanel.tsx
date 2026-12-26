@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next'
 import { isLate, sortOpenAlerts, type OpenAlert } from '@/domain/alerts/alerts.ts'
 import { describePoint, type Location, type Point, type Unit } from '@/domain/points/points.ts'
 import ListLink from '@/shared/components/ListLink.tsx'
@@ -21,13 +22,14 @@ function AlertsPanel({
   onOpenAlert: (id: string) => void
   className?: string
 }) {
+  const { t } = useTranslation()
   const items = sortOpenAlerts(alerts).map((alert) => ({
     alert,
     point: describePoint(alert.pointId, { points, locations, units }),
   }))
 
   return (
-    <Panel title="Alertas" className={className}>
+    <Panel title={t('monitoringCenter.alerts.title')} className={className}>
       {items.length > 0 ? (
         <div className="no-scrollbar relative -mx-2 flex min-h-0 flex-1 flex-col gap-3 xl:overflow-y-auto">
           {items.map(({ alert, point }) => (
@@ -43,10 +45,10 @@ function AlertsPanel({
           ))}
         </div>
       ) : (
-        <p className="flex-1 py-10 text-center text-sm text-muted-foreground">Nenhum alerta aberto.</p>
+        <p className="flex-1 py-10 text-center text-sm text-muted-foreground">{t('monitoringCenter.alerts.empty')}</p>
       )}
       <div className="-mx-2 -mb-2 shrink-0">
-        <ListLink href="#alerts" label="Encerrados" count={closedCount} />
+        <ListLink href="#alerts" label={t('monitoringCenter.alerts.closed')} count={closedCount} />
       </div>
     </Panel>
   )

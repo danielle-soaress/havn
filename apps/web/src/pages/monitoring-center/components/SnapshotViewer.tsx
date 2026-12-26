@@ -1,16 +1,18 @@
 import { useState } from 'react'
+import { useTranslation } from 'react-i18next'
 import { secondsFromSignal, signalSnapshot, type OpenAlert, type Snapshot } from '@/domain/alerts/alerts.ts'
 import { formatOffset } from '@/shared/lib/time.ts'
 import HandMark from './HandMark.tsx'
 
 function SnapshotViewer({ alert, snapshots }: { alert: OpenAlert; snapshots: Snapshot[] }) {
+  const { t } = useTranslation()
   const [selectedId, setSelectedId] = useState<string | null>(null)
   const current = snapshots.find(({ id }) => id === selectedId) ?? signalSnapshot(snapshots, alert)
 
   if (!current) {
     return (
       <p className="grid aspect-4/3 place-items-center rounded-[1.25rem] bg-muted text-sm text-muted-foreground">
-        Nenhuma imagem recebida ainda.
+        {t('monitoringCenter.alert.noSnapshots')}
       </p>
     )
   }
@@ -20,12 +22,12 @@ function SnapshotViewer({ alert, snapshots }: { alert: OpenAlert; snapshots: Sna
       <div className="relative overflow-hidden rounded-[1.25rem] bg-muted">
         <img
           src={current.url}
-          alt={`Imagem do alerta, ${formatOffset(secondsFromSignal(current, alert))} em relação ao sinal`}
+          alt={t('monitoringCenter.alert.snapshotDescription', { offset: formatOffset(secondsFromSignal(current, alert)) })}
           className="block aspect-[auto_4/3] w-full"
         />
         {current.handBox && <HandMark box={current.handBox} />}
       </div>
-      <ul aria-label="Sequência de imagens" className="grid grid-cols-5 gap-2 sm:gap-3">
+      <ul aria-label={t('monitoringCenter.alert.snapshots')} className="grid grid-cols-5 gap-2 sm:gap-3">
         {snapshots.map((snapshot) => (
           <li key={snapshot.id}>
             <button

@@ -1,9 +1,9 @@
 import { useEffect } from 'react'
 
-function notify(tag: string, body: string): Notification | null {
+function notify(tag: string, title: string, body: string): Notification | null {
   if (!('Notification' in window) || Notification.permission !== 'granted' || document.hasFocus()) return null
   try {
-    const notification = new Notification('Novo alerta', { tag, body, requireInteraction: true, silent: true })
+    const notification = new Notification(title, { tag, body, requireInteraction: true, silent: true })
     notification.onclick = () => {
       window.focus()
       notification.close()
@@ -14,10 +14,10 @@ function notify(tag: string, body: string): Notification | null {
   }
 }
 
-export function useSystemNotification(alertId: string | null, body: string) {
+export function useSystemNotification(alertId: string | null, title: string, body: string) {
   useEffect(() => {
     if (!alertId) return
-    const notification = notify(alertId, body)
+    const notification = notify(alertId, title, body)
     return () => notification?.close()
-  }, [alertId, body])
+  }, [alertId, title, body])
 }

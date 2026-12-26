@@ -1,4 +1,5 @@
 import { ClockIcon } from '@phosphor-icons/react'
+import { useTranslation } from 'react-i18next'
 import type { OpenAlertStatus } from '@/domain/alerts/alerts.ts'
 import { formatTime } from '@/shared/lib/time.ts'
 import { cn } from '@/shared/lib/utils.ts'
@@ -19,6 +20,7 @@ function AlertCard({
   receivedAt: Date
   onOpen: () => void
 }) {
+  const { t } = useTranslation()
   const isNew = status === 'new'
 
   return (
@@ -39,7 +41,7 @@ function AlertCard({
         <p className="mt-2 flex items-center justify-between text-sm leading-none font-semibold">
           <span className={cn('inline-flex items-center gap-1.5', isNew ? 'text-destructive' : 'text-success')}>
             {isNew && late && <ClockIcon aria-hidden className="size-3.5" />}
-            {isNew ? (late ? 'Atrasado' : 'Novo') : 'Atendendo'}
+            {isNew ? (late ? t('monitoringCenter.alerts.late') : t('monitoringCenter.alerts.new')) : t('monitoringCenter.alerts.acknowledged')}
           </span>
           <time dateTime={receivedAt.toISOString()} className="font-semibold">
             {formatTime(receivedAt)}
