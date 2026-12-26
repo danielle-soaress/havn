@@ -1,0 +1,273 @@
+@media (min-width: 64rem) {
+  .home-hero {
+    container-type: size;
+    height: calc(100svh - 7.25rem);
+    min-height: 28rem;
+  }
+
+  .home-hero-title {
+    max-height: calc(78cqh + 1.25rem);
+    aspect-ratio: 392 / 121;
+    align-self: center;
+  }
+
+  .home-hero-hand {
+    width: min(60cqh, 34cqw);
+  }
+
+  .home-hero-text {
+    bottom: min(6cqh, 3rem);
+    max-width: min(36ch, 50cqw - min(30cqh, 17cqw) - 4.5rem);
+    font-size: clamp(1rem, 4cqh, 2rem);
+  }
+
+  .home-hero-action {
+    bottom: min(6cqh, 3rem);
+  }
+}
+
+.flow-badge {
+  animation: flow-badge-1 8s ease-in-out infinite both;
+}
+
+.flow-link {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 31px;
+  width: 2px;
+  border-radius: 2px;
+  background: var(--border);
+}
+
+.flow-link::after {
+  content: '';
+  position: absolute;
+  bottom: -1px;
+  left: 50%;
+  width: 8px;
+  height: 8px;
+  border-top: 2px solid var(--brand);
+  border-right: 2px solid var(--brand);
+  transform: translateX(-50%) rotate(135deg);
+}
+
+.flow-fill {
+  --empty: 1 0;
+  position: absolute;
+  inset: 0;
+  border-radius: 2px;
+  background: linear-gradient(180deg, var(--brand-medium), var(--brand));
+  transform-origin: center top;
+  animation: flow-fill-1 8s ease-in-out infinite both;
+}
+
+@media (min-width: 64rem) {
+  .flow-link {
+    inset: 31px -12px auto 76px;
+    width: auto;
+    height: 2px;
+  }
+
+  .flow-link::after {
+    top: 50%;
+    right: -1px;
+    bottom: auto;
+    left: auto;
+    transform: translateY(-50%) rotate(45deg);
+  }
+
+  .flow-fill {
+    --empty: 0 1;
+    background: linear-gradient(90deg, var(--brand-medium), var(--brand));
+    transform-origin: left center;
+  }
+}
+
+.flow-step:nth-child(2) .flow-badge {
+  animation-name: flow-badge-2;
+}
+.flow-step:nth-child(3) .flow-badge {
+  animation-name: flow-badge-3;
+}
+.flow-step:nth-child(4) .flow-badge {
+  animation-name: flow-badge-4;
+}
+.flow-step:nth-child(2) .flow-fill {
+  animation-name: flow-fill-2;
+}
+.flow-step:nth-child(3) .flow-fill {
+  animation-name: flow-fill-3;
+}
+
+.flow-badge,
+.flow-step {
+  --badge-glow: 0 0 32px color-mix(in oklch, var(--brand) 45%, transparent);
+}
+
+@keyframes flow-badge-1 {
+  0%,
+  92%,
+  100% {
+    background: var(--card);
+    box-shadow: none;
+  }
+  4%,
+  85% {
+    background: var(--brand-deep);
+    box-shadow: var(--badge-glow);
+  }
+}
+
+@keyframes flow-badge-2 {
+  0%,
+  22%,
+  92%,
+  100% {
+    background: var(--card);
+    box-shadow: none;
+  }
+  26%,
+  85% {
+    background: var(--brand-deep);
+    box-shadow: var(--badge-glow);
+  }
+}
+
+@keyframes flow-badge-3 {
+  0%,
+  46%,
+  92%,
+  100% {
+    background: var(--card);
+    box-shadow: none;
+  }
+  50%,
+  85% {
+    background: var(--brand-deep);
+    box-shadow: var(--badge-glow);
+  }
+}
+
+@keyframes flow-badge-4 {
+  0%,
+  68%,
+  92%,
+  100% {
+    background: var(--card);
+    box-shadow: none;
+  }
+  72%,
+  85% {
+    background: var(--brand-deep);
+    box-shadow: var(--badge-glow);
+  }
+}
+
+@keyframes flow-fill-1 {
+  0%,
+  6%,
+  92%,
+  100% {
+    scale: var(--empty);
+  }
+  22%,
+  85% {
+    scale: 1 1;
+  }
+}
+
+@keyframes flow-fill-2 {
+  0%,
+  28%,
+  92%,
+  100% {
+    scale: var(--empty);
+  }
+  46%,
+  85% {
+    scale: 1 1;
+  }
+}
+
+@keyframes flow-fill-3 {
+  0%,
+  52%,
+  92%,
+  100% {
+    scale: var(--empty);
+  }
+  68%,
+  85% {
+    scale: 1 1;
+  }
+}
+
+.typing-caret {
+  position: absolute;
+  width: 2px;
+  height: 1.2em;
+  margin-left: 2px;
+  background: var(--brand);
+  animation: caret-blink 0.9s steps(1) infinite;
+}
+
+@keyframes caret-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+.floating-butterfly {
+  rotate: var(--tilt);
+  animation: butterfly-drift var(--drift) ease-in-out infinite alternate;
+}
+
+@keyframes butterfly-drift {
+  from {
+    transform: translate(-6px, 14px) rotate(-5deg);
+  }
+  to {
+    transform: translate(8px, -16px) rotate(6deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .floating-butterfly {
+    animation: none;
+  }
+
+  .flow-step .flow-badge {
+    animation: none;
+    background: var(--brand-deep);
+    box-shadow: var(--badge-glow);
+  }
+
+  .flow-step .flow-fill {
+    animation: none;
+  }
+}
+
+.audience-glow {
+  background: radial-gradient(
+    ellipse 70% 22% at 50% 50%,
+    color-mix(in oklch, var(--brand-deep) 70%, transparent),
+    transparent 85%
+  );
+}
+
+@media (min-width: 64rem) {
+  .audience-glow {
+    background:
+      radial-gradient(
+        ellipse 30% 45% at 50% 50%,
+        color-mix(in oklch, var(--brand-deep) 70%, transparent),
+        transparent 85%
+      ),
+      radial-gradient(
+        ellipse 18% 28% at 50% 48%,
+        color-mix(in oklch, var(--brand-medium) 35%, transparent),
+        transparent 85%
+      );
+  }
+}

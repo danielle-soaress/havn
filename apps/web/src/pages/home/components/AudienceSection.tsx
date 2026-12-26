@@ -1,0 +1,68 @@
+import { BuildingsIcon, CodeIcon, type Icon } from '@phosphor-icons/react'
+import type { ReactNode } from 'react'
+import symbol from '@/shared/brand/havn-symbol-lilac.svg'
+import ActionButton from '@/shared/components/ActionButton.tsx'
+import SectionTitle from '@/shared/components/SectionTitle.tsx'
+import SiteContainer from '@/shared/components/SiteContainer.tsx'
+import { links } from '@/shared/lib/links.ts'
+
+function AudienceCard({
+  icon: CardIcon,
+  title,
+  text,
+  action,
+}: {
+  icon: Icon
+  title: string
+  text: string
+  action: ReactNode
+}) {
+  return (
+    <article className="flex h-full flex-col gap-4 rounded-lg bg-card p-6 xl:p-12">
+      <span className="mb-2 grid size-14 place-items-center rounded-full bg-muted">
+        <CardIcon aria-hidden className="size-7 text-brand-light" />
+      </span>
+      <h3 className="text-2xl leading-[1.15] font-bold lg:text-[2rem]">{title}</h3>
+      <p className="text-base text-muted-foreground">{text}</p>
+      <div className="mt-auto pt-6">{action}</div>
+    </article>
+  )
+}
+
+function AudienceSection() {
+  return (
+    <section className="audience-glow py-16 lg:flex lg:min-h-svh lg:flex-col lg:justify-center lg:py-12">
+      <SiteContainer className="flex flex-col gap-8 lg:gap-12">
+        <SectionTitle className="lg:text-center">Para quem é a Havn</SectionTitle>
+        <div className="grid items-center gap-8 lg:grid-cols-[1fr_minmax(0,18.75rem)_1fr] lg:gap-6">
+          <AudienceCard
+            icon={BuildingsIcon}
+            title="Empresas."
+            text="Instale pontos da Havn em ônibus, metrôs e lojas e receba os alertas numa central de monitoramento."
+            action={
+              <ActionButton href={links.organizationSignUp} arrow>
+                Cadastrar minha empresa
+              </ActionButton>
+            }
+          />
+          <div className="relative mx-auto w-full max-w-75 px-6 lg:px-0">
+            <span aria-hidden className="absolute inset-x-[8%] top-[12%] bottom-[6%] rounded-full bg-brand opacity-35 blur-3xl" />
+            <img src={symbol} alt="Borboleta, símbolo da Havn" className="relative h-auto w-full" />
+          </div>
+          <AudienceCard
+            icon={CodeIcon}
+            title="Desenvolvedores."
+            text="Use o detector open source em TypeScript para reconhecer o sinal no seu próprio sistema."
+            action={
+              <ActionButton href={links.useDevelopers} variant="soft">
+                Ver o guia
+              </ActionButton>
+            }
+          />
+        </div>
+      </SiteContainer>
+    </section>
+  )
+}
+
+export default AudienceSection
