@@ -258,7 +258,15 @@
       "filter": "Filtrar pontos por status",
       "allStatuses": "Todas",
       "empty": "Nenhum ponto com esse filtro.",
-      "statusFor": "{{status}} há {{duration}}"
+      "statusFor": "{{status}} há {{duration}}",
+      "search": "Buscar câmera ou local",
+      "clearSearch": "Limpar busca",
+      "noUnit": "Sem unidade",
+      "noLocations": "Nenhum local cadastrado ainda.",
+      "notFound": "Nenhuma câmera ou local encontrado.",
+      "locationCount_zero": "nenhum local",
+      "locationCount_one": "{{count}} local",
+      "locationCount_other": "{{count}} locais"
     },
     "alerts": {
       "title": "Alertas",

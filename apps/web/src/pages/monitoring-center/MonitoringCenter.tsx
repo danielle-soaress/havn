@@ -10,6 +10,7 @@ import AlertArrivalBanner from './components/AlertArrivalBanner.tsx'
 import AlertArrivalDialog from './components/AlertArrivalDialog.tsx'
 import AlertsSection from './components/AlertsSection.tsx'
 import EnableWarningsDialog from './components/EnableWarningsDialog.tsx'
+import PointsSection from './components/PointsSection.tsx'
 import { useAlarm } from './hooks/useAlarm.ts'
 import { useAlerts } from './hooks/useAlerts.ts'
 import { useFlashingTitle } from './hooks/useFlashingTitle.ts'
@@ -75,6 +76,8 @@ function LoadedMonitoringCenter({ data }: { data: ReturnType<typeof loadData> })
             now={pointsData.checkedAt}
             onOpenAlert={openAlert}
           />
+        ) : current === 'points' ? (
+          <PointsSection data={pointsData} alerts={alerts} />
         ) : (
           <PageHeader title={t(`monitoringCenter.sections.${current}.title`)} />
         )}
