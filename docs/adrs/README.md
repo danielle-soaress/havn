@@ -35,3 +35,4 @@ Each Havn architecture decision lives in its own `XXX-short-description.md` file
 | [025](025-any-computer-as-the-device.md) | Any computer as the device: no Raspberry Pi required, and one device can run several points | Accepted |
 | [026](026-files-in-a-domain-subject.md) | Files in a domain subject: types, service, repository and mock; screens always call the service | Accepted |
 | [027](027-pages-grouped-by-section.md) | Pages grouped by section: `landing/` and `access/`, each with its own components | Accepted |
+| [028](028-interface-texts-with-i18next.md) | Interface texts with i18next: one JSON file per language, Portuguese first | Accepted |
