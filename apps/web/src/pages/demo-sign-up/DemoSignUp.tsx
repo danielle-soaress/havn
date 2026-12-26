@@ -1,7 +1,8 @@
 import { BellIcon, TrashIcon, UsersIcon, VideoCameraIcon } from '@phosphor-icons/react'
 import { useState, type FormEvent } from 'react'
-import { MIN_PASSWORD_LENGTH } from '@/domain/accounts/accounts.ts'
+import { ACCESS_OPEN, MIN_PASSWORD_LENGTH } from '@/domain/accounts/accounts.ts'
 import { createDemoAccount } from '@/domain/accounts/accounts-repository.ts'
+import AccessComingSoon from '@/shared/components/AccessComingSoon.tsx'
 import AccessPage from '@/shared/components/AccessPage.tsx'
 import ActionButton from '@/shared/components/ActionButton.tsx'
 import { TextField } from '@/shared/components/Field.tsx'
@@ -25,6 +26,19 @@ function DemoSignUp() {
     setStatus('sending')
     await createDemoAccount({ name, email, password })
     setStatus('sent')
+  }
+
+  if (!ACCESS_OPEN) {
+    return (
+      <AccessPage showSignIn={false}>
+        <div className="mx-auto w-full max-w-140 pt-12 md:pt-30">
+          <AccessComingSoon
+            title="Conta de demonstração"
+            text="A conta de demonstração ainda não está aberta. Com ela, você vai testar a central e um ponto com a câmera do seu computador."
+          />
+        </div>
+      </AccessPage>
+    )
   }
 
   return (

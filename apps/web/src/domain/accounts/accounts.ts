@@ -1,3 +1,5 @@
+export const ACCESS_OPEN: boolean = false
+
 export const MIN_PASSWORD_LENGTH = 12
 
 export interface Credentials {
