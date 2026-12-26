@@ -12,7 +12,7 @@ Each Havn architecture decision lives in its own `XXX-short-description.md` file
 | [002](002-ui-framework.md) | UI framework: React + TypeScript | Accepted |
 | [003](003-alert-submission.md) | How a point submits an alert: `submit_alert` function | Accepted |
 | [004](004-snapshot-and-alert-upload-order.md) | Upload order: upload first, id generated on the point | Accepted |
-| [005](005-point-authentication.md) | Point authentication: its own account with the `node` role | Accepted |
+| [005](005-point-authentication.md) | Point authentication: its own account with the `node` role | Accepted (complemented by 024) |
 | [006](006-realtime-in-the-monitoring-center.md) | Realtime in the monitoring center: `postgres_changes` + fetch on reconnect | Accepted |
 | [007](007-point-online-status.md) | Point online status: Presence + `last_seen_at` | Accepted |
 | [008](008-gesture-rules.md) | Gesture rules: a preset per organization, a repeated signal joins the open alert | Accepted |
@@ -23,7 +23,7 @@ Each Havn architecture decision lives in its own `XXX-short-description.md` file
 | [013](013-detector-as-a-library.md) | Detector as a library for other apps | Proposed |
 | [014](014-organization-location-and-point-hierarchy.md) | Organization, location and point hierarchy | Accepted (partly superseded by 018) |
 | [015](015-accounts-sign-up-and-environments.md) | Accounts, sign-up and environments | Accepted (partly superseded by 018 and 019) |
-| [016](016-alert-flow-in-the-monitoring-center.md) | Alert flow in the monitoring center | Accepted (complemented by 008) |
+| [016](016-alert-flow-in-the-monitoring-center.md) | Alert flow in the monitoring center | Accepted (complemented by 008 and 024) |
 | [017](017-tooling-repository-and-deploy.md) | Tooling, repository and deploy: GitHub, pnpm, Vitest, pytest, GitHub Action | Accepted (partly superseded by 019) |
 | [018](018-roles-organization-approval-and-demo-accounts.md) | Roles (`admin` and `operator`), organization approval and demo accounts | Accepted |
 | [019](019-hosted-dev-and-prod-environments.md) | Hosted dev and prod environments, with manual promotion to prod | Accepted (partly superseded by 023) |
@@ -31,3 +31,4 @@ Each Havn architecture decision lives in its own `XXX-short-description.md` file
 | [021](021-web-code-organization.md) | Web code organization: `pages/` for screens, `domain/` for logic, `shared/` for generic code | Accepted (partly superseded by 022) |
 | [022](022-web-test-location.md) | Web test location: `apps/web/tests/` mirroring `src/` | Accepted |
 | [023](023-local-dev-and-manual-prod-deploy.md) | Local dev for now, and a manual deploy to prod | Accepted |
+| [024](024-camera-registration-and-credential.md) | Camera registration: the web authorizes, the device connects with a single-use credential | Accepted |
