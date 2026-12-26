@@ -19,7 +19,7 @@ Alert images show people, so under the LGPD (Brazil's data protection law) they 
 ## Decision
 
 - **Delete only the images.** After the retention period, an ended or dismissed alert loses its image files; the alert, its events and its hashes stay as history.
-- **Period per organization:** `organization_settings.retention_days`, **default 30 days**, editable by the `admin` (ADR-014).
+- **Period per organization:** `organization_settings.retention_days`, **default 30 days**, editable by the `admin` from 7 to 90 days (ADR-014).
 - **Daily job:** `pg_cron` calls an Edge Function that deletes the files through the Storage API and marks the snapshots as deleted. Deleting the database rows alone does not remove the files.
 - **Keep-alive:** a weekly GitHub Action queries the dev and prod projects (ADR-019).
 

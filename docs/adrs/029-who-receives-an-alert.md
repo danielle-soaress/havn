@@ -45,7 +45,7 @@ A monitoring center can have many operators at once. A new alert must reach some
 | Notify the unit again | 3 min | 1 to 10 min |
 | Notify the other units | 5 min | 2 to 15 min |
 | Resolve the alert | 10 min | 2 to 30 min |
-| Return the alert when its operator loses the connection | 2 min | still open |
+| Return the alert when its operator loses the connection | 2 min | 1 to 10 min |
 | Mark as late | 5 min | 1 to 30 min |
 
 - **The other units are always notified after the unit itself,** which gets the first chance to answer. Settings does not save the two times in another order, or equal.
@@ -75,4 +75,3 @@ A monitoring center can have many operators at once. A new alert must reach some
   - **`alerts.case_id`:** alerts with the same value belong to the same case.
   - **`alerts.status`** also accepts `pending_close`.
   - **`alert_events`** also records when an alert returns to the unit, when each notice goes out, and when two alerts are joined or split.
-- **Still open:** the range for the time without connection.
