@@ -35,7 +35,16 @@ function PointsSection({ data, alerts }: { data: PointsData; alerts: OpenAlert[]
           onChange={setQuery}
           className="w-full md:w-90"
         />
-        <UnitSelect units={units} locations={locations} points={points} value={unitId} align="start" onChange={setUnitId} />
+        {units.length > 0 && (
+          <UnitSelect
+            units={units}
+            locations={locations}
+            points={points}
+            value={unitId}
+            align="start"
+            onChange={setUnitId}
+          />
+        )}
         <OfflineFilter count={offlineCount} active={offlineOnly} onChange={setOfflineOnly} />
       </div>
       {groups.length > 0 ? (
@@ -43,7 +52,7 @@ function PointsSection({ data, alerts }: { data: PointsData; alerts: OpenAlert[]
           {groups.map(({ unit, parentName, locations: shown }) => (
             <PointsUnitGroup
               key={unit?.id ?? 'no-unit'}
-              name={unit?.name ?? t('monitoringCenter.points.noUnit')}
+              name={unit?.name ?? (units.length > 0 ? t('monitoringCenter.points.noUnit') : undefined)}
               parentName={parentName}
               locationCount={shown.length}
             >
