@@ -1,6 +1,6 @@
 # ADR-021: Web code organization
 
-- **Status:** Accepted · partly superseded by [ADR-022](022-web-test-location.md) (tests in `apps/web/tests/`) · complemented by [ADR-026](026-files-in-a-domain-subject.md) (files in a subject)
+- **Status:** Accepted · partly superseded by [ADR-022](022-web-test-location.md) (tests in `apps/web/tests/`) and [ADR-027](027-pages-grouped-by-section.md) (pages grouped by section) · complemented by [ADR-026](026-files-in-a-domain-subject.md) (files in a subject)
 - **Date:** 2026-12-18
 - **Decided by:** Dani
 
