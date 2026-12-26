@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { countOnline, describePoint, locationsInUnit, pointsInLocations, unitTree } from '@/domain/points/points-service'
+import { countOnline, describePoint, groupByUnit, locationsInUnit, pointsInLocations, unitTree } from '@/domain/points/points-service'
 import type { Location, Point, Unit } from '@/domain/points/points'
 
 const units: Unit[] = [
@@ -44,5 +44,51 @@ describe('points', () => {
   it('finds the points of the locations and counts the ones online', () => {
     expect(pointsInLocations(points, [locations[0]]).map(({ id }) => id)).toEqual(['front'])
     expect(countOnline(points)).toBe(1)
+  })
+})
+
+describe('groupByUnit', () => {
+  const data = {
+    units: [...units, { id: 'empty', name: 'Empty', parentId: null }],
+    locations: [
+      { id: 'bus-10', name: 'Ônibus 10', unitId: 'line-1' },
+      { id: 'bus-9', name: 'Ônibus 9', unitId: 'line-1' },
+      { id: 'terminal', name: 'Terminal', unitId: 'terminals' },
+      { id: 'remote', name: 'Remote', unitId: null },
+    ],
+    points: [
+      { id: 'rear', name: 'Rear', locationId: 'bus-9', online: false, lastSeenAt },
+      { id: 'front', name: 'Front', locationId: 'bus-9', online: true, lastSeenAt },
+      { id: 'platform', name: 'Platform', locationId: 'terminal', online: true, lastSeenAt },
+    ],
+  }
+  const names = (filter = {}) =>
+    groupByUnit(data, filter).map((group) => [
+      group.unit?.name ?? null,
+      ...group.locations.map((location) => [location.name, ...location.points.map(({ name }) => name)]),
+    ])
+
+  it('orders by name, leaves the locations without a unit for last and skips units that only hold other units', () => {
+    expect(names()).toEqual([
+      ['Empty'],
+      ['Line 1', ['Ônibus 9', 'Front', 'Rear'], ['Ônibus 10']],
+      ['Terminals', ['Terminal', 'Platform']],
+      [null, ['Remote']],
+    ])
+    expect(groupByUnit(data)[1].parentName).toBe('North')
+  })
+
+  it('searches locations and cameras, ignoring accents and case', () => {
+    expect(names({ query: 'onibus 9' })).toEqual([['Line 1', ['Ônibus 9', 'Front', 'Rear']]])
+    expect(names({ query: 'REAR' })).toEqual([['Line 1', ['Ônibus 9', 'Rear']]])
+    expect(names({ query: 'nothing' })).toEqual([])
+  })
+
+  it('shows only the chosen unit, with the ones below it', () => {
+    expect(names({ unitId: 'north' })).toEqual([['Line 1', ['Ônibus 9', 'Front', 'Rear'], ['Ônibus 10']]])
+  })
+
+  it('keeps only the cameras asked for, and hides the locations left empty', () => {
+    expect(names({ only: (point: Point) => !point.online })).toEqual([['Line 1', ['Ônibus 9', 'Rear']]])
   })
 })
