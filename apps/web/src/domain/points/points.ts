@@ -23,6 +23,22 @@ export interface UnitInTree extends Unit {
   depth: number
 }
 
+export interface LocationWithPoints extends Location {
+  points: Point[]
+}
+
+export interface UnitGroup {
+  unit: Unit | null
+  parentName?: string
+  locations: LocationWithPoints[]
+}
+
+export interface PointsFilter {
+  unitId?: string | null
+  query?: string
+  only?: (point: Point) => boolean
+}
+
 export interface PointsData {
   units: Unit[]
   locations: Location[]
