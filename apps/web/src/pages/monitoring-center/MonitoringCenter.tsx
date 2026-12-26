@@ -1,7 +1,8 @@
 import { BellIcon, GearSixIcon, VideoCameraIcon, type Icon } from '@phosphor-icons/react'
+import { Suspense, use, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { countNew } from '@/domain/alerts/alerts.ts'
-import { describePoint } from '@/domain/points/points.ts'
+import { countNew, loadAlerts } from '@/domain/alerts/alerts-service.ts'
+import { describePoint, loadPoints } from '@/domain/points/points-service.ts'
 import PageHeader from '@/shared/components/PageHeader.tsx'
 import Sidebar from '@/shared/components/Sidebar.tsx'
 import AlertDialog from './components/AlertDialog.tsx'
@@ -10,29 +11,42 @@ import AlertArrivalDialog from './components/AlertArrivalDialog.tsx'
 import AlertsSection from './components/AlertsSection.tsx'
 import EnableWarningsDialog from './components/EnableWarningsDialog.tsx'
 import { useAlarm } from './hooks/useAlarm.ts'
+import { useAlerts } from './hooks/useAlerts.ts'
 import { useFlashingTitle } from './hooks/useFlashingTitle.ts'
-import { useSampleAlerts } from './hooks/useSampleAlerts.ts'
 import { useSection } from './hooks/useSection.ts'
 import { useSystemNotification } from './hooks/useSystemNotification.ts'
 import { useWarningPermission } from './hooks/useWarningPermission.ts'
 import { sectionsFor, type Role, type Section } from './navigation.ts'
-import { locations, now, points, units } from './sampleData.ts'
 
 const user: { name: string; role: Role } = { name: 'Marina', role: 'admin' }
 
 const sectionIcons: Record<Section, Icon> = { alerts: BellIcon, points: VideoCameraIcon, settings: GearSixIcon }
 
+const loadData = () => Promise.all([loadPoints(), loadAlerts()])
+
 function MonitoringCenter() {
+  const [data] = useState(loadData)
+
+  return (
+    <Suspense fallback={null}>
+      <LoadedMonitoringCenter data={data} />
+    </Suspense>
+  )
+}
+
+function LoadedMonitoringCenter({ data }: { data: ReturnType<typeof loadData> }) {
+  const [pointsData, alertsData] = use(data)
   const { t } = useTranslation()
   const current = useSection(user.role)
   const { audio, enable } = useWarningPermission()
-  const { alerts, closedCount, arriving, opened, openAlert, recordCall, finishAlert, closeAlert } = useSampleAlerts(
+  const { alerts, closedCount, arriving, opened, openAlert, recordCall, finishAlert, closeAlert } = useAlerts(
+    alertsData,
     user.name,
     audio !== null,
   )
   const newAlerts = countNew(alerts)
-  const arrivingPoint = arriving && describePoint(arriving.pointId, { points, locations, units })
-  const openedPoint = opened && describePoint(opened.alert.pointId, { points, locations, units })
+  const arrivingPoint = arriving && describePoint(arriving.pointId, pointsData)
+  const openedPoint = opened && describePoint(opened.alert.pointId, pointsData)
   useFlashingTitle(arriving ? t('monitoringCenter.newAlertTitle', { total: newAlerts }) : null)
   useAlarm(audio, arriving?.id ?? null, opened ? 'brief' : 'repeating')
   useSystemNotification(arriving?.id ?? null, t('monitoringCenter.newAlert'), arrivingPoint ? `${arrivingPoint.name} · ${arrivingPoint.place}` : '')
@@ -53,12 +67,12 @@ function MonitoringCenter() {
         {current === 'alerts' ? (
           <AlertsSection
             title={t('monitoringCenter.sections.alerts.title')}
-            units={units}
-            locations={locations}
-            points={points}
+            units={pointsData.units}
+            locations={pointsData.locations}
+            points={pointsData.points}
             alerts={alerts}
             closedCount={closedCount}
-            now={now}
+            now={pointsData.checkedAt}
             onOpenAlert={openAlert}
           />
         ) : (

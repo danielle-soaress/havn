@@ -42,5 +42,5 @@ screen → service → repository → mock (later, Supabase)
 
 - Connecting Supabase changes the repository and deletes the mock. Screens stay the same.
 - The service is a plain module, not an interface with two implementations: the mock and Supabase are never used at the same time.
-- `accounts` follows this now. `alerts` and `points` still keep their rules in `alerts.ts` and `points.ts`, and the monitoring center's sample data is still in `pages/monitoring-center/`; they move in a separate pull request.
+- `accounts`, `alerts` and `points` follow this.
 - `detection` has no data access, so its files keep names that say what they do, such as `camera.ts` and `recording.ts`.

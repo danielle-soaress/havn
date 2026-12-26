@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { countOnline, describePoint, locationsInUnit, pointsInLocations, unitTree, type Location, type Point, type Unit } from '@/domain/points/points'
+import { countOnline, describePoint, locationsInUnit, pointsInLocations, unitTree } from '@/domain/points/points-service'
+import type { Location, Point, Unit } from '@/domain/points/points'
 
 const units: Unit[] = [
   { id: 'north', name: 'North', parentId: null },
