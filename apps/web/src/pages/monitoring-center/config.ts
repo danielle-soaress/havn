@@ -1,7 +1,8 @@
-export type SampleArrival = 'alone' | 'during-another'
+import type { SampleScene } from '@/domain/alerts/alerts.ts'
 
-export function sampleArrival(search: string): SampleArrival | null {
+const scenes: Record<string, SampleScene> = { durante: 'during-another', varios: 'many' }
+
+export function sampleScene(search: string): SampleScene | null {
   const value = new URLSearchParams(search).get('chegada')
-  if (value === null) return null
-  return value === 'durante' ? 'during-another' : 'alone'
+  return value === null ? null : (scenes[value] ?? 'alone')
 }

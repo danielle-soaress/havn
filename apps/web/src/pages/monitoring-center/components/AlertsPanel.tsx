@@ -45,7 +45,7 @@ function AlertsPanel({
                 place={point.place}
                 mine={isHandledBy(alert, operatorId)}
                 variant="timeline"
-                onOpen={canOpen(alert, alerts, operatorId) ? () => onOpenAlert(alert) : undefined}
+                onOpen={canOpen(alert, alerts, operatorId, points) ? () => onOpenAlert(alert) : undefined}
               />
             )
           })}

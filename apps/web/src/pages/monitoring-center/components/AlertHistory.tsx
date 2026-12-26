@@ -1,4 +1,5 @@
 import { useTranslation } from 'react-i18next'
+import { historyOf } from '@/domain/alerts/alerts-service.ts'
 import type { AlertEvent } from '@/domain/alerts/alerts.ts'
 import { formatTimeWithSeconds } from '@/shared/lib/time.ts'
 import EventList from './EventList.tsx'
@@ -9,11 +10,15 @@ function AlertHistory({ events }: { events: AlertEvent[] }) {
     <section className="flex flex-col gap-3.5">
       <h2 className="text-base leading-5 font-bold">{t('monitoringCenter.alert.history')}</h2>
       <EventList
-        items={events.map((event, index) => ({
+        items={historyOf(events).map((event, index) => ({
           id: `${index}`,
           at: event.at,
           time: formatTimeWithSeconds(event.at),
-          text: t(`monitoringCenter.alert.events.${event.type}`, { name: event.userName, number: event.calledNumber }),
+          text: t(`monitoringCenter.alert.events.${event.type}`, {
+            name: event.userName,
+            number: event.calledNumber,
+            count: event.count,
+          }),
         }))}
       />
     </section>

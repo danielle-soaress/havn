@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { countOnline, describePoint, groupByUnit, locationsInUnit, pointsInLocations, unitTree } from '@/domain/points/points-service'
+import { countOnline, describePoint, groupByLocation, groupByUnit, locationsInUnit, pointsInLocations, unitTree } from '@/domain/points/points-service'
 import type { Location, Point, Unit } from '@/domain/points/points'
 
 const units: Unit[] = [
@@ -36,7 +36,14 @@ describe('locationsInUnit', () => {
 
 describe('describePoint', () => {
   it('names the point, its location and its unit', () => {
-    expect(describePoint('front', { points, locations, units })).toEqual({ name: 'Front', place: 'Bus · Line 1', locationId: 'bus' })
+    expect(describePoint('front', { points, locations, units })).toEqual({ name: 'Front', place: 'Bus · Line 1', locationId: 'bus', locationName: 'Bus' })
+  })
+})
+
+describe('groupByLocation', () => {
+  it('keeps the order in which each location first appears', () => {
+    const items = [{ id: 1, locationId: 'bus' }, { id: 2, locationId: 'terminal' }, { id: 3, locationId: 'bus' }]
+    expect(groupByLocation(items).map((group) => group.map(({ id }) => id))).toEqual([[1, 3], [2]])
   })
 })
 

@@ -4,12 +4,14 @@ import { useTranslation } from 'react-i18next'
 import { lastOperatorName } from '@/domain/alerts/alerts-service.ts'
 import type { Alert, AlertDetails, AlertOutcome } from '@/domain/alerts/alerts.ts'
 import { Button } from '@/shared/components/ui/button.tsx'
+import { cn } from '@/shared/lib/utils.ts'
 import AlertFacts from './AlertFacts.tsx'
 import AlertHistory from './AlertHistory.tsx'
 import CloseAlertForm from './CloseAlertForm.tsx'
 import EmergencyCalls from './EmergencyCalls.tsx'
 import PendingCloseNotice from './PendingCloseNotice.tsx'
 import PreviousAlerts from './PreviousAlerts.tsx'
+import SameCaseQuestion from './SameCaseQuestion.tsx'
 import SnapshotViewer from './SnapshotViewer.tsx'
 import StatusBadge from './StatusBadge.tsx'
 
@@ -19,8 +21,11 @@ function AlertPage({
   pointName,
   place,
   address,
+  cameras,
   waiting,
   onContinue,
+  onSameCase,
+  onAnotherCase,
   onCall,
   onFinish,
 }: {
@@ -29,8 +34,11 @@ function AlertPage({
   pointName: string
   place: string
   address?: string
+  cameras?: ReactNode
   waiting: ReactNode
   onContinue: () => void
+  onSameCase: () => void
+  onAnotherCase: () => void
   onCall: (number: string) => void
   onFinish: (outcome: AlertOutcome) => void
 }) {
@@ -38,6 +46,7 @@ function AlertPage({
   const titleRef = useRef<HTMLHeadingElement>(null)
   const [step, setStep] = useState<'handling' | 'closing' | 'returned'>('handling')
   const pending = alert.status === 'pending_close'
+  const checking = alert.status === 'new'
 
   useEffect(() => titleRef.current?.focus(), [])
 
@@ -67,7 +76,13 @@ function AlertPage({
               <p className="mt-1 text-base leading-snug text-muted-foreground">{place}</p>
             </div>
           </header>
-          <div className="grid flex-1 gap-6 md:grid-cols-[minmax(0,1fr)_19.75rem] md:gap-8 xl:grid-cols-[minmax(0,max(20rem,calc((100dvh-17.5rem)*1.15)))_minmax(19.75rem,1fr)]">
+          {cameras}
+          <div
+            className={cn(
+              'grid flex-1 gap-6 md:grid-cols-[minmax(0,1fr)_19.75rem] md:gap-8 xl:grid-cols-[minmax(0,max(20rem,calc((100dvh-var(--above))*1.15)))_minmax(19.75rem,1fr)]',
+              cameras ? '[--above:22.75rem]' : '[--above:17.5rem]',
+            )}
+          >
             <div className="flex min-w-0 flex-col justify-between gap-6">
               <SnapshotViewer alert={alert} snapshots={details.snapshots} />
               <AlertFacts alert={alert} address={address} gps={details.gps} />
@@ -75,12 +90,14 @@ function AlertPage({
             <div className="flex min-w-0 flex-col gap-7">
               {pending ? (
                 <PendingCloseNotice operatorName={lastOperatorName(details.events)} onContinue={onContinue} />
+              ) : checking ? (
+                <SameCaseQuestion onSame={onSameCase} onAnother={onAnotherCase} />
               ) : (
                 <EmergencyCalls onCall={onCall} />
               )}
               <AlertHistory events={details.events} />
               <PreviousAlerts alerts={details.previous} />
-              {!pending && (
+              {!pending && !checking && (
                 <div className="mt-auto flex flex-col">
                   {step === 'closing' ? (
                     <CloseAlertForm onFinish={onFinish} onBack={() => setStep('returned')} />

@@ -1,7 +1,7 @@
 import { BellIcon, GearSixIcon, VideoCameraIcon, type Icon } from '@phosphor-icons/react'
 import { Suspense, use, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { countNew, loadAlerts, waitingAlerts } from '@/domain/alerts/alerts-service.ts'
+import { alertsInCase, countNew, loadAlerts, waitingAlerts } from '@/domain/alerts/alerts-service.ts'
 import type { Alert, Operator } from '@/domain/alerts/alerts.ts'
 import { describePoint, loadPoints } from '@/domain/points/points-service.ts'
 import PageHeader from '@/shared/components/PageHeader.tsx'
@@ -9,13 +9,16 @@ import Sidebar from '@/shared/components/Sidebar.tsx'
 import AlertArrivalDialog from './components/AlertArrivalDialog.tsx'
 import AlertPage from './components/AlertPage.tsx'
 import AlertsSection from './components/AlertsSection.tsx'
+import CaseCameras from './components/CaseCameras.tsx'
 import EnableWarningsDialog from './components/EnableWarningsDialog.tsx'
 import PointsSection from './components/PointsSection.tsx'
 import WaitingAlerts from './components/WaitingAlerts.tsx'
+import { sampleScene } from './config.ts'
 import { useAlarm } from './hooks/useAlarm.ts'
 import { useAlerts } from './hooks/useAlerts.ts'
 import { useFlashingTitle } from './hooks/useFlashingTitle.ts'
 import { useHash } from './hooks/useHash.ts'
+import { useNow } from './hooks/useNow.ts'
 import { useSystemNotification } from './hooks/useSystemNotification.ts'
 import { useWarningPermission } from './hooks/useWarningPermission.ts'
 import { sectionFromHash, sectionsFor, type Role, type Section } from './navigation.ts'
@@ -24,7 +27,11 @@ const user: Operator & { role: Role } = { id: 'marina', name: 'Marina', role: 'a
 
 const sectionIcons: Record<Section, Icon> = { alerts: BellIcon, points: VideoCameraIcon, settings: GearSixIcon }
 
-const loadData = () => Promise.all([loadPoints(), loadAlerts()])
+const loadData = () =>
+  Promise.all([
+    loadPoints(),
+    loadAlerts(import.meta.env.VITE_APP_ENV === 'prod' ? null : sampleScene(window.location.search)),
+  ])
 
 function MonitoringCenter() {
   const [data] = useState(loadData)
@@ -41,11 +48,9 @@ function LoadedMonitoringCenter({ data }: { data: ReturnType<typeof loadData> })
   const { t } = useTranslation()
   const current = sectionFromHash(useHash(), user.role)
   const { audio, enable } = useWarningPermission()
-  const { alerts, arriving, inHands, opened, openAlert, continueAlert, recordCall, finishAlert } = useAlerts(
-    alertsData,
-    user,
-    audio !== null,
-  )
+  const now = useNow()
+  const { alerts, arriving, inHands, opened, openAlert, continueAlert, joinCase, splitCase, recordCall, finishAlert } =
+    useAlerts(alertsData, pointsData.points, user, audio !== null)
   const newAlerts = countNew(alerts)
   const arrivingPoint = arriving && describePoint(arriving.pointId, pointsData)
   const openedPoint = opened && describePoint(opened.alert.pointId, pointsData)
@@ -71,10 +76,12 @@ function LoadedMonitoringCenter({ data }: { data: ReturnType<typeof loadData> })
   )
 
   if (opened && openedPoint) {
-    const waiting = waitingAlerts(alerts).map((alert) => {
-      const { name, place, locationId } = describePoint(alert.pointId, pointsData)
-      return { alert, pointName: name, place, locationId }
-    })
+    const describe = (alert: Alert) => {
+      const { name, ...point } = describePoint(alert.pointId, pointsData)
+      return { ...point, alert, pointName: name }
+    }
+    const waiting = waitingAlerts(alerts).map(describe)
+    const inCase = alertsInCase(opened.alert, alerts)
     const isHere = ({ locationId }: { locationId?: string }) => !!inHands && locationId === openedPoint.locationId
 
     return (
@@ -86,14 +93,30 @@ function LoadedMonitoringCenter({ data }: { data: ReturnType<typeof loadData> })
           pointName={openedPoint.name}
           place={openedPoint.place}
           address={openedPoint.address}
+          cameras={
+            inCase.length > 1 && (
+              <CaseCameras
+                cameras={inCase.map(describe)}
+                currentId={opened.alert.id}
+                onSplit={() => void splitCase(opened.alert)}
+              />
+            )
+          }
           waiting={
             <WaitingAlerts
+              inHands={inHands && describe(inHands)}
               sameLocation={waiting.filter(isHere)}
               others={waiting.filter((item) => !isHere(item))}
-              onOpenAlert={inHands ? undefined : (alert: Alert) => void openAlert(alert)}
+              openedId={opened.alert.id}
+              now={now}
+              onOpenAlert={(alert) => void openAlert(alert)}
             />
           }
           onContinue={() => void continueAlert(opened.alert)}
+          onSameCase={() => void joinCase(opened.alert)}
+          onAnotherCase={() => {
+            if (inHands) void openAlert(inHands)
+          }}
           onCall={(number) => recordCall(opened.alert, number)}
           onFinish={(outcome) => void finishAlert(opened.alert, outcome)}
         />

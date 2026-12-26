@@ -1,20 +1,24 @@
 import { describe, expect, it } from 'vitest'
 import {
   alertInHands,
+  alertsInCase,
   alertsTimeline,
   canOpen,
-  finishAlert,
+  finishAlerts,
   hasOpenAlerts,
+  historyOf,
   isLate,
+  joinCase,
   lastOperatorName,
   pointStatus,
   secondsFromSignal,
   showsBothTimes,
   signalSnapshot,
+  splitCase,
   takeAlert,
   waitingAlerts,
 } from '@/domain/alerts/alerts-service'
-import type { Alert, AlertStatus, Snapshot } from '@/domain/alerts/alerts'
+import type { Alert, AlertEvent, AlertStatus, Snapshot } from '@/domain/alerts/alerts'
 import type { Point } from '@/domain/points/points'
 
 const at = (minutes: number) => new Date(minutes * 60_000)
@@ -23,10 +27,11 @@ const alert = (id: string, status: AlertStatus, created: number, detected = crea
   pointId: 'point',
   status,
   assignedTo,
+  caseId: null,
   createdAt: at(created),
   detectedAt: at(detected),
 })
-const point = (online: boolean): Point => ({ id: 'point', name: 'Point', locationId: 'bus', online, lastSeenAt: at(0) })
+const point = (online: boolean, id = 'point', locationId = 'bus'): Point => ({ id, name: 'Point', locationId, online, lastSeenAt: at(0) })
 
 describe('isLate', () => {
   it('is late only when it took more than the limit to arrive', () => {
@@ -89,15 +94,67 @@ describe('canOpen', () => {
     dismissed: alert('dismissed', 'dismissed', 1, 1, 'marina'),
   }
 
+  const points = [point(true), point(true, 'other-point', 'terminal')]
+  const elsewhere: Alert = { ...alert('elsewhere', 'new', 6), pointId: 'other-point' }
+  const openable = (alerts: Alert[]) => idsOf(alerts.filter((item) => canOpen(item, alerts, 'marina', points)))
+
   it('opens a new alert or one pending close when the operator is free', () => {
     const { mine: _, ...others } = all
-    const alerts = Object.values(others)
-    expect(idsOf(alerts.filter((item) => canOpen(item, alerts, 'marina')))).toEqual(['new', 'pending'])
+    expect(openable([...Object.values(others), elsewhere])).toEqual(['new', 'pending', 'elsewhere'])
   })
 
-  it('opens only the alert in hands while the operator handles one', () => {
-    const alerts = Object.values(all)
-    expect(idsOf(alerts.filter((item) => canOpen(item, alerts, 'marina')))).toEqual(['mine'])
+  it('opens only the alert in hands and new ones of its location while the operator handles a case', () => {
+    expect(openable([...Object.values(all), elsewhere])).toEqual(['new', 'mine'])
+  })
+})
+
+describe('cases', () => {
+  const first = taken('first', 'marina', 10)
+
+  it('joins an alert to the one in hands, which stays the main one', async () => {
+    const joined = await joinCase(alert('older', 'new', 5), first)
+    const alerts = [...joined, alert('other', 'new', 1)]
+    expect(joined.every((item) => item.status === 'acknowledged' && item.assignedTo === 'marina')).toBe(true)
+    expect(idsOf(alertsInCase(joined[1], alerts))).toEqual(['first', 'older'])
+    expect(alertInHands(alerts, 'marina')?.id).toBe('first')
+  })
+
+  it('adds a third camera to the same case', async () => {
+    const [main, second] = await joinCase(alert('second', 'new', 11), first)
+    const [again, third] = await joinCase(alert('third', 'new', 12), main)
+    expect(idsOf(alertsInCase(main, [third, second, again]))).toEqual(['first', 'second', 'third'])
+  })
+
+  it('returns an alert split from the case to the waiting list', async () => {
+    const [main, second] = await joinCase(alert('second', 'new', 11), first)
+    const alerts = [main, await splitCase(second)]
+    expect(idsOf(waitingAlerts(alerts))).toEqual(['second'])
+    expect(idsOf(alertsInCase(main, alerts))).toEqual(['first'])
+  })
+
+  it('keeps a case in hands when its first alert is split from it', async () => {
+    const [main, second] = await joinCase(alert('second', 'new', 11), first)
+    expect(alertInHands([await splitCase(main), second], 'marina')?.id).toBe('second')
+  })
+
+  it('ends every alert of the case', async () => {
+    const joined = await joinCase(alert('second', 'new', 11), first)
+    const ended = await finishAlerts(joined, 'ended')
+    expect(ended.map(({ status }) => status)).toEqual(['ended', 'ended'])
+  })
+})
+
+describe('historyOf', () => {
+  it('counts cameras joined in a row as one step', () => {
+    const joined = (minute: number, userName = 'Marina'): AlertEvent => ({ type: 'case_joined', at: at(minute), userName })
+    const history = historyOf([joined(1), joined(2), { type: 'police_called', at: at(3) }, joined(4), joined(5, 'Ana')])
+    expect(history.map(({ type, count }) => [type, count])).toEqual([
+      ['case_joined', 2],
+      ['police_called', 1],
+      ['case_joined', 1],
+      ['case_joined', 1],
+    ])
+    expect(history[0].at).toEqual(at(2))
   })
 })
 
@@ -109,7 +166,7 @@ describe('taking and finishing', () => {
   })
 
   it('frees the operator when the alert ends', async () => {
-    const ended = await finishAlert(taken('a', 'marina'), 'ended')
+    const [ended] = await finishAlerts([taken('a', 'marina')], 'ended')
     expect(ended.status).toBe('ended')
     expect(alertInHands([ended], 'marina')).toBeUndefined()
   })

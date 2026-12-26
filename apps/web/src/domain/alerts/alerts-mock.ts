@@ -1,24 +1,60 @@
-import type { Alert, AlertDetails, AlertOutcome, AlertsData, PreviousAlert } from './alerts.ts'
+import type { Alert, AlertDetails, AlertEvent, AlertOutcome, AlertsData, HandBox, PreviousAlert, SampleScene } from './alerts.ts'
 
 const at = (time: string) => new Date(`2026-12-24T${time}`)
 
 export const mockNow = at('15:55')
 
 const PAULA = 'paula'
+const MARINA = 'marina'
 
-const alerts: Alert[] = [
-  { id: 'alert-1', pointId: 'platform-3', status: 'new', assignedTo: null, detectedAt: at('15:52:08'), createdAt: at('15:52:11') },
-  { id: 'alert-2', pointId: 'bus-2041-front', status: 'acknowledged', assignedTo: PAULA, detectedAt: at('15:37:12'), createdAt: at('15:40:05') },
-  { id: 'alert-3', pointId: 'bus-2041-rear', status: 'new', assignedTo: null, detectedAt: at('15:20:14'), createdAt: at('15:31:02') },
-  { id: 'alert-4', pointId: 'platform-2', status: 'pending_close', assignedTo: null, detectedAt: at('15:08:02'), createdAt: at('15:08:05') },
-  { id: 'alert-5', pointId: 'bus-2056-rear', status: 'ended', assignedTo: PAULA, detectedAt: at('14:47:21'), createdAt: at('14:47:24') },
-  { id: 'alert-6', pointId: 'bus-3012-front', status: 'dismissed', assignedTo: PAULA, detectedAt: at('13:20:40'), createdAt: at('13:20:43') },
-  { id: 'alert-7', pointId: 'platform-3', status: 'ended', assignedTo: PAULA, detectedAt: at('11:36:09'), createdAt: at('11:36:12') },
-  { id: 'alert-8', pointId: 'bus-2078-rear', status: 'dismissed', assignedTo: PAULA, detectedAt: at('10:12:33'), createdAt: at('10:12:36') },
+const sample = (
+  id: string,
+  pointId: string,
+  status: Alert['status'],
+  assignedTo: string | null,
+  detected: string,
+  created: string,
+): Alert => ({ id, pointId, status, assignedTo, caseId: null, detectedAt: at(detected), createdAt: at(created) })
+
+const recent = sample('alert-1', 'platform-3', 'new', null, '15:52:08', '15:52:11')
+const handled = sample('alert-2', 'bus-2041-front', 'acknowledged', MARINA, '15:37:12', '15:40:05')
+const open: Alert[] = [
+  sample('alert-3', 'bus-2041-rear', 'new', null, '15:20:14', '15:31:02'),
+  sample('alert-4', 'platform-2', 'pending_close', null, '15:08:02', '15:08:05'),
 ]
+const closed: Alert[] = [
+  sample('alert-5', 'bus-2056-rear', 'ended', PAULA, '14:47:21', '14:47:24'),
+  sample('alert-6', 'bus-3012-front', 'dismissed', PAULA, '13:20:40', '13:20:43'),
+  sample('alert-7', 'platform-3', 'ended', PAULA, '11:36:09', '11:36:12'),
+  sample('alert-8', 'bus-2078-rear', 'dismissed', PAULA, '10:12:33', '10:12:36'),
+]
+const many: Alert[] = [
+  sample('alert-20', 'platform-1', 'acknowledged', MARINA, '15:50:58', '15:51:01'),
+  sample('alert-21', 'platform-2', 'new', null, '15:52:02', '15:52:05'),
+  sample('alert-22', 'platform-3', 'new', null, '15:52:40', '15:52:43'),
+  sample('alert-23', 'bus-2056-front', 'new', null, '15:50:10', '15:50:13'),
+  sample('alert-24', 'bus-2056-rear', 'new', null, '15:51:20', '15:51:23'),
+  sample('alert-25', 'bus-3012-front', 'new', null, '15:52:12', '15:52:15'),
+  sample('alert-26', 'bus-2078-rear', 'new', null, '15:53:05', '15:53:08'),
+  sample('alert-27', 'bus-2041-front', 'new', null, '15:53:50', '15:53:53'),
+]
+const arrivingAt = (pointId: string) => sample('alert-9', pointId, 'new', null, '15:54:57', '15:55:00')
 
-const sampleImage =
-  'https://images.pexels.com/photos/11775117/pexels-photo-11775117.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=1200&h=900'
+const photo = (id: number) =>
+  `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=1200&h=900`
+
+const handAt = (x: number, y: number): HandBox => ({ x, y, width: 0.11, height: 0.146 })
+
+const views = {
+  busFront: { url: photo(11775117), handBox: handAt(0.695, 0.636) },
+  busRear: { url: photo(21294003), handBox: handAt(0.72, 0.56) },
+  platform: { url: photo(37546784), handBox: handAt(0.55, 0.47) },
+}
+
+function viewOf(pointId: string) {
+  if (pointId.startsWith('platform-')) return views.platform
+  return pointId.endsWith('-rear') ? views.busRear : views.busFront
+}
 
 const previousDays: [string, AlertOutcome][] = [
   ['2026-12-21', 'dismissed'],
@@ -34,25 +70,47 @@ const previous: PreviousAlert[] = previousDays.map(([day, outcome]) => ({
 
 const busPosition = { latitude: -23.55052, longitude: -46.63331, accuracyMeters: 12 }
 
+const laterEvents: Record<string, AlertEvent[]> = {
+  'alert-2': [
+    { type: 'acknowledged', at: at('15:53:31'), userName: 'Marina' },
+    { type: 'snapshots_viewed', at: at('15:53:33'), userName: 'Marina' },
+  ],
+  'alert-4': [
+    { type: 'acknowledged', at: at('15:08:20'), userName: 'Paula' },
+    { type: 'police_called', at: at('15:09:14'), userName: 'Paula', calledNumber: '190' },
+    { type: 'operator_left', at: at('15:26:40'), userName: 'Paula' },
+  ],
+  'alert-20': [
+    { type: 'acknowledged', at: at('15:53:24'), userName: 'Marina' },
+    { type: 'snapshots_viewed', at: at('15:53:26'), userName: 'Marina' },
+  ],
+}
+
 function sampleDetails(alert: Alert): AlertDetails {
+  const { url, handBox } = viewOf(alert.pointId)
   return {
     snapshots: [-4, -2, 0, 2, 4].map((seconds) => ({
       id: `${alert.id}-${seconds}`,
-      url: sampleImage,
+      url,
       capturedAt: new Date(alert.detectedAt.getTime() + seconds * 1000),
-      handBox: seconds === 0 ? { x: 0.695, y: 0.636, width: 0.11, height: 0.146 } : null,
+      handBox: seconds === 0 ? handBox : null,
     })),
-    events: [{ type: 'signal_confirmed', at: alert.detectedAt }],
+    events: [{ type: 'signal_confirmed', at: alert.detectedAt }, ...(laterEvents[alert.id] ?? [])],
     gps: alert.pointId.startsWith('bus-') ? busPosition : null,
     previous,
   }
 }
 
-const details: Record<string, AlertDetails> = Object.fromEntries(alerts.map((alert) => [alert.id, sampleDetails(alert)]))
-details['alert-4'].events.push(
-  { type: 'acknowledged', at: at('15:08:20'), userName: 'Paula' },
-  { type: 'police_called', at: at('15:09:14'), userName: 'Paula', calledNumber: '190' },
-  { type: 'operator_left', at: at('15:26:40'), userName: 'Paula' },
-)
+const scene = (alerts: Alert[], arriving?: Alert): AlertsData => ({
+  alerts,
+  arriving,
+  details: Object.fromEntries([...alerts, ...(arriving ? [arriving] : [])].map((alert) => [alert.id, sampleDetails(alert)])),
+})
 
-export const mockAlerts: AlertsData = { alerts, details }
+export const mockAlerts: AlertsData = scene([recent, handled, ...open, ...closed])
+
+export const mockScenes: Record<SampleScene, AlertsData> = {
+  alone: scene([{ ...handled, assignedTo: PAULA }, ...open, ...closed], arrivingAt('platform-3')),
+  'during-another': scene([handled, ...open, ...closed], arrivingAt('platform-3')),
+  many: scene([...many, ...closed], arrivingAt('marina-laptop')),
+}
