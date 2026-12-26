@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { secondsFromSignal, signalSnapshot, type OpenAlert, type Snapshot } from '@/domain/alerts/alerts.ts'
+import { secondsFromSignal, signalSnapshot } from '@/domain/alerts/alerts-service.ts'
+import type { OpenAlert, Snapshot } from '@/domain/alerts/alerts.ts'
 import { formatOffset } from '@/shared/lib/time.ts'
 import HandMark from './HandMark.tsx'
 

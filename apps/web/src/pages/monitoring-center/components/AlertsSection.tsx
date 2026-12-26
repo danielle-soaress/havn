@@ -2,15 +2,8 @@ import { BuildingsIcon } from '@phosphor-icons/react'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import type { OpenAlert } from '@/domain/alerts/alerts.ts'
-import {
-  countOnline,
-  locationsInUnit,
-  pointsInLocations,
-  unitTree,
-  type Location,
-  type Point,
-  type Unit,
-} from '@/domain/points/points.ts'
+import { countOnline, locationsInUnit, pointsInLocations, unitTree } from '@/domain/points/points-service.ts'
+import type { Location, Point, Unit } from '@/domain/points/points.ts'
 import PageHeader from '@/shared/components/PageHeader.tsx'
 import SelectMenu from '@/shared/components/SelectMenu.tsx'
 import AlertsPanel from './AlertsPanel.tsx'

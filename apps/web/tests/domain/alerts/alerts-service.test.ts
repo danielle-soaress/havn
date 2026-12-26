@@ -1,15 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import {
-  isLate,
-  pointStatus,
-  secondsFromSignal,
-  showsBothTimes,
-  signalSnapshot,
-  sortOpenAlerts,
-  type OpenAlert,
-  type OpenAlertStatus,
-  type Snapshot,
-} from '@/domain/alerts/alerts'
+import { isLate, pointStatus, secondsFromSignal, showsBothTimes, signalSnapshot, sortOpenAlerts } from '@/domain/alerts/alerts-service'
+import type { OpenAlert, OpenAlertStatus, Snapshot } from '@/domain/alerts/alerts'
 import type { Point } from '@/domain/points/points'
 
 const at = (minutes: number) => new Date(minutes * 60_000)
