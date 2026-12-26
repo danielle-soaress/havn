@@ -3,13 +3,16 @@ import {
   alertInHands,
   alertsInCase,
   alertsTimeline,
+  applyTimeLimits,
   canOpen,
   finishAlerts,
+  handlingCheck,
   hasOpenAlerts,
   historyOf,
   isLate,
   joinCase,
   lastOperatorName,
+  loadAlerts,
   pointStatus,
   secondsFromSignal,
   showsBothTimes,
@@ -30,6 +33,13 @@ const alert = (id: string, status: AlertStatus, created: number, detected = crea
   caseId: null,
   createdAt: at(created),
   detectedAt: at(detected),
+  waitingSince: at(created),
+  unitNotifiedAt: null,
+  orgNotifiedAt: null,
+  assignedAt: null,
+  helpCalledAt: null,
+  confirmedAt: null,
+  fromOtherUnit: false,
 })
 const point = (online: boolean, id = 'point', locationId = 'bus'): Point => ({ id, name: 'Point', locationId, online, lastSeenAt: at(0) })
 
@@ -144,6 +154,51 @@ describe('cases', () => {
   })
 })
 
+describe('applyTimeLimits', () => {
+  const eventsAt = async (minute: number, item: Alert) =>
+    (await applyTimeLimits([item], at(minute))).map(({ event }) => event)
+
+  it('notifies the unit again after 3 min and the other units after 5 min', async () => {
+    const waiting = alert('a', 'new', 0)
+    expect(await eventsAt(2.9, waiting)).toEqual([])
+    expect(await eventsAt(3, waiting)).toEqual(['unit_notified'])
+    const notified = { ...waiting, unitNotifiedAt: at(3) }
+    expect(await eventsAt(4.9, notified)).toEqual([])
+    expect(await eventsAt(5, notified)).toEqual(['org_notified'])
+    expect(await eventsAt(30, { ...notified, orgNotifiedAt: at(5) })).toEqual([])
+  })
+
+  it('returns an alert to the unit after 10 min without a call', async () => {
+    const mine = { ...taken('a', 'marina'), assignedAt: at(0), caseId: 'a' }
+    expect(await eventsAt(9.9, mine)).toEqual([])
+    const [{ alert: returned, event }] = await applyTimeLimits([mine], at(10))
+    expect(event).toBe('returned_to_unit')
+    expect(returned).toMatchObject({ status: 'new', assignedTo: null, assignedAt: null, caseId: null })
+  })
+
+  it('never takes the alert from an operator who called for help', async () => {
+    expect(await eventsAt(60, { ...taken('a', 'marina'), assignedAt: at(0), helpCalledAt: at(1) })).toEqual([])
+  })
+})
+
+describe('handlingCheck', () => {
+  const mine: Alert = { ...taken('a', 'marina'), assignedAt: at(0) }
+
+  it('warns in the last 2 min when nobody called', () => {
+    expect(handlingCheck(mine, at(7.9))).toBeNull()
+    expect(handlingCheck(mine, at(8))).toEqual({ type: 'returning', minutesLeft: 2 })
+    expect(handlingCheck(mine, at(9.5))).toEqual({ type: 'returning', minutesLeft: 1 })
+  })
+
+  it('asks every 10 min whether an operator who called is still handling it', () => {
+    const called = { ...mine, helpCalledAt: at(1) }
+    expect(handlingCheck(called, at(9.9))).toBeNull()
+    expect(handlingCheck(called, at(10))).toEqual({ type: 'still-handling' })
+    expect(handlingCheck({ ...called, confirmedAt: at(11) }, at(20))).toBeNull()
+    expect(handlingCheck({ ...called, confirmedAt: at(11) }, at(21))).toEqual({ type: 'still-handling' })
+  })
+})
+
 describe('historyOf', () => {
   it('counts cameras joined in a row as one step', () => {
     const joined = (minute: number, userName = 'Marina'): AlertEvent => ({ type: 'case_joined', at: at(minute), userName })
@@ -160,9 +215,19 @@ describe('historyOf', () => {
 
 describe('taking and finishing', () => {
   it('puts the alert in the hands of who took it', async () => {
-    const alerts = [await takeAlert(alert('a', 'new', 1), { id: 'marina', name: 'Marina' }), taken('b', 'paula')]
+    const { alert: mine, takenBy } = await takeAlert(alert('a', 'new', 1), { id: 'marina', name: 'Marina' })
+    const alerts = [mine, taken('b', 'paula')]
+    expect(takenBy).toBeNull()
+    expect(mine.assignedAt).not.toBeNull()
     expect(alertInHands(alerts, 'marina')?.id).toBe('a')
     expect(alertInHands(alerts, 'ana')).toBeUndefined()
+  })
+
+  it('tells who took the alert first', async () => {
+    const { arriving } = await loadAlerts({ scene: 'taken-first', pace: 1 })
+    const { alert: lost, takenBy } = await takeAlert(arriving!, { id: 'marina', name: 'Marina' })
+    expect(takenBy).toBe('Paula')
+    expect(alertInHands([lost], 'marina')).toBeUndefined()
   })
 
   it('frees the operator when the alert ends', async () => {

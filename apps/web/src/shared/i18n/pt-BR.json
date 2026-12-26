@@ -220,7 +220,16 @@
     }
   },
   "monitoringCenter": {
-    "newAlert": "Novo alerta",
+    "notices": {
+      "new": "Novo alerta",
+      "unanswered": "Ninguém atendeu",
+      "other-unit": "Outra unidade precisa de ajuda",
+      "taken": "{{name}} já está atendendo",
+      "seeOthers": "Ver os outros alertas",
+      "returned": "O alerta voltou para a unidade",
+      "returnedText": "Passaram {{minutes}} minutos sem ligar nem encerrar.",
+      "seeCenter": "Ver a central"
+    },
     "newAlertTitle": "({{total}}) Novo alerta · Havn",
     "newAlertCount_one": "alerta novo",
     "newAlertCount_other": "alertas novos",
@@ -304,7 +313,10 @@
         "operator_left": "{{name}} saiu",
         "case_joined_one": "{{name}} juntou outra câmera",
         "case_joined_other": "{{name}} juntou {{count}} câmeras",
-        "case_split": "{{name}} separou uma câmera"
+        "case_split": "{{name}} separou uma câmera",
+        "unit_notified": "Aviso repetido na unidade",
+        "org_notified": "Outras unidades avisadas",
+        "returned_to_unit": "Voltou para a unidade"
       },
       "callPolice": "Acionar polícia",
       "ambulance": "Ambulância",
@@ -326,7 +338,11 @@
       "splitCase": "É outro caso",
       "caseCameras": "Câmeras deste caso",
       "previousCameras": "Câmeras anteriores",
-      "nextCameras": "Próximas câmeras"
+      "nextCameras": "Próximas câmeras",
+      "returning": "Volta para a unidade em {{minutes}} min",
+      "returningText": "Ligue ou encerre para continuar com este alerta.",
+      "stillHandling": "Você ainda está atendendo?",
+      "confirmHandling": "Continuo atendendo"
     }
   },
   "node": {

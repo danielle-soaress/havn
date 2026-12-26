@@ -1,7 +1,7 @@
 import { ArrowLeftIcon, CheckCircleIcon } from '@phosphor-icons/react'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
-import { lastOperatorName } from '@/domain/alerts/alerts-service.ts'
+import { handlingCheck, lastOperatorName } from '@/domain/alerts/alerts-service.ts'
 import type { Alert, AlertDetails, AlertOutcome } from '@/domain/alerts/alerts.ts'
 import { Button } from '@/shared/components/ui/button.tsx'
 import { cn } from '@/shared/lib/utils.ts'
@@ -9,6 +9,7 @@ import AlertFacts from './AlertFacts.tsx'
 import AlertHistory from './AlertHistory.tsx'
 import CloseAlertForm from './CloseAlertForm.tsx'
 import EmergencyCalls from './EmergencyCalls.tsx'
+import HandlingNotice from './HandlingNotice.tsx'
 import PendingCloseNotice from './PendingCloseNotice.tsx'
 import PreviousAlerts from './PreviousAlerts.tsx'
 import SameCaseQuestion from './SameCaseQuestion.tsx'
@@ -23,10 +24,12 @@ function AlertPage({
   address,
   cameras,
   waiting,
+  now,
   onContinue,
   onSameCase,
   onAnotherCase,
   onCall,
+  onConfirm,
   onFinish,
 }: {
   alert: Alert
@@ -36,10 +39,12 @@ function AlertPage({
   address?: string
   cameras?: ReactNode
   waiting: ReactNode
+  now: Date
   onContinue: () => void
   onSameCase: () => void
   onAnotherCase: () => void
   onCall: (number: string) => void
+  onConfirm: () => void
   onFinish: (outcome: AlertOutcome) => void
 }) {
   const { t } = useTranslation()
@@ -47,6 +52,7 @@ function AlertPage({
   const [step, setStep] = useState<'handling' | 'closing' | 'returned'>('handling')
   const pending = alert.status === 'pending_close'
   const checking = alert.status === 'new'
+  const check = handlingCheck(alert, now)
 
   useEffect(() => titleRef.current?.focus(), [])
 
@@ -98,7 +104,8 @@ function AlertPage({
               <AlertHistory events={details.events} />
               <PreviousAlerts alerts={details.previous} />
               {!pending && !checking && (
-                <div className="mt-auto flex flex-col">
+                <div className="mt-auto flex flex-col gap-4">
+                  {check && step !== 'closing' && <HandlingNotice check={check} onConfirm={onConfirm} />}
                   {step === 'closing' ? (
                     <CloseAlertForm onFinish={onFinish} onBack={() => setStep('returned')} />
                   ) : (

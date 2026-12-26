@@ -1,7 +1,7 @@
-import { BellIcon, GearSixIcon, VideoCameraIcon, type Icon } from '@phosphor-icons/react'
+import { BellIcon, ClockIcon, GearSixIcon, HeadsetIcon, VideoCameraIcon, type Icon } from '@phosphor-icons/react'
 import { Suspense, use, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { alertsInCase, countNew, loadAlerts, waitingAlerts } from '@/domain/alerts/alerts-service.ts'
+import { alertsInCase, countNew, loadAlerts, RESOLVE_MINUTES, waitingAlerts } from '@/domain/alerts/alerts-service.ts'
 import type { Alert, Operator } from '@/domain/alerts/alerts.ts'
 import { describePoint, loadPoints } from '@/domain/points/points-service.ts'
 import PageHeader from '@/shared/components/PageHeader.tsx'
@@ -11,9 +11,10 @@ import AlertPage from './components/AlertPage.tsx'
 import AlertsSection from './components/AlertsSection.tsx'
 import CaseCameras from './components/CaseCameras.tsx'
 import EnableWarningsDialog from './components/EnableWarningsDialog.tsx'
+import NoticeDialog from './components/NoticeDialog.tsx'
 import PointsSection from './components/PointsSection.tsx'
 import WaitingAlerts from './components/WaitingAlerts.tsx'
-import { sampleScene } from './config.ts'
+import { sampleOptions } from './config.ts'
 import { useAlarm } from './hooks/useAlarm.ts'
 import { useAlerts } from './hooks/useAlerts.ts'
 import { useFlashingTitle } from './hooks/useFlashingTitle.ts'
@@ -30,7 +31,7 @@ const sectionIcons: Record<Section, Icon> = { alerts: BellIcon, points: VideoCam
 const loadData = () =>
   Promise.all([
     loadPoints(),
-    loadAlerts(import.meta.env.VITE_APP_ENV === 'prod' ? null : sampleScene(window.location.search)),
+    loadAlerts(import.meta.env.VITE_APP_ENV === 'prod' ? undefined : sampleOptions(window.location.search)),
   ])
 
 function MonitoringCenter() {
@@ -49,37 +50,76 @@ function LoadedMonitoringCenter({ data }: { data: ReturnType<typeof loadData> })
   const current = sectionFromHash(useHash(), user.role)
   const { audio, enable } = useWarningPermission()
   const now = useNow()
-  const { alerts, arriving, inHands, opened, openAlert, continueAlert, joinCase, splitCase, recordCall, finishAlert } =
-    useAlerts(alertsData, pointsData.points, user, audio !== null)
+  const { alerts, notice, inHands, opened, openAlert, ...actions } = useAlerts(
+    alertsData,
+    pointsData.points,
+    user,
+    audio !== null,
+  )
+  const describe = (alert: Alert) => {
+    const { name, ...point } = describePoint(alert.pointId, pointsData)
+    return { ...point, alert, pointName: name }
+  }
   const newAlerts = countNew(alerts)
-  const arrivingPoint = arriving && describePoint(arriving.pointId, pointsData)
+  const emergency = notice?.type === 'taken' || notice?.type === 'returned' ? null : notice
+  const emergencyPoint = emergency && describe(emergency.alert)
+  const emergencyId = emergency && `${emergency.type}-${emergency.alert.id}`
+  const emergencyTitle = t(`monitoringCenter.notices.${emergency?.type ?? 'new'}`)
+  const emergencyPlace = emergencyPoint ? `${emergencyPoint.pointName} · ${emergencyPoint.place}` : ''
   const openedPoint = opened && describePoint(opened.alert.pointId, pointsData)
-  useFlashingTitle(arriving ? t('monitoringCenter.newAlertTitle', { total: newAlerts }) : null)
-  useAlarm(audio, arriving?.id ?? null, inHands ? 'brief' : 'repeating')
-  useSystemNotification(arriving?.id ?? null, t('monitoringCenter.newAlert'), arrivingPoint ? `${arrivingPoint.name} · ${arrivingPoint.place}` : '')
+  useFlashingTitle(emergency ? t('monitoringCenter.newAlertTitle', { total: newAlerts }) : null)
+  useAlarm(
+    audio,
+    notice?.type === 'returned' ? notice.type : emergencyId,
+    inHands || notice?.type === 'returned' ? 'brief' : 'repeating',
+  )
+  useSystemNotification(emergencyId, emergencyTitle, emergencyPlace)
 
   const warnings = (
     <>
-      {!audio && !arriving && <EnableWarningsDialog onEnable={enable} />}
-      {arriving && arrivingPoint && !inHands && (
+      {!audio && !notice && <EnableWarningsDialog onEnable={enable} />}
+      {emergency && emergencyPoint && !inHands && (
         <AlertArrivalDialog
-          pointName={arrivingPoint.name}
-          place={arrivingPoint.place}
-          receivedAt={arriving.createdAt}
-          onView={() => void openAlert(arriving)}
+          key={emergencyId}
+          notice={emergency}
+          pointName={emergencyPoint.pointName}
+          place={emergencyPoint.place}
+          onView={() => void openAlert(emergency.alert)}
         />
       )}
+      {notice?.type === 'taken' && (
+        <NoticeDialog
+          tone="success"
+          icon={HeadsetIcon}
+          title={t('monitoringCenter.notices.taken', { name: notice.by })}
+          action={t('monitoringCenter.notices.seeOthers')}
+          onAction={actions.closeNotice}
+        >
+          <p className="mt-2 text-base text-muted-foreground">
+            {describe(notice.alert).pointName} · {describe(notice.alert).locationName}
+          </p>
+        </NoticeDialog>
+      )}
+      {notice?.type === 'returned' && (
+        <NoticeDialog
+          tone="neutral"
+          icon={ClockIcon}
+          title={t('monitoringCenter.notices.returned')}
+          action={t('monitoringCenter.notices.seeCenter')}
+          onAction={actions.closeNotice}
+        >
+          <p className="mt-2 text-base text-muted-foreground">
+            {t('monitoringCenter.notices.returnedText', { minutes: RESOLVE_MINUTES })}
+          </p>
+        </NoticeDialog>
+      )}
       <p role="status" className="sr-only">
-        {inHands && arrivingPoint && `${t('monitoringCenter.newAlert')}: ${arrivingPoint.name} · ${arrivingPoint.place}`}
+        {inHands && emergency && `${emergencyTitle}: ${emergencyPlace}`}
       </p>
     </>
   )
 
   if (opened && openedPoint) {
-    const describe = (alert: Alert) => {
-      const { name, ...point } = describePoint(alert.pointId, pointsData)
-      return { ...point, alert, pointName: name }
-    }
     const waiting = waitingAlerts(alerts).map(describe)
     const inCase = alertsInCase(opened.alert, alerts)
     const isHere = ({ locationId }: { locationId?: string }) => !!inHands && locationId === openedPoint.locationId
@@ -98,7 +138,7 @@ function LoadedMonitoringCenter({ data }: { data: ReturnType<typeof loadData> })
               <CaseCameras
                 cameras={inCase.map(describe)}
                 currentId={opened.alert.id}
-                onSplit={() => void splitCase(opened.alert)}
+                onSplit={() => void actions.splitCase(opened.alert)}
               />
             )
           }
@@ -112,13 +152,15 @@ function LoadedMonitoringCenter({ data }: { data: ReturnType<typeof loadData> })
               onOpenAlert={(alert) => void openAlert(alert)}
             />
           }
-          onContinue={() => void continueAlert(opened.alert)}
-          onSameCase={() => void joinCase(opened.alert)}
+          now={now}
+          onContinue={() => void actions.continueAlert(opened.alert)}
+          onSameCase={() => void actions.joinCase(opened.alert)}
           onAnotherCase={() => {
             if (inHands) void openAlert(inHands)
           }}
-          onCall={(number) => recordCall(opened.alert, number)}
-          onFinish={(outcome) => void finishAlert(opened.alert, outcome)}
+          onCall={(number) => void actions.recordCall(opened.alert, number)}
+          onConfirm={() => void actions.confirmHandling(opened.alert)}
+          onFinish={(outcome) => void actions.finishAlert(opened.alert, outcome)}
         />
         {warnings}
       </>

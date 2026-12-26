@@ -7,6 +7,11 @@ export const mockNow = at('15:55')
 const PAULA = 'paula'
 const MARINA = 'marina'
 
+function reached(since: Date, minutes: number): Date | null {
+  const moment = new Date(since.getTime() + minutes * 60_000)
+  return moment <= mockNow ? moment : null
+}
+
 const sample = (
   id: string,
   pointId: string,
@@ -14,10 +19,26 @@ const sample = (
   assignedTo: string | null,
   detected: string,
   created: string,
-): Alert => ({ id, pointId, status, assignedTo, caseId: null, detectedAt: at(detected), createdAt: at(created) })
+  assigned?: string,
+): Alert => ({
+  id,
+  pointId,
+  status,
+  assignedTo,
+  caseId: null,
+  detectedAt: at(detected),
+  createdAt: at(created),
+  waitingSince: at(created),
+  unitNotifiedAt: status === 'new' ? reached(at(created), 3) : null,
+  orgNotifiedAt: status === 'new' ? reached(at(created), 5) : null,
+  assignedAt: assigned ? at(assigned) : null,
+  helpCalledAt: null,
+  confirmedAt: null,
+  fromOtherUnit: false,
+})
 
 const recent = sample('alert-1', 'platform-3', 'new', null, '15:52:08', '15:52:11')
-const handled = sample('alert-2', 'bus-2041-front', 'acknowledged', MARINA, '15:37:12', '15:40:05')
+const handled = sample('alert-2', 'bus-2041-front', 'acknowledged', MARINA, '15:37:12', '15:40:05', '15:53:31')
 const open: Alert[] = [
   sample('alert-3', 'bus-2041-rear', 'new', null, '15:20:14', '15:31:02'),
   sample('alert-4', 'platform-2', 'pending_close', null, '15:08:02', '15:08:05'),
@@ -29,7 +50,7 @@ const closed: Alert[] = [
   sample('alert-8', 'bus-2078-rear', 'dismissed', PAULA, '10:12:33', '10:12:36'),
 ]
 const many: Alert[] = [
-  sample('alert-20', 'platform-1', 'acknowledged', MARINA, '15:50:58', '15:51:01'),
+  sample('alert-20', 'platform-1', 'acknowledged', MARINA, '15:50:58', '15:51:01', '15:53:24'),
   sample('alert-21', 'platform-2', 'new', null, '15:52:02', '15:52:05'),
   sample('alert-22', 'platform-3', 'new', null, '15:52:40', '15:52:43'),
   sample('alert-23', 'bus-2056-front', 'new', null, '15:50:10', '15:50:13'),
@@ -38,6 +59,11 @@ const many: Alert[] = [
   sample('alert-26', 'bus-2078-rear', 'new', null, '15:53:05', '15:53:08'),
   sample('alert-27', 'bus-2041-front', 'new', null, '15:53:50', '15:53:53'),
 ]
+const fromOtherUnit: Alert = {
+  ...sample('alert-10', 'platform-3', 'new', null, '15:49:55', '15:49:58'),
+  fromOtherUnit: true,
+}
+const takenFirst = sample('alert-11', 'platform-3', 'new', null, '15:54:57', '15:55:00')
 const arrivingAt = (pointId: string) => sample('alert-9', pointId, 'new', null, '15:54:57', '15:55:00')
 
 const photo = (id: number) =>
@@ -113,4 +139,10 @@ export const mockScenes: Record<SampleScene, AlertsData> = {
   alone: scene([{ ...handled, assignedTo: PAULA }, ...open, ...closed], arrivingAt('platform-3')),
   'during-another': scene([handled, ...open, ...closed], arrivingAt('platform-3')),
   many: scene([...many, ...closed], arrivingAt('marina-laptop')),
+  'taken-first': scene([{ ...handled, assignedTo: PAULA }, ...open, ...closed], takenFirst),
+  'other-unit': scene([{ ...handled, assignedTo: PAULA }, ...open, ...closed], fromOtherUnit),
+}
+
+export const takenByOthers: Record<string, { id: string; name: string }> = {
+  [takenFirst.id]: { id: PAULA, name: 'Paula' },
 }
