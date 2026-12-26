@@ -1,6 +1,6 @@
 # ADR-006: Realtime updates in the monitoring center
 
-- **Status:** Accepted
+- **Status:** Accepted · complemented by [ADR-029](029-who-receives-an-alert.md) (who receives an alert)
 - **Date:** 2026-12-16
 - **Decided by:** Dani
 
