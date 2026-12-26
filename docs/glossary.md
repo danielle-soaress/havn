@@ -11,8 +11,9 @@ A new concept goes here first, before it gets a name in code.
 | **Organization** | Empresa | The Havn customer and the data isolation boundary (ADR-014) | company, customer, tenant | `organizations`, `org_id` |
 | **Unit** | Unidade | A division inside an organization, at any depth. "Branch" and "Fleet" are labels a customer gives to units, not entities | branch, fleet (as entities) | `units` |
 | **Location** | Local | Where alerts come from: `vehicle`, `fixed_site` or `remote` | place, site | `locations` |
-| **Point** | Ponto | One camera and its device at a location, with its own account (ADR-005) | device, camera (for the entity) | `points` |
-| **Node** | Node | The software running on a point: the **web node** (browser) or the **Pi node** (Python) | client, agent | `node.html`, `havn_node`, `node_type` |
+| **Point** | Ponto | One camera and the node that watches it, at a location, with its own account (ADR-005) | device, camera (for the entity) | `points` |
+| **Device** | Aparelho | The computer that runs one or more nodes: a laptop, desktop, mini PC or single-board computer (ADR-025) | Raspberry Pi, Pi (as the general term), microcontroller | `hardware_model` |
+| **Node** | Node | The software that watches a point's camera: the **web node** (browser) or the **Python node** | Pi node, client, agent | `node.html`, `havn_node`, `node_type` |
 | **Membership** | Vínculo | A person's role in an organization or unit, inherited below it | member | `memberships` |
 | **Admin** | Administrador | Handles alerts and manages operators, points, units, locations and the organization's settings | manager | `admin` |
 | **Operator** | Operador | Handles alerts | agent, attendant | `operator` |

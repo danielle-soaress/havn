@@ -11,7 +11,7 @@ This is the contract that the TypeScript (`ts/`) and Python (`python/`) detector
 
 The spec covers **landmarks → confirmed signal**: given the hand landmarks of each frame, decide when the Signal for Help is confirmed.
 
-It does not cover **image → landmarks**. MediaPipe produces the landmarks, and the web (WASM) and Python builds may give slightly different landmarks for the same image. The Pi also runs at another resolution and frame rate. Conformance cases cannot catch that. To reduce the difference, both platforms load the same model file with the same options (`mediapipe` in the rules file). Reference videos run on both platforms check the end-to-end result by hand.
+It does not cover **image → landmarks**. MediaPipe produces the landmarks, and the web (WASM) and Python builds may give slightly different landmarks for the same image. The Python node may also run at another resolution and frame rate. Conformance cases cannot catch that. To reduce the difference, both platforms load the same model file with the same options (`mediapipe` in the rules file). Reference videos run on both platforms check the end-to-end result by hand.
 
 Out of scope as well: the camera, the image buffer, sending alerts and deciding whether a confirmation opens an alert or joins an open one (ADR-008, `signal_repeated`). The detector only reports confirmations.
 
@@ -185,7 +185,7 @@ So both implementations get the same result to the bit:
   - **Mirroring:** MediaPipe's `handedness` assumes a mirrored image; knowing `mirrored` removes the error where every hand comes out swapped.
   - **Vote per track:** a hand does not change sides mid-gesture, so decide its `handedness` by the majority of its frames, not frame by frame.
   - **Agreement:** reject a hand as "back" only when two cues agree, so a doubtful case still confirms.
-- **Tracking:** `match_max_wrist_shift` depends on the frame rate, since a hand moves farther between frames at 10 fps. Check it on the Pi.
+- **Tracking:** `match_max_wrist_shift` depends on the frame rate, since a hand moves farther between frames at 10 fps. Check it on the slowest device in use.
 - **Hands at the edge of the frame:** MediaPipe guesses the landmarks outside the frame. Decide whether to drop hands with landmarks too far outside.
 - **Model file:** pin the `.task` file's SHA-256 in `mediapipe` (ADR-013).
 - **Invalid input:** times that go backwards or a hand without 21 landmarks. The implementations raise an error; there are no cases for it yet.

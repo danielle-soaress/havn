@@ -1,4 +1,4 @@
-# Normalize line endings to LF in the repository; the Pi and CI run Linux
+# Normalize line endings to LF in the repository; CI and some devices run Linux
 * text=auto eol=lf
 
 # Windows-only scripts keep CRLF

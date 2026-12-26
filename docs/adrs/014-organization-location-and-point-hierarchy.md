@@ -1,6 +1,6 @@
 # ADR-014: Organization, location and point hierarchy
 
-- **Status:** Accepted · partly superseded by [ADR-018](018-roles-organization-approval-and-demo-accounts.md) (`viewer` role removed)
+- **Status:** Accepted · partly superseded by [ADR-018](018-roles-organization-approval-and-demo-accounts.md) (`viewer` role removed) and [ADR-025](025-any-computer-as-the-device.md) (one device can run several points)
 - **Date:** 2026-12-16
 - **Decided by:** Dani
 

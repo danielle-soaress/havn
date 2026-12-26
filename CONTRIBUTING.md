@@ -28,7 +28,7 @@ Try to merge within days, not weeks. Nobody can force-push to `main` or delete i
 | local | `pnpm dev` | Local (CLI + Docker) | your `.env` files |
 | prod | HostGator root | Production project | GitHub Environment `production` |
 
-- To run locally, copy [`apps/web/.env.example`](apps/web/.env.example) (and [`apps/pi/.env.example`](apps/pi/.env.example) for the Pi) to `.env` next to it. Git ignores `.env` files.
+- To run locally, copy [`apps/web/.env.example`](apps/web/.env.example) (and [`apps/pi/.env.example`](apps/pi/.env.example) for the Python node) to `.env` next to it. Git ignores `.env` files.
 - Anything starting with `VITE_` ends up in the website and is public. Only the Supabase `anon` key goes there.
 - The `service_role` key never goes into the repository, a `.env` file or a workflow (ADR-015).
 - Deploying to prod is started by hand and needs a maintainer's approval ([ADR-023](docs/adrs/023-local-dev-and-manual-prod-deploy.md)).
