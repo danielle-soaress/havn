@@ -1,7 +1,6 @@
 import { BellIcon, TrashIcon, UsersIcon, VideoCameraIcon } from '@phosphor-icons/react'
 import { useState, type FormEvent } from 'react'
-import { ACCESS_OPEN, MIN_PASSWORD_LENGTH } from '@/domain/accounts/accounts.ts'
-import { createDemoAccount } from '@/domain/accounts/accounts-repository.ts'
+import { ACCESS_OPEN, MIN_PASSWORD_LENGTH, createDemoAccount } from '@/domain/accounts/accounts-service.ts'
 import AccessComingSoon from '@/shared/components/AccessComingSoon.tsx'
 import AccessPage from '@/shared/components/AccessPage.tsx'
 import ActionButton from '@/shared/components/ActionButton.tsx'

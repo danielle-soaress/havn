@@ -1,6 +1,6 @@
 import { ClockIcon } from '@phosphor-icons/react'
 import { useState } from 'react'
-import { resendConfirmation } from '@/domain/accounts/accounts-repository.ts'
+import { resendConfirmation } from '@/domain/accounts/accounts-service.ts'
 import ActionButton from '@/shared/components/ActionButton.tsx'
 import { links } from '@/shared/lib/links.ts'
 import { cn } from '@/shared/lib/utils.ts'

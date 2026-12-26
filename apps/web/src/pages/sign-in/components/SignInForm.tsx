@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from 'react'
-import { signIn } from '@/domain/accounts/accounts-repository.ts'
+import { signIn } from '@/domain/accounts/accounts-service.ts'
 import ActionButton from '@/shared/components/ActionButton.tsx'
 import { TextField } from '@/shared/components/Field.tsx'
 import { links } from '@/shared/lib/links.ts'
