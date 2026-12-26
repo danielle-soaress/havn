@@ -5,16 +5,27 @@ import type {
   AlertEvent,
   AlertOutcome,
   AlertsData,
+  HandlingCheck,
   HistoryItem,
   NewAlertEvent,
   Operator,
   PointStatus,
-  SampleScene,
+  SampleOptions,
   Snapshot,
+  TakenAlert,
+  TimeLimitChange,
+  TimeLimitEvent,
 } from './alerts.ts'
 
 const LATE_ALERT_MINUTES = 5
 const CLOSE_TIMES_SECONDS = 60
+const UNIT_NOTICE_MINUTES = 3
+const ORG_NOTICE_MINUTES = 5
+const RETURN_WARNING_MINUTES = 2
+
+export const RESOLVE_MINUTES = 10
+
+const minutesBetween = (start: Date, end: Date) => (end.getTime() - start.getTime()) / 60_000
 
 export function isLate(alert: Alert, lateAlertMinutes = LATE_ALERT_MINUTES): boolean {
   return alert.createdAt.getTime() - alert.detectedAt.getTime() > lateAlertMinutes * 60_000
@@ -101,19 +112,53 @@ export function pointStatus(point: Point, alerts: Alert[]): PointStatus {
   return point.online ? 'online' : 'offline'
 }
 
+function reachedLimit(alert: Alert, now: Date): TimeLimitEvent | null {
+  if (alert.status === 'new') {
+    const waited = minutesBetween(alert.waitingSince, now)
+    if (!alert.unitNotifiedAt && waited >= UNIT_NOTICE_MINUTES) return 'unit_notified'
+    if (!alert.orgNotifiedAt && waited >= ORG_NOTICE_MINUTES) return 'org_notified'
+  }
+  if (alert.status === 'acknowledged' && alert.assignedAt && !alert.helpCalledAt) {
+    if (minutesBetween(alert.assignedAt, now) >= RESOLVE_MINUTES) return 'returned_to_unit'
+  }
+  return null
+}
+
+const applyLimit: Record<TimeLimitEvent, (alert: Alert) => Promise<Alert>> = {
+  unit_notified: alertsRepository.notifyUnit,
+  org_notified: alertsRepository.notifyOrganization,
+  returned_to_unit: alertsRepository.returnToUnit,
+}
+
+export async function applyTimeLimits(alerts: Alert[], now: Date): Promise<TimeLimitChange[]> {
+  const changes = alerts.map(async (alert) => {
+    const event = reachedLimit(alert, now)
+    return event && { alert: await applyLimit[event](alert), event }
+  })
+  return (await Promise.all(changes)).filter((change) => change !== null)
+}
+
+export function handlingCheck(alert: Alert, now: Date): HandlingCheck | null {
+  if (alert.status !== 'acknowledged' || !alert.assignedAt) return null
+  const minutesLeft = RESOLVE_MINUTES - minutesBetween(alert.confirmedAt ?? alert.assignedAt, now)
+  if (alert.helpCalledAt) return minutesLeft <= 0 ? { type: 'still-handling' } : null
+  if (minutesLeft > RETURN_WARNING_MINUTES) return null
+  return { type: 'returning', minutesLeft: Math.max(1, Math.ceil(minutesLeft)) }
+}
+
 export function currentTime(): Date {
   return alertsRepository.serverTime()
 }
 
-export function loadAlerts(scene: SampleScene | null = null): Promise<AlertsData> {
-  return alertsRepository.loadAlerts(scene)
+export function loadAlerts(sample: SampleOptions = { scene: null, pace: 1 }): Promise<AlertsData> {
+  return alertsRepository.loadAlerts(sample)
 }
 
-export function recordEvents(alertId: string, events: NewAlertEvent[], userName: string): Promise<AlertEvent[]> {
+export function recordEvents(alertId: string, events: NewAlertEvent[], userName?: string): Promise<AlertEvent[]> {
   return alertsRepository.recordEvents(alertId, events, userName)
 }
 
-export function takeAlert(alert: Alert, operator: Operator): Promise<Alert> {
+export function takeAlert(alert: Alert, operator: Operator): Promise<TakenAlert> {
   return alertsRepository.takeAlert(alert, operator)
 }
 
@@ -122,7 +167,15 @@ export function joinCase(alert: Alert, inHands: Alert): Promise<Alert[]> {
 }
 
 export function splitCase(alert: Alert): Promise<Alert> {
-  return alertsRepository.splitCase(alert)
+  return alertsRepository.returnToUnit(alert)
+}
+
+export function markHelpCalled(alerts: Alert[]): Promise<Alert[]> {
+  return alertsRepository.markHelpCalled(alerts)
+}
+
+export function confirmHandling(alerts: Alert[]): Promise<Alert[]> {
+  return alertsRepository.confirmHandling(alerts)
 }
 
 export function finishAlerts(alerts: Alert[], outcome: AlertOutcome): Promise<Alert[]> {

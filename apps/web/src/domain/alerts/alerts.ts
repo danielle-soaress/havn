@@ -15,7 +15,28 @@ export interface Alert {
   caseId: string | null
   detectedAt: Date
   createdAt: Date
+  waitingSince: Date
+  unitNotifiedAt: Date | null
+  orgNotifiedAt: Date | null
+  assignedAt: Date | null
+  helpCalledAt: Date | null
+  confirmedAt: Date | null
+  fromOtherUnit: boolean
 }
+
+export type TimeLimitEvent = 'unit_notified' | 'org_notified' | 'returned_to_unit'
+
+export interface TimeLimitChange {
+  alert: Alert
+  event: TimeLimitEvent
+}
+
+export interface TakenAlert {
+  alert: Alert
+  takenBy: string | null
+}
+
+export type HandlingCheck = { type: 'returning'; minutesLeft: number } | { type: 'still-handling' }
 
 export interface HandBox {
   x: number
@@ -40,6 +61,7 @@ export type AlertEventType =
   | 'operator_left'
   | 'case_joined'
   | 'case_split'
+  | TimeLimitEvent
 
 export interface AlertEvent {
   type: AlertEventType
@@ -79,4 +101,9 @@ export interface AlertsData {
   arriving?: Alert
 }
 
-export type SampleScene = 'alone' | 'during-another' | 'many'
+export type SampleScene = 'alone' | 'during-another' | 'many' | 'taken-first' | 'other-unit'
+
+export interface SampleOptions {
+  scene: SampleScene | null
+  pace: number
+}
