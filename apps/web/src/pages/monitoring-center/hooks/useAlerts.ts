@@ -11,6 +11,7 @@ import {
   joinCase as sendJoin,
   markHelpCalled,
   recordEvents,
+  requestSnapshot as sendSnapshotRequest,
   splitCase as sendSplit,
   takeAlert,
 } from '@/domain/alerts/alerts-service.ts'
@@ -20,6 +21,7 @@ import type {
   AlertsData,
   NewAlertEvent,
   Operator,
+  SnapshotRequest,
   TimeLimitChange,
 } from '@/domain/alerts/alerts.ts'
 import type { Point } from '@/domain/points/points.ts'
@@ -56,6 +58,7 @@ function show(alert: Alert) {
 export function useAlerts(initial: AlertsData, points: Point[], operator: Operator, ready: boolean) {
   const [alerts, setAlerts] = useState(initial.alerts)
   const [details, setDetails] = useState(initial.details)
+  const [snapshotRequests, setSnapshotRequests] = useState<Record<string, SnapshotRequest | undefined>>({})
   const [notice, setNotice] = useState<Notice | null>(null)
   const openedId = alertIdFromHash(useHash())
 
@@ -124,6 +127,19 @@ export function useAlerts(initial: AlertsData, points: Point[], operator: Operat
     replace(...(await markHelpCalled(inCase)))
   }
 
+  const requestSnapshot = async (alert: Alert) => {
+    const { id } = alert
+    setSnapshotRequests((current) => ({ ...current, [id]: 'waiting' }))
+    recordOwn(id, { type: 'snapshot_requested' })
+    const snapshot = await sendSnapshotRequest(alert)
+    setSnapshotRequests((current) => ({ ...current, [id]: snapshot ? undefined : 'failed' }))
+    if (!snapshot) return
+    setDetails((current) => ({
+      ...current,
+      [id]: { ...current[id], snapshots: [...current[id].snapshots, snapshot] },
+    }))
+  }
+
   const confirmHandling = async (alert: Alert) => {
     replace(...(await sendConfirmation(alertsInCase(alert, alerts))))
   }
@@ -173,12 +189,15 @@ export function useAlerts(initial: AlertsData, points: Point[], operator: Operat
     notice,
     closeNotice,
     inHands,
-    opened: opened ? { alert: opened, details: details[opened.id] } : null,
+    opened: opened
+      ? { alert: opened, details: details[opened.id], snapshotRequest: snapshotRequests[opened.id] }
+      : null,
     openAlert,
     continueAlert,
     joinCase,
     splitCase,
     recordCall,
+    requestSnapshot,
     confirmHandling,
     finishAlert,
   }

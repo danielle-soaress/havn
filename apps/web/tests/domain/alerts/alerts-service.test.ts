@@ -1,10 +1,11 @@
-import { describe, expect, it } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import {
   alertInHands,
   alertsInCase,
   alertsTimeline,
   applyTimeLimits,
   canOpen,
+  canRequestSnapshot,
   finishAlerts,
   handlingCheck,
   hasOpenAlerts,
@@ -13,6 +14,7 @@ import {
   joinCase,
   lastOperatorName,
   loadAlerts,
+  requestSnapshot,
   pointStatus,
   secondsFromSignal,
   showsBothTimes,
@@ -65,6 +67,7 @@ describe('snapshots', () => {
     url: '',
     capturedAt: new Date(signal.detectedAt.getTime() + seconds * 1000),
     handBox: null,
+    requested: false,
   })
 
   it('tells how far each one is from the signal', () => {
@@ -196,6 +199,33 @@ describe('handlingCheck', () => {
     expect(handlingCheck(called, at(10))).toEqual({ type: 'still-handling' })
     expect(handlingCheck({ ...called, confirmedAt: at(11) }, at(20))).toBeNull()
     expect(handlingCheck({ ...called, confirmedAt: at(11) }, at(21))).toEqual({ type: 'still-handling' })
+  })
+})
+
+describe('requesting a new image', () => {
+  beforeEach(() => void vi.useFakeTimers())
+  afterEach(() => void vi.useRealTimers())
+
+  it('brings one more image from a camera that answers', async () => {
+    const request = requestSnapshot(alert('a', 'acknowledged', 0))
+    await vi.advanceTimersByTimeAsync(5000)
+    expect(await request).toMatchObject({ requested: true, handBox: null })
+  })
+
+  it('gives up after 15 s without an answer', async () => {
+    const answered = vi.fn()
+    void requestSnapshot({ ...alert('a', 'acknowledged', 0), pointId: 'platform-1' }).then(answered)
+    await vi.advanceTimersByTimeAsync(14_900)
+    expect(answered).not.toHaveBeenCalled()
+    await vi.advanceTimersByTimeAsync(100)
+    expect(answered).toHaveBeenCalledWith(null)
+  })
+
+  it('allows 3 extra images per alert, besides the first ones', () => {
+    const image = (requested: boolean): Snapshot => ({ id: '', url: '', capturedAt: at(0), handBox: null, requested })
+    const first = Array.from({ length: 5 }, () => image(false))
+    expect(canRequestSnapshot([...first, image(true), image(true)])).toBe(true)
+    expect(canRequestSnapshot([...first, image(true), image(true), image(true)])).toBe(false)
   })
 })
 

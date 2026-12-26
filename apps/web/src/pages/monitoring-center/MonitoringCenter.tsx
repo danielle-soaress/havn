@@ -130,6 +130,7 @@ function LoadedMonitoringCenter({ data }: { data: ReturnType<typeof loadData> })
           key={opened.alert.id}
           alert={opened.alert}
           details={opened.details}
+          snapshotRequest={opened.snapshotRequest}
           pointName={openedPoint.name}
           place={openedPoint.place}
           address={openedPoint.address}
@@ -159,6 +160,7 @@ function LoadedMonitoringCenter({ data }: { data: ReturnType<typeof loadData> })
             if (inHands) void openAlert(inHands)
           }}
           onCall={(number) => void actions.recordCall(opened.alert, number)}
+          onRequestSnapshot={() => void actions.requestSnapshot(opened.alert)}
           onConfirm={() => void actions.confirmHandling(opened.alert)}
           onFinish={(outcome) => void actions.finishAlert(opened.alert, outcome)}
         />

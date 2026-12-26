@@ -1,13 +1,29 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { secondsFromSignal, signalSnapshot } from '@/domain/alerts/alerts-service.ts'
 import type { Alert, Snapshot } from '@/domain/alerts/alerts.ts'
-import { formatOffset } from '@/shared/lib/time.ts'
+import { formatOffset, formatTimeWithSeconds } from '@/shared/lib/time.ts'
+import { cn } from '@/shared/lib/utils.ts'
+import { useScrollEdges } from '../hooks/useScrollEdges.ts'
 import HandMark from './HandMark.tsx'
+
+const BURST_SIZE = 5
 
 function SnapshotViewer({ alert, snapshots }: { alert: Alert; snapshots: Snapshot[] }) {
   const { t } = useTranslation()
   const [selectedId, setSelectedId] = useState<string | null>(null)
+  const [knownCount, setKnownCount] = useState(snapshots.length)
+  const { ref, edges } = useScrollEdges<HTMLUListElement>(`${snapshots.length}`)
+
+  if (snapshots.length !== knownCount) {
+    setKnownCount(snapshots.length)
+    setSelectedId(snapshots.at(-1)?.id ?? null)
+  }
+
+  useEffect(() => {
+    ref.current?.scrollTo({ left: knownCount > BURST_SIZE ? ref.current.scrollWidth : 0 })
+  }, [ref, knownCount])
+
   const current = snapshots.find(({ id }) => id === selectedId) ?? signalSnapshot(snapshots, alert)
 
   if (!current) {
@@ -18,17 +34,32 @@ function SnapshotViewer({ alert, snapshots }: { alert: Alert; snapshots: Snapsho
     )
   }
 
+  const label = (snapshot: Snapshot) =>
+    snapshot.requested ? formatTimeWithSeconds(snapshot.capturedAt) : formatOffset(secondsFromSignal(snapshot, alert))
+
   return (
     <div className="flex min-w-0 flex-col gap-4">
       <div className="relative overflow-hidden rounded-[1.25rem] bg-muted">
         <img
           src={current.url}
-          alt={t('monitoringCenter.alert.snapshotDescription', { offset: formatOffset(secondsFromSignal(current, alert)) })}
+          alt={
+            current.requested
+              ? t('monitoringCenter.alert.requestedDescription', { time: label(current) })
+              : t('monitoringCenter.alert.snapshotDescription', { offset: label(current) })
+          }
           className="block aspect-[auto_4/3] w-full"
         />
         {current.handBox && <HandMark box={current.handBox} />}
       </div>
-      <ul aria-label={t('monitoringCenter.alert.snapshots')} className="grid grid-cols-5 gap-2 sm:gap-3">
+      <ul
+        ref={ref}
+        aria-label={t('monitoringCenter.alert.snapshots')}
+        className={cn(
+          'no-scrollbar -m-1 grid auto-cols-[calc((100%-2rem)/5)] grid-flow-col gap-2 overflow-x-auto p-1 motion-safe:scroll-smooth sm:auto-cols-[calc((100%-3rem)/5)] sm:gap-3',
+          edges.before && 'mask-l-from-[calc(100%-3rem)]',
+          edges.after && 'mask-r-from-[calc(100%-3rem)]',
+        )}
+      >
         {snapshots.map((snapshot) => (
           <li key={snapshot.id}>
             <button
@@ -42,7 +73,7 @@ function SnapshotViewer({ alert, snapshots }: { alert: Alert; snapshots: Snapsho
                 alt=""
                 className="block aspect-16/10 w-full rounded-[0.875rem] bg-muted object-cover outline-2 outline-offset-2 outline-transparent group-hover:outline-border group-focus-visible:outline-foreground group-aria-pressed:outline-brand group-aria-pressed:group-focus-visible:outline-foreground"
               />
-              {formatOffset(secondsFromSignal(snapshot, alert))}
+              {label(snapshot)}
             </button>
           </li>
         ))}

@@ -1,4 +1,4 @@
-import { mockAlerts, mockNow, mockScenes, takenByOthers } from './alerts-mock.ts'
+import { answerFromCamera, mockAlerts, mockNow, mockScenes, takenByOthers } from './alerts-mock.ts'
 import type {
   Alert,
   AlertEvent,
@@ -7,6 +7,7 @@ import type {
   NewAlertEvent,
   Operator,
   SampleOptions,
+  Snapshot,
   TakenAlert,
 } from './alerts.ts'
 
@@ -76,6 +77,12 @@ export async function markHelpCalled(alerts: Alert[]): Promise<Alert[]> {
 
 export async function confirmHandling(alerts: Alert[]): Promise<Alert[]> {
   return alerts.map((alert) => ({ ...alert, confirmedAt: serverTime() }))
+}
+
+export async function requestSnapshot(alert: Alert): Promise<Snapshot> {
+  const url = await answerFromCamera(alert)
+  const capturedAt = serverTime()
+  return { id: `${alert.id}-${capturedAt.getTime()}`, url, capturedAt, handBox: null, requested: true }
 }
 
 export async function finishAlerts(alerts: Alert[], outcome: AlertOutcome): Promise<Alert[]> {

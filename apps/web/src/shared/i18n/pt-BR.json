@@ -314,6 +314,7 @@
         "case_joined_one": "{{name}} juntou outra câmera",
         "case_joined_other": "{{name}} juntou {{count}} câmeras",
         "case_split": "{{name}} separou uma câmera",
+        "snapshot_requested": "{{name}} pediu nova imagem",
         "unit_notified": "Aviso repetido na unidade",
         "org_notified": "Outras unidades avisadas",
         "returned_to_unit": "Voltou para a unidade"
@@ -342,7 +343,12 @@
       "returning": "Volta para a unidade em {{minutes}} min",
       "returningText": "Ligue ou encerre para continuar com este alerta.",
       "stillHandling": "Você ainda está atendendo?",
-      "confirmHandling": "Continuo atendendo"
+      "confirmHandling": "Continuo atendendo",
+      "requestSnapshot": "Pedir nova imagem",
+      "requestedDescription": "Nova imagem, recebida às {{time}}",
+      "waitingSnapshot": "Esperando a nova imagem",
+      "snapshotFailed": "A câmera não respondeu",
+      "requestAgain": "Pedir de novo"
     }
   },
   "node": {

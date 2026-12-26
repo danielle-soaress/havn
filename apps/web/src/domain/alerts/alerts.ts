@@ -50,7 +50,10 @@ export interface Snapshot {
   url: string
   capturedAt: Date
   handBox: HandBox | null
+  requested: boolean
 }
+
+export type SnapshotRequest = 'waiting' | 'failed'
 
 export type AlertEventType =
   | 'signal_confirmed'
@@ -61,6 +64,7 @@ export type AlertEventType =
   | 'operator_left'
   | 'case_joined'
   | 'case_split'
+  | 'snapshot_requested'
   | TimeLimitEvent
 
 export interface AlertEvent {

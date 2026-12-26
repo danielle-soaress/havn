@@ -1,8 +1,8 @@
 import { ArrowLeftIcon, CheckCircleIcon } from '@phosphor-icons/react'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
-import { handlingCheck, lastOperatorName } from '@/domain/alerts/alerts-service.ts'
-import type { Alert, AlertDetails, AlertOutcome } from '@/domain/alerts/alerts.ts'
+import { canRequestSnapshot, handlingCheck, lastOperatorName } from '@/domain/alerts/alerts-service.ts'
+import type { Alert, AlertDetails, AlertOutcome, SnapshotRequest } from '@/domain/alerts/alerts.ts'
 import { Button } from '@/shared/components/ui/button.tsx'
 import { cn } from '@/shared/lib/utils.ts'
 import AlertFacts from './AlertFacts.tsx'
@@ -13,12 +13,14 @@ import HandlingNotice from './HandlingNotice.tsx'
 import PendingCloseNotice from './PendingCloseNotice.tsx'
 import PreviousAlerts from './PreviousAlerts.tsx'
 import SameCaseQuestion from './SameCaseQuestion.tsx'
+import SnapshotRequestNotice from './SnapshotRequestNotice.tsx'
 import SnapshotViewer from './SnapshotViewer.tsx'
 import StatusBadge from './StatusBadge.tsx'
 
 function AlertPage({
   alert,
   details,
+  snapshotRequest,
   pointName,
   place,
   address,
@@ -29,11 +31,13 @@ function AlertPage({
   onSameCase,
   onAnotherCase,
   onCall,
+  onRequestSnapshot,
   onConfirm,
   onFinish,
 }: {
   alert: Alert
   details: AlertDetails
+  snapshotRequest?: SnapshotRequest
   pointName: string
   place: string
   address?: string
@@ -44,6 +48,7 @@ function AlertPage({
   onSameCase: () => void
   onAnotherCase: () => void
   onCall: (number: string) => void
+  onRequestSnapshot: () => void
   onConfirm: () => void
   onFinish: (outcome: AlertOutcome) => void
 }) {
@@ -106,17 +111,27 @@ function AlertPage({
               {!pending && !checking && (
                 <div className="mt-auto flex flex-col gap-4">
                   {check && step !== 'closing' && <HandlingNotice check={check} onConfirm={onConfirm} />}
+                  {snapshotRequest && step !== 'closing' && (
+                    <SnapshotRequestNotice request={snapshotRequest} onRequest={onRequestSnapshot} />
+                  )}
                   {step === 'closing' ? (
                     <CloseAlertForm onFinish={onFinish} onBack={() => setStep('returned')} />
                   ) : (
-                    <Button
-                      autoFocus={step === 'returned'}
-                      onClick={() => setStep('closing')}
-                      className="h-10 rounded-full font-semibold"
-                    >
-                      <CheckCircleIcon aria-hidden className="size-5" />
-                      {t('monitoringCenter.alert.finish')}
-                    </Button>
+                    <div className="grid auto-cols-fr grid-flow-col gap-2">
+                      <Button
+                        autoFocus={step === 'returned'}
+                        onClick={() => setStep('closing')}
+                        className="h-10 rounded-full"
+                      >
+                        <CheckCircleIcon aria-hidden className="size-5" />
+                        {t('monitoringCenter.alert.finish')}
+                      </Button>
+                      {!snapshotRequest && canRequestSnapshot(details.snapshots) && (
+                        <Button variant="neutral" onClick={onRequestSnapshot} className="h-10 rounded-full">
+                          {t('monitoringCenter.alert.requestSnapshot')}
+                        </Button>
+                      )}
+                    </div>
                   )}
                 </div>
               )}
