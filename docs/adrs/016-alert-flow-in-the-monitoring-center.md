@@ -1,6 +1,6 @@
 # ADR-016: Alert flow in the monitoring center
 
-- **Status:** Accepted · complemented by [ADR-008](008-gesture-rules.md) (repeated signal while an alert is open) and [ADR-024](024-camera-registration-and-credential.md) (test image during setup)
+- **Status:** Accepted · complemented by [ADR-008](008-gesture-rules.md) (repeated signal while an alert is open), [ADR-024](024-camera-registration-and-credential.md) (test image during setup) and [ADR-029](029-who-receives-an-alert.md) (who receives an alert)
 - **Date:** 2026-12-16
 - **Decided by:** Dani
 
@@ -23,9 +23,9 @@ The alert arrives with sound and a visual cue; the operator sees the images and 
 - **GPS:** a point in a vehicle sends latitude, longitude and accuracy with the alert. No location history.
 - **Calling the police:** the operator calls. The button shows 190 (police), 193 (fire department) and 192 (ambulance) with the location, opens `tel:190` on a phone and records `police_called`.
 - **Status:** `new → acknowledged → ended` or `dismissed`. Every action is an event in `alert_events` (`signal_confirmed`, `acknowledged`, `snapshots_viewed`, `snapshot_requested`, `police_called`, `note`, `integrity_checked`, `dismissed`, `ended`).
-- **Retry:** the point keeps trying for up to **24 h** (`retry_window_hours`), then keeps a record of the unsent alert on the device.
-- **Late alert:** arriving more than **5 min** after `detected_at` (`late_alert_minutes`), it is flagged as late and plays no emergency sound.
-- **New image on demand:** `request_snapshot(alert_id)` records `snapshot_requested`; the point receives it over WebSocket (ADR-006) and uploads one more image. Only while the alert is open, up to `extra_snapshots_max` images. Anything more would be remote surveillance.
+- **Retry:** the point keeps trying for up to **24 h** (`retry_window_hours`, which each organization can set from 5 to 48 h), then keeps a record of the unsent alert on the device.
+- **Late alert:** arriving more than **5 min** after `detected_at` (`late_alert_minutes`), it is flagged as late and plays no emergency sound on arrival (if nobody takes it, see [ADR-029](029-who-receives-an-alert.md)).
+- **New image on demand:** `request_snapshot(alert_id)` records `snapshot_requested`; the point receives it over WebSocket (ADR-006) and uploads one more image. Only while the alert is open, up to `extra_snapshots_max` images. Anything more would be remote surveillance. If the image does not arrive within **15 s**, the screen says that the camera did not answer and lets the operator ask again. Calling for help stays available the whole time.
 
 ## Consequences
 

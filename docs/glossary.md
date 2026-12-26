@@ -30,6 +30,48 @@ A new concept goes here first, before it gets a name in code.
 | **Snapshot** | Imagem | A JPEG of a frame, uploaded with an alert | image, photo, picture (in code and docs) | `alert_snapshots` |
 | **Burst** | Sequência de imagens | The ~5 snapshots around a confirmation (−4 to +4 s) | | |
 | **Hand box** | Marcação da mão | The box around the hand that signalled, in 0–1 frame coordinates | hand position | `hand_box` |
+| **Case** | Caso | What an operator handles at one time: an alert, or alerts from the same location that belong together | incident, occurrence | |
+| **Late alert** | Alerta atrasado | An alert that reached the server more than 5 min after its signal (ADR-016) | delayed, old | `late_alert_minutes` |
+| **Pending close** | Falta encerrar | An alert whose operator called for help and left without ending it (ADR-029) | abandoned, unfinished | `pending_close` |
+| **Alerts timeline** | Alertas | Every alert of the operator's units, in any state, on the monitoring center's main screen (ADR-029) | queue, history | |
+| **Waiting list** | Esperando | The new alerts nobody has taken, shown while an operator handles a case (ADR-029) | timeline, inbox | |
+
+### Situations
+
+What happens in each situation of the monitoring center. The times are defaults that each organization can change, within the ranges in ADR-029. The ADR has the reasons; this table is the quick reference, and a new situation goes here as soon as it comes up.
+
+| Situation | What happens | Decided in |
+|---|---|---|
+| A new alert arrives | Every operator of the unit sees it, until someone takes it | ADR-029 |
+| Nobody takes a new alert for 3 min | The notice comes back to the front of the unit's screens, with the emergency sound | ADR-029 |
+| Nobody takes it for 5 min, always after the notice to the unit | The other units of the organization are notified, with the emergency sound, and anyone in them can take it | ADR-029 |
+| An operator opens a new alert | Opening takes it, and it leaves the others' waiting lists | ADR-029 |
+| Two operators open it together | The first one takes it; the other sees who is handling it | ADR-029 |
+| A new alert arrives during a case | It goes to the end of the waiting list, and the case on screen does not change | ADR-029 |
+| The same camera sees the signal again, with the alert open | It joins the same alert, with new images, and the monitoring center is notified again | ADR-008 |
+| The same camera sees the signal again, after the alert ended | It opens a new alert | ADR-008 |
+| Two people signal to the same camera | One alert, with both hands marked on the images; the operator judges | ADR-008 |
+| Another camera of the same location sends an alert during a case | The operator opens it, sees the images and answers whether it is the same case. It never joins by itself | ADR-029 |
+| The operator answers "same case" | The two cameras share the case, and ending it ends both alerts. It can be undone | ADR-029 |
+| The operator answers "another case" | The alert returns to the waiting list | ADR-029 |
+| Another location sends an alert during a case | It stays visible on the waiting list, but does not open | ADR-029 |
+| The person moves to another location and signals again | Two separate alerts | ADR-029 |
+| Another operator is handling the alert | It shows on the timeline, but does not open | ADR-029 |
+| The alert was handled or was a false alarm | It stays on the timeline, but does not open | ADR-029 |
+| The operator leaves without calling for help or ending the alert | It returns to the whole unit as new, with the emergency sound and its history | ADR-029 |
+| The operator calls for help and leaves without ending the alert | It becomes pending close and returns to the whole unit, with no sound | ADR-029 |
+| The operator neither calls for help nor ends the alert within the time limit (10 min, set by each organization) | The alert leaves them and returns to the whole unit as new, with the emergency sound | ADR-029 |
+| The operator called for help and the time limit passes | They keep the alert; the screen only asks whether they are still handling it | ADR-029 |
+| An operator opens an alert that is pending close | They see the case, and take it only by choosing to continue | ADR-029 |
+| The operator signs out, or stays 2 min without connection | It counts as leaving: the alert returns to the whole unit | ADR-029 |
+| The camera has no connection when it sees the signal | It keeps the alert and tries to send it again for up to 24 h (5 to 48 h, set by each organization) | ADR-009, ADR-016 |
+| A requested image does not arrive within 15 s | The screen says that the camera did not answer and lets the operator ask again; calling stays available | ADR-016 |
+| An alert arrives late | It arrived more than 5 min after the signal: it is marked as late and plays no emergency sound on arrival. If nobody takes it, the 3 and 5 min notices do play | ADR-016, ADR-029 |
+
+**Still to decide:**
+
+- The range for the time without connection that returns an alert to the unit.
+- The default and the range for the extra images.
 
 ## Detector
 

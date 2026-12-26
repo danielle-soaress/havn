@@ -1,6 +1,6 @@
 # ADR-014: Organization, location and point hierarchy
 
-- **Status:** Accepted · partly superseded by [ADR-018](018-roles-organization-approval-and-demo-accounts.md) (`viewer` role removed) and [ADR-025](025-any-computer-as-the-device.md) (one device can run several points)
+- **Status:** Accepted · partly superseded by [ADR-018](018-roles-organization-approval-and-demo-accounts.md) (`viewer` role removed) and [ADR-025](025-any-computer-as-the-device.md) (one device can run several points) · columns added by [ADR-029](029-who-receives-an-alert.md)
 - **Date:** 2026-12-16
 - **Decided by:** Dani
 
@@ -28,7 +28,7 @@ Organizations have locations, and locations have surveillance points. The model 
 | **Membership** (`memberships`) | A person's role in an organization or unit, inherited below it | No |
 
 - **Point fields:** `id`, `org_id`, `location_id`, `auth_user_id` (unique), `name`, `node_type` (`web` or `pi_python`), `status` (`active` or `disabled`), `rules_override`, `app_version`, `hardware_model`, `last_seen_at`, `created_at`.
-- **`organization_settings`:** one row per organization with one typed column per preference, each with a default and a range `CHECK`. Initial columns: `display_labels`, `timezone`, `retention_days`, `retry_window_hours` (24), `extra_snapshots_max`, `late_alert_minutes` (5), `updated_at`, `updated_by`.
+- **`organization_settings`:** one row per organization with one typed column per preference, each with a default and a range `CHECK`. Initial columns: `display_labels`, `timezone`, `retention_days`, `retry_window_hours` (24), `extra_snapshots_max`, `late_alert_minutes` (5), `updated_at`, `updated_by`. ADR-029 adds the time limits of the monitoring center.
 - **`organizations`** keeps only identity: `id`, `name`, `is_demo`, `created_at`.
 - `units` and `locations` are archived (`archived_at`), not deleted; names are unique among active rows.
 - Personal mode is out of the MVP.

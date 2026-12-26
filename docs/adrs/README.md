@@ -13,7 +13,7 @@ Each Havn architecture decision lives in its own `XXX-short-description.md` file
 | [003](003-alert-submission.md) | How a point submits an alert: `submit_alert` function | Accepted |
 | [004](004-snapshot-and-alert-upload-order.md) | Upload order: upload first, id generated on the point | Accepted |
 | [005](005-point-authentication.md) | Point authentication: its own account with the `node` role | Accepted (complemented by 024 and 025) |
-| [006](006-realtime-in-the-monitoring-center.md) | Realtime in the monitoring center: `postgres_changes` + fetch on reconnect | Accepted |
+| [006](006-realtime-in-the-monitoring-center.md) | Realtime in the monitoring center: `postgres_changes` + fetch on reconnect | Accepted (complemented by 029) |
 | [007](007-point-online-status.md) | Point online status: Presence + `last_seen_at` | Accepted |
 | [008](008-gesture-rules.md) | Gesture rules: a preset per organization, a repeated signal joins the open alert | Accepted |
 | [009](009-offline-point-operation.md) | Offline point operation | Proposed |
@@ -23,7 +23,7 @@ Each Havn architecture decision lives in its own `XXX-short-description.md` file
 | [013](013-detector-as-a-library.md) | Detector as a library for other apps | Proposed |
 | [014](014-organization-location-and-point-hierarchy.md) | Organization, location and point hierarchy | Accepted (partly superseded by 018 and 025) |
 | [015](015-accounts-sign-up-and-environments.md) | Accounts, sign-up and environments | Accepted (partly superseded by 018 and 019) |
-| [016](016-alert-flow-in-the-monitoring-center.md) | Alert flow in the monitoring center | Accepted (complemented by 008 and 024) |
+| [016](016-alert-flow-in-the-monitoring-center.md) | Alert flow in the monitoring center | Accepted (complemented by 008, 024 and 029) |
 | [017](017-tooling-repository-and-deploy.md) | Tooling, repository and deploy: GitHub, pnpm, Vitest, pytest, GitHub Action | Accepted (partly superseded by 019) |
 | [018](018-roles-organization-approval-and-demo-accounts.md) | Roles (`admin` and `operator`), organization approval and demo accounts | Accepted |
 | [019](019-hosted-dev-and-prod-environments.md) | Hosted dev and prod environments, with manual promotion to prod | Accepted (partly superseded by 023) |
@@ -36,3 +36,4 @@ Each Havn architecture decision lives in its own `XXX-short-description.md` file
 | [026](026-files-in-a-domain-subject.md) | Files in a domain subject: types, service, repository and mock; screens always call the service | Accepted |
 | [027](027-pages-grouped-by-section.md) | Pages grouped by section: `landing/` and `access/`, each with its own components | Accepted |
 | [028](028-interface-texts-with-i18next.md) | Interface texts with i18next: one JSON file per language, Portuguese first | Accepted |
+| [029](029-who-receives-an-alert.md) | Who receives an alert: every operator of the unit, until someone takes it | Accepted |
