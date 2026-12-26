@@ -1,6 +1,6 @@
 # ADR-016: Alert flow in the monitoring center
 
-- **Status:** Accepted · complemented by [ADR-008](008-gesture-rules.md) (repeated signal while an alert is open)
+- **Status:** Accepted · complemented by [ADR-008](008-gesture-rules.md) (repeated signal while an alert is open) and [ADR-024](024-camera-registration-and-credential.md) (test image during setup)
 - **Date:** 2026-12-16
 - **Decided by:** Dani
 
