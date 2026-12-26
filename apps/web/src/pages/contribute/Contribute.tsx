@@ -1,0 +1,40 @@
+import ActionButton from '@/shared/components/ActionButton.tsx'
+import ComingSoon from '@/shared/components/ComingSoon.tsx'
+import PageHero from '@/shared/components/PageHero.tsx'
+import SiteContainer from '@/shared/components/SiteContainer.tsx'
+import SitePage from '@/shared/components/SitePage.tsx'
+import { GITHUB_URL } from '@/shared/lib/links.ts'
+import celebration from './assets/celebration.webp'
+
+const steps = [1, 2, 3]
+
+function Contribute() {
+  return (
+    <SitePage
+      current="contribute"
+      hero={<PageHero title="Contribua" photo={celebration} photoClassName="object-[50%_20%]" />}
+    >
+      <SiteContainer className="flex flex-col items-start gap-12 py-16 md:py-24">
+        <ComingSoon className="h-40 max-w-190">como contribuir com o projeto</ComingSoon>
+        <ol className="grid w-full gap-6 md:grid-cols-3">
+          {steps.map((step) => (
+            <li key={step} className="flex flex-col gap-4">
+              <span
+                aria-hidden
+                className="grid size-10 place-items-center rounded-full bg-brand font-semibold text-brand-ground"
+              >
+                {step}
+              </span>
+              <ComingSoon className="h-35" />
+            </li>
+          ))}
+        </ol>
+        <ActionButton href={GITHUB_URL} arrow>
+          Ver no GitHub
+        </ActionButton>
+      </SiteContainer>
+    </SitePage>
+  )
+}
+
+export default Contribute
