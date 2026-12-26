@@ -1,0 +1,77 @@
+import { useState } from 'react'
+import { useTranslation } from 'react-i18next'
+import { pointStatus } from '@/domain/alerts/alerts-service.ts'
+import type { OpenAlert } from '@/domain/alerts/alerts.ts'
+import { groupByUnit, locationsInUnit, pointsInLocations } from '@/domain/points/points-service.ts'
+import type { Point, PointsData } from '@/domain/points/points.ts'
+import PageHeader from '@/shared/components/PageHeader.tsx'
+import SearchField from '@/shared/components/SearchField.tsx'
+import { formatElapsed } from '@/shared/lib/time.ts'
+import OfflineFilter from './OfflineFilter.tsx'
+import PointItem from './PointItem.tsx'
+import PointsLocationCard from './PointsLocationCard.tsx'
+import PointsUnitGroup from './PointsUnitGroup.tsx'
+import UnitSelect from './UnitSelect.tsx'
+
+function PointsSection({ data, alerts }: { data: PointsData; alerts: OpenAlert[] }) {
+  const { t } = useTranslation()
+  const [query, setQuery] = useState('')
+  const [unitId, setUnitId] = useState<string | null>(null)
+  const [offlineOnly, setOfflineOnly] = useState(false)
+
+  const { units, locations, points, checkedAt } = data
+  const isOffline = (point: Point) => pointStatus(point, alerts) === 'offline'
+  const offlineCount = pointsInLocations(points, locationsInUnit(locations, units, unitId)).filter(isOffline).length
+  const groups = groupByUnit(data, { unitId, query, only: offlineOnly ? isOffline : undefined })
+
+  return (
+    <>
+      <PageHeader title={t('monitoringCenter.sections.points.title')} />
+      <div className="-mt-1 flex shrink-0 flex-wrap items-center gap-3">
+        <SearchField
+          label={t('monitoringCenter.points.search')}
+          clearLabel={t('monitoringCenter.points.clearSearch')}
+          value={query}
+          onChange={setQuery}
+          className="w-full md:w-90"
+        />
+        <UnitSelect units={units} locations={locations} points={points} value={unitId} align="start" onChange={setUnitId} />
+        <OfflineFilter count={offlineCount} active={offlineOnly} onChange={setOfflineOnly} />
+      </div>
+      {groups.length > 0 ? (
+        <div className="no-scrollbar relative -mt-1 flex min-h-0 flex-1 flex-col gap-5 outline-none focus-visible:ring-2 focus-visible:ring-ring xl:-mb-10 xl:overflow-y-auto xl:mask-b-from-[calc(100%-4.5rem)] xl:pb-18">
+          {groups.map(({ unit, parentName, locations: shown }) => (
+            <PointsUnitGroup
+              key={unit?.id ?? 'no-unit'}
+              name={unit?.name ?? t('monitoringCenter.points.noUnit')}
+              parentName={parentName}
+              locationCount={shown.length}
+            >
+              {shown.map((location) => (
+                <PointsLocationCard key={location.id} name={location.name} count={location.points.length}>
+                  {location.points.map((point) => {
+                    const status = pointStatus(point, alerts)
+                    return (
+                      <PointItem
+                        key={point.id}
+                        name={point.name}
+                        status={status}
+                        offlineFor={status === 'offline' ? formatElapsed(point.lastSeenAt, checkedAt) : undefined}
+                      />
+                    )
+                  })}
+                </PointsLocationCard>
+              ))}
+            </PointsUnitGroup>
+          ))}
+        </div>
+      ) : (
+        <p role="status" className="py-10 text-center text-sm text-muted-foreground">
+          {locations.length > 0 ? t('monitoringCenter.points.notFound') : t('monitoringCenter.points.noLocations')}
+        </p>
+      )}
+    </>
+  )
+}
+
+export default PointsSection
