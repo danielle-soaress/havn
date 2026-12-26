@@ -5,6 +5,12 @@ The Havn website: React + TypeScript on Vite, with one page per part ([ADR-001](
 | Page | Entry | Code |
 |---|---|---|
 | Landing | `index.html` | `src/pages/home/` |
+| About | `about.html` | `src/pages/about/` |
+| Contribute | `contribute.html` | `src/pages/contribute/` |
+| Use Havn | `use.html` | `src/pages/use/` |
+| Sign in | `sign-in.html` | `src/pages/sign-in/` |
+| Organization sign-up | `organization-sign-up.html` | `src/pages/organization-sign-up/` |
+| Demo sign-up | `demo-sign-up.html` | `src/pages/demo-sign-up/` |
 | Monitoring center | `monitoring-center.html` | `src/pages/monitoring-center/` |
 | Web node | `node.html` | `src/pages/node/` |
 
