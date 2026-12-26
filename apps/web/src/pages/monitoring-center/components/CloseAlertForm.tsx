@@ -9,7 +9,7 @@ function CloseAlertForm({ onFinish, onBack }: { onFinish: (outcome: AlertOutcome
   return (
     <div className="flex flex-col gap-2">
       <div role="group" aria-labelledby={questionId} className="rounded-[1.75rem] bg-muted px-3 pt-5 pb-3">
-        <p id={questionId} className="mb-4 text-center text-lg leading-tight font-semibold">
+        <p id={questionId} className="mb-4 text-center text-lg leading-tight font-bold">
           Como terminou?
         </p>
         <div className="grid grid-cols-2 gap-2">

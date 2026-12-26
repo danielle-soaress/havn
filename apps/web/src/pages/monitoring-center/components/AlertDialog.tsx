@@ -63,7 +63,7 @@ function AlertDialog({
               <div className="flex min-w-0 flex-col gap-5 md:pt-2 md:pl-1">
                 <header>
                   <div className="flex items-start justify-between gap-3">
-                    <Dialog.Title className="min-w-0 text-2xl leading-tight font-semibold tracking-[-0.01em]">
+                    <Dialog.Title className="min-w-0 text-2xl leading-tight font-bold tracking-[-0.01em]">
                       {pointName}
                     </Dialog.Title>
                     <span className="mt-0.5 flex">

@@ -81,7 +81,7 @@ function PointsPanel({
       <div className="flex shrink-0 flex-wrap items-center justify-between gap-x-4 gap-y-3">
         <p className="flex items-baseline gap-2.5 text-[3.5rem] leading-14 font-bold tracking-[-0.04em] whitespace-nowrap">
           {countOnline(shownPoints)}
-          <span className="text-xl font-medium tracking-normal text-muted-foreground">de {shownPoints.length}</span>
+          <span className="text-xl font-semibold tracking-normal text-muted-foreground">de {shownPoints.length}</span>
         </p>
         <SegmentedControl label="Filtrar pontos por status" options={filterOptions} value={status} onChange={setStatus} />
       </div>

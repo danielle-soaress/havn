@@ -26,7 +26,7 @@ function InfoAccordion({
       {items.map((item) => (
         <Accordion.Item key={item.value} value={item.value}>
           <Accordion.Header>
-            <Accordion.Trigger className="group -mx-2 flex h-12 w-[calc(100%+1rem)] items-center justify-between rounded-xl px-2 text-sm font-medium outline-none focus-visible:ring-2 focus-visible:ring-ring">
+            <Accordion.Trigger className="group -mx-2 flex h-12 w-[calc(100%+1rem)] items-center justify-between rounded-xl px-2 text-sm font-semibold outline-none focus-visible:ring-2 focus-visible:ring-ring">
               {item.label}
               <CaretDownIcon
                 aria-hidden

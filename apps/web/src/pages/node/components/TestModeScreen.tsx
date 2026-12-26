@@ -88,9 +88,9 @@ function TestModeScreen() {
   return (
     <main className="mx-auto flex w-full max-w-7xl flex-1 flex-col gap-4 px-6 py-6">
       <div className="flex flex-wrap items-center gap-3">
-        <h1 className="mr-auto flex items-center gap-2 text-lg font-semibold">
+        <h1 className="mr-auto flex items-center gap-2 text-lg font-bold">
           Modo de teste
-          <span className="rounded-full bg-brand/15 px-2 py-0.5 text-xs font-medium text-brand-light">
+          <span className="rounded-full bg-brand/15 px-2 py-0.5 text-xs font-semibold text-brand-light">
             só neste aparelho
           </span>
         </h1>
@@ -179,7 +179,7 @@ function TestModeScreen() {
 function Card({ title, children }: { title: string; children: ReactNode }) {
   return (
     <section className="rounded-2xl border border-border bg-card p-4">
-      <h2 className="mb-3 text-sm font-medium">{title}</h2>
+      <h2 className="mb-3 text-sm font-semibold">{title}</h2>
       {children}
     </section>
   )
