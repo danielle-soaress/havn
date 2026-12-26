@@ -7,7 +7,7 @@ function PointsLocationCard({ name, count, children }: { name: string; count: nu
   const wide = count >= WIDE_FROM
 
   return (
-    <article className={cn('flex min-w-0 flex-col gap-1.5 rounded-[1.25rem] bg-muted px-5 py-3', wide && 'col-span-full')}>
+    <article className={cn('flex min-w-0 flex-col gap-1.5 rounded-[1.25rem] bg-muted px-5 py-3 md:min-h-38.5', wide && 'col-span-full')}>
       <h3 className="truncate text-base leading-9 font-bold">{name}</h3>
       {count > 0 && (
         <ul
