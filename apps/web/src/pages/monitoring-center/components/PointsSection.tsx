@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { pointStatus } from '@/domain/alerts/alerts-service.ts'
-import type { OpenAlert } from '@/domain/alerts/alerts.ts'
+import type { Alert } from '@/domain/alerts/alerts.ts'
 import { groupByUnit, locationsInUnit, pointsInLocations } from '@/domain/points/points-service.ts'
 import type { Point, PointsData } from '@/domain/points/points.ts'
 import PageHeader from '@/shared/components/PageHeader.tsx'
@@ -13,7 +13,7 @@ import PointsLocationCard from './PointsLocationCard.tsx'
 import PointsUnitGroup from './PointsUnitGroup.tsx'
 import UnitSelect from './UnitSelect.tsx'
 
-function PointsSection({ data, alerts }: { data: PointsData; alerts: OpenAlert[] }) {
+function PointsSection({ data, alerts }: { data: PointsData; alerts: Alert[] }) {
   const { t } = useTranslation()
   const [query, setQuery] = useState('')
   const [unitId, setUnitId] = useState<string | null>(null)

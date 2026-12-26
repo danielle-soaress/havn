@@ -1,11 +1,17 @@
-export type OpenAlertStatus = 'new' | 'acknowledged'
 export type AlertOutcome = 'ended' | 'dismissed'
-export type PointStatus = OpenAlertStatus | 'online' | 'offline'
+export type AlertStatus = 'new' | 'acknowledged' | 'pending_close' | AlertOutcome
+export type PointStatus = 'new' | 'acknowledged' | 'online' | 'offline'
 
-export interface OpenAlert {
+export interface Operator {
+  id: string
+  name: string
+}
+
+export interface Alert {
   id: string
   pointId: string
-  status: OpenAlertStatus
+  status: AlertStatus
+  assignedTo: string | null
   detectedAt: Date
   createdAt: Date
 }
@@ -30,6 +36,7 @@ export type AlertEventType =
   | 'acknowledged'
   | 'snapshots_viewed'
   | 'police_called'
+  | 'operator_left'
 
 export interface AlertEvent {
   type: AlertEventType
@@ -44,16 +51,22 @@ export interface GpsPosition {
   accuracyMeters: number
 }
 
+export interface PreviousAlert {
+  id: string
+  at: Date
+  outcome: AlertOutcome
+}
+
 export interface AlertDetails {
   snapshots: Snapshot[]
   events: AlertEvent[]
   gps: GpsPosition | null
+  previous: PreviousAlert[]
 }
 
 export type NewAlertEvent = Pick<AlertEvent, 'type' | 'calledNumber'>
 
 export interface AlertsData {
-  open: OpenAlert[]
-  closedCount: number
+  alerts: Alert[]
   details: Record<string, AlertDetails>
 }

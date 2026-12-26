@@ -25,7 +25,7 @@ export function countOnline(points: Point[]): number {
 export function describePoint(
   pointId: string,
   { points, locations, units }: { points: Point[]; locations: Location[]; units: Unit[] },
-): { name: string; place: string; address?: string } {
+): { name: string; place: string; address?: string; locationId?: string } {
   const point = points.find(({ id }) => id === pointId)
   const location = locations.find(({ id }) => id === point?.locationId)
   const unit = units.find(({ id }) => id === location?.unitId)
@@ -33,6 +33,7 @@ export function describePoint(
     name: point?.name ?? '',
     place: [location?.name, unit?.name].filter(Boolean).join(' · '),
     address: location?.address,
+    locationId: location?.id,
   }
 }
 

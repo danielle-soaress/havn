@@ -2,7 +2,7 @@ import { MapPinIcon } from '@phosphor-icons/react'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { pointStatus } from '@/domain/alerts/alerts-service.ts'
-import type { OpenAlert, PointStatus } from '@/domain/alerts/alerts.ts'
+import type { Alert, PointStatus } from '@/domain/alerts/alerts.ts'
 import { countOnline, pointsInLocations } from '@/domain/points/points-service.ts'
 import type { Location, Point, Unit } from '@/domain/points/points.ts'
 import Panel from '@/shared/components/Panel.tsx'
@@ -28,7 +28,7 @@ function PointsPanel({
   units: Unit[]
   locations: Location[]
   points: Point[]
-  alerts: OpenAlert[]
+  alerts: Alert[]
   now: Date
 }) {
   const { t } = useTranslation()
