@@ -25,7 +25,7 @@ The alert arrives with sound and a visual cue; the operator sees the images and 
 - **Status:** `new → acknowledged → ended` or `dismissed`. Every action is an event in `alert_events` (`signal_confirmed`, `acknowledged`, `snapshots_viewed`, `snapshot_requested`, `police_called`, `note`, `integrity_checked`, `dismissed`, `ended`).
 - **Retry:** the point keeps trying for up to **24 h** (`retry_window_hours`, which each organization can set from 5 to 48 h), then keeps a record of the unsent alert on the device.
 - **Late alert:** arriving more than **5 min** after `detected_at` (`late_alert_minutes`), it is flagged as late and plays no emergency sound on arrival (if nobody takes it, see [ADR-029](029-who-receives-an-alert.md)).
-- **New image on demand:** `request_snapshot(alert_id)` records `snapshot_requested`; the point receives it over WebSocket (ADR-006) and uploads one more image. Only while the alert is open, up to `extra_snapshots_max` images. Anything more would be remote surveillance. If the image does not arrive within **15 s**, the screen says that the camera did not answer and lets the operator ask again. Calling for help stays available the whole time.
+- **New image on demand:** `request_snapshot(alert_id)` records `snapshot_requested`; the point receives it over WebSocket (ADR-006) and uploads one more image. Only while the alert is open, up to `extra_snapshots_max` images: **3** by default, and each organization can set from 0 to 10, where 0 turns requests off. Anything more would be remote surveillance. If the image does not arrive within **15 s**, the screen says that the camera did not answer and lets the operator ask again. Calling for help stays available the whole time.
 
 ## Consequences
 

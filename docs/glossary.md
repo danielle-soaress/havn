@@ -65,13 +65,9 @@ What happens in each situation of the monitoring center. The times are defaults 
 | An operator opens an alert that is pending close | They see the case, and take it only by choosing to continue | ADR-029 |
 | The operator signs out, or stays 2 min without connection | It counts as leaving: the alert returns to the whole unit | ADR-029 |
 | The camera has no connection when it sees the signal | It keeps the alert and tries to send it again for up to 24 h (5 to 48 h, set by each organization) | ADR-009, ADR-016 |
+| The operator wants to see the place again | They ask the camera for up to 3 extra images per alert (0 to 10, set by each organization; 0 turns requests off) | ADR-016 |
 | A requested image does not arrive within 15 s | The screen says that the camera did not answer and lets the operator ask again; calling stays available | ADR-016 |
 | An alert arrives late | It arrived more than 5 min after the signal: it is marked as late and plays no emergency sound on arrival. If nobody takes it, the 3 and 5 min notices do play | ADR-016, ADR-029 |
-
-**Still to decide:**
-
-- The range for the time without connection that returns an alert to the unit.
-- The default and the range for the extra images.
 
 ## Detector
 
