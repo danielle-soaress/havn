@@ -7,9 +7,13 @@ import AlertDialog from './components/AlertDialog.tsx'
 import AlertArrivalBanner from './components/AlertArrivalBanner.tsx'
 import AlertArrivalDialog from './components/AlertArrivalDialog.tsx'
 import AlertsSection from './components/AlertsSection.tsx'
+import EnableWarningsDialog from './components/EnableWarningsDialog.tsx'
+import { useAlarm } from './hooks/useAlarm.ts'
 import { useFlashingTitle } from './hooks/useFlashingTitle.ts'
 import { useSampleAlerts } from './hooks/useSampleAlerts.ts'
 import { useSection } from './hooks/useSection.ts'
+import { useSystemNotification } from './hooks/useSystemNotification.ts'
+import { useWarningPermission } from './hooks/useWarningPermission.ts'
 import { sectionsFor, type Role, type Section } from './navigation.ts'
 import { locations, now, points, units } from './sampleData.ts'
 
@@ -23,13 +27,17 @@ const sections: Record<Section, { label: string; title: string; icon: Icon }> = 
 
 function MonitoringCenter() {
   const current = useSection(user.role)
+  const { audio, enable } = useWarningPermission()
   const { alerts, closedCount, arriving, opened, openAlert, recordCall, finishAlert, closeAlert } = useSampleAlerts(
     user.name,
+    audio !== null,
   )
   const newAlerts = countNew(alerts)
   const arrivingPoint = arriving && describePoint(arriving.pointId, { points, locations, units })
   const openedPoint = opened && describePoint(opened.alert.pointId, { points, locations, units })
   useFlashingTitle(arriving ? `(${newAlerts}) Novo alerta · Havn` : null)
+  useAlarm(audio, arriving?.id ?? null, opened ? 'brief' : 'repeating')
+  useSystemNotification(arriving?.id ?? null, arrivingPoint ? `${arrivingPoint.name} · ${arrivingPoint.place}` : '')
 
   const items = sectionsFor(user.role).map((section) => ({
     href: `#${section}`,
@@ -61,6 +69,7 @@ function MonitoringCenter() {
           <PageHeader title={sections[current].title} />
         )}
       </main>
+      {!audio && !arriving && !opened && <EnableWarningsDialog onEnable={enable} />}
       {opened && openedPoint && (
         <AlertDialog
           key={opened.alert.id}

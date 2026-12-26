@@ -5,7 +5,7 @@ import { alertDetails, arrivingAlert, closedCount as sampleClosedCount, now, ope
 
 const ARRIVAL_DELAY_MS = 1500
 
-export function useSampleAlerts(userName: string) {
+export function useSampleAlerts(userName: string, ready: boolean) {
   const [simulating] = useState(() =>
     import.meta.env.VITE_APP_ENV === 'prod' ? null : sampleArrival(window.location.search),
   )
@@ -16,15 +16,15 @@ export function useSampleAlerts(userName: string) {
   const [openedId, setOpenedId] = useState<string | null>(simulating === 'during-another' ? 'alert-3' : null)
 
   useEffect(() => {
-    if (!simulating) return
+    if (!simulating || !ready) return
     const timer = setTimeout(() => {
       setAlerts((current) => [arrivingAlert, ...current])
       if (!isLate(arrivingAlert)) setArriving(arrivingAlert)
     }, ARRIVAL_DELAY_MS)
     return () => clearTimeout(timer)
-  }, [simulating])
+  }, [simulating, ready])
 
-  const openedAlert = alerts.find(({ id }) => id === openedId)
+  const openedAlert = ready && alerts.find(({ id }) => id === openedId)
 
   const record = (id: string, events: Pick<AlertEvent, 'type' | 'calledNumber'>[]) =>
     setDetails((current) => ({
