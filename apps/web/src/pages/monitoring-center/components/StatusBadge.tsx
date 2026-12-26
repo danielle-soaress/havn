@@ -1,8 +1,9 @@
+import { useTranslation } from 'react-i18next'
 import type { OpenAlertStatus } from '@/domain/alerts/alerts.ts'
 import { cn } from '@/shared/lib/utils.ts'
-import { statusLabels } from '../statusLabels.ts'
 
 function StatusBadge({ status }: { status: OpenAlertStatus }) {
+  const { t } = useTranslation()
   return (
     <span
       className={cn(
@@ -10,7 +11,7 @@ function StatusBadge({ status }: { status: OpenAlertStatus }) {
         status === 'new' ? 'bg-destructive' : 'bg-success',
       )}
     >
-      {statusLabels[status]}
+      {t(`monitoringCenter.status.${status}`)}
     </span>
   )
 }

@@ -1,4 +1,5 @@
 import { CornersOutIcon } from '@phosphor-icons/react'
+import { useTranslation } from 'react-i18next'
 import { Button } from '@/shared/components/ui/button.tsx'
 import { cn } from '@/shared/lib/utils.ts'
 import { DEFAULT_PRESET } from '../config.ts'
@@ -11,6 +12,7 @@ import CameraStage from './CameraStage.tsx'
 
 
 function MonitoringScreen() {
+  const { t } = useTranslation()
   const camera = useCamera()
   const on = camera.status === 'on'
   const detection = useDetection(camera.videoRef, camera.stream, DEFAULT_PRESET, () => {
@@ -21,12 +23,12 @@ function MonitoringScreen() {
 
   const watching = on && detection.ready && !detection.error
   const status = detection.error
-    ? 'Não foi possível iniciar'
+    ? t('node.status.error')
     : watching
-      ? 'Monitorando'
+      ? t('node.status.watching')
       : on
-        ? 'Iniciando…'
-        : 'Câmera desligada'
+        ? t('node.status.starting')
+        : t('node.status.off')
 
   return (
     <main className="mx-auto flex w-full max-w-5xl flex-1 flex-col gap-4 px-6 py-6">
@@ -52,7 +54,7 @@ function MonitoringScreen() {
         {document.fullscreenEnabled && (
           <Button variant="outline" onClick={() => void document.documentElement.requestFullscreen()}>
             <CornersOutIcon data-icon="inline-start" />
-            Tela cheia
+            {t('node.fullScreen')}
           </Button>
         )}
       </div>

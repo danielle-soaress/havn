@@ -1,4 +1,6 @@
+import type { TFunction } from 'i18next'
 import { useEffect, useRef, useState } from 'react'
+import { useTranslation } from 'react-i18next'
 import { listCameras, openCamera, stopStream, type Camera } from '@/domain/detection/camera.ts'
 
 const SAVED_CAMERA = 'havn.node.camera'
@@ -6,6 +8,7 @@ const SAVED_CAMERA = 'havn.node.camera'
 export type CameraStatus = 'off' | 'opening' | 'on' | 'error'
 
 export function useCamera() {
+  const { t } = useTranslation()
   const videoRef = useRef<HTMLVideoElement>(null)
   const streamRef = useRef<MediaStream | null>(null)
   const mountedRef = useRef(false)
@@ -35,7 +38,7 @@ export function useCamera() {
     const video = videoRef.current
     if (!video) return
     if (!navigator.mediaDevices?.getUserMedia) {
-      setError('este navegador não dá acesso à câmera. Abra a página em HTTPS ou em localhost.')
+      setError(t('node.camera.errors.unsupported'))
       setStatus('error')
       return
     }
@@ -60,7 +63,7 @@ export function useCamera() {
       setCameras(await listCameras())
     } catch (e) {
       if (!mountedRef.current) return
-      setError(cameraError(e))
+      setError(cameraError(e, t))
       setStatus('error')
     }
   }
@@ -68,11 +71,11 @@ export function useCamera() {
   return { videoRef, status, error, stream, cameras, cameraId, mirrored, open }
 }
 
-function cameraError(e: unknown): string {
+function cameraError(e: unknown, t: TFunction): string {
   if (e instanceof DOMException) {
-    if (e.name === 'NotAllowedError') return 'o acesso à câmera foi negado. Libere a câmera nas permissões do site.'
-    if (e.name === 'NotFoundError') return 'nenhuma câmera foi encontrada.'
-    if (e.name === 'NotReadableError') return 'a câmera está em uso por outro programa.'
+    if (e.name === 'NotAllowedError') return t('node.camera.errors.denied')
+    if (e.name === 'NotFoundError') return t('node.camera.errors.notFound')
+    if (e.name === 'NotReadableError') return t('node.camera.errors.inUse')
   }
   return e instanceof Error ? e.message : String(e)
 }

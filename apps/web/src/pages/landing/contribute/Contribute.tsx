@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next'
 import ActionButton from '@/shared/components/ActionButton.tsx'
 import ComingSoon from '@/pages/landing/components/ComingSoon.tsx'
 import PageHero from '@/pages/landing/components/PageHero.tsx'
@@ -9,13 +10,14 @@ import celebration from './assets/celebration.webp'
 const steps = [1, 2, 3]
 
 function Contribute() {
+  const { t } = useTranslation()
   return (
     <SitePage
       current="contribute"
-      hero={<PageHero title="Contribua" photo={celebration} photoClassName="object-[50%_20%]" />}
+      hero={<PageHero title={t('landing.contribute.title')} photo={celebration} photoClassName="object-[50%_20%]" />}
     >
       <SiteContainer className="flex flex-col items-start gap-12 py-16 md:py-24">
-        <ComingSoon className="h-40 max-w-190">como contribuir com o projeto</ComingSoon>
+        <ComingSoon className="h-40 max-w-190">{t('landing.contribute.howTo')}</ComingSoon>
         <ol className="grid w-full gap-6 md:grid-cols-3">
           {steps.map((step) => (
             <li key={step} className="flex flex-col gap-4">
@@ -30,7 +32,7 @@ function Contribute() {
           ))}
         </ol>
         <ActionButton href={GITHUB_URL} arrow>
-          Ver no GitHub
+          {t('common.viewOnGitHub')}
         </ActionButton>
       </SiteContainer>
     </SitePage>

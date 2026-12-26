@@ -13,7 +13,7 @@ export async function listCameras(): Promise<Camera[]> {
   const devices = await navigator.mediaDevices.enumerateDevices()
   return devices
     .filter((device) => device.kind === 'videoinput' && device.deviceId !== '')
-    .map((device, i) => ({ deviceId: device.deviceId, label: device.label || `Câmera ${i + 1}` }))
+    .map((device) => ({ deviceId: device.deviceId, label: device.label }))
 }
 
 export async function openCamera(video: HTMLVideoElement, deviceId?: string): Promise<OpenedCamera> {

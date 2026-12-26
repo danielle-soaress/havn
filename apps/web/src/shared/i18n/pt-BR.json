@@ -1,0 +1,372 @@
+{
+  "common": {
+    "back": "Voltar",
+    "claim": "Um sistema que detecta o Signal for Help em espaços públicos para combater a violência contra a mulher.",
+    "close": "Fechar",
+    "comingSoon": "Em breve",
+    "mainNavigation": "Principal",
+    "monitoringCenter": "Central de monitoramento",
+    "node": "Node",
+    "signIn": "Entrar",
+    "signOut": "Sair",
+    "signUpDemo": "Criar conta de demonstração",
+    "signUpOrganization": "Cadastrar minha empresa",
+    "viewOnGitHub": "Ver no GitHub",
+    "timeZones": {
+      "America/Noronha": "América/Noronha (UTC−2)",
+      "America/Sao_Paulo": "América/São Paulo (UTC−3)",
+      "America/Manaus": "América/Manaus (UTC−4)",
+      "America/Rio_Branco": "América/Rio Branco (UTC−5)"
+    }
+  },
+  "landing": {
+    "comingSoonDetail": "Em breve: {{detail}}",
+    "header": {
+      "home": "Início",
+      "about": "Sobre",
+      "contribute": "Contribua",
+      "use": "Use a Havn",
+      "openMenu": "Abrir menu",
+      "closeMenu": "Fechar menu"
+    },
+    "footer": {
+      "label": "Rodapé",
+      "license": "Havn é open source sob a licença Apache 2.0.",
+      "github": "GitHub",
+      "contribute": "Contribua",
+      "about": "Sobre"
+    },
+    "home": {
+      "hero": {
+        "action": "Testar a Havn",
+        "handDescription": "Mão fazendo o Signal for Help: a mão aberta dobra o polegar sobre a palma e os dedos se fecham sobre ele, com os pontos da mão detectados"
+      },
+      "stats": {
+        "transport": {
+          "text": "das brasileiras já sofreram assédio em meios de transporte.",
+          "source": "Instituto Patrícia Galvão e Instituto Locomotiva, 2019"
+        },
+        "bus": {
+          "text": "foram assediadas fisicamente em ônibus ou metrô nos últimos 12 meses, quase o dobro de 2019.",
+          "source": "Fórum Brasileiro de Segurança Pública e Datafolha, Visível e Invisível, 2025"
+        },
+        "street": {
+          "text": "dos casos de assédio acontecem na rua.",
+          "source": "Fórum Brasileiro de Segurança Pública e Datafolha, 2025"
+        }
+      },
+      "problem": {
+        "title": "Não devemos nos calar diante disso.",
+        "text": "Andar por aí, curtir a vida e ser feliz é um direito. Para muitas mulheres, essa liberdade vira repressão.",
+        "quote": "“Um gesto pequeno pode chamar a justiça para aqueles que reprimem a liberdade das mulheres.”",
+        "quoteAuthor": "<name>Danielle Soares</name>, criadora da Havn"
+      },
+      "solution": {
+        "title": "A Havn surgiu para resolver esse problema.",
+        "text": "O Signal for Help é um gesto silencioso de uma mão só para pedir ajuda. A Havn faz as câmeras reconhecerem esse gesto e avisarem uma central de monitoramento em segundos, sem celular, sem falar e sem chamar atenção.",
+        "callToAction": "Incorpore a Havn aos seus serviços e promova a segurança das mulheres em espaços públicos.",
+        "action": "Conheça a Havn para empresas"
+      },
+      "howItWorks": {
+        "title": "Como funciona",
+        "steps": {
+          "signal": {
+            "title": "O sinal.",
+            "text": "Ela faz o gesto para a câmera."
+          },
+          "camera": {
+            "title": "A câmera percebe.",
+            "text": "Reconhece o sinal sozinha e só avisa depois de confirmar o gesto."
+          },
+          "alert": {
+            "title": "A central é avisada.",
+            "text": "O alerta chega com imagens e o local."
+          },
+          "response": {
+            "title": "Alguém age.",
+            "text": "A operadora chama a polícia ou uma ambulância."
+          }
+        },
+        "privacy": "O vídeo nunca sai da câmera. Só as imagens do alerta são enviadas."
+      },
+      "audience": {
+        "title": "Para quem é a Havn",
+        "symbolDescription": "Borboleta, símbolo da Havn",
+        "organizations": {
+          "title": "Empresas.",
+          "text": "Instale pontos da Havn em ônibus, metrôs e lojas e receba os alertas numa central de monitoramento."
+        },
+        "developers": {
+          "title": "Desenvolvedores.",
+          "text": "Use o detector open source em TypeScript para reconhecer o sinal no seu próprio sistema.",
+          "action": "Ver o guia"
+        }
+      }
+    },
+    "about": {
+      "title": "Sobre a Havn",
+      "text": "O Signal for Help é um gesto silencioso de uma mão só, criado para pedir ajuda sem dizer nada: a mão aberta com o polegar dobrado sobre a palma e, depois, os dedos se fechando sobre o polegar. Ele só funciona se alguém vê. A Havn garante que alguém veja. Precisamos tornar as ruas um lugar mais seguro e devolver a liberdade que é direito de todos.",
+      "pitch": "Pitch",
+      "video": "Vídeo em breve"
+    },
+    "contribute": {
+      "title": "Contribua",
+      "howTo": "como contribuir com o projeto"
+    },
+    "use": {
+      "title": "Use a Havn",
+      "organizations": {
+        "title": "Para empresas",
+        "text": "Operadoras de transporte, metrôs e estabelecimentos instalam pontos da Havn: câmeras ligadas a um aparelho que reconhece o sinal, como um notebook, um desktop ou um minicomputador. A empresa cadastra seus pontos e operadores, e a central de monitoramento recebe os alertas em tempo real.",
+        "howTo": "como uma empresa começa a usar"
+      },
+      "developers": {
+        "title": "Para desenvolvedores",
+        "text": "O detector do Signal for Help é uma biblioteca open source em TypeScript. Ele recebe os pontos da mão encontrados pelo MediaPipe e avisa quando o sinal é confirmado, para você incorporar a outros sistemas.",
+        "howTo": "instalação e exemplo da biblioteca"
+      }
+    }
+  },
+  "access": {
+    "hasAccount": "Já tem conta?",
+    "backToHome": "Voltar ao início",
+    "followOnGitHub": "Acompanhar no GitHub",
+    "securityCheck": "Verificação de segurança em breve",
+    "fields": {
+      "email": "E-mail",
+      "name": "Nome",
+      "password": "Senha",
+      "passwordPlaceholder": "Crie uma senha",
+      "passwordHint": "Pelo menos {{min}} caracteres."
+    },
+    "signIn": {
+      "text": "Acesse a central de monitoramento da sua empresa.",
+      "forgotPassword": "Esqueci minha senha",
+      "sending": "Entrando…",
+      "noAccount": "Ainda não usa a Havn?",
+      "comingSoon": "O acesso à central de monitoramento ainda não está aberto. Estamos preparando tudo para as primeiras empresas."
+    },
+    "organizationSignUp": {
+      "text": "Quem faz o cadastro vira a primeira pessoa administradora da empresa.",
+      "organization": "Empresa",
+      "organizationName": "Nome da empresa",
+      "timeZone": "Fuso horário",
+      "admin": "Pessoa administradora",
+      "workEmail": "E-mail de trabalho",
+      "repeatPassword": "Repita a senha",
+      "passwordMismatch": "As senhas não são iguais.",
+      "approval": "Depois de confirmar o e-mail, a empresa fica pendente até a equipe da Havn aprovar o cadastro. Só então a central e os pontos ficam disponíveis.",
+      "sending": "Enviando…",
+      "comingSoon": "O cadastro de empresas ainda não está aberto. Quando abrir, é por aqui que a sua empresa começa a usar a Havn.",
+      "sent": {
+        "title": "Cadastro enviado",
+        "text": "A empresa {{organizationName}} está pendente. Enviamos um link de confirmação para <email>{{email}}</email>.",
+        "now": "agora",
+        "later": "depois",
+        "steps": {
+          "confirm": {
+            "title": "Confirmar o e-mail",
+            "text": "Abra o link que enviamos para ativar a conta."
+          },
+          "approval": {
+            "title": "Aguardar a aprovação",
+            "text": "A equipe da Havn confere o cadastro e avisa por e-mail quando a empresa for aprovada."
+          },
+          "start": {
+            "title": "Entrar e criar os pontos",
+            "text": "Com a empresa aprovada, você entra na central e cadastra locais, pontos e operadores."
+          }
+        },
+        "resend": {
+          "idle": "Reenviar e-mail de confirmação",
+          "sending": "Reenviando…",
+          "sent": "E-mail reenviado"
+        },
+        "backToSignIn": "Voltar para Entrar"
+      }
+    },
+    "demoSignUp": {
+      "title": "Conta de demonstração",
+      "text": "Uma empresa só sua, para testar a central e um ponto com a câmera do seu computador. Nada daqui chega a uma central real.",
+      "limitsTitle": "Limites da conta de demonstração",
+      "limits": {
+        "points": {
+          "label": "Pontos",
+          "value": "a definir"
+        },
+        "operators": {
+          "label": "Operadores",
+          "value": "a definir"
+        },
+        "alerts": {
+          "label": "Alertas",
+          "value": "a definir"
+        },
+        "expiry": {
+          "label": "A conta e tudo nela são apagados",
+          "value": "após alguns dias"
+        }
+      },
+      "formTitle": "Criar a conta",
+      "namePlaceholder": "Seu nome",
+      "emailPlaceholder": "voce@exemplo.com",
+      "sending": "Criando…",
+      "confirmationNotice": "Enviamos um link de confirmação para o e-mail informado.",
+      "sentTitle": "Confirme seu e-mail",
+      "sentText": "Enviamos um link de confirmação para <email>{{email}}</email>.",
+      "comingSoon": "A conta de demonstração ainda não está aberta. Com ela, você vai testar a central e um ponto com a câmera do seu computador."
+    }
+  },
+  "monitoringCenter": {
+    "newAlert": "Novo alerta",
+    "newAlertTitle": "({{total}}) Novo alerta · Havn",
+    "newAlertCount_one": "alerta novo",
+    "newAlertCount_other": "alertas novos",
+    "viewAlert": "Ver alerta",
+    "onlineOfTotal": "{{online}} de {{total}}",
+    "ofTotal": "de {{total}}",
+    "sections": {
+      "alerts": {
+        "label": "Central",
+        "title": "Central de monitoramento"
+      },
+      "points": {
+        "label": "Pontos",
+        "title": "Pontos"
+      },
+      "settings": {
+        "label": "Configurações",
+        "title": "Configurações"
+      }
+    },
+    "status": {
+      "online": "Online",
+      "new": "Novo alerta",
+      "acknowledged": "Atendendo",
+      "offline": "Offline"
+    },
+    "enableWarnings": {
+      "title": "Ativar som e avisos",
+      "text": "O navegador só deixa a central tocar som depois de um clique."
+    },
+    "points": {
+      "title": "Pontos online",
+      "location": "Local",
+      "allLocations": "Todos os locais",
+      "unit": "Unidade",
+      "allUnits": "Todas as unidades",
+      "filter": "Filtrar pontos por status",
+      "allStatuses": "Todas",
+      "empty": "Nenhum ponto com esse filtro.",
+      "statusFor": "{{status}} há {{duration}}"
+    },
+    "alerts": {
+      "title": "Alertas",
+      "empty": "Nenhum alerta aberto.",
+      "closed": "Encerrados",
+      "new": "Novo",
+      "late": "Atrasado",
+      "acknowledged": "Atendendo"
+    },
+    "alert": {
+      "received": "Recebido",
+      "detected": "Detectado",
+      "location": "Localização",
+      "place": "Local",
+      "address": "Endereço",
+      "gps": "GPS",
+      "history": "Histórico",
+      "by": "por {{name}}",
+      "events": {
+        "signal_confirmed": "Sinal confirmado",
+        "signal_repeated": "Sinal repetido",
+        "acknowledged": "Alerta assumido",
+        "snapshots_viewed": "Imagens vistas",
+        "police_called": "Emergência acionada"
+      },
+      "callPolice": "Acionar polícia",
+      "ambulance": "Ambulância",
+      "firefighters": "Bombeiros",
+      "noSnapshots": "Nenhuma imagem recebida ainda.",
+      "snapshotDescription": "Imagem do alerta, {{offset}} em relação ao sinal",
+      "snapshots": "Sequência de imagens",
+      "finish": "Encerrar alerta",
+      "outcome": "Como terminou?",
+      "dismissed": "Alarme falso",
+      "ended": "Foi atendido"
+    }
+  },
+  "node": {
+    "camera": {
+      "label": "Câmera",
+      "numbered": "Câmera {{number}}",
+      "start": "Ligar câmera",
+      "opening": "Ligando…",
+      "retry": "Tentar de novo",
+      "error": "Não foi possível ligar a câmera: {{error}}",
+      "errors": {
+        "unsupported": "este navegador não dá acesso à câmera. Abra a página em HTTPS ou em localhost.",
+        "denied": "o acesso à câmera foi negado. Libere a câmera nas permissões do site.",
+        "notFound": "nenhuma câmera foi encontrada.",
+        "inUse": "a câmera está em uso por outro programa."
+      }
+    },
+    "status": {
+      "error": "Não foi possível iniciar",
+      "watching": "Monitorando",
+      "starting": "Iniciando…",
+      "off": "Câmera desligada"
+    },
+    "fullScreen": "Tela cheia",
+    "testMode": {
+      "title": "Modo de teste",
+      "scope": "só neste aparelho",
+      "preset": "Confirmação",
+      "presets": {
+        "standard": "Padrão: sinal + mão fechada por 3 s",
+        "repetitions": "Repetições: sinal 3 vezes"
+      },
+      "record": "Gravar caso",
+      "stopRecording": "Parar e baixar · {{seconds}} s",
+      "detectorError": "O detector não iniciou: {{error}}",
+      "loadingDetector": "Carregando o detector…",
+      "traceTitle": "O que o detector vê",
+      "confirmations": "Confirmações",
+      "noConfirmations": "Nenhuma ainda.",
+      "hand": "mão {{id}}",
+      "box": "caixa {{box}}",
+      "pauses": "Pausas",
+      "noPauses": "Nenhuma. A detecção para quando a página fica escondida.",
+      "now": "agora"
+    },
+    "trace": {
+      "empty": "Nenhuma mão rastreada.",
+      "hand": "Mão {{id}} · {{pose}}",
+      "phase": "Fase: {{phase}}",
+      "signals": "sinais contados: {{total}}",
+      "poses": {
+        "palm_thumb_in": "Pose 1: mão aberta com o polegar dobrado",
+        "fist_over_thumb": "Pose 2: mão fechada sobre o polegar",
+        "none": "Nenhuma pose",
+        "absent": "Fora da imagem"
+      },
+      "phases": {
+        "idle": "esperando a pose 1",
+        "open": "pose 1 mantida: agora feche a mão",
+        "closed": "mão fechada: segure"
+      },
+      "fingers": {
+        "index": "indicador",
+        "middle": "médio",
+        "ring": "anelar",
+        "pinky": "mindinho"
+      },
+      "fingerRatios": "Dedos (razão)",
+      "fingerRatiosHint": "esticado ≥ {{extended}} · dobrado ≤ {{curled}}",
+      "thumbAcross": "Polegar cruzando a palma",
+      "thumbAcrossHint": "pose 1 precisa ≥ {{min}} (0 no indicador, 1 no mindinho)",
+      "thumbToPalm": "Polegar até o centro da palma",
+      "thumbToPalmHint": "pose 1 precisa ≤ {{max}} (em tamanhos de mão)"
+    }
+  }
+}

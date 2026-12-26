@@ -1,4 +1,5 @@
 import { SignOutIcon, type Icon } from '@phosphor-icons/react'
+import { useTranslation } from 'react-i18next'
 import symbol from '@/shared/brand/havn-symbol.svg'
 import wordmark from '@/shared/brand/havn-wordmark.svg'
 import { cn } from '@/shared/lib/utils.ts'
@@ -22,12 +23,13 @@ function Sidebar({
   userName: string
   signOutHref: string
 }) {
+  const { t } = useTranslation()
   return (
     <aside className="sticky top-0 flex h-dvh w-18 shrink-0 flex-col items-center gap-10 overflow-y-auto bg-sidebar px-3 pt-10 pb-8 md:w-58 md:items-stretch md:px-4">
       <img src={wordmark} alt="Havn" className="ml-3 hidden h-7 w-auto self-start md:block" />
       <img src={symbol} alt="Havn" className="h-7 w-auto md:hidden" />
 
-      <nav aria-label="Principal" className="flex flex-col gap-2">
+      <nav aria-label={t('common.mainNavigation')} className="flex flex-col gap-2">
         {items.map(({ href, label, icon: ItemIcon, current, badge }) => (
           <a
             key={href}
@@ -65,8 +67,8 @@ function Sidebar({
         </span>
         <a
           href={signOutHref}
-          aria-label="Sair"
-          title="Sair"
+          aria-label={t('common.signOut')}
+          title={t('common.signOut')}
           className={cn(
             'grid size-10 shrink-0 place-items-center rounded-full text-muted-foreground transition-colors hover:text-sidebar-foreground',
             focusRing,

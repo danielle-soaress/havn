@@ -1,10 +1,11 @@
 import { useEffect, useRef, useState } from 'react'
+import i18n from '@/shared/i18n/i18n.ts'
 
 const DURATION_MS = 1800
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
 function formatPercent(value: number, decimals: number) {
-  return `${value.toLocaleString('pt-BR', { minimumFractionDigits: decimals, maximumFractionDigits: decimals })}%`
+  return `${value.toLocaleString(i18n.language, { minimumFractionDigits: decimals, maximumFractionDigits: decimals })}%`
 }
 
 function CountUp({ value, decimals = 0 }: { value: number; decimals?: number }) {

@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next'
 import { ACCESS_OPEN } from '@/domain/accounts/accounts-service.ts'
 import wordmark from '@/shared/brand/havn-wordmark.svg'
 import AccessComingSoon from '@/pages/access/components/AccessComingSoon.tsx'
@@ -6,6 +7,7 @@ import bus from './assets/bus.webp'
 import SignInForm from './components/SignInForm.tsx'
 
 function SignIn() {
+  const { t } = useTranslation()
   return (
     <div className="grid flex-1 font-app text-sm leading-[1.6] lg:grid-cols-[1fr_35rem] xl:grid-cols-[1fr_max(37.5rem,38%)]">
       <section className="relative isolate flex flex-col justify-between gap-16 overflow-hidden bg-brand-ground p-6 md:px-14 md:py-12">
@@ -24,7 +26,7 @@ function SignIn() {
           <img src={wordmark} alt="Havn" className="h-10 w-auto lg:h-14" />
         </a>
         <p className="max-w-[22ch] text-2xl leading-[1.15] font-bold tracking-[-0.015em] lg:text-[2.5rem]">
-          Um sistema que detecta o Signal for Help em espaços públicos para combater a violência contra a mulher.
+          {t('common.claim')}
         </p>
       </section>
 
@@ -33,8 +35,8 @@ function SignIn() {
           <SignInForm />
         ) : (
           <AccessComingSoon
-            title="Entrar"
-            text="O acesso à central de monitoramento ainda não está aberto. Estamos preparando tudo para as primeiras empresas."
+            title={t('common.signIn')}
+            text={t('access.signIn.comingSoon')}
           />
         )}
       </main>

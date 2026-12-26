@@ -1,10 +1,12 @@
 import { useState, type FormEvent } from 'react'
+import { useTranslation } from 'react-i18next'
 import { signIn } from '@/domain/accounts/accounts-service.ts'
 import ActionButton from '@/shared/components/ActionButton.tsx'
 import { TextField } from '@/shared/components/Field.tsx'
 import { links } from '@/shared/lib/links.ts'
 
 function SignInForm() {
+  const { t } = useTranslation()
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [sending, setSending] = useState(false)
@@ -19,12 +21,12 @@ function SignInForm() {
   return (
     <>
       <div>
-        <h1 className="text-[2rem] leading-[1.15] font-bold">Entrar</h1>
-        <p className="mt-2 text-muted-foreground">Acesse a central de monitoramento da sua empresa.</p>
+        <h1 className="text-[2rem] leading-[1.15] font-bold">{t('common.signIn')}</h1>
+        <p className="mt-2 text-muted-foreground">{t('access.signIn.text')}</p>
       </div>
       <form onSubmit={submit} className="flex flex-col gap-4">
         <TextField
-          label="E-mail"
+          label={t('access.fields.email')}
           type="email"
           name="email"
           autoComplete="email"
@@ -33,7 +35,7 @@ function SignInForm() {
           onChange={(e) => setEmail(e.target.value)}
         />
         <TextField
-          label="Senha"
+          label={t('access.fields.password')}
           type="password"
           name="password"
           autoComplete="current-password"
@@ -44,23 +46,23 @@ function SignInForm() {
         <button
           type="button"
           disabled
-          title="Em breve"
+          title={t('common.comingSoon')}
           className="self-end font-semibold text-brand-light disabled:opacity-60"
         >
-          Esqueci minha senha
+          {t('access.signIn.forgotPassword')}
         </button>
         <ActionButton type="submit" disabled={sending}>
-          {sending ? 'Entrando…' : 'Entrar'}
+          {sending ? t('access.signIn.sending') : t('common.signIn')}
         </ActionButton>
       </form>
       <div className="flex flex-col gap-3">
-        <p className="text-xs text-muted-foreground">Ainda não usa a Havn?</p>
+        <p className="text-xs text-muted-foreground">{t('access.signIn.noAccount')}</p>
         <div className="flex flex-col gap-2">
           <ActionButton href={links.demoSignUp} variant="soft" size="sm">
-            Criar conta de demonstração
+            {t('common.signUpDemo')}
           </ActionButton>
           <ActionButton href={links.organizationSignUp} variant="soft" size="sm">
-            Cadastrar minha empresa
+            {t('common.signUpOrganization')}
           </ActionButton>
         </div>
       </div>

@@ -1,10 +1,12 @@
 import type { Confirmation, Preset, TrackTrace } from '@havn/sfh-detector'
 import { DownloadSimpleIcon, RecordIcon } from '@phosphor-icons/react'
 import { useRef, useState, type ReactNode } from 'react'
+import { useTranslation } from 'react-i18next'
 import { CaseRecorder } from '@/domain/detection/recording.ts'
 import { Select } from '@/shared/components/Select.tsx'
 import { Button } from '@/shared/components/ui/button.tsx'
 import { downloadJson } from '@/shared/lib/download.ts'
+import { formatTimeWithSeconds } from '@/shared/lib/time.ts'
 import { themeColor } from '@/shared/theme/themeColor.ts'
 import { DEFAULT_PRESET } from '../config.ts'
 import { useCamera } from '../hooks/useCamera.ts'
@@ -19,12 +21,10 @@ import TracePanel from './TracePanel.tsx'
 const MARK_MS = 2000
 const LOG_SIZE = 10
 
-const PRESETS: { value: Preset; label: string }[] = [
-  { value: 'standard', label: 'Padrão: sinal + mão fechada por 3 s' },
-  { value: 'repetitions', label: 'Repetições: sinal 3 vezes' },
-]
+const PRESETS: Preset[] = ['standard', 'repetitions']
 
 function TestModeScreen() {
+  const { t } = useTranslation()
   const camera = useCamera()
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const [overlayColors] = useState(() => ({ hand: themeColor('brand'), mark: themeColor('destructive') }))
@@ -89,20 +89,20 @@ function TestModeScreen() {
     <main className="mx-auto flex w-full max-w-7xl flex-1 flex-col gap-4 px-6 py-6">
       <div className="flex flex-wrap items-center gap-3">
         <h1 className="mr-auto flex items-center gap-2 text-lg font-bold">
-          Modo de teste
+          {t('node.testMode.title')}
           <span className="rounded-full bg-brand/15 px-2 py-0.5 text-xs font-semibold text-brand-light">
-            só neste aparelho
+            {t('node.testMode.scope')}
           </span>
         </h1>
         <Select
-          label="Confirmação"
+          label={t('node.testMode.preset')}
           value={preset}
           disabled={recording !== null}
           onChange={(value) => changePreset(value as Preset)}
         >
-          {PRESETS.map((p) => (
-            <option key={p.value} value={p.value}>
-              {p.label}
+          {PRESETS.map((option) => (
+            <option key={option} value={option}>
+              {t(`node.testMode.presets.${option}`)}
             </option>
           ))}
         </Select>
@@ -114,11 +114,11 @@ function TestModeScreen() {
         />
         <Button variant={recording ? 'destructive' : 'outline'} onClick={toggleRecording} disabled={!running}>
           {recording ? <DownloadSimpleIcon data-icon="inline-start" /> : <RecordIcon data-icon="inline-start" />}
-          {recording ? `Parar e baixar · ${(recording.ms / 1000).toFixed(0)} s` : 'Gravar caso'}
+          {recording ? t('node.testMode.stopRecording', { seconds: (recording.ms / 1000).toFixed(0) }) : t('node.testMode.record')}
         </Button>
       </div>
 
-      {detection.error && <p className="text-sm text-destructive">O detector não iniciou: {detection.error}</p>}
+      {detection.error && <p className="text-sm text-destructive">{t('node.testMode.detectorError', { error: detection.error })}</p>}
 
       <div className="grid items-start gap-4 lg:grid-cols-[minmax(0,3fr)_minmax(300px,2fr)]">
         <CameraStage
@@ -130,26 +130,28 @@ function TestModeScreen() {
           onStart={() => void camera.open()}
         >
           {on && !detection.ready && !detection.error && (
-            <p className="absolute top-3 left-3 rounded-full bg-background/80 px-3 py-1 text-xs">Carregando o detector…</p>
+            <p className="absolute top-3 left-3 rounded-full bg-background/80 px-3 py-1 text-xs">{t('node.testMode.loadingDetector')}</p>
           )}
         </CameraStage>
 
         <div className="flex flex-col gap-4">
-          <Card title="O que o detector vê">
+          <Card title={t('node.testMode.traceTitle')}>
             <TracePanel trace={trace} showCount={preset === 'repetitions'} />
           </Card>
 
-          <Card title="Confirmações">
+          <Card title={t('node.testMode.confirmations')}>
             {log.length === 0 ? (
-              <Empty>Nenhuma ainda.</Empty>
+              <Empty>{t('node.testMode.noConfirmations')}</Empty>
             ) : (
               <ol className="flex flex-col gap-1 text-sm tabular-nums">
                 {log.map((c) => (
                   <li key={`${c.t_ms}-${c.track_id}`} className="flex flex-wrap gap-x-2">
-                    <span>{new Date(performance.timeOrigin + c.t_ms).toLocaleTimeString()}</span>
-                    <span className="text-muted-foreground">mão {c.track_id}</span>
+                    <span>{formatTimeWithSeconds(new Date(performance.timeOrigin + c.t_ms))}</span>
+                    <span className="text-muted-foreground">{t('node.testMode.hand', { id: c.track_id })}</span>
                     <span className="text-muted-foreground">
-                      caixa {[c.hand_box.x, c.hand_box.y, c.hand_box.w, c.hand_box.h].map((v) => v.toFixed(2)).join(', ')}
+                      {t('node.testMode.box', {
+                        box: [c.hand_box.x, c.hand_box.y, c.hand_box.w, c.hand_box.h].map((v) => v.toFixed(2)).join(', '),
+                      })}
                     </span>
                   </li>
                 ))}
@@ -157,14 +159,14 @@ function TestModeScreen() {
             )}
           </Card>
 
-          <Card title="Pausas">
+          <Card title={t('node.testMode.pauses')}>
             {pauses.length === 0 ? (
-              <Empty>Nenhuma. A detecção para quando a página fica escondida.</Empty>
+              <Empty>{t('node.testMode.noPauses')}</Empty>
             ) : (
               <ol className="flex flex-col gap-1 text-sm tabular-nums">
                 {pauses.map((p) => (
                   <li key={p.from.getTime()}>
-                    {p.from.toLocaleTimeString()} → {p.to ? p.to.toLocaleTimeString() : 'agora'}
+                    {formatTimeWithSeconds(p.from)} → {p.to ? formatTimeWithSeconds(p.to) : t('node.testMode.now')}
                   </li>
                 ))}
               </ol>

@@ -1,5 +1,6 @@
 import { BuildingsIcon } from '@phosphor-icons/react'
 import { useState } from 'react'
+import { useTranslation } from 'react-i18next'
 import type { OpenAlert } from '@/domain/alerts/alerts.ts'
 import {
   countOnline,
@@ -36,14 +37,15 @@ function AlertsSection({
   now: Date
   onOpenAlert: (id: string) => void
 }) {
+  const { t } = useTranslation()
   const [unitId, setUnitId] = useState(ALL)
 
   const onlineIn = (id: string | null) => {
     const some = pointsInLocations(points, locationsInUnit(locations, units, id))
-    return `${countOnline(some)} de ${some.length}`
+    return t('monitoringCenter.onlineOfTotal', { online: countOnline(some), total: some.length })
   }
   const unitOptions = [
-    { value: ALL, label: 'Todas as unidades', detail: onlineIn(null) },
+    { value: ALL, label: t('monitoringCenter.points.allUnits'), detail: onlineIn(null) },
     ...unitTree(units).map((unit) => ({
       value: unit.id,
       label: unit.name,
@@ -55,7 +57,7 @@ function AlertsSection({
   return (
     <>
       <PageHeader title={title}>
-        <SelectMenu label="Unidade" icon={BuildingsIcon} options={unitOptions} value={unitId} onChange={setUnitId} />
+        <SelectMenu label={t('monitoringCenter.points.unit')} icon={BuildingsIcon} options={unitOptions} value={unitId} onChange={setUnitId} />
       </PageHeader>
       <div className="grid min-h-0 flex-1 gap-4 xl:grid-cols-[minmax(0,1fr)_20.25rem] xl:grid-rows-[minmax(0,1fr)]">
         <PointsPanel

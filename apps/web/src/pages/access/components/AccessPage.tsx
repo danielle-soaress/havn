@@ -1,8 +1,10 @@
 import type { ReactNode } from 'react'
+import { useTranslation } from 'react-i18next'
 import wordmark from '@/shared/brand/havn-wordmark.svg'
 import { links } from '@/shared/lib/links.ts'
 
 function AccessPage({ showSignIn = true, children }: { showSignIn?: boolean; children: ReactNode }) {
+  const { t } = useTranslation()
   return (
     <div className="flex flex-1 flex-col font-app text-sm leading-[1.6]">
       <header className="flex h-18 shrink-0 items-center justify-between gap-4 px-6 md:px-12">
@@ -11,12 +13,12 @@ function AccessPage({ showSignIn = true, children }: { showSignIn?: boolean; chi
         </a>
         {showSignIn && (
           <p className="text-muted-foreground">
-            Já tem conta?{' '}
+            {t('access.hasAccount')}{' '}
             <a
               href={links.signIn}
               className="rounded-sm font-semibold text-brand-light outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
-              Entrar
+              {t('common.signIn')}
             </a>
           </p>
         )}

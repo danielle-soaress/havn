@@ -1,12 +1,12 @@
 import { MapPinIcon } from '@phosphor-icons/react'
 import { useState } from 'react'
+import { useTranslation } from 'react-i18next'
 import { pointStatus, type OpenAlert, type PointStatus } from '@/domain/alerts/alerts.ts'
 import { countOnline, pointsInLocations, type Location, type Point, type Unit } from '@/domain/points/points.ts'
 import Panel from '@/shared/components/Panel.tsx'
 import SegmentedControl, { type SegmentedOption } from '@/shared/components/SegmentedControl.tsx'
 import SelectMenu from '@/shared/components/SelectMenu.tsx'
 import { formatElapsed } from '@/shared/lib/time.ts'
-import { statusLabels } from '../statusLabels.ts'
 import LocationCard from './LocationCard.tsx'
 import PointItem from './PointItem.tsx'
 import StatusIcon from './StatusIcon.tsx'
@@ -15,15 +15,6 @@ type StatusFilter = PointStatus | 'all'
 
 const ALL = 'all'
 const statuses: PointStatus[] = ['online', 'new', 'acknowledged', 'offline']
-
-const filterOptions: SegmentedOption<StatusFilter>[] = [
-  { value: ALL, label: 'Todas' },
-  ...statuses.map((status) => ({
-    value: status,
-    label: statusLabels[status],
-    icon: <StatusIcon status={status} size="sm" />,
-  })),
-]
 
 function PointsPanel({
   units,
@@ -38,8 +29,18 @@ function PointsPanel({
   alerts: OpenAlert[]
   now: Date
 }) {
+  const { t } = useTranslation()
   const [locationId, setLocationId] = useState(ALL)
   const [status, setStatus] = useState<StatusFilter>(ALL)
+
+  const filterOptions: SegmentedOption<StatusFilter>[] = [
+    { value: ALL, label: t('monitoringCenter.points.allStatuses') },
+    ...statuses.map((option) => ({
+      value: option,
+      label: t(`monitoringCenter.status.${option}`),
+      icon: <StatusIcon status={option} size="sm" />,
+    })),
+  ]
 
   const selected = locations.find((location) => location.id === locationId)
   const shownLocations = selected ? [selected] : locations
@@ -55,9 +56,10 @@ function PointsPanel({
     }))
     .filter((group) => group.points.length > 0)
 
-  const onlineOf = (some: Point[]) => `${countOnline(some)} de ${some.length}`
+  const onlineOf = (some: Point[]) =>
+    t('monitoringCenter.onlineOfTotal', { online: countOnline(some), total: some.length })
   const locationOptions = [
-    { value: ALL, label: 'Todos os locais', detail: onlineOf(pointsInLocations(points, locations)) },
+    { value: ALL, label: t('monitoringCenter.points.allLocations'), detail: onlineOf(pointsInLocations(points, locations)) },
     ...locations.map((location) => ({
       value: location.id,
       label: location.name,
@@ -67,10 +69,10 @@ function PointsPanel({
 
   return (
     <Panel
-      title="Pontos online"
+      title={t('monitoringCenter.points.title')}
       action={
         <SelectMenu
-          label="Local"
+          label={t('monitoringCenter.points.location')}
           icon={MapPinIcon}
           options={locationOptions}
           value={selected?.id ?? ALL}
@@ -81,9 +83,9 @@ function PointsPanel({
       <div className="flex shrink-0 flex-wrap items-center justify-between gap-x-4 gap-y-3">
         <p className="flex items-baseline gap-2.5 text-[3.5rem] leading-14 font-bold tracking-[-0.04em] whitespace-nowrap">
           {countOnline(shownPoints)}
-          <span className="text-xl font-semibold tracking-normal text-muted-foreground">de {shownPoints.length}</span>
+          <span className="text-xl font-semibold tracking-normal text-muted-foreground">{t('monitoringCenter.ofTotal', { total: shownPoints.length })}</span>
         </p>
-        <SegmentedControl label="Filtrar pontos por status" options={filterOptions} value={status} onChange={setStatus} />
+        <SegmentedControl label={t('monitoringCenter.points.filter')} options={filterOptions} value={status} onChange={setStatus} />
       </div>
 
       {groups.length > 0 ? (
@@ -102,7 +104,7 @@ function PointsPanel({
           ))}
         </div>
       ) : (
-        <p className="py-10 text-center text-sm text-muted-foreground">Nenhum ponto com esse filtro.</p>
+        <p className="py-10 text-center text-sm text-muted-foreground">{t('monitoringCenter.points.empty')}</p>
       )}
     </Panel>
   )

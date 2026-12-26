@@ -1,6 +1,8 @@
+import { useTranslation } from 'react-i18next'
 import { cn } from '@/shared/lib/utils.ts'
 
 function ComingSoon({ children, className }: { children?: string; className?: string }) {
+  const { t } = useTranslation()
   return (
     <p
       className={cn(
@@ -8,7 +10,7 @@ function ComingSoon({ children, className }: { children?: string; className?: st
         className,
       )}
     >
-      {children ? `Em breve: ${children}` : 'Em breve'}
+      {children ? t('landing.comingSoonDetail', { detail: children }) : t('common.comingSoon')}
     </p>
   )
 }

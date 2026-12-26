@@ -1,5 +1,6 @@
 import { AlertDialog } from '@base-ui/react/alert-dialog'
 import { BellIcon } from '@phosphor-icons/react'
+import { useTranslation } from 'react-i18next'
 import { Button } from '@/shared/components/ui/button.tsx'
 import { formatTime } from '@/shared/lib/time.ts'
 
@@ -14,6 +15,7 @@ function AlertArrivalDialog({
   receivedAt: Date
   onView: () => void
 }) {
+  const { t } = useTranslation()
   return (
     <AlertDialog.Root open>
       <AlertDialog.Portal>
@@ -25,7 +27,7 @@ function AlertArrivalDialog({
               <BellIcon className="size-10" />
             </span>
             <AlertDialog.Title className="mt-7 text-3xl leading-tight font-bold tracking-[-0.02em] sm:text-[2.5rem]">
-              Novo alerta
+              {t('monitoringCenter.newAlert')}
             </AlertDialog.Title>
             <AlertDialog.Description
               render={<div />}
@@ -43,7 +45,7 @@ function AlertArrivalDialog({
               </time>
             </AlertDialog.Description>
             <Button onClick={onView} className="mt-6 h-13 w-full rounded-full text-base font-semibold">
-              Ver alerta
+              {t('monitoringCenter.viewAlert')}
             </Button>
           </AlertDialog.Popup>
         </AlertDialog.Viewport>

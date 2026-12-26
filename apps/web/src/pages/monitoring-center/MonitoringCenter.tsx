@@ -1,4 +1,5 @@
 import { BellIcon, GearSixIcon, VideoCameraIcon, type Icon } from '@phosphor-icons/react'
+import { useTranslation } from 'react-i18next'
 import { countNew } from '@/domain/alerts/alerts.ts'
 import { describePoint } from '@/domain/points/points.ts'
 import PageHeader from '@/shared/components/PageHeader.tsx'
@@ -19,13 +20,10 @@ import { locations, now, points, units } from './sampleData.ts'
 
 const user: { name: string; role: Role } = { name: 'Marina', role: 'admin' }
 
-const sections: Record<Section, { label: string; title: string; icon: Icon }> = {
-  alerts: { label: 'Central', title: 'Central de monitoramento', icon: BellIcon },
-  points: { label: 'Pontos', title: 'Pontos', icon: VideoCameraIcon },
-  settings: { label: 'Configurações', title: 'Configurações', icon: GearSixIcon },
-}
+const sectionIcons: Record<Section, Icon> = { alerts: BellIcon, points: VideoCameraIcon, settings: GearSixIcon }
 
 function MonitoringCenter() {
+  const { t } = useTranslation()
   const current = useSection(user.role)
   const { audio, enable } = useWarningPermission()
   const { alerts, closedCount, arriving, opened, openAlert, recordCall, finishAlert, closeAlert } = useSampleAlerts(
@@ -35,19 +33,17 @@ function MonitoringCenter() {
   const newAlerts = countNew(alerts)
   const arrivingPoint = arriving && describePoint(arriving.pointId, { points, locations, units })
   const openedPoint = opened && describePoint(opened.alert.pointId, { points, locations, units })
-  useFlashingTitle(arriving ? `(${newAlerts}) Novo alerta · Havn` : null)
+  useFlashingTitle(arriving ? t('monitoringCenter.newAlertTitle', { total: newAlerts }) : null)
   useAlarm(audio, arriving?.id ?? null, opened ? 'brief' : 'repeating')
-  useSystemNotification(arriving?.id ?? null, arrivingPoint ? `${arrivingPoint.name} · ${arrivingPoint.place}` : '')
+  useSystemNotification(arriving?.id ?? null, t('monitoringCenter.newAlert'), arrivingPoint ? `${arrivingPoint.name} · ${arrivingPoint.place}` : '')
 
   const items = sectionsFor(user.role).map((section) => ({
     href: `#${section}`,
-    label: sections[section].label,
-    icon: sections[section].icon,
+    label: t(`monitoringCenter.sections.${section}.label`),
+    icon: sectionIcons[section],
     current: section === current,
     badge:
-      section === 'alerts'
-        ? { count: newAlerts, label: newAlerts === 1 ? 'alerta novo' : 'alertas novos' }
-        : undefined,
+      section === 'alerts' ? { count: newAlerts, label: t('monitoringCenter.newAlertCount', { count: newAlerts }) } : undefined,
   }))
 
   return (
@@ -56,7 +52,7 @@ function MonitoringCenter() {
       <main className="my-3 mr-3 flex min-w-0 flex-1 flex-col gap-8 rounded-[1.75rem] bg-background px-4 py-8 md:px-10 md:pt-11 md:pb-10 xl:h-[calc(100dvh-1.5rem)] xl:min-h-160">
         {current === 'alerts' ? (
           <AlertsSection
-            title={sections.alerts.title}
+            title={t('monitoringCenter.sections.alerts.title')}
             units={units}
             locations={locations}
             points={points}
@@ -66,7 +62,7 @@ function MonitoringCenter() {
             onOpenAlert={openAlert}
           />
         ) : (
-          <PageHeader title={sections[current].title} />
+          <PageHeader title={t(`monitoringCenter.sections.${current}.title`)} />
         )}
       </main>
       {!audio && !arriving && !opened && <EnableWarningsDialog onEnable={enable} />}

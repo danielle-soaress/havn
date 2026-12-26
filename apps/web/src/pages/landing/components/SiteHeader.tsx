@@ -1,5 +1,6 @@
 import { ListIcon, XIcon } from '@phosphor-icons/react'
 import { useId, useState } from 'react'
+import { useTranslation } from 'react-i18next'
 import wordmark from '@/shared/brand/havn-wordmark.svg'
 import { links } from '@/shared/lib/links.ts'
 import { cn } from '@/shared/lib/utils.ts'
@@ -7,16 +8,12 @@ import ActionButton from '@/shared/components/ActionButton.tsx'
 
 export type SitePageName = 'home' | 'about' | 'contribute' | 'use'
 
-const items: { page: SitePageName; label: string }[] = [
-  { page: 'home', label: 'Início' },
-  { page: 'about', label: 'Sobre' },
-  { page: 'contribute', label: 'Contribua' },
-  { page: 'use', label: 'Use a Havn' },
-]
+const pages: SitePageName[] = ['home', 'about', 'contribute', 'use']
 
 const focusRing = 'rounded-sm outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4 focus-visible:ring-offset-background'
 
 function SiteHeader({ current }: { current: SitePageName }) {
+  const { t } = useTranslation()
   const [open, setOpen] = useState(false)
   const menuId = useId()
   const MenuIcon = open ? XIcon : ListIcon
@@ -29,13 +26,13 @@ function SiteHeader({ current }: { current: SitePageName }) {
 
       <nav
         id={menuId}
-        aria-label="Principal"
+        aria-label={t('common.mainNavigation')}
         className={cn(
           'order-last col-span-2 flex-col gap-1 pt-4 md:order-none md:col-span-1 md:flex md:flex-row md:gap-8 md:pt-0',
           open ? 'flex' : 'hidden',
         )}
       >
-        {items.map(({ page, label }) => (
+        {pages.map((page) => (
           <a
             key={page}
             href={links[page]}
@@ -45,7 +42,7 @@ function SiteHeader({ current }: { current: SitePageName }) {
               focusRing,
             )}
           >
-            {label}
+            {t(`landing.header.${page}`)}
           </a>
         ))}
       </nav>
@@ -55,14 +52,14 @@ function SiteHeader({ current }: { current: SitePageName }) {
           type="button"
           aria-expanded={open}
           aria-controls={menuId}
-          aria-label={open ? 'Fechar menu' : 'Abrir menu'}
+          aria-label={open ? t('landing.header.closeMenu') : t('landing.header.openMenu')}
           onClick={() => setOpen(!open)}
           className="grid size-10 place-items-center rounded-full outline-none focus-visible:ring-2 focus-visible:ring-ring md:hidden"
         >
           <MenuIcon aria-hidden className="size-6" />
         </button>
         <ActionButton href={links.signIn} variant="soft" size="sm">
-          Entrar
+          {t('common.signIn')}
         </ActionButton>
       </div>
     </header>

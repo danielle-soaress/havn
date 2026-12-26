@@ -1,12 +1,11 @@
-const timeFormat = new Intl.DateTimeFormat('pt-BR', { hour: '2-digit', minute: '2-digit' })
-const timeWithSecondsFormat = new Intl.DateTimeFormat('pt-BR', { timeStyle: 'medium' })
+import i18n from '@/shared/i18n/i18n.ts'
 
 export function formatTime(date: Date): string {
-  return timeFormat.format(date)
+  return new Intl.DateTimeFormat(i18n.language, { hour: '2-digit', minute: '2-digit' }).format(date)
 }
 
 export function formatTimeWithSeconds(date: Date): string {
-  return timeWithSecondsFormat.format(date)
+  return new Intl.DateTimeFormat(i18n.language, { timeStyle: 'medium' }).format(date)
 }
 
 export function formatOffset(seconds: number): string {

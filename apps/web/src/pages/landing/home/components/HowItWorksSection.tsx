@@ -1,29 +1,27 @@
 import { BellIcon, HandIcon, LockKeyIcon, SirenIcon, VideoCameraIcon } from '@phosphor-icons/react'
+import { useTranslation } from 'react-i18next'
 import SectionTitle from '@/pages/landing/components/SectionTitle.tsx'
 
 const steps = [
-  { icon: HandIcon, title: 'O sinal.', text: 'Ela faz o gesto para a câmera.' },
-  {
-    icon: VideoCameraIcon,
-    title: 'A câmera percebe.',
-    text: 'Reconhece o sinal sozinha e só avisa depois de confirmar o gesto.',
-  },
-  { icon: BellIcon, title: 'A central é avisada.', text: 'O alerta chega com imagens e o local.' },
-  { icon: SirenIcon, title: 'Alguém age.', text: 'A operadora chama a polícia ou uma ambulância.' },
-]
+  { icon: HandIcon, name: 'signal' },
+  { icon: VideoCameraIcon, name: 'camera' },
+  { icon: BellIcon, name: 'alert' },
+  { icon: SirenIcon, name: 'response' },
+] as const
 
 function HowItWorksSection() {
+  const { t } = useTranslation()
   return (
     <section className="flex flex-col gap-8 py-16 lg:min-h-svh lg:justify-center lg:gap-12 lg:py-12">
-      <SectionTitle>Como funciona</SectionTitle>
+      <SectionTitle>{t('landing.home.howItWorks.title')}</SectionTitle>
       <ol className="grid lg:grid-cols-4 lg:gap-6 lg:pt-4">
-        {steps.map(({ icon: StepIcon, title, text }, index) => (
-          <li key={title} className="flow-step relative flex flex-col gap-3">
+        {steps.map(({ icon: StepIcon, name }, index) => (
+          <li key={name} className="flow-step relative flex flex-col gap-3">
             <span className="flow-badge mb-2 grid size-16 place-items-center rounded-full">
               <StepIcon aria-hidden className="size-7 text-brand-light" />
             </span>
-            <h3 className="text-xl leading-snug font-bold">{title}</h3>
-            <p className="text-sm text-muted-foreground">{text}</p>
+            <h3 className="text-xl leading-snug font-bold">{t(`landing.home.howItWorks.steps.${name}.title`)}</h3>
+            <p className="text-sm text-muted-foreground">{t(`landing.home.howItWorks.steps.${name}.text`)}</p>
             {index < steps.length - 1 && (
               <div aria-hidden className="relative mb-2 h-12 lg:static lg:mb-0 lg:h-0">
                 <div className="flow-link">
@@ -36,7 +34,7 @@ function HowItWorksSection() {
       </ol>
       <p className="flex items-start gap-3 text-sm text-muted-foreground">
         <LockKeyIcon aria-hidden className="mt-px size-5 shrink-0 text-brand-light" />
-        O vídeo nunca sai da câmera. Só as imagens do alerta são enviadas.
+        {t('landing.home.howItWorks.privacy')}
       </p>
     </section>
   )

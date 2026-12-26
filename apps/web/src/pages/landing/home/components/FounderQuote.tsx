@@ -1,14 +1,16 @@
 import { useEffect, useRef, useState } from 'react'
+import { Trans, useTranslation } from 'react-i18next'
 import { cn } from '@/shared/lib/utils.ts'
 
-const QUOTE = '“Um gesto pequeno pode chamar a justiça para aqueles que reprimem a liberdade das mulheres.”'
 const CHARACTER_MS = 38
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
 function FounderQuote() {
+  const { t } = useTranslation()
+  const quote = t('landing.home.problem.quote')
   const ref = useRef<HTMLElement>(null)
-  const [typed, setTyped] = useState(reducedMotion ? QUOTE.length : 0)
-  const done = typed === QUOTE.length
+  const [typed, setTyped] = useState(reducedMotion ? quote.length : 0)
+  const done = typed === quote.length
 
   useEffect(() => {
     if (reducedMotion || !ref.current) return
@@ -19,9 +21,9 @@ function FounderQuote() {
         observer.disconnect()
         const startedAt = performance.now()
         const step = (now: number) => {
-          const count = Math.min(Math.max(Math.floor((now - startedAt) / CHARACTER_MS), 0), QUOTE.length)
+          const count = Math.min(Math.max(Math.floor((now - startedAt) / CHARACTER_MS), 0), quote.length)
           setTyped(count)
-          if (count < QUOTE.length) frame = requestAnimationFrame(step)
+          if (count < quote.length) frame = requestAnimationFrame(step)
         }
         frame = requestAnimationFrame(step)
       },
@@ -32,16 +34,16 @@ function FounderQuote() {
       observer.disconnect()
       cancelAnimationFrame(frame)
     }
-  }, [])
+  }, [quote.length])
 
   return (
     <figure ref={ref} className="flex flex-col gap-4 border-l-3 border-brand pl-6">
       <blockquote className="text-xl leading-snug font-semibold text-brand-light lg:text-2xl">
-        <span className="sr-only">{QUOTE}</span>
+        <span className="sr-only">{quote}</span>
         <span aria-hidden>
-          {QUOTE.slice(0, typed)}
+          {quote.slice(0, typed)}
           {!done && <span className="typing-caret" />}
-          <span className="opacity-0">{QUOTE.slice(typed)}</span>
+          <span className="opacity-0">{quote.slice(typed)}</span>
         </span>
       </blockquote>
       <figcaption
@@ -50,7 +52,10 @@ function FounderQuote() {
           done ? 'opacity-100' : 'opacity-0',
         )}
       >
-        <span className="font-semibold text-foreground">Danielle Soares</span>, criadora da Havn
+        <Trans
+          i18nKey="landing.home.problem.quoteAuthor"
+          components={{ name: <span className="font-semibold text-foreground" /> }}
+        />
       </figcaption>
     </figure>
   )
