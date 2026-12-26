@@ -1,0 +1,10 @@
+import { StrictMode } from 'react'
+import { createRoot } from 'react-dom/client'
+import '@/shared/theme/index.css'
+import About from './About.tsx'
+
+createRoot(document.getElementById('root')!).render(
+  <StrictMode>
+    <About />
+  </StrictMode>,
+)
