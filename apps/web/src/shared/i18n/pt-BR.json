@@ -71,23 +71,23 @@
         "title": "Como funciona",
         "steps": {
           "signal": {
-            "title": "O sinal.",
-            "text": "Ela faz o gesto para a câmera."
+            "title": "Gesto",
+            "text": "Ela faz o sinal."
           },
-          "camera": {
-            "title": "A câmera percebe.",
-            "text": "Reconhece o sinal sozinha e só avisa depois de confirmar o gesto."
+          "confirmation": {
+            "title": "Confirmação",
+            "text": "A câmera reconhece."
           },
           "alert": {
-            "title": "A central é avisada.",
-            "text": "O alerta chega com imagens e o local."
+            "title": "Alerta",
+            "text": "A central recebe as fotos e o local."
           },
           "response": {
-            "title": "Alguém age.",
-            "text": "A operadora chama a polícia ou uma ambulância."
+            "title": "Atendimento",
+            "text": "A operadora chama ajuda."
           }
         },
-        "privacy": "O vídeo nunca sai da câmera. Só as imagens do alerta são enviadas."
+        "privacy": "O vídeo nunca sai da câmera."
       },
       "audience": {
         "title": "Para quem é a Havn",
