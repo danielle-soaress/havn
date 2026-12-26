@@ -19,6 +19,8 @@ function AlertItem({
   pointName,
   place,
   mine = false,
+  waited,
+  selected = false,
   variant,
   onOpen,
 }: {
@@ -26,6 +28,8 @@ function AlertItem({
   pointName: string
   place: string
   mine?: boolean
+  waited?: string
+  selected?: boolean
   variant: 'timeline' | 'waiting'
   onOpen?: () => void
 }) {
@@ -42,6 +46,7 @@ function AlertItem({
         'group/item relative flex shrink-0 items-start gap-3.5',
         variant === 'timeline' && 'px-2 pb-8',
         variant === 'waiting' && (card ? 'rounded-[1.25rem] bg-muted py-4.5 pr-4.5 pl-4' : 'px-2 pt-2 pb-3'),
+        selected && 'bg-[color-mix(in_oklab,var(--card),var(--foreground)_18%)]',
       )}
     >
       {variant === 'timeline' && (
@@ -57,6 +62,7 @@ function AlertItem({
             <button
               type="button"
               onClick={onOpen}
+              aria-current={selected || undefined}
               className={cn(
                 'max-w-full truncate text-left align-top outline-none after:absolute after:cursor-pointer after:rounded-[1.25rem] hover:after:bg-foreground/4 focus-visible:after:ring-2 focus-visible:after:ring-ring focus-visible:after:ring-inset',
                 card ? 'after:inset-0' : 'after:inset-x-0 after:-top-2 after:bottom-4',
@@ -75,7 +81,7 @@ function AlertItem({
             {t(`monitoringCenter.alerts.${label}`)}
           </span>
           <time dateTime={createdAt.toISOString()} className={cn('tabular-nums', closed && 'text-muted-foreground')}>
-            {formatTime(createdAt)}
+            {waited ?? formatTime(createdAt)}
           </time>
         </p>
       </div>

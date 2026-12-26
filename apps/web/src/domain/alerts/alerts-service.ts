@@ -5,9 +5,11 @@ import type {
   AlertEvent,
   AlertOutcome,
   AlertsData,
+  HistoryItem,
   NewAlertEvent,
   Operator,
   PointStatus,
+  SampleScene,
   Snapshot,
 } from './alerts.ts'
 
@@ -47,12 +49,27 @@ export function isHandledBy(alert: Alert, operatorId: string): boolean {
 }
 
 export function alertInHands(alerts: Alert[], operatorId: string): Alert | undefined {
-  return alerts.find((alert) => isHandledBy(alert, operatorId))
+  const handled = alerts.filter((alert) => isHandledBy(alert, operatorId))
+  return handled.find(({ id, caseId }) => id === caseId) ?? handled[0]
 }
 
-export function canOpen(alert: Alert, alerts: Alert[], operatorId: string): boolean {
-  if (alertInHands(alerts, operatorId)) return isHandledBy(alert, operatorId)
-  return alert.status === 'new' || alert.status === 'pending_close'
+export function alertsInCase(alert: Alert, alerts: Alert[]): Alert[] {
+  if (alert.caseId === null) return [alert]
+  const startedCase = ({ id, caseId }: Alert) => Number(id === caseId)
+  return alerts
+    .filter(({ caseId }) => caseId === alert.caseId)
+    .toSorted((a, b) => startedCase(b) - startedCase(a) || a.createdAt.getTime() - b.createdAt.getTime())
+}
+
+export function inSameLocation(a: Alert, b: Alert, points: Point[]): boolean {
+  const locationOf = ({ pointId }: Alert) => points.find(({ id }) => id === pointId)?.locationId
+  return locationOf(a) !== undefined && locationOf(a) === locationOf(b)
+}
+
+export function canOpen(alert: Alert, alerts: Alert[], operatorId: string, points: Point[]): boolean {
+  const inHands = alertInHands(alerts, operatorId)
+  if (!inHands) return alert.status === 'new' || alert.status === 'pending_close'
+  return isHandledBy(alert, operatorId) || (alert.status === 'new' && inSameLocation(alert, inHands, points))
 }
 
 export function hasOpenAlerts(alerts: Alert[]): boolean {
@@ -61,6 +78,16 @@ export function hasOpenAlerts(alerts: Alert[]): boolean {
 
 export function lastOperatorName(events: AlertEvent[]): string | undefined {
   return events.findLast((event) => event.type === 'operator_left')?.userName
+}
+
+export function historyOf(events: AlertEvent[]): HistoryItem[] {
+  return events.reduce<HistoryItem[]>((history, event) => {
+    const last = history.at(-1)
+    const joinedAgain = event.type === 'case_joined' && last?.type === 'case_joined' && last.userName === event.userName
+    return joinedAgain
+      ? [...history.slice(0, -1), { ...event, count: last.count + 1 }]
+      : [...history, { ...event, count: 1 }]
+  }, [])
 }
 
 export function countNew(alerts: Alert[]): number {
@@ -74,8 +101,12 @@ export function pointStatus(point: Point, alerts: Alert[]): PointStatus {
   return point.online ? 'online' : 'offline'
 }
 
-export function loadAlerts(): Promise<AlertsData> {
-  return alertsRepository.loadAlerts()
+export function currentTime(): Date {
+  return alertsRepository.serverTime()
+}
+
+export function loadAlerts(scene: SampleScene | null = null): Promise<AlertsData> {
+  return alertsRepository.loadAlerts(scene)
 }
 
 export function recordEvents(alertId: string, events: NewAlertEvent[], userName: string): Promise<AlertEvent[]> {
@@ -86,6 +117,14 @@ export function takeAlert(alert: Alert, operator: Operator): Promise<Alert> {
   return alertsRepository.takeAlert(alert, operator)
 }
 
-export function finishAlert(alert: Alert, outcome: AlertOutcome): Promise<Alert> {
-  return alertsRepository.finishAlert(alert, outcome)
+export function joinCase(alert: Alert, inHands: Alert): Promise<Alert[]> {
+  return alertsRepository.joinCase(alert, inHands)
+}
+
+export function splitCase(alert: Alert): Promise<Alert> {
+  return alertsRepository.splitCase(alert)
+}
+
+export function finishAlerts(alerts: Alert[], outcome: AlertOutcome): Promise<Alert[]> {
+  return alertsRepository.finishAlerts(alerts, outcome)
 }

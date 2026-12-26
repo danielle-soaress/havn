@@ -1,5 +1,6 @@
 {
   "common": {
+    "ago": "há {{duration}}",
     "back": "Voltar",
     "claim": "Um sistema que detecta o Signal for Help em espaços públicos para combater a violência contra a mulher.",
     "close": "Fechar",
@@ -7,6 +8,7 @@
     "mainNavigation": "Principal",
     "monitoringCenter": "Central de monitoramento",
     "node": "Node",
+    "now": "agora",
     "signIn": "Entrar",
     "signOut": "Sair",
     "signUpDemo": "Criar conta de demonstração",
@@ -275,6 +277,10 @@
       "waiting": "Esperando",
       "sameLocation": "Neste local",
       "noneWaiting": "Nenhum alerta esperando.",
+      "cameraCount_one": "{{count}} câmera",
+      "cameraCount_other": "{{count}} câmeras",
+      "arrived_one": "Chegou mais {{count}}",
+      "arrived_other": "Chegaram mais {{count}}",
       "new": "Novo",
       "late": "Atrasado",
       "acknowledged": "Atendendo",
@@ -295,7 +301,10 @@
         "acknowledged": "{{name}} atendeu",
         "snapshots_viewed": "{{name}} viu as imagens",
         "police_called": "{{name}} ligou para o {{number}}",
-        "operator_left": "{{name}} saiu"
+        "operator_left": "{{name}} saiu",
+        "case_joined_one": "{{name}} juntou outra câmera",
+        "case_joined_other": "{{name}} juntou {{count}} câmeras",
+        "case_split": "{{name}} separou uma câmera"
       },
       "callPolice": "Acionar polícia",
       "ambulance": "Ambulância",
@@ -310,7 +319,14 @@
       "previous": "Alertas anteriores",
       "backToCenter": "Voltar para a central",
       "leftOpen": "{{name}} saiu sem encerrar",
-      "continue": "Continuar atendimento"
+      "continue": "Continuar atendimento",
+      "sameCaseQuestion": "É o mesmo caso que você está atendendo?",
+      "sameCase": "Mesmo caso",
+      "anotherCase": "Outro caso",
+      "splitCase": "É outro caso",
+      "caseCameras": "Câmeras deste caso",
+      "previousCameras": "Câmeras anteriores",
+      "nextCameras": "Próximas câmeras"
     }
   },
   "node": {

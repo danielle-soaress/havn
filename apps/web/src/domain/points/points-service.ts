@@ -25,7 +25,7 @@ export function countOnline(points: Point[]): number {
 export function describePoint(
   pointId: string,
   { points, locations, units }: { points: Point[]; locations: Location[]; units: Unit[] },
-): { name: string; place: string; address?: string; locationId?: string } {
+): { name: string; place: string; address?: string; locationId?: string; locationName?: string } {
   const point = points.find(({ id }) => id === pointId)
   const location = locations.find(({ id }) => id === point?.locationId)
   const unit = units.find(({ id }) => id === location?.unitId)
@@ -34,7 +34,13 @@ export function describePoint(
     place: [location?.name, unit?.name].filter(Boolean).join(' · '),
     address: location?.address,
     locationId: location?.id,
+    locationName: location?.name,
   }
+}
+
+export function groupByLocation<Item extends { locationId?: string }>(items: Item[]): Item[][] {
+  const ids = [...new Set(items.map(({ locationId }) => locationId))]
+  return ids.map((id) => items.filter(({ locationId }) => locationId === id))
 }
 
 const nameOrder = new Intl.Collator(undefined, { numeric: true, sensitivity: 'base' })

@@ -12,6 +12,7 @@ export interface Alert {
   pointId: string
   status: AlertStatus
   assignedTo: string | null
+  caseId: string | null
   detectedAt: Date
   createdAt: Date
 }
@@ -37,12 +38,18 @@ export type AlertEventType =
   | 'snapshots_viewed'
   | 'police_called'
   | 'operator_left'
+  | 'case_joined'
+  | 'case_split'
 
 export interface AlertEvent {
   type: AlertEventType
   at: Date
   userName?: string
   calledNumber?: string
+}
+
+export interface HistoryItem extends AlertEvent {
+  count: number
 }
 
 export interface GpsPosition {
@@ -69,4 +76,7 @@ export type NewAlertEvent = Pick<AlertEvent, 'type' | 'calledNumber'>
 export interface AlertsData {
   alerts: Alert[]
   details: Record<string, AlertDetails>
+  arriving?: Alert
 }
+
+export type SampleScene = 'alone' | 'during-another' | 'many'

@@ -17,6 +17,11 @@ export function formatOffset(seconds: number): string {
   return `${sign}${Math.abs(seconds)} s`
 }
 
+export function formatAgo(since: Date, now: Date): string {
+  if (now.getTime() - since.getTime() < 60_000) return i18n.t('common.now')
+  return i18n.t('common.ago', { duration: formatElapsed(since, now) })
+}
+
 export function formatElapsed(since: Date, now: Date): string {
   const minutes = Math.max(0, Math.floor((now.getTime() - since.getTime()) / 60_000))
   if (minutes < 60) return `${minutes} min`

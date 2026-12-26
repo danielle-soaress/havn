@@ -1,10 +1,11 @@
 import { describe, expect, it } from 'vitest'
-import { sampleArrival } from '@/pages/monitoring-center/config'
+import { sampleScene } from '@/pages/monitoring-center/config'
 
-describe('sampleArrival', () => {
+describe('sampleScene', () => {
   it('is on only when the address asks for it', () => {
-    expect(sampleArrival('')).toBeNull()
-    expect(sampleArrival('?chegada')).toBe('alone')
-    expect(sampleArrival('?chegada=durante')).toBe('during-another')
+    expect(sampleScene('')).toBeNull()
+    expect(sampleScene('?chegada')).toBe('alone')
+    expect(sampleScene('?chegada=durante')).toBe('during-another')
+    expect(sampleScene('?chegada=varios')).toBe('many')
   })
 })
