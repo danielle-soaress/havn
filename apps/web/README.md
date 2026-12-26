@@ -4,17 +4,17 @@ The Havn website: React + TypeScript on Vite, with one page per part ([ADR-001](
 
 | Page | Entry | Code |
 |---|---|---|
-| Landing | `index.html` | `src/pages/home/` |
-| About | `about.html` | `src/pages/about/` |
-| Contribute | `contribute.html` | `src/pages/contribute/` |
-| Use Havn | `use.html` | `src/pages/use/` |
-| Sign in | `sign-in.html` | `src/pages/sign-in/` |
-| Organization sign-up | `organization-sign-up.html` | `src/pages/organization-sign-up/` |
-| Demo sign-up | `demo-sign-up.html` | `src/pages/demo-sign-up/` |
+| Landing | `index.html` | `src/pages/landing/home/` |
+| About | `about.html` | `src/pages/landing/about/` |
+| Contribute | `contribute.html` | `src/pages/landing/contribute/` |
+| Use Havn | `use.html` | `src/pages/landing/use/` |
+| Sign in | `sign-in.html` | `src/pages/access/sign-in/` |
+| Organization sign-up | `organization-sign-up.html` | `src/pages/access/organization-sign-up/` |
+| Demo sign-up | `demo-sign-up.html` | `src/pages/access/demo-sign-up/` |
 | Monitoring center | `monitoring-center.html` | `src/pages/monitoring-center/` |
 | Web node | `node.html` | `src/pages/node/` |
 
-Screens live in `src/pages/`, the front end's logic in `src/domain/` and generic code in `src/shared/` ([ADR-021](../../docs/adrs/021-web-code-organization.md), [ADR-026](../../docs/adrs/026-files-in-a-domain-subject.md)). Tests live in `tests/`, at the same path as the file they test ([ADR-022](../../docs/adrs/022-web-test-location.md)).
+Screens live in `src/pages/`, grouped by section ([ADR-027](../../docs/adrs/027-pages-grouped-by-section.md)), the front end's logic in `src/domain/` and generic code in `src/shared/` ([ADR-021](../../docs/adrs/021-web-code-organization.md), [ADR-026](../../docs/adrs/026-files-in-a-domain-subject.md)). Tests live in `tests/`, at the same path as the file they test ([ADR-022](../../docs/adrs/022-web-test-location.md)).
 
 Every color lives in `src/shared/theme/colors.css`. Screens use the names from there (`bg-success`, `text-brand`), never a hex value or a Tailwind palette color (`bg-emerald-400`).
 

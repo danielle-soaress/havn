@@ -1,11 +1,11 @@
 import { BellIcon, TrashIcon, UsersIcon, VideoCameraIcon } from '@phosphor-icons/react'
 import { useState, type FormEvent } from 'react'
 import { ACCESS_OPEN, MIN_PASSWORD_LENGTH, createDemoAccount } from '@/domain/accounts/accounts-service.ts'
-import AccessComingSoon from '@/shared/components/AccessComingSoon.tsx'
-import AccessPage from '@/shared/components/AccessPage.tsx'
+import AccessComingSoon from '@/pages/access/components/AccessComingSoon.tsx'
+import AccessPage from '@/pages/access/components/AccessPage.tsx'
 import ActionButton from '@/shared/components/ActionButton.tsx'
 import { TextField } from '@/shared/components/Field.tsx'
-import SecurityCheck from '@/shared/components/SecurityCheck.tsx'
+import SecurityCheck from '@/pages/access/components/SecurityCheck.tsx'
 
 const limits = [
   { icon: VideoCameraIcon, label: 'Pontos', value: 'a definir' },

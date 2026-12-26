@@ -1,4 +1,4 @@
-import SiteContainer from '@/shared/components/SiteContainer.tsx'
+import SiteContainer from '@/pages/landing/components/SiteContainer.tsx'
 import CountUp from './CountUp.tsx'
 
 const stats = [

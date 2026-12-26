@@ -1,5 +1,5 @@
 import { BellIcon, HandIcon, LockKeyIcon, SirenIcon, VideoCameraIcon } from '@phosphor-icons/react'
-import SectionTitle from '@/shared/components/SectionTitle.tsx'
+import SectionTitle from '@/pages/landing/components/SectionTitle.tsx'
 
 const steps = [
   { icon: HandIcon, title: 'O sinal.', text: 'Ela faz o gesto para a câmera.' },

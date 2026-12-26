@@ -1,6 +1,6 @@
 import { ClockIcon } from '@phosphor-icons/react'
 import { GITHUB_URL, links } from '@/shared/lib/links.ts'
-import ActionButton from './ActionButton.tsx'
+import ActionButton from '@/shared/components/ActionButton.tsx'
 
 function AccessComingSoon({ title, text }: { title: string; text: string }) {
   return (

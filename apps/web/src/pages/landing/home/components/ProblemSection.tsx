@@ -1,5 +1,5 @@
-import SectionTitle from '@/shared/components/SectionTitle.tsx'
-import SiteContainer from '@/shared/components/SiteContainer.tsx'
+import SectionTitle from '@/pages/landing/components/SectionTitle.tsx'
+import SiteContainer from '@/pages/landing/components/SiteContainer.tsx'
 import FounderQuote from './FounderQuote.tsx'
 import ProblemStats from './ProblemStats.tsx'
 

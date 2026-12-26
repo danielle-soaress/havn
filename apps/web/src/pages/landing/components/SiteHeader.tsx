@@ -3,7 +3,7 @@ import { useId, useState } from 'react'
 import wordmark from '@/shared/brand/havn-wordmark.svg'
 import { links } from '@/shared/lib/links.ts'
 import { cn } from '@/shared/lib/utils.ts'
-import ActionButton from './ActionButton.tsx'
+import ActionButton from '@/shared/components/ActionButton.tsx'
 
 export type SitePageName = 'home' | 'about' | 'contribute' | 'use'
 

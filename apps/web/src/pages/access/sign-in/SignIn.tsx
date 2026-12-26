@@ -1,6 +1,6 @@
 import { ACCESS_OPEN } from '@/domain/accounts/accounts-service.ts'
 import wordmark from '@/shared/brand/havn-wordmark.svg'
-import AccessComingSoon from '@/shared/components/AccessComingSoon.tsx'
+import AccessComingSoon from '@/pages/access/components/AccessComingSoon.tsx'
 import { links } from '@/shared/lib/links.ts'
 import bus from './assets/bus.webp'
 import SignInForm from './components/SignInForm.tsx'

@@ -1,9 +1,9 @@
 import { PlayIcon } from '@phosphor-icons/react'
-import ComingSoon from '@/shared/components/ComingSoon.tsx'
-import PageHero from '@/shared/components/PageHero.tsx'
-import SectionTitle from '@/shared/components/SectionTitle.tsx'
-import SiteContainer from '@/shared/components/SiteContainer.tsx'
-import SitePage from '@/shared/components/SitePage.tsx'
+import ComingSoon from '@/pages/landing/components/ComingSoon.tsx'
+import PageHero from '@/pages/landing/components/PageHero.tsx'
+import SectionTitle from '@/pages/landing/components/SectionTitle.tsx'
+import SiteContainer from '@/pages/landing/components/SiteContainer.tsx'
+import SitePage from '@/pages/landing/components/SitePage.tsx'
 import street from './assets/street.webp'
 
 function About() {
