@@ -119,7 +119,6 @@ havn/
 - [Node.js](https://nodejs.org/) (current LTS)
 - [pnpm](https://pnpm.io/installation)
 - [Docker](https://docs.docker.com/get-docker/), for the local Supabase
-- [Supabase CLI](https://supabase.com/docs/guides/local-development/cli/getting-started)
 - A browser with camera access (Chrome, Edge or Firefox). The camera only works on `localhost` or over HTTPS.
 
 **To run the Python node** *(planned)*
@@ -142,10 +141,9 @@ pnpm install
 
 ```bash
 pnpm db:start
-pnpm db:types
 ```
 
-`db:start` applies the migrations in `apps/supabase/` and prints the local API URL and `anon` key. `db:types` regenerates the database types in `packages/contracts/`.
+`db:start` applies the migrations in `apps/supabase/`, loads the sample data in `seed.sql` and prints the local API URL and the publishable (`anon`) key. `pnpm db:reset` rebuilds the local database from scratch, and `pnpm db:stop` shuts it down.
 
 **3. Configure the environment**
 
@@ -163,6 +161,7 @@ Open the address Vite prints: the landing page, the monitoring center and the we
 
 ```bash
 pnpm test      # TypeScript (Vitest)
+pnpm db:test   # Database and access rules (pgTAP), with the local Supabase running
 pytest         # Python, from apps/pi or packages/sfh-detector/python
 ```
 
