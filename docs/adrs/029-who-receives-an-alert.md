@@ -31,6 +31,7 @@ A monitoring center can have many operators at once. A new alert must reach some
 - **Alert left without being ended:** if the operator who took it leaves, it returns to the whole unit and keeps its place in the timeline. How it returns depends on whether help was called:
   - **Nobody called for help:** it is `new` again and plays the emergency sound, with its history kept.
   - **Someone already called:** it becomes **pending close**, with no sound, until someone ends it.
+- **A new signal from the same camera while the alert is pending close** makes it `new` again, with the emergency sound for the whole unit and its history kept. It can be a new request for help, and nobody would be watching a silent alert.
 - **What counts as leaving:** signing out, at once, or **2 min** without connection, which includes closing the page. Going back to the monitoring center, changing tabs or reloading the page does not count.
 - **Time limit to resolve:** an operator who confirms nothing within **10 min** of taking an alert loses it, and it returns to the whole unit, with sound, so someone else can take it. Each organization can change the limit.
 - **Confirming is calling for help or ending the alert.** An operator who called 190, 192 or 193 keeps the alert, even past the limit; from then on, the screen only asks whether they are still handling it.

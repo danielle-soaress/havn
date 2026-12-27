@@ -60,6 +60,7 @@ What happens in each situation of the monitoring center. The times are defaults 
 | The alert was handled or was a false alarm | It stays on the timeline, but does not open | ADR-029 |
 | The operator leaves without calling for help or ending the alert | It returns to the whole unit as new, with the emergency sound and its history | ADR-029 |
 | The operator calls for help and leaves without ending the alert | It becomes pending close and returns to the whole unit, with no sound | ADR-029 |
+| The same camera sees the signal again, with the alert pending close | It joins the same alert, which is new again for the whole unit, with the emergency sound and its history | ADR-029 |
 | The operator neither calls for help nor ends the alert within the time limit (10 min, set by each organization) | The alert leaves them and returns to the whole unit as new, with the emergency sound | ADR-029 |
 | The operator called for help and the time limit passes | They keep the alert; the screen only asks whether they are still handling it | ADR-029 |
 | An operator opens an alert that is pending close | They see the case, and take it only by choosing to continue | ADR-029 |
