@@ -71,7 +71,7 @@ A monitoring center can have many operators at once. A new alert must reach some
 - The limits are columns of `organization_settings` (ADR-014), and the server applies them: the operator's screen may be frozen or offline. A scheduled job in the database checks them every 30 s, so a step can happen up to 30 s late.
 - **Database** ([diagram](../diagrams/banco/banco.html)), with no new table:
   - **`organization_settings`:** `alert_repeat_minutes` (3), `alert_escalate_minutes` (5), `alert_resolve_minutes` (10) and `operator_offline_minutes` (2). A `CHECK` keeps each range, and another keeps `alert_escalate_minutes` above `alert_repeat_minutes`.
-  - **`alerts`, who has it:** `assigned_to`, `assigned_at`, `operator_seen_at` (last sign of connection) and `help_called_at`.
+  - **`alerts`, who has it:** `assigned_to`, `assigned_at`, `operator_seen_at` (last sign of connection), `help_called_at` and `confirmed_at` (last time the operator called for help or said they are still handling it).
   - **`alerts`, how long it waits:** `waiting_since`, `unit_notified_at` and `org_notified_at`. They restart when the alert returns to the unit as `new`.
   - **`alerts.case_id`:** alerts with the same value belong to the same case.
   - **`alerts.status`** also accepts `pending_close`.
