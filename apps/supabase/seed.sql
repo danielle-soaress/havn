@@ -10,7 +10,9 @@ select
 from (values
   ('a0000000-0000-4000-8000-000000000001'::uuid, 'marina@havn.test'),
   ('a0000000-0000-4000-8000-000000000002'::uuid, 'rafael@havn.test'),
-  ('a0000000-0000-4000-8000-000000000003'::uuid, 'julia@havn.test')
+  ('a0000000-0000-4000-8000-000000000003'::uuid, 'julia@havn.test'),
+  ('a0000000-0000-4000-8000-000000000004'::uuid, 'onibus-2041-dianteira@havn.test'),
+  ('a0000000-0000-4000-8000-000000000005'::uuid, 'onibus-2041-traseira@havn.test')
 ) as people (id, email);
 
 insert into auth.identities (provider_id, user_id, identity_data, provider, last_sign_in_at, created_at, updated_at)
@@ -46,9 +48,11 @@ insert into public.locations (id, org_id, unit_id, name, location_type, address)
   ('d0000000-0000-4000-8000-000000000003', 'b0000000-0000-4000-8000-000000000001', 'c0000000-0000-4000-8000-000000000002', 'Terminal Central', 'fixed_site', 'Av. Central, 1200 · Centro'),
   ('d0000000-0000-4000-8000-000000000004', 'b0000000-0000-4000-8000-000000000001', null, 'Teste remoto', 'remote', null);
 
+insert into public.points (org_id, location_id, auth_user_id, name, node_type) values
+  ('b0000000-0000-4000-8000-000000000001', 'd0000000-0000-4000-8000-000000000001', 'a0000000-0000-4000-8000-000000000004', 'Câmera dianteira', 'web'),
+  ('b0000000-0000-4000-8000-000000000001', 'd0000000-0000-4000-8000-000000000001', 'a0000000-0000-4000-8000-000000000005', 'Câmera traseira', 'web');
+
 insert into public.points (org_id, location_id, name) values
-  ('b0000000-0000-4000-8000-000000000001', 'd0000000-0000-4000-8000-000000000001', 'Câmera dianteira'),
-  ('b0000000-0000-4000-8000-000000000001', 'd0000000-0000-4000-8000-000000000001', 'Câmera traseira'),
   ('b0000000-0000-4000-8000-000000000001', 'd0000000-0000-4000-8000-000000000002', 'Câmera dianteira'),
   ('b0000000-0000-4000-8000-000000000001', 'd0000000-0000-4000-8000-000000000002', 'Câmera traseira'),
   ('b0000000-0000-4000-8000-000000000001', 'd0000000-0000-4000-8000-000000000003', 'Câmera da plataforma 1'),
