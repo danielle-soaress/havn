@@ -10,6 +10,14 @@
     "dev": "pnpm --filter @havn/web dev",
     "build": "pnpm --filter @havn/web build",
     "test": "pnpm -r test",
-    "lint": "pnpm -r lint"
+    "lint": "pnpm -r lint",
+    "db:start": "supabase start --workdir apps",
+    "db:stop": "supabase stop --workdir apps",
+    "db:status": "supabase status --workdir apps",
+    "db:reset": "supabase db reset --workdir apps",
+    "db:test": "supabase test db --workdir apps"
+  },
+  "devDependencies": {
+    "supabase": "3.8.0"
   }
 }
