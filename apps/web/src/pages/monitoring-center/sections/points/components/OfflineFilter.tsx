@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next'
 import { cn } from '@/shared/lib/utils.ts'
-import StatusIcon from './StatusIcon.tsx'
+import StatusIcon from '../../../components/StatusIcon.tsx'
 
 function OfflineFilter({ count, active, onChange }: { count: number; active: boolean; onChange: (active: boolean) => void }) {
   const { t } = useTranslation()

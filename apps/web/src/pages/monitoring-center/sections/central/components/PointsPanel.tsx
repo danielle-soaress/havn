@@ -10,8 +10,8 @@ import SegmentedControl, { type SegmentedOption } from '@/shared/components/Segm
 import SelectMenu from '@/shared/components/SelectMenu.tsx'
 import { formatElapsed } from '@/shared/lib/time.ts'
 import LocationCard from './LocationCard.tsx'
-import PointItem from './PointItem.tsx'
-import StatusIcon from './StatusIcon.tsx'
+import PointItem from '../../../components/PointItem.tsx'
+import StatusIcon from '../../../components/StatusIcon.tsx'
 
 type StatusFilter = PointStatus | 'all'
 

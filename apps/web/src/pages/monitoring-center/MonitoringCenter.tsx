@@ -8,11 +8,11 @@ import PageHeader from '@/shared/components/PageHeader.tsx'
 import Sidebar from '@/shared/components/Sidebar.tsx'
 import AlertArrivalDialog from './components/AlertArrivalDialog.tsx'
 import AlertPage from './components/AlertPage.tsx'
-import AlertsSection from './components/AlertsSection.tsx'
+import CentralSection from './sections/central/CentralSection.tsx'
 import CaseCameras from './components/CaseCameras.tsx'
 import EnableWarningsDialog from './components/EnableWarningsDialog.tsx'
 import NoticeDialog from './components/NoticeDialog.tsx'
-import PointsSection from './components/PointsSection.tsx'
+import PointsSection from './sections/points/PointsSection.tsx'
 import WaitingAlerts from './components/WaitingAlerts.tsx'
 import { sampleOptions } from './config.ts'
 import { useAlarm } from './hooks/useAlarm.ts'
@@ -26,7 +26,7 @@ import { sectionFromHash, sectionsFor, type Role, type Section } from './navigat
 
 const user: Operator & { role: Role } = { id: 'marina', name: 'Marina', role: 'admin' }
 
-const sectionIcons: Record<Section, Icon> = { alerts: BellIcon, points: VideoCameraIcon, settings: GearSixIcon }
+const sectionIcons: Record<Section, Icon> = { central: BellIcon, points: VideoCameraIcon, settings: GearSixIcon }
 
 const loadData = () =>
   Promise.all([
@@ -175,16 +175,16 @@ function LoadedMonitoringCenter({ data }: { data: ReturnType<typeof loadData> })
     icon: sectionIcons[section],
     current: section === current,
     badge:
-      section === 'alerts' ? { count: newAlerts, label: t('monitoringCenter.newAlertCount', { count: newAlerts }) } : undefined,
+      section === 'central' ? { count: newAlerts, label: t('monitoringCenter.newAlertCount', { count: newAlerts }) } : undefined,
   }))
 
   return (
     <div className="flex min-h-dvh bg-sidebar font-app">
       <Sidebar items={items} userName={user.name} signOutHref={import.meta.env.BASE_URL} />
       <main className="my-3 mr-3 flex min-w-0 flex-1 flex-col gap-8 rounded-[1.75rem] bg-background px-4 py-8 md:px-10 md:pt-11 md:pb-10 xl:h-[calc(100dvh-1.5rem)] xl:min-h-160">
-        {current === 'alerts' ? (
-          <AlertsSection
-            title={t('monitoringCenter.sections.alerts.title')}
+        {current === 'central' ? (
+          <CentralSection
+            title={t('monitoringCenter.sections.central.title')}
             units={pointsData.units}
             locations={pointsData.locations}
             points={pointsData.points}

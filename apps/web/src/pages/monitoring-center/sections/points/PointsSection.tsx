@@ -7,11 +7,11 @@ import type { Point, PointsData } from '@/domain/points/points.ts'
 import PageHeader from '@/shared/components/PageHeader.tsx'
 import SearchField from '@/shared/components/SearchField.tsx'
 import { formatElapsed } from '@/shared/lib/time.ts'
-import OfflineFilter from './OfflineFilter.tsx'
-import PointItem from './PointItem.tsx'
-import PointsLocationCard from './PointsLocationCard.tsx'
-import PointsUnitGroup from './PointsUnitGroup.tsx'
-import UnitSelect from './UnitSelect.tsx'
+import OfflineFilter from './components/OfflineFilter.tsx'
+import PointItem from '../../components/PointItem.tsx'
+import PointsLocationCard from './components/PointsLocationCard.tsx'
+import PointsUnitGroup from './components/PointsUnitGroup.tsx'
+import UnitSelect from '../../components/UnitSelect.tsx'
 
 function PointsSection({ data, alerts }: { data: PointsData; alerts: Alert[] }) {
   const { t } = useTranslation()

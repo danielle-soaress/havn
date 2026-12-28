@@ -3,8 +3,8 @@ import { alertHash, alertIdFromHash, sectionFromHash, sectionsFor } from '@/page
 
 describe('sectionsFor', () => {
   it('shows points and settings only to admins', () => {
-    expect(sectionsFor('admin')).toEqual(['alerts', 'points', 'settings'])
-    expect(sectionsFor('operator')).toEqual(['alerts'])
+    expect(sectionsFor('admin')).toEqual(['central', 'points', 'settings'])
+    expect(sectionsFor('operator')).toEqual(['central'])
   })
 })
 
@@ -15,21 +15,21 @@ describe('sectionFromHash', () => {
   })
 
   it('falls back to the alerts', () => {
-    expect(sectionFromHash('', 'admin')).toBe('alerts')
-    expect(sectionFromHash('#unknown', 'admin')).toBe('alerts')
-    expect(sectionFromHash('#settings', 'operator')).toBe('alerts')
+    expect(sectionFromHash('', 'admin')).toBe('central')
+    expect(sectionFromHash('#unknown', 'admin')).toBe('central')
+    expect(sectionFromHash('#settings', 'operator')).toBe('central')
   })
 })
 
 describe('alertIdFromHash', () => {
   it('finds the alert in the address, which stays in the alerts section', () => {
     expect(alertIdFromHash(alertHash('alert-1'))).toBe('alert-1')
-    expect(sectionFromHash(alertHash('alert-1'), 'admin')).toBe('alerts')
+    expect(sectionFromHash(alertHash('alert-1'), 'admin')).toBe('central')
   })
 
   it('finds none in the address of a section', () => {
-    expect(alertIdFromHash('#alerts')).toBeNull()
-    expect(alertIdFromHash('#alerts/')).toBeNull()
+    expect(alertIdFromHash('#central')).toBeNull()
+    expect(alertIdFromHash('#central/')).toBeNull()
     expect(alertIdFromHash('')).toBeNull()
   })
 })

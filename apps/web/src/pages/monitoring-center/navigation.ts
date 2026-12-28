@@ -1,9 +1,9 @@
-export type Section = 'alerts' | 'points' | 'settings'
+export type Section = 'central' | 'points' | 'settings'
 export type Role = 'admin' | 'operator'
 
 const SECTIONS_BY_ROLE: Record<Role, Section[]> = {
-  admin: ['alerts', 'points', 'settings'],
-  operator: ['alerts'],
+  admin: ['central', 'points', 'settings'],
+  operator: ['central'],
 }
 
 export function sectionsFor(role: Role): Section[] {
@@ -11,7 +11,7 @@ export function sectionsFor(role: Role): Section[] {
 }
 
 export function alertHash(alertId: string): string {
-  return `#alerts/${alertId}`
+  return `#central/${alertId}`
 }
 
 export function alertIdFromHash(hash: string): string | null {
@@ -19,5 +19,5 @@ export function alertIdFromHash(hash: string): string | null {
 }
 
 export function sectionFromHash(hash: string, role: Role): Section {
-  return sectionsFor(role).find((section) => hash === `#${section}`) ?? 'alerts'
+  return sectionsFor(role).find((section) => hash === `#${section}`) ?? 'central'
 }

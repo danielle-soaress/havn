@@ -237,7 +237,7 @@
     "onlineOfTotal": "{{online}} de {{total}}",
     "ofTotal": "de {{total}}",
     "sections": {
-      "alerts": {
+      "central": {
         "label": "Central",
         "title": "Central de monitoramento"
       },
