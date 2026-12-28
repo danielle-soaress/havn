@@ -2,6 +2,7 @@
   "common": {
     "ago": "há {{duration}}",
     "back": "Voltar",
+    "cancel": "Cancelar",
     "claim": "Um sistema que detecta o Signal for Help em espaços públicos para combater a violência contra a mulher.",
     "close": "Fechar",
     "comingSoon": "Em breve",
@@ -349,6 +350,132 @@
       "waitingSnapshot": "Esperando a nova imagem",
       "snapshotFailed": "A câmera não respondeu",
       "requestAgain": "Pedir de novo"
+    },
+    "settings": {
+      "navigation": "Seções das configurações",
+      "tabs": {
+        "organization": "Empresa",
+        "alerts": "Alertas",
+        "operators": "Operadores"
+      },
+      "demo": "Conta de demonstração: até {{points}} câmeras e {{operators}} operadores. Apagada em {{days}} dias.",
+      "save": "Salvar alterações",
+      "discard": "Descartar alterações",
+      "saved": "Alterações salvas",
+      "organization": {
+        "title": "Dados da empresa",
+        "name": "Nome da empresa",
+        "timeZone": "Fuso horário",
+        "labelsTitle": "Como sua equipe chama cada nível",
+        "labels": {
+          "firstUnit": "Primeiro nível",
+          "secondUnit": "Segundo nível",
+          "vehicle": "Veículo",
+          "fixedSite": "Local fixo",
+          "remote": "Remoto"
+        },
+        "preview": "Prévia dos nomes",
+        "examples": {
+          "firstUnit": "{{label}} Norte",
+          "secondUnit": "{{label}} 0.110",
+          "vehicle": "{{label}} 2041",
+          "fixedSite": "{{label}} Central"
+        }
+      },
+      "alerts": {
+        "preset": "Modo de confirmação",
+        "presets": {
+          "standard": {
+            "title": "Padrão",
+            "text": "1 sinal e mão fechada por 3 s"
+          },
+          "repetitions": {
+            "title": "Repetições",
+            "text": "3 sinais, até 2 s entre eles"
+          }
+        },
+        "groups": {
+          "handling": "Atendimento",
+          "sending": "Envio pela câmera",
+          "snapshots": "Imagens"
+        },
+        "limits": {
+          "alertRepeatMinutes": {
+            "label": "Avisar a unidade de novo em",
+            "description": "Se ninguém atender."
+          },
+          "alertEscalateMinutes": {
+            "label": "Avisar outras unidades em",
+            "description": "Qualquer pessoa pode assumir."
+          },
+          "alertResolveMinutes": {
+            "label": "Resolver o alerta em até",
+            "description": "Sem ligar nem encerrar, volta para a unidade."
+          },
+          "operatorOfflineMinutes": {
+            "label": "Devolver se ficar sem conexão por",
+            "description": "O alerta volta para a unidade."
+          },
+          "lateAlertMinutes": {
+            "label": "Marcar como atrasado depois de",
+            "description": "Chega sem som; só toca se ninguém atender."
+          },
+          "retryWindowHours": {
+            "label": "Tentar reenviar por até",
+            "description": "Quando a câmera fica sem internet."
+          },
+          "extraSnapshotsMax": {
+            "label": "Imagens extras por alerta",
+            "description": "Pedidas por quem está atendendo."
+          },
+          "retentionDays": {
+            "label": "Guardar imagens por",
+            "description": "Depois, só as imagens são apagadas."
+          }
+        },
+        "units": {
+          "minutes": "min",
+          "hours": "h",
+          "snapshots": "imagens",
+          "days": "dias"
+        },
+        "outOfRange": {
+          "minutes": "Use de {{min}} a {{max}} minutos.",
+          "hours": "Use de {{min}} a {{max}} horas.",
+          "snapshots": "Use de {{min}} a {{max}} imagens.",
+          "days": "Use de {{min}} a {{max}} dias."
+        },
+        "beforeUnitNotice": "Precisa ser depois do aviso à unidade."
+      },
+      "operators": {
+        "title": "Operadores",
+        "active": "Ativo",
+        "you": "Você",
+        "roles": {
+          "admin": {
+            "title": "Administrador",
+            "text": "Também cuida de pontos, operadores e configurações."
+          },
+          "operator": {
+            "title": "Operador",
+            "text": "Atende os alertas."
+          }
+        },
+        "add": {
+          "action": "Adicionar operador",
+          "name": "Nome",
+          "email": "E-mail",
+          "role": "Papel",
+          "submit": "Adicionar",
+          "emailTaken": "Já existe uma pessoa com esse e-mail."
+        },
+        "remove": {
+          "action": "Remover",
+          "actionFor": "Remover {{name}}",
+          "title": "Remover {{name}}?",
+          "text": "Essa pessoa perde o acesso à central. Os alertas que ela atendeu continuam no histórico."
+        }
+      }
     }
   },
   "node": {

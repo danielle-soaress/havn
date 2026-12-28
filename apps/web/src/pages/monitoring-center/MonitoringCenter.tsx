@@ -5,7 +5,6 @@ import { alertsInCase, countNew, loadAlerts, RESOLVE_MINUTES, waitingAlerts } fr
 import type { Alert, Operator } from '@/domain/alerts/alerts.ts'
 import type { Role } from '@/domain/memberships/memberships.ts'
 import { describePoint, loadPoints } from '@/domain/points/points-service.ts'
-import PageHeader from '@/shared/components/PageHeader.tsx'
 import Sidebar from '@/shared/components/Sidebar.tsx'
 import AlertArrivalDialog from './components/AlertArrivalDialog.tsx'
 import AlertPage from './components/AlertPage.tsx'
@@ -14,6 +13,7 @@ import CaseCameras from './components/CaseCameras.tsx'
 import EnableWarningsDialog from './components/EnableWarningsDialog.tsx'
 import NoticeDialog from './components/NoticeDialog.tsx'
 import PointsSection from './sections/points/PointsSection.tsx'
+import SettingsSection from './sections/settings/SettingsSection.tsx'
 import WaitingAlerts from './components/WaitingAlerts.tsx'
 import { sampleOptions } from './config.ts'
 import { useAlarm } from './hooks/useAlarm.ts'
@@ -196,9 +196,9 @@ function LoadedMonitoringCenter({ data }: { data: ReturnType<typeof loadData> })
           />
         ) : current === 'points' ? (
           <PointsSection data={pointsData} alerts={alerts} />
-        ) : (
-          <PageHeader title={t(`monitoringCenter.sections.${current}.title`)} />
-        )}
+        ) : current === 'settings' ? (
+          <SettingsSection userId={user.id} />
+        ) : null}
       </main>
       {warnings}
     </div>

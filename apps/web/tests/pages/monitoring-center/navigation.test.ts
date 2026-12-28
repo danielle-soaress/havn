@@ -1,5 +1,13 @@
 import { describe, expect, it } from 'vitest'
-import { alertHash, alertIdFromHash, sectionFromHash, sectionsFor } from '@/pages/monitoring-center/navigation'
+import {
+  alertHash,
+  alertIdFromHash,
+  sectionFromHash,
+  sectionsFor,
+  SETTINGS_TABS,
+  settingsHash,
+  settingsTabFromHash,
+} from '@/pages/monitoring-center/navigation'
 
 describe('sectionsFor', () => {
   it('shows points and settings only to admins', () => {
@@ -31,5 +39,18 @@ describe('alertIdFromHash', () => {
     expect(alertIdFromHash('#central')).toBeNull()
     expect(alertIdFromHash('#central/')).toBeNull()
     expect(alertIdFromHash('')).toBeNull()
+  })
+})
+
+describe('settingsTabFromHash', () => {
+  it.each(SETTINGS_TABS)('opens %s inside the settings section', (tab) => {
+    expect(settingsTabFromHash(settingsHash(tab))).toBe(tab)
+    expect(sectionFromHash(settingsHash(tab), 'admin')).toBe('settings')
+    expect(sectionFromHash(settingsHash(tab), 'operator')).toBe('central')
+  })
+
+  it('falls back to the organization', () => {
+    expect(settingsTabFromHash('#settings')).toBe('organization')
+    expect(settingsTabFromHash('#settings/unknown')).toBe('organization')
   })
 })
