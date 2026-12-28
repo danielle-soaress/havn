@@ -3,8 +3,9 @@ import { DownloadSimpleIcon, RecordIcon } from '@phosphor-icons/react'
 import { useRef, useState, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { CaseRecorder } from '@/domain/detection/recording.ts'
-import { Select } from '@/shared/components/Select.tsx'
-import { Button } from '@/shared/components/ui/button.tsx'
+import Card from '@/shared/components/Card.tsx'
+import { SelectField } from '@/shared/components/Field.tsx'
+import Button from '@/shared/components/Button.tsx'
 import { downloadJson } from '@/shared/lib/download.ts'
 import { formatTimeWithSeconds } from '@/shared/lib/time.ts'
 import { themeColor } from '@/shared/theme/themeColor.ts'
@@ -94,26 +95,32 @@ function TestModeScreen() {
             {t('node.testMode.scope')}
           </span>
         </h1>
-        <Select
+        <SelectField
+          inline
           label={t('node.testMode.preset')}
           value={preset}
           disabled={recording !== null}
-          onChange={(value) => changePreset(value as Preset)}
+          onChange={(event) => changePreset(event.target.value as Preset)}
         >
           {PRESETS.map((option) => (
             <option key={option} value={option}>
               {t(`node.testMode.presets.${option}`)}
             </option>
           ))}
-        </Select>
+        </SelectField>
         <CameraPicker
           cameras={camera.cameras}
           cameraId={camera.cameraId}
           disabled={camera.status === 'opening' || recording !== null}
           onChange={(id) => void camera.open(id)}
         />
-        <Button variant={recording ? 'destructive' : 'outline'} onClick={toggleRecording} disabled={!running}>
-          {recording ? <DownloadSimpleIcon data-icon="inline-start" /> : <RecordIcon data-icon="inline-start" />}
+        <Button
+          variant={recording ? 'primary' : 'soft'}
+          size="sm"
+          icon={recording ? DownloadSimpleIcon : RecordIcon}
+          onClick={toggleRecording}
+          disabled={!running}
+        >
           {recording ? t('node.testMode.stopRecording', { seconds: (recording.ms / 1000).toFixed(0) }) : t('node.testMode.record')}
         </Button>
       </div>
@@ -135,11 +142,11 @@ function TestModeScreen() {
         </CameraStage>
 
         <div className="flex flex-col gap-4">
-          <Card title={t('node.testMode.traceTitle')}>
+          <TestCard title={t('node.testMode.traceTitle')}>
             <TracePanel trace={trace} showCount={preset === 'repetitions'} />
-          </Card>
+          </TestCard>
 
-          <Card title={t('node.testMode.confirmations')}>
+          <TestCard title={t('node.testMode.confirmations')}>
             {log.length === 0 ? (
               <Empty>{t('node.testMode.noConfirmations')}</Empty>
             ) : (
@@ -157,9 +164,9 @@ function TestModeScreen() {
                 ))}
               </ol>
             )}
-          </Card>
+          </TestCard>
 
-          <Card title={t('node.testMode.pauses')}>
+          <TestCard title={t('node.testMode.pauses')}>
             {pauses.length === 0 ? (
               <Empty>{t('node.testMode.noPauses')}</Empty>
             ) : (
@@ -171,19 +178,19 @@ function TestModeScreen() {
                 ))}
               </ol>
             )}
-          </Card>
+          </TestCard>
         </div>
       </div>
     </main>
   )
 }
 
-function Card({ title, children }: { title: string; children: ReactNode }) {
+function TestCard({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <section className="rounded-2xl border border-border bg-card p-4">
+    <Card as="section">
       <h2 className="mb-3 text-sm font-semibold">{title}</h2>
       {children}
-    </section>
+    </Card>
   )
 }
 

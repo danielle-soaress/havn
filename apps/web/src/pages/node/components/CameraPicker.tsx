@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next'
 import type { Camera } from '@/domain/detection/camera.ts'
-import { Select } from '@/shared/components/Select.tsx'
+import { SelectField } from '@/shared/components/Field.tsx'
 
 function CameraPicker({
   cameras,
@@ -17,13 +17,13 @@ function CameraPicker({
   if (cameras.length < 2) return null
 
   return (
-    <Select label={t('node.camera.label')} value={cameraId} disabled={disabled} onChange={onChange}>
+    <SelectField inline label={t('node.camera.label')} value={cameraId} disabled={disabled} onChange={(event) => onChange(event.target.value)}>
       {cameras.map((camera, index) => (
         <option key={camera.deviceId} value={camera.deviceId}>
           {camera.label || t('node.camera.numbered', { number: index + 1 })}
         </option>
       ))}
-    </Select>
+    </SelectField>
   )
 }
 

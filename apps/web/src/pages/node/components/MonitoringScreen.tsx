@@ -1,6 +1,6 @@
 import { CornersOutIcon } from '@phosphor-icons/react'
 import { useTranslation } from 'react-i18next'
-import { Button } from '@/shared/components/ui/button.tsx'
+import Button from '@/shared/components/Button.tsx'
 import { cn } from '@/shared/lib/utils.ts'
 import { DEFAULT_PRESET } from '../config.ts'
 import { useCamera } from '../hooks/useCamera.ts'
@@ -52,8 +52,7 @@ function MonitoringScreen() {
           onChange={(id) => void camera.open(id)}
         />
         {document.fullscreenEnabled && (
-          <Button variant="outline" onClick={() => void document.documentElement.requestFullscreen()}>
-            <CornersOutIcon data-icon="inline-start" />
+          <Button variant="soft" size="sm" icon={CornersOutIcon} onClick={() => void document.documentElement.requestFullscreen()}>
             {t('node.fullScreen')}
           </Button>
         )}
