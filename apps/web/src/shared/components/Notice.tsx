@@ -5,6 +5,7 @@ import { cn } from '@/shared/lib/utils.ts'
 const tones = {
   brand: 'bg-brand/14 text-brand-light',
   neutral: 'bg-foreground/6 text-muted-foreground',
+  danger: 'bg-destructive/15 text-destructive',
 }
 
 function Notice({
@@ -12,16 +13,19 @@ function Notice({
   tone = 'neutral',
   action,
   className,
+  role,
   children,
 }: {
   icon: Icon
   tone?: keyof typeof tones
   action?: ReactNode
   className?: string
+  role?: string
   children: ReactNode
 }) {
   return (
     <div
+      role={role}
       className={cn(
         'flex shrink-0 flex-wrap items-center gap-x-6 gap-y-2 rounded-tile px-5 py-3.5 text-sm leading-normal',
         tones[tone],

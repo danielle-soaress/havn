@@ -1,0 +1,43 @@
+import { beforeEach, describe, expect, it, vi } from 'vitest'
+import * as accountsRepository from '@/domain/accounts/accounts-repository'
+import { signIn } from '@/domain/accounts/accounts-service'
+
+vi.mock('@/domain/accounts/accounts-repository')
+
+const repository = vi.mocked(accountsRepository)
+const credentials = { email: ' marina@example.com ', password: ' with spaces ' }
+
+beforeEach(() => {
+  vi.resetAllMocks()
+  repository.signIn.mockResolvedValue('signed-in')
+  repository.loadSignedInUser.mockResolvedValue({ id: 'marina', name: 'Marina', role: 'admin' })
+})
+
+describe('signIn', () => {
+  it('signs in someone who belongs to an approved organization', async () => {
+    expect(await signIn(credentials)).toBe('signed-in')
+    expect(repository.signOut).not.toHaveBeenCalled()
+  })
+
+  it('trims the email but never the password', async () => {
+    await signIn(credentials)
+    expect(repository.signIn).toHaveBeenCalledWith({ email: 'marina@example.com', password: ' with spaces ' })
+  })
+
+  it('returns why it failed without looking for the user', async () => {
+    repository.signIn.mockResolvedValue('wrong-credentials')
+    expect(await signIn(credentials)).toBe('wrong-credentials')
+    expect(repository.loadSignedInUser).not.toHaveBeenCalled()
+  })
+
+  it('does not keep the session of an account without access, such as a camera', async () => {
+    repository.loadSignedInUser.mockResolvedValue(null)
+    expect(await signIn(credentials)).toBe('no-access')
+    expect(repository.signOut).toHaveBeenCalledOnce()
+  })
+
+  it('says it is unavailable when the connection fails halfway', async () => {
+    repository.loadSignedInUser.mockRejectedValue(new Error('offline'))
+    expect(await signIn(credentials)).toBe('unavailable')
+  })
+})

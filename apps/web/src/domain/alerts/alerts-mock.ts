@@ -5,7 +5,7 @@ const at = (time: string) => new Date(`2026-12-24T${time}`)
 export const mockNow = at('15:55')
 
 const PAULA = 'paula'
-const MARINA = 'marina'
+const MARINA = 'a0000000-0000-4000-8000-000000000001'
 
 function reached(since: Date, minutes: number): Date | null {
   const moment = new Date(since.getTime() + minutes * 60_000)

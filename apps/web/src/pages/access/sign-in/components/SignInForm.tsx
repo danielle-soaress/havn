@@ -1,8 +1,11 @@
+import { WarningCircleIcon } from '@phosphor-icons/react'
 import { useState, type FormEvent } from 'react'
 import { useTranslation } from 'react-i18next'
 import { signIn } from '@/domain/accounts/accounts-service.ts'
+import type { SignInFailure } from '@/domain/accounts/accounts.ts'
 import Button from '@/shared/components/Button.tsx'
 import { TextField } from '@/shared/components/Field.tsx'
+import Notice from '@/shared/components/Notice.tsx'
 import TextLink from '@/shared/components/TextLink.tsx'
 import { links } from '@/shared/lib/links.ts'
 
@@ -11,12 +14,19 @@ function SignInForm() {
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [sending, setSending] = useState(false)
+  const [failure, setFailure] = useState<SignInFailure | null>(null)
 
   async function submit(event: FormEvent) {
     event.preventDefault()
     setSending(true)
-    await signIn({ email, password })
-    window.location.assign(links.monitoringCenter)
+    setFailure(null)
+    const result = await signIn({ email, password })
+    if (result === 'signed-in') {
+      window.location.assign(links.monitoringCenter)
+      return
+    }
+    setFailure(result)
+    setSending(false)
   }
 
   return (
@@ -52,6 +62,11 @@ function SignInForm() {
         >
           {t('access.signIn.forgotPassword')}
         </TextLink>
+        {failure && (
+          <Notice role="alert" icon={WarningCircleIcon} tone="danger">
+            {t(`access.signIn.failures.${failure}`)}
+          </Notice>
+        )}
         <Button type="submit" disabled={sending}>
           {sending ? t('access.signIn.sending') : t('common.signIn')}
         </Button>

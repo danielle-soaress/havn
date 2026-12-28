@@ -1,7 +1,7 @@
 import { BellIcon, TrashIcon, UsersIcon, VideoCameraIcon } from '@phosphor-icons/react'
 import { useState, type FormEvent } from 'react'
 import { Trans, useTranslation } from 'react-i18next'
-import { ACCESS_OPEN, MIN_PASSWORD_LENGTH, createDemoAccount } from '@/domain/accounts/accounts-service.ts'
+import { MIN_PASSWORD_LENGTH, SIGN_UP_OPEN, createDemoAccount } from '@/domain/accounts/accounts-service.ts'
 import AccessComingSoon from '@/pages/access/components/AccessComingSoon.tsx'
 import AccessPage from '@/pages/access/components/AccessPage.tsx'
 import Button from '@/shared/components/Button.tsx'
@@ -30,7 +30,7 @@ function DemoSignUp() {
     setStatus('sent')
   }
 
-  if (!ACCESS_OPEN) {
+  if (!SIGN_UP_OPEN) {
     return (
       <AccessPage showSignIn={false}>
         <div className="mx-auto w-full max-w-140 pt-12 md:pt-30">
