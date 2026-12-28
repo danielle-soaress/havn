@@ -4,5 +4,40 @@
   "rules": {
     "react/rules-of-hooks": "error",
     "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
+  },
+  "overrides": [
+    {
+      "files": ["src/pages/**/*.tsx"],
+      "rules": {
+        "react/forbid-elements": [
+          "error",
+          {
+            "forbid": [
+              { "element": "button", "message": "Use Button, IconButton or TextLink from shared/components." },
+              { "element": "input", "message": "Use Field, OptionCard or a filter from shared/components." },
+              { "element": "select", "message": "Use SelectField or SelectFilter from shared/components." },
+              { "element": "textarea", "message": "Add it to shared/components/Field.tsx." },
+              { "element": "dialog", "message": "Use Dialog or NoticeDialog from shared/components." }
+            ]
+          }
+        ],
+        "no-restricted-imports": [
+          "error",
+          {
+            "paths": [
+              { "name": "@base-ui/react/dialog", "message": "Use Dialog from shared/components." },
+              { "name": "@base-ui/react/alert-dialog", "message": "Use Dialog or NoticeDialog from shared/components." }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": [
+        "src/pages/monitoring-center/components/AlertItem.tsx",
+        "src/pages/monitoring-center/components/SnapshotViewer.tsx"
+      ],
+      "rules": { "react/forbid-elements": "off" }
+    }
+  ]
 }

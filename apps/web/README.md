@@ -20,6 +20,24 @@ Every text on screen lives in `src/shared/i18n/pt-BR.json`, never in a component
 
 Every color, corner radius, icon size, shadow and font lives in `src/shared/theme/tokens.css`. Screens use the names from there (`bg-success`, `rounded-card`, `size-icon`), never a raw value or a Tailwind palette color (`bg-emerald-400`).
 
+| Radius | For |
+|---|---|
+| `rounded-control` | fields, options and other controls |
+| `rounded-tile` | a block inside a card, a notice |
+| `rounded-card` | cards and dialogs |
+| `rounded-full` | buttons, filters and icon circles |
+
+Screens are built from the elements in `src/shared/components/`, and the linter rejects a loose `<button>`, `<input>` or `<select>` in `src/pages/`:
+
+| Element | Component |
+|---|---|
+| Button, icon-only button, text link | `Button`, `IconButton`, `TextLink` |
+| Form field, choice between options | `Field`, `OptionCard` |
+| Card, card with a title, notice | `Card`, `Panel`, `Notice` |
+| Circle with an icon | `IconCircle` |
+| Dialog, dialog that demands an answer | `Dialog`, `NoticeDialog` |
+| Search, select, toggle and options filters | `filters/` |
+
 Copy `.env.example` to `.env`, then from the repository root:
 
 ```bash
