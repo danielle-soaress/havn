@@ -15,7 +15,8 @@
     "db:stop": "supabase stop --workdir apps",
     "db:status": "supabase status --workdir apps",
     "db:reset": "supabase db reset --workdir apps",
-    "db:test": "supabase test db --workdir apps"
+    "db:test": "supabase test db --workdir apps",
+    "db:types": "supabase gen types typescript --local --workdir apps --schema public > apps/web/src/shared/lib/database.types.ts"
   },
   "devDependencies": {
     "supabase": "3.8.0"
