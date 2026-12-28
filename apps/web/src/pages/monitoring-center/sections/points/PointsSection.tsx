@@ -72,7 +72,9 @@ function PointsSection({ data, alerts }: { data: PointsData; alerts: Alert[] }) 
                         key={point.id}
                         name={point.name}
                         status={status}
-                        offlineFor={status === 'offline' ? formatElapsed(point.lastSeenAt, checkedAt) : undefined}
+                        offlineFor={
+                          status === 'offline' && point.lastSeenAt ? formatElapsed(point.lastSeenAt, checkedAt) : undefined
+                        }
                       />
                     )
                   })}

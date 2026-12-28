@@ -214,7 +214,7 @@ describe('requesting a new image', () => {
 
   it('gives up after 15 s without an answer', async () => {
     const answered = vi.fn()
-    void requestSnapshot({ ...alert('a', 'acknowledged', 0), pointId: 'platform-1' }).then(answered)
+    void requestSnapshot({ ...alert('a', 'acknowledged', 0), pointId: 'e0000000-0000-4000-8000-000000000009' }).then(answered)
     await vi.advanceTimersByTimeAsync(14_900)
     expect(answered).not.toHaveBeenCalled()
     await vi.advanceTimersByTimeAsync(100)

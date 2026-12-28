@@ -7,6 +7,27 @@ export const mockNow = at('15:55')
 const PAULA = 'paula'
 const MARINA = 'a0000000-0000-4000-8000-000000000001'
 
+const samplePoints = [
+  'bus-2041-front',
+  'bus-2041-rear',
+  'bus-2056-front',
+  'bus-2056-rear',
+  'bus-2078-front',
+  'bus-2078-rear',
+  'bus-3012-front',
+  'bus-3012-rear',
+  'platform-1',
+  'platform-2',
+  'platform-3',
+  'marina-laptop',
+] as const
+
+type SamplePoint = (typeof samplePoints)[number]
+
+const idOf = (point: SamplePoint) =>
+  `e0000000-0000-4000-8000-${String(samplePoints.indexOf(point) + 1).padStart(12, '0')}`
+const samplePointOf = (pointId: string) => samplePoints.find((point) => idOf(point) === pointId) ?? ''
+
 function reached(since: Date, minutes: number): Date | null {
   const moment = new Date(since.getTime() + minutes * 60_000)
   return moment <= mockNow ? moment : null
@@ -14,7 +35,7 @@ function reached(since: Date, minutes: number): Date | null {
 
 const sample = (
   id: string,
-  pointId: string,
+  point: SamplePoint,
   status: Alert['status'],
   assignedTo: string | null,
   detected: string,
@@ -22,7 +43,7 @@ const sample = (
   assigned?: string,
 ): Alert => ({
   id,
-  pointId,
+  pointId: idOf(point),
   status,
   assignedTo,
   caseId: null,
@@ -64,7 +85,7 @@ const fromOtherUnit: Alert = {
   fromOtherUnit: true,
 }
 const takenFirst = sample('alert-11', 'platform-3', 'new', null, '15:54:57', '15:55:00')
-const arrivingAt = (pointId: string) => sample('alert-9', pointId, 'new', null, '15:54:57', '15:55:00')
+const arrivingAt = (point: SamplePoint) => sample('alert-9', point, 'new', null, '15:54:57', '15:55:00')
 
 const photo = (id: number) =>
   `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=1200&h=900`
@@ -78,8 +99,9 @@ const views = {
 }
 
 function viewOf(pointId: string) {
-  if (pointId.startsWith('platform-')) return views.platform
-  return pointId.endsWith('-rear') ? views.busRear : views.busFront
+  const point = samplePointOf(pointId)
+  if (point.startsWith('platform-')) return views.platform
+  return point.endsWith('-rear') ? views.busRear : views.busFront
 }
 
 const previousDays: [string, AlertOutcome][] = [
@@ -123,7 +145,7 @@ function sampleDetails(alert: Alert): AlertDetails {
       requested: false,
     })),
     events: [{ type: 'signal_confirmed', at: alert.detectedAt }, ...(laterEvents[alert.id] ?? [])],
-    gps: alert.pointId.startsWith('bus-') ? busPosition : null,
+    gps: samplePointOf(alert.pointId).startsWith('bus-') ? busPosition : null,
     previous,
   }
 }
@@ -149,7 +171,7 @@ const silentPoints = ['platform-1']
 
 export function answerFromCamera({ pointId }: Alert): Promise<string> {
   return new Promise((resolve) => {
-    if (!silentPoints.includes(pointId)) setTimeout(() => resolve(viewOf(pointId).url), ANSWER_DELAY_MS)
+    if (!silentPoints.includes(samplePointOf(pointId))) setTimeout(() => resolve(viewOf(pointId).url), ANSWER_DELAY_MS)
   })
 }
 
