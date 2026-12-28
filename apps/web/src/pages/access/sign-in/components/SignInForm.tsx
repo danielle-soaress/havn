@@ -62,14 +62,16 @@ function SignInForm() {
         >
           {t('access.signIn.forgotPassword')}
         </TextLink>
-        {failure && (
-          <Notice role="alert" icon={WarningCircleIcon} tone="danger">
-            {t(`access.signIn.failures.${failure}`)}
-          </Notice>
-        )}
         <Button type="submit" disabled={sending}>
           {sending ? t('access.signIn.sending') : t('common.signIn')}
         </Button>
+        <div role="alert" className="-mb-4 min-h-24 sm:min-h-18">
+          {failure && (
+            <Notice icon={WarningCircleIcon} tone="danger">
+              {t(`access.signIn.failures.${failure}`)}
+            </Notice>
+          )}
+        </div>
       </form>
       <div className="flex flex-col gap-3">
         <p className="text-xs text-muted-foreground">{t('access.signIn.noAccount')}</p>
