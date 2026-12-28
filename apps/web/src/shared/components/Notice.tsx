@@ -13,19 +13,16 @@ function Notice({
   tone = 'neutral',
   action,
   className,
-  role,
   children,
 }: {
   icon: Icon
   tone?: keyof typeof tones
   action?: ReactNode
   className?: string
-  role?: string
   children: ReactNode
 }) {
   return (
     <div
-      role={role}
       className={cn(
         'flex shrink-0 flex-wrap items-center gap-x-6 gap-y-2 rounded-tile px-5 py-3.5 text-sm leading-normal',
         tones[tone],
