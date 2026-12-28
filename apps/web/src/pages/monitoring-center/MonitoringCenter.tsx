@@ -3,6 +3,7 @@ import { Suspense, use, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { alertsInCase, countNew, loadAlerts, RESOLVE_MINUTES, waitingAlerts } from '@/domain/alerts/alerts-service.ts'
 import type { Alert, Operator } from '@/domain/alerts/alerts.ts'
+import type { Role } from '@/domain/memberships/memberships.ts'
 import { describePoint, loadPoints } from '@/domain/points/points-service.ts'
 import PageHeader from '@/shared/components/PageHeader.tsx'
 import Sidebar from '@/shared/components/Sidebar.tsx'
@@ -22,7 +23,7 @@ import { useHash } from './hooks/useHash.ts'
 import { useNow } from './hooks/useNow.ts'
 import { useSystemNotification } from './hooks/useSystemNotification.ts'
 import { useWarningPermission } from './hooks/useWarningPermission.ts'
-import { sectionFromHash, sectionsFor, type Role, type Section } from './navigation.ts'
+import { sectionFromHash, sectionsFor, type Section } from './navigation.ts'
 
 const user: Operator & { role: Role } = { id: 'marina', name: 'Marina', role: 'admin' }
 

@@ -1,5 +1,6 @@
+import type { Role } from '@/domain/memberships/memberships.ts'
+
 export type Section = 'central' | 'points' | 'settings'
-export type Role = 'admin' | 'operator'
 
 const SECTIONS_BY_ROLE: Record<Role, Section[]> = {
   admin: ['central', 'points', 'settings'],
