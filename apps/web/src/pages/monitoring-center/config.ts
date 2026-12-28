@@ -18,3 +18,7 @@ export function sampleOptions(search: string): SampleOptions {
     pace: pace >= 1 && pace <= MAX_PACE ? pace : 1,
   }
 }
+
+export function sampleDemo(search: string): boolean {
+  return new URLSearchParams(search).get('conta') === 'demonstracao'
+}

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { sampleOptions } from '@/pages/monitoring-center/config'
+import { sampleDemo, sampleOptions } from '@/pages/monitoring-center/config'
 
 describe('sampleOptions', () => {
   it('picks a scene only when the address asks for it', () => {
@@ -18,5 +18,13 @@ describe('sampleOptions', () => {
     expect(paceOf('?ritmo=20')).toBe(20)
     expect(paceOf('?ritmo=500')).toBe(1)
     expect(paceOf('?ritmo=rápido')).toBe(1)
+  })
+})
+
+describe('sampleDemo', () => {
+  it('is on only when the address asks for it', () => {
+    expect(sampleDemo('')).toBe(false)
+    expect(sampleDemo('?conta=outra')).toBe(false)
+    expect(sampleDemo('?conta=demonstracao')).toBe(true)
   })
 })
