@@ -143,11 +143,11 @@ pnpm install
 pnpm db:start
 ```
 
-`db:start` applies the migrations in `apps/supabase/`, loads the sample data in `seed.sql` and prints the local API URL and the publishable (`anon`) key. `pnpm db:reset` rebuilds the local database from scratch, and `pnpm db:stop` shuts it down.
+`db:start` applies the migrations in `apps/supabase/`, loads the sample data in `seed.sql` and prints the local API URL and the publishable (`anon`) key. `pnpm db:reset` rebuilds the local database from scratch, and `pnpm db:stop` shuts it down. After changing a migration, `pnpm db:types` updates the database types the website uses.
 
 **3. Configure the environment**
 
-Copy `apps/web/.env.example` to `apps/web/.env` and fill in the URL and `anon` key from the previous step. The Python node has its own `apps/pi/.env.example`. Never put the `service_role` key in a `.env` file: see [Contributing](CONTRIBUTING.md#environments-and-secrets).
+Copy `apps/web/.env.example` to `apps/web/.env`. It already points to the local Supabase; check the URL and the key against the previous step if signing in fails. The Python node has its own `apps/pi/.env.example`. Never put the `service_role` key in a `.env` file: see [Contributing](CONTRIBUTING.md#environments-and-secrets).
 
 **4. Run the website**
 
