@@ -4,7 +4,8 @@ import { Trans, useTranslation } from 'react-i18next'
 import { ACCESS_OPEN, MIN_PASSWORD_LENGTH, createDemoAccount } from '@/domain/accounts/accounts-service.ts'
 import AccessComingSoon from '@/pages/access/components/AccessComingSoon.tsx'
 import AccessPage from '@/pages/access/components/AccessPage.tsx'
-import ActionButton from '@/shared/components/ActionButton.tsx'
+import Button from '@/shared/components/Button.tsx'
+import Card from '@/shared/components/Card.tsx'
 import { TextField } from '@/shared/components/Field.tsx'
 import SecurityCheck from '@/pages/access/components/SecurityCheck.tsx'
 
@@ -54,14 +55,14 @@ function DemoSignUp() {
           <dl className="mt-8">
             {limits.map(({ icon: LimitIcon, name }) => (
               <div key={name} className="flex items-center gap-4 py-3.5">
-                <LimitIcon aria-hidden className="size-5 shrink-0 text-muted-foreground" />
+                <LimitIcon aria-hidden className="size-icon shrink-0 text-muted-foreground" />
                 <dt className="flex-1">{t(`access.demoSignUp.limits.${name}.label`)}</dt>
                 <dd className="text-brand-light">{t(`access.demoSignUp.limits.${name}.value`)}</dd>
               </div>
             ))}
           </dl>
         </section>
-        <div className="self-start rounded-lg bg-card p-5 sm:p-7">
+        <Card className="self-start">
           {status === 'sent' ? (
             <div role="status" className="flex flex-col gap-2">
               <h2 className="text-lg font-bold">{t('access.demoSignUp.sentTitle')}</h2>
@@ -109,14 +110,14 @@ function DemoSignUp() {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
               />
-              <SecurityCheck className="h-13" />
-              <ActionButton type="submit" disabled={status === 'sending'}>
+              <SecurityCheck />
+              <Button type="submit" disabled={status === 'sending'}>
                 {status === 'sending' ? t('access.demoSignUp.sending') : t('common.signUpDemo')}
-              </ActionButton>
+              </Button>
               <p className="text-xs text-muted-foreground">{t('access.demoSignUp.confirmationNotice')}</p>
             </form>
           )}
-        </div>
+        </Card>
       </div>
     </AccessPage>
   )

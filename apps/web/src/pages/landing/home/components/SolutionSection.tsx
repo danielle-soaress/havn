@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next'
-import ActionButton from '@/shared/components/ActionButton.tsx'
+import Button from '@/shared/components/Button.tsx'
 import SectionTitle from '@/pages/landing/components/SectionTitle.tsx'
 import SiteContainer from '@/pages/landing/components/SiteContainer.tsx'
 import { links } from '@/shared/lib/links.ts'
@@ -18,9 +18,9 @@ function SolutionSection() {
         <p className="text-xl leading-snug font-semibold text-brand-light lg:text-2xl">
           {t('landing.home.solution.callToAction')}
         </p>
-        <ActionButton href={links.useOrganizations} variant="soft">
+        <Button href={links.useOrganizations} variant="soft">
           {t('landing.home.solution.action')}
-        </ActionButton>
+        </Button>
       </SiteContainer>
     </section>
   )

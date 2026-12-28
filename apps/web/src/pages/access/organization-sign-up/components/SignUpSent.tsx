@@ -2,7 +2,10 @@ import { ClockIcon } from '@phosphor-icons/react'
 import { useState } from 'react'
 import { Trans, useTranslation } from 'react-i18next'
 import { resendConfirmation } from '@/domain/accounts/accounts-service.ts'
-import ActionButton from '@/shared/components/ActionButton.tsx'
+import Button from '@/shared/components/Button.tsx'
+import Card from '@/shared/components/Card.tsx'
+import IconCircle from '@/shared/components/IconCircle.tsx'
+import TextLink from '@/shared/components/TextLink.tsx'
 import { links } from '@/shared/lib/links.ts'
 import { cn } from '@/shared/lib/utils.ts'
 
@@ -21,9 +24,7 @@ function SignUpSent({ organizationName, email }: { organizationName: string; ema
   return (
     <div className="mx-auto flex w-full max-w-140 flex-col gap-8 pt-12 md:pt-30">
       <div role="status">
-        <span className="mb-4 grid size-14 place-items-center rounded-full bg-brand/15">
-          <ClockIcon aria-hidden className="size-6.5 text-brand-light" />
-        </span>
+        <IconCircle icon={ClockIcon} tone="brand" size="xl" className="mb-4" />
         <h1 className="text-[2rem] leading-[1.15] font-bold">{t('access.organizationSignUp.sent.title')}</h1>
         <p className="mt-2 text-muted-foreground">
           <Trans
@@ -35,7 +36,7 @@ function SignUpSent({ organizationName, email }: { organizationName: string; ema
           />
         </p>
       </div>
-      <ol className="rounded-lg bg-card py-1">
+      <Card as="ol" flush className="py-1">
         {steps.map((step, index) => {
           const now = index === 0
           return (
@@ -59,17 +60,14 @@ function SignUpSent({ organizationName, email }: { organizationName: string; ema
             </li>
           )
         })}
-      </ol>
+      </Card>
       <div className="flex flex-wrap items-center gap-x-3 gap-y-4">
-        <ActionButton type="button" variant="soft" size="sm" disabled={resend !== 'idle'} onClick={resendEmail}>
+        <Button variant="soft" size="sm" disabled={resend !== 'idle'} onClick={resendEmail}>
           {t(`access.organizationSignUp.sent.resend.${resend}`)}
-        </ActionButton>
-        <a
-          href={links.signIn}
-          className="rounded-sm text-muted-foreground outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
-        >
+        </Button>
+        <TextLink href={links.signIn}>
           {t('access.organizationSignUp.sent.backToSignIn')}
-        </a>
+        </TextLink>
       </div>
     </div>
   )

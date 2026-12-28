@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import wordmark from '@/shared/brand/havn-wordmark.svg'
+import TextLink from '@/shared/components/TextLink.tsx'
 import { links } from '@/shared/lib/links.ts'
 
 function AccessPage({ showSignIn = true, children }: { showSignIn?: boolean; children: ReactNode }) {
@@ -8,18 +9,15 @@ function AccessPage({ showSignIn = true, children }: { showSignIn?: boolean; chi
   return (
     <div className="flex flex-1 flex-col font-app text-sm leading-[1.6]">
       <header className="flex h-18 shrink-0 items-center justify-between gap-4 px-6 md:px-12">
-        <a href={links.home} className="rounded-sm outline-none focus-visible:ring-2 focus-visible:ring-ring">
+        <a href={links.home} className="focus-ring rounded-focus">
           <img src={wordmark} alt="Havn" className="h-6 w-auto md:h-7" />
         </a>
         {showSignIn && (
           <p className="text-muted-foreground">
             {t('access.hasAccount')}{' '}
-            <a
-              href={links.signIn}
-              className="rounded-sm font-semibold text-brand-light outline-none focus-visible:ring-2 focus-visible:ring-ring"
-            >
+            <TextLink href={links.signIn} tone="brand">
               {t('common.signIn')}
-            </a>
+            </TextLink>
           </p>
         )}
       </header>

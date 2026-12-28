@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next'
 import wordmark from '@/shared/brand/havn-wordmark-lilac.svg'
-import ActionButton from '@/shared/components/ActionButton.tsx'
+import Button from '@/shared/components/Button.tsx'
 import { links } from '@/shared/lib/links.ts'
 import station from '../assets/station.webp'
 import HandSignal from './HandSignal.tsx'
@@ -8,7 +8,7 @@ import HandSignal from './HandSignal.tsx'
 function HomeHero() {
   const { t } = useTranslation()
   return (
-    <section className="home-hero relative isolate flex flex-col items-start gap-6 overflow-hidden rounded-lg bg-brand-ground px-4 py-6 md:p-10">
+    <section className="home-hero relative isolate flex flex-col items-start gap-6 overflow-hidden rounded-card bg-brand-ground px-4 py-6 md:p-10">
       <div aria-hidden className="absolute inset-0 -z-10 bg-brand">
         <img
           src={station}
@@ -25,9 +25,9 @@ function HomeHero() {
       <p className="home-hero-text max-w-[26ch] text-2xl leading-[1.15] font-semibold tracking-[-0.01em] md:text-[2rem] lg:absolute lg:left-12">
         {t('common.claim')}
       </p>
-      <ActionButton href={links.demoSignUp} className="home-hero-action lg:absolute lg:right-12">
+      <Button href={links.demoSignUp} className="home-hero-action lg:absolute lg:right-12">
         {t('landing.home.hero.action')}
-      </ActionButton>
+      </Button>
     </section>
   )
 }
