@@ -1,10 +1,11 @@
 import { BellIcon } from '@phosphor-icons/react'
 import { useTranslation } from 'react-i18next'
+import Card from '@/shared/components/Card.tsx'
+import NoticeDialog from '@/shared/components/NoticeDialog.tsx'
 import { formatAgo, formatTime } from '@/shared/lib/time.ts'
 import { cn } from '@/shared/lib/utils.ts'
 import type { EmergencyNotice } from '../hooks/useAlerts.ts'
 import { useNow } from '../hooks/useNow.ts'
-import NoticeDialog from './NoticeDialog.tsx'
 
 function AlertArrivalDialog({
   notice: { type, alert },
@@ -24,13 +25,13 @@ function AlertArrivalDialog({
 
   return (
     <NoticeDialog
-      tone="emergency"
+      tone="danger"
       icon={BellIcon}
       title={t(`monitoringCenter.notices.${type}`)}
       action={t('monitoringCenter.viewAlert')}
       onAction={onView}
     >
-      <div className="mt-7 flex flex-wrap items-center justify-between gap-x-6 gap-y-2 rounded-[1.25rem] bg-muted px-6 py-5 text-left">
+      <Card level="tile" className="mt-7 flex flex-wrap items-center justify-between gap-x-6 gap-y-2 text-left">
         <span>
           <span className="block text-lg leading-snug font-bold">{pointName}</span>
           <span className="mt-0.5 block text-base font-semibold">{place}</span>
@@ -44,7 +45,7 @@ function AlertArrivalDialog({
         >
           {arrived ? formatTime(since) : formatAgo(since, now)}
         </time>
-      </div>
+      </Card>
     </NoticeDialog>
   )
 }

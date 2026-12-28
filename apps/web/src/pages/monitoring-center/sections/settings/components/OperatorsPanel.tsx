@@ -7,7 +7,8 @@ import {
   removeMembership,
 } from '@/domain/memberships/memberships-service.ts'
 import type { Membership, NewMembership } from '@/domain/memberships/memberships.ts'
-import ActionButton from '@/shared/components/ActionButton.tsx'
+import Button from '@/shared/components/Button.tsx'
+import Card from '@/shared/components/Card.tsx'
 import Panel from '@/shared/components/Panel.tsx'
 import AddOperatorDialog from './AddOperatorDialog.tsx'
 import OperatorRow from './OperatorRow.tsx'
@@ -38,12 +39,12 @@ function OperatorsPanel({ initial, userId, hidden }: { initial: Membership[]; us
       <Panel
         title={t('monitoringCenter.settings.operators.title')}
         action={
-          <ActionButton type="button" size="sm" onClick={() => setAdding(true)}>
+          <Button size="sm" onClick={() => setAdding(true)}>
             {t('monitoringCenter.settings.operators.add.action')}
-          </ActionButton>
+          </Button>
         }
       >
-        <ul className="no-scrollbar min-h-0 rounded-[1.25rem] bg-muted xl:overflow-y-auto">
+        <Card as="ul" level="tile" flush className="no-scrollbar min-h-0 xl:overflow-y-auto">
           {memberships.map((membership) => (
             <OperatorRow
               key={membership.id}
@@ -51,7 +52,7 @@ function OperatorsPanel({ initial, userId, hidden }: { initial: Membership[]; us
               onRemove={canRemove(membership, userId) ? () => setRemoving(membership) : undefined}
             />
           ))}
-        </ul>
+        </Card>
       </Panel>
       {adding && (
         <AddOperatorDialog

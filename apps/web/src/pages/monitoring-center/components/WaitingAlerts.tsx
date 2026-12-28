@@ -2,6 +2,8 @@ import { ArrowDownIcon } from '@phosphor-icons/react'
 import { useTranslation } from 'react-i18next'
 import type { Alert } from '@/domain/alerts/alerts.ts'
 import { groupByLocation } from '@/domain/points/points-service.ts'
+import Button from '@/shared/components/Button.tsx'
+import Card from '@/shared/components/Card.tsx'
 import { formatAgo } from '@/shared/lib/time.ts'
 import { useArrivals } from '../hooks/useArrivals.ts'
 import { useScrollEdges } from '../hooks/useScrollEdges.ts'
@@ -55,9 +57,11 @@ function WaitingAlerts({
   )
 
   return (
-    <aside
+    <Card
+      as="aside"
+      flush
       aria-label={t('monitoringCenter.alerts.title')}
-      className="relative overflow-hidden rounded-[1.75rem] bg-card max-xl:p-5 xl:min-h-0"
+      className="relative overflow-hidden max-xl:p-5 xl:min-h-0"
     >
       <div className="flex flex-col gap-7 xl:absolute xl:inset-0 xl:pt-7">
         {inHands && inHands.alert.id !== openedId && (
@@ -106,17 +110,18 @@ function WaitingAlerts({
       </div>
       <div className="pointer-events-none absolute inset-x-0 bottom-0 hidden h-22 justify-center bg-linear-to-t from-card from-20% to-transparent pt-7 pb-5 xl:flex">
         {arrived.length > 0 && (
-          <button
-            type="button"
+          <Button
+            variant="danger"
+            size="sm"
+            icon={ArrowDownIcon}
             onClick={showNewest}
-            className="pointer-events-auto inline-flex h-10 cursor-pointer items-center gap-2.5 rounded-full bg-destructive px-4.5 text-sm leading-none font-bold text-brand-ground outline-none hover:bg-destructive/85 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-card"
+            className="pointer-events-auto"
           >
-            <ArrowDownIcon aria-hidden className="size-4" />
             {t('monitoringCenter.alerts.arrived', { count: arrived.length })}
-          </button>
+          </Button>
         )}
       </div>
-    </aside>
+    </Card>
   )
 }
 

@@ -1,5 +1,6 @@
 import { useTranslation } from 'react-i18next'
 import type { Membership } from '@/domain/memberships/memberships.ts'
+import TextLink from '@/shared/components/TextLink.tsx'
 
 function OperatorRow({ membership, onRemove }: { membership: Membership; onRemove?: () => void }) {
   const { t } = useTranslation()
@@ -13,14 +14,14 @@ function OperatorRow({ membership, onRemove }: { membership: Membership; onRemov
       <span>{t('monitoringCenter.settings.operators.active')}</span>
       <span className="col-start-2 row-start-1 text-right lg:col-start-auto lg:row-start-auto">
         {onRemove ? (
-          <button
-            type="button"
+          <TextLink
+            tone="strong"
+            underline
             aria-label={t('monitoringCenter.settings.operators.remove.actionFor', { name })}
             onClick={onRemove}
-            className="cursor-pointer rounded-sm font-semibold text-foreground underline underline-offset-3 outline-none hover:text-brand-light focus-visible:ring-2 focus-visible:ring-ring"
           >
             {t('monitoringCenter.settings.operators.remove.action')}
-          </button>
+          </TextLink>
         ) : (
           t('monitoringCenter.settings.operators.you')
         )}
