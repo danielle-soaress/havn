@@ -16,11 +16,11 @@ export type SidebarItem = {
 function Sidebar({
   items,
   userName,
-  signOutHref,
+  onSignOut,
 }: {
   items: SidebarItem[]
   userName: string
-  signOutHref: string
+  onSignOut: () => void
 }) {
   const { t } = useTranslation()
   return (
@@ -64,7 +64,7 @@ function Sidebar({
           {userName}
         </span>
         <IconButton
-          href={signOutHref}
+          onClick={onSignOut}
           icon={SignOutIcon}
           label={t('common.signOut')}
           title={t('common.signOut')}

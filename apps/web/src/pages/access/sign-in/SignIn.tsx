@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next'
-import { ACCESS_OPEN } from '@/domain/accounts/accounts-service.ts'
+import { SIGN_IN_OPEN } from '@/domain/accounts/accounts-service.ts'
 import wordmark from '@/shared/brand/havn-wordmark.svg'
 import AccessComingSoon from '@/pages/access/components/AccessComingSoon.tsx'
 import { links } from '@/shared/lib/links.ts'
@@ -31,7 +31,7 @@ function SignIn() {
       </section>
 
       <main className="flex flex-col justify-center gap-8 px-6 py-12 md:px-18 md:py-14">
-        {ACCESS_OPEN ? (
+        {SIGN_IN_OPEN ? (
           <SignInForm />
         ) : (
           <AccessComingSoon

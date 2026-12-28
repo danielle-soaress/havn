@@ -1,3 +1,5 @@
+import type { Role } from '@/domain/memberships/memberships.ts'
+
 export interface Credentials {
   email: string
   password: string
@@ -12,3 +14,18 @@ export interface OrganizationSignUp extends Credentials {
 export interface DemoSignUp extends Credentials {
   name: string
 }
+
+export interface SignedInUser {
+  id: string
+  name: string
+  role: Role
+}
+
+export type SignInFailure =
+  | 'wrong-credentials'
+  | 'email-not-confirmed'
+  | 'too-many-attempts'
+  | 'no-access'
+  | 'unavailable'
+
+export type SignInResult = 'signed-in' | SignInFailure

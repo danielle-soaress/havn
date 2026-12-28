@@ -1,10 +1,9 @@
 import { BellIcon, ClockIcon, GearSixIcon, HeadsetIcon, VideoCameraIcon, type Icon } from '@phosphor-icons/react'
 import { Suspense, use, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { alertsInCase, countNew, loadAlerts, RESOLVE_MINUTES, waitingAlerts } from '@/domain/alerts/alerts-service.ts'
-import type { Alert, Operator } from '@/domain/alerts/alerts.ts'
-import type { Role } from '@/domain/memberships/memberships.ts'
-import { describePoint, loadPoints } from '@/domain/points/points-service.ts'
+import { alertsInCase, countNew, RESOLVE_MINUTES, waitingAlerts } from '@/domain/alerts/alerts-service.ts'
+import type { Alert } from '@/domain/alerts/alerts.ts'
+import { describePoint } from '@/domain/points/points-service.ts'
 import NoticeDialog from '@/shared/components/NoticeDialog.tsx'
 import Sidebar from '@/shared/components/Sidebar.tsx'
 import AlertArrivalDialog from './components/AlertArrivalDialog.tsx'
@@ -12,41 +11,49 @@ import AlertPage from './components/AlertPage.tsx'
 import CentralSection from './sections/central/CentralSection.tsx'
 import CaseCameras from './components/CaseCameras.tsx'
 import EnableWarningsDialog from './components/EnableWarningsDialog.tsx'
+import LoadFailed from './components/LoadFailed.tsx'
+import Loading from './components/Loading.tsx'
 import PointsSection from './sections/points/PointsSection.tsx'
 import SettingsSection from './sections/settings/SettingsSection.tsx'
 import WaitingAlerts from './components/WaitingAlerts.tsx'
-import { sampleOptions } from './config.ts'
 import { useAlarm } from './hooks/useAlarm.ts'
 import { useAlerts } from './hooks/useAlerts.ts'
 import { useFlashingTitle } from './hooks/useFlashingTitle.ts'
 import { useHash } from './hooks/useHash.ts'
 import { useNow } from './hooks/useNow.ts'
+import { useSignOut } from './hooks/useSignOut.ts'
 import { useSystemNotification } from './hooks/useSystemNotification.ts'
 import { useWarningPermission } from './hooks/useWarningPermission.ts'
+import { loadCenter, type Center } from './lib/loadCenter.ts'
 import { sectionFromHash, sectionsFor, type Section } from './navigation.ts'
-
-const user: Operator & { role: Role } = { id: 'marina', name: 'Marina', role: 'admin' }
 
 const sectionIcons: Record<Section, Icon> = { central: BellIcon, points: VideoCameraIcon, settings: GearSixIcon }
 
-const loadData = () =>
-  Promise.all([
-    loadPoints(),
-    loadAlerts(import.meta.env.VITE_APP_ENV === 'prod' ? undefined : sampleOptions(window.location.search)),
-  ])
-
 function MonitoringCenter() {
-  const [data] = useState(loadData)
+  const [center, setCenter] = useState(loadCenter)
+  const signOut = useSignOut()
 
   return (
-    <Suspense fallback={null}>
-      <LoadedMonitoringCenter data={data} />
+    <Suspense fallback={<Loading />}>
+      <CenterOrFailure center={center} onSignOut={signOut} onRetry={() => setCenter(loadCenter())} />
     </Suspense>
   )
 }
 
-function LoadedMonitoringCenter({ data }: { data: ReturnType<typeof loadData> }) {
-  const [pointsData, alertsData] = use(data)
+function CenterOrFailure({
+  center,
+  onSignOut,
+  onRetry,
+}: {
+  center: Promise<Center | null>
+  onSignOut: () => void
+  onRetry: () => void
+}) {
+  const loaded = use(center)
+  return loaded ? <LoadedMonitoringCenter {...loaded} onSignOut={onSignOut} /> : <LoadFailed onRetry={onRetry} />
+}
+
+function LoadedMonitoringCenter({ user, pointsData, alertsData, onSignOut }: Center & { onSignOut: () => void }) {
   const { t } = useTranslation()
   const current = sectionFromHash(useHash(), user.role)
   const { audio, enable } = useWarningPermission()
@@ -181,7 +188,7 @@ function LoadedMonitoringCenter({ data }: { data: ReturnType<typeof loadData> })
 
   return (
     <div className="flex min-h-dvh bg-sidebar font-app">
-      <Sidebar items={items} userName={user.name} signOutHref={import.meta.env.BASE_URL} />
+      <Sidebar items={items} userName={user.name} onSignOut={onSignOut} />
       <main className="my-3 mr-3 flex min-w-0 flex-1 flex-col gap-8 rounded-card bg-background px-4 py-8 md:px-10 md:pt-11 md:pb-10 xl:h-[calc(100dvh-1.5rem)] xl:min-h-160">
         {current === 'central' ? (
           <CentralSection

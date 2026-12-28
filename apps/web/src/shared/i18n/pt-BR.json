@@ -146,6 +146,13 @@
       "text": "Acesse a central de monitoramento da sua empresa.",
       "forgotPassword": "Esqueci minha senha",
       "sending": "Entrando…",
+      "failures": {
+        "wrong-credentials": "E-mail ou senha incorretos.",
+        "email-not-confirmed": "Confirme seu e-mail pelo link que enviamos e tente de novo.",
+        "too-many-attempts": "Foram muitas tentativas. Espere alguns minutos e tente de novo.",
+        "no-access": "Esta conta ainda não tem acesso a uma central. Fale com a pessoa administradora da sua empresa.",
+        "unavailable": "Não foi possível entrar agora. Verifique a internet e tente de novo."
+      },
       "noAccount": "Ainda não usa a Havn?",
       "comingSoon": "O acesso à central de monitoramento ainda não está aberto. Estamos preparando tudo para as primeiras empresas."
     },
@@ -221,6 +228,12 @@
     }
   },
   "monitoringCenter": {
+    "loading": "Abrindo a central…",
+    "loadFailed": {
+      "title": "Não foi possível abrir a central",
+      "text": "Verifique a internet e tente de novo. Enquanto isso, os alertas não aparecem neste computador.",
+      "retry": "Tentar de novo"
+    },
     "notices": {
       "new": "Novo alerta",
       "unanswered": "Ninguém atendeu",
