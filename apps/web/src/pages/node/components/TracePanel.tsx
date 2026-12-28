@@ -24,7 +24,7 @@ function TracePanel({ trace, showCount }: { trace: readonly TrackTrace[]; showCo
       {trace.map((track) => (
         <article
           key={track.track_id}
-          className={cn('rounded-xl border-l-4 bg-muted/40 px-4 py-3', CLASS_ACCENTS[track.track_class])}
+          className={cn('rounded-control border-l-4 bg-muted/40 px-4 py-3', CLASS_ACCENTS[track.track_class])}
         >
           <h3 className="text-sm font-semibold">
             {t('node.trace.hand', { id: track.track_id, pose: t(`node.trace.poses.${track.track_class}`) })}
