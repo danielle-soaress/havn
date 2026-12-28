@@ -1,5 +1,6 @@
 import { useTranslation } from 'react-i18next'
 import wordmark from '@/shared/brand/havn-wordmark.svg'
+import Button from '@/shared/components/Button.tsx'
 import { cn } from '@/shared/lib/utils.ts'
 
 type Page = 'home' | 'monitoring-center' | 'node'
@@ -36,12 +37,9 @@ function Header({ current }: { current: Page }) {
           ))}
         </nav>
 
-        <a
-          href={`${base}monitoring-center.html`}
-          className="col-start-3 inline-flex h-10 items-center justify-self-end rounded-full bg-foreground px-5 text-sm font-semibold text-background transition-opacity hover:opacity-90"
-        >
+        <Button href={`${base}monitoring-center.html`} size="sm" className="col-start-3 justify-self-end">
           {t('common.signIn')}
-        </a>
+        </Button>
       </div>
     </header>
   )

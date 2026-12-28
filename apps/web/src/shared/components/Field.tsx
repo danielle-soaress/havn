@@ -3,15 +3,15 @@ import { useId, type InputHTMLAttributes, type ReactNode, type SelectHTMLAttribu
 import { cn } from '@/shared/lib/utils.ts'
 
 const control =
-  'h-11 w-full min-w-0 rounded-lg bg-foreground/8 px-3.5 text-sm text-foreground outline-none placeholder:text-muted-foreground/70 focus:ring-2 focus:ring-ring aria-invalid:bg-destructive/15'
+  'h-11 w-full min-w-0 rounded-control bg-foreground/8 px-3.5 text-sm text-foreground outline-none placeholder:text-muted-foreground/70 focus:ring-2 focus:ring-ring disabled:opacity-50 aria-invalid:bg-destructive/15'
 
 type FieldProps = { label: string; hint?: string; error?: string }
 
-function FieldShell({ id, label, hint, error, children }: FieldProps & { id: string; children: ReactNode }) {
+function FieldShell({ id, label, hint, error, inline, children }: FieldProps & { id: string; inline?: boolean; children: ReactNode }) {
   const message = error ?? hint
   return (
-    <div className="flex min-w-0 flex-col gap-1.5">
-      <label htmlFor={id} className="text-sm font-semibold">
+    <div className={cn('flex min-w-0', inline ? 'max-w-full items-center gap-3' : 'flex-col gap-1.5')}>
+      <label htmlFor={id} className="shrink-0 text-sm font-semibold">
         {label}
       </label>
       {children}
@@ -102,11 +102,17 @@ export function NumberField({
   )
 }
 
-export function SelectField({ label, hint, error, ...props }: FieldProps & SelectHTMLAttributes<HTMLSelectElement>) {
+export function SelectField({
+  label,
+  hint,
+  error,
+  inline,
+  ...props
+}: FieldProps & { inline?: boolean } & SelectHTMLAttributes<HTMLSelectElement>) {
   const id = useId()
   return (
-    <FieldShell id={id} label={label} hint={hint} error={error}>
-      <div className="relative">
+    <FieldShell id={id} label={label} hint={hint} error={error} inline={inline}>
+      <div className="relative min-w-0">
         <select
           id={id}
           aria-invalid={error ? true : undefined}
@@ -116,7 +122,7 @@ export function SelectField({ label, hint, error, ...props }: FieldProps & Selec
         />
         <CaretDownIcon
           aria-hidden
-          className="pointer-events-none absolute top-1/2 right-3.5 size-4 -translate-y-1/2 text-muted-foreground"
+          className="pointer-events-none absolute top-1/2 right-3.5 size-icon-sm -translate-y-1/2 text-muted-foreground"
         />
       </div>
     </FieldShell>

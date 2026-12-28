@@ -1,4 +1,5 @@
 import { useId, type ReactNode } from 'react'
+import Card from '@/shared/components/Card.tsx'
 import { cn } from '@/shared/lib/utils.ts'
 
 function Panel({
@@ -15,9 +16,10 @@ function Panel({
   const titleId = useId()
 
   return (
-    <section
+    <Card
+      as="section"
       aria-labelledby={titleId}
-      className={cn('flex min-h-0 min-w-0 flex-col gap-4 rounded-[1.75rem] bg-card p-5 md:p-7', className)}
+      className={cn('flex min-h-0 min-w-0 flex-col gap-4', className)}
     >
       <div className="flex min-h-12 shrink-0 flex-wrap items-center justify-between gap-3">
         <h2 id={titleId} className="text-xl leading-tight font-bold">
@@ -26,7 +28,7 @@ function Panel({
         {action}
       </div>
       {children}
-    </section>
+    </Card>
   )
 }
 

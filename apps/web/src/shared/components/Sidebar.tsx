@@ -2,6 +2,7 @@ import { SignOutIcon, type Icon } from '@phosphor-icons/react'
 import { useTranslation } from 'react-i18next'
 import symbol from '@/shared/brand/havn-symbol.svg'
 import wordmark from '@/shared/brand/havn-wordmark.svg'
+import IconButton from '@/shared/components/IconButton.tsx'
 import { cn } from '@/shared/lib/utils.ts'
 
 export type SidebarItem = {
@@ -11,8 +12,6 @@ export type SidebarItem = {
   current?: boolean
   badge?: { count: number; label: string }
 }
-
-const focusRing = 'outline-none focus-visible:ring-2 focus-visible:ring-sidebar-ring'
 
 function Sidebar({
   items,
@@ -36,14 +35,13 @@ function Sidebar({
             href={href}
             aria-current={current ? 'page' : undefined}
             className={cn(
-              'relative flex h-12 w-12 items-center justify-center gap-3 rounded-full text-sm font-semibold transition-colors md:w-auto md:justify-start md:pr-2.5 md:pl-4',
-              focusRing,
+              'focus-ring relative flex h-12 w-12 items-center justify-center gap-3 rounded-full text-sm font-semibold transition-colors md:w-auto md:justify-start md:pr-2.5 md:pl-4',
               current
                 ? 'bg-sidebar-accent text-sidebar-accent-foreground'
                 : 'text-muted-foreground hover:text-sidebar-foreground',
             )}
           >
-            <ItemIcon aria-hidden className="size-5.5 shrink-0" />
+            <ItemIcon aria-hidden className="size-icon shrink-0" />
             <span className="sr-only md:not-sr-only">{label}</span>
             {badge && badge.count > 0 && (
               <span className="absolute -top-1 -right-1 grid h-5 min-w-5 place-items-center rounded-full bg-destructive px-1.5 text-xs font-semibold text-sidebar md:static md:ml-auto md:h-6.5 md:min-w-6.5 md:px-2">
@@ -65,17 +63,13 @@ function Sidebar({
         <span className="sr-only min-w-0 flex-1 truncate text-sm font-semibold text-sidebar-foreground md:not-sr-only md:truncate">
           {userName}
         </span>
-        <a
+        <IconButton
           href={signOutHref}
-          aria-label={t('common.signOut')}
+          icon={SignOutIcon}
+          label={t('common.signOut')}
           title={t('common.signOut')}
-          className={cn(
-            'grid size-10 shrink-0 place-items-center rounded-full text-muted-foreground transition-colors hover:text-sidebar-foreground',
-            focusRing,
-          )}
-        >
-          <SignOutIcon aria-hidden className="size-5" />
-        </a>
+          variant="ghost"
+        />
       </div>
     </aside>
   )
