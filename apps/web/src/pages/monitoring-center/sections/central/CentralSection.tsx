@@ -3,11 +3,11 @@ import type { Alert } from '@/domain/alerts/alerts.ts'
 import { locationsInUnit } from '@/domain/points/points-service.ts'
 import type { Location, Point, Unit } from '@/domain/points/points.ts'
 import PageHeader from '@/shared/components/PageHeader.tsx'
-import AlertsPanel from './AlertsPanel.tsx'
-import PointsPanel from './PointsPanel.tsx'
-import UnitSelect from './UnitSelect.tsx'
+import AlertsPanel from './components/AlertsPanel.tsx'
+import PointsPanel from './components/PointsPanel.tsx'
+import UnitSelect from '../../components/UnitSelect.tsx'
 
-function AlertsSection({
+function CentralSection({
   title,
   units,
   locations,
@@ -56,4 +56,4 @@ function AlertsSection({
   )
 }
 
-export default AlertsSection
+export default CentralSection

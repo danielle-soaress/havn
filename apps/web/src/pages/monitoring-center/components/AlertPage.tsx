@@ -67,7 +67,7 @@ function AlertPage({
         <div className="flex min-w-0 flex-col gap-6">
           <header className="flex items-center gap-4 md:gap-5">
             <a
-              href="#alerts"
+              href="#central"
               aria-label={t('monitoringCenter.alert.backToCenter')}
               className="grid size-12 shrink-0 place-items-center rounded-full bg-muted outline-none hover:bg-[color-mix(in_oklch,var(--muted),var(--foreground)_6%)] focus-visible:ring-2 focus-visible:ring-ring"
             >

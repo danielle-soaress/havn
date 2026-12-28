@@ -151,7 +151,7 @@ export function useAlerts(initial: AlertsData, points: Point[], operator: Operat
 
   const closeNotice = () => {
     setNotice(null)
-    window.location.hash = '#alerts'
+    window.location.hash = '#central'
   }
 
   const enforceTimeLimits = useEffectEvent(async () => {

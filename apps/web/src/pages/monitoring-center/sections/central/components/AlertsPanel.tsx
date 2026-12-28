@@ -4,7 +4,7 @@ import type { Alert } from '@/domain/alerts/alerts.ts'
 import { describePoint } from '@/domain/points/points-service.ts'
 import type { Location, Point, Unit } from '@/domain/points/points.ts'
 import Panel from '@/shared/components/Panel.tsx'
-import AlertItem from './AlertItem.tsx'
+import AlertItem from '../../../components/AlertItem.tsx'
 
 function AlertsPanel({
   alerts,
