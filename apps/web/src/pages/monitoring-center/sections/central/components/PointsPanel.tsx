@@ -99,7 +99,9 @@ function PointsPanel({
                   key={item.point.id}
                   name={item.point.name}
                   status={item.status}
-                  offlineFor={item.status === 'offline' ? formatElapsed(item.point.lastSeenAt, now) : undefined}
+                  offlineFor={
+                    item.status === 'offline' && item.point.lastSeenAt ? formatElapsed(item.point.lastSeenAt, now) : undefined
+                  }
                 />
               ))}
             </LocationCard>

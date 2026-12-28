@@ -16,7 +16,7 @@ export interface Point {
   name: string
   locationId: string
   online: boolean
-  lastSeenAt: Date
+  lastSeenAt: Date | null
 }
 
 export interface UnitInTree extends Unit {
