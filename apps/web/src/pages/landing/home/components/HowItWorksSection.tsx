@@ -32,7 +32,7 @@ function HowItWorksSection() {
         ))}
       </ol>
       <p className="flex items-center gap-3 text-lg font-semibold text-brand-light lg:justify-center">
-        <LockKeyIcon aria-hidden weight="fill" className="size-6 shrink-0" />
+        <LockKeyIcon aria-hidden weight="fill" className="size-icon-lg shrink-0" />
         {t('landing.home.howItWorks.privacy')}
       </p>
     </section>

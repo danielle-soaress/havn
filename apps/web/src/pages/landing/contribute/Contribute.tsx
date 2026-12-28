@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next'
-import ActionButton from '@/shared/components/ActionButton.tsx'
+import Button from '@/shared/components/Button.tsx'
 import ComingSoon from '@/pages/landing/components/ComingSoon.tsx'
 import PageHero from '@/pages/landing/components/PageHero.tsx'
 import SiteContainer from '@/pages/landing/components/SiteContainer.tsx'
@@ -31,9 +31,9 @@ function Contribute() {
             </li>
           ))}
         </ol>
-        <ActionButton href={GITHUB_URL} arrow>
+        <Button href={GITHUB_URL} arrow>
           {t('common.viewOnGitHub')}
-        </ActionButton>
+        </Button>
       </SiteContainer>
     </SitePage>
   )

@@ -2,7 +2,7 @@ import { cn } from '@/shared/lib/utils.ts'
 
 function PageHero({ title, photo, photoClassName }: { title: string; photo: string; photoClassName?: string }) {
   return (
-    <section className="relative isolate flex min-h-80 items-end overflow-hidden rounded-[1.75rem] bg-brand-ground p-6 md:min-h-120 md:p-12">
+    <section className="relative isolate flex min-h-80 items-end overflow-hidden rounded-card bg-brand-ground p-6 md:min-h-120 md:p-12">
       <div aria-hidden className="absolute inset-0 -z-10 bg-brand">
         <img
           src={photo}

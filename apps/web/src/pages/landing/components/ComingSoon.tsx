@@ -6,7 +6,7 @@ function ComingSoon({ children, className }: { children?: string; className?: st
   return (
     <p
       className={cn(
-        'flex w-full items-center justify-center rounded-lg bg-foreground/6 p-4 text-center text-xs leading-snug text-muted-foreground',
+        'flex w-full items-center justify-center rounded-tile bg-foreground/6 p-4 text-center text-xs leading-snug text-muted-foreground',
         className,
       )}
     >

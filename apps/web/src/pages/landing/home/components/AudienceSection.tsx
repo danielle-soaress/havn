@@ -2,13 +2,15 @@ import { BuildingsIcon, CodeIcon, type Icon } from '@phosphor-icons/react'
 import type { ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import symbol from '@/shared/brand/havn-symbol-lilac.svg'
-import ActionButton from '@/shared/components/ActionButton.tsx'
+import Button from '@/shared/components/Button.tsx'
 import SectionTitle from '@/pages/landing/components/SectionTitle.tsx'
 import SiteContainer from '@/pages/landing/components/SiteContainer.tsx'
+import Card from '@/shared/components/Card.tsx'
+import IconCircle from '@/shared/components/IconCircle.tsx'
 import { links } from '@/shared/lib/links.ts'
 
 function AudienceCard({
-  icon: CardIcon,
+  icon,
   title,
   text,
   action,
@@ -19,14 +21,12 @@ function AudienceCard({
   action: ReactNode
 }) {
   return (
-    <article className="flex h-full flex-col gap-4 rounded-lg bg-card p-6 xl:p-12">
-      <span className="mb-2 grid size-14 place-items-center rounded-full bg-muted">
-        <CardIcon aria-hidden className="size-7 text-brand-light" />
-      </span>
+    <Card as="article" flush className="flex h-full flex-col gap-4 p-6 xl:p-12">
+      <IconCircle icon={icon} tone="neutral" size="xl" className="mb-2 text-brand-light" />
       <h3 className="text-2xl leading-[1.15] font-bold lg:text-[2rem]">{title}</h3>
       <p className="text-base text-muted-foreground">{text}</p>
       <div className="mt-auto pt-6">{action}</div>
-    </article>
+    </Card>
   )
 }
 
@@ -42,9 +42,9 @@ function AudienceSection() {
             title={t('landing.home.audience.organizations.title')}
             text={t('landing.home.audience.organizations.text')}
             action={
-              <ActionButton href={links.organizationSignUp} arrow>
+              <Button href={links.organizationSignUp} arrow>
                 {t('common.signUpOrganization')}
-              </ActionButton>
+              </Button>
             }
           />
           <div className="relative mx-auto w-full max-w-75 px-6 lg:px-0">
@@ -56,9 +56,9 @@ function AudienceSection() {
             title={t('landing.home.audience.developers.title')}
             text={t('landing.home.audience.developers.text')}
             action={
-              <ActionButton href={links.useDevelopers} variant="soft">
+              <Button href={links.useDevelopers} variant="soft">
                 {t('landing.home.audience.developers.action')}
-              </ActionButton>
+              </Button>
             }
           />
         </div>

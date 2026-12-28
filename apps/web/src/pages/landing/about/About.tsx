@@ -5,6 +5,7 @@ import PageHero from '@/pages/landing/components/PageHero.tsx'
 import SectionTitle from '@/pages/landing/components/SectionTitle.tsx'
 import SiteContainer from '@/pages/landing/components/SiteContainer.tsx'
 import SitePage from '@/pages/landing/components/SitePage.tsx'
+import Card from '@/shared/components/Card.tsx'
 import street from './assets/street.webp'
 
 function About() {
@@ -21,11 +22,11 @@ function About() {
         <section className="flex flex-col gap-8">
           <SectionTitle>{t('landing.about.pitch')}</SectionTitle>
           <figure className="flex flex-col gap-3">
-            <div className="grid aspect-video place-items-center rounded-lg bg-card">
+            <Card flush className="grid aspect-video place-items-center">
               <span className="grid size-18 place-items-center rounded-full bg-muted">
-                <PlayIcon aria-hidden weight="fill" className="ml-1 size-7" />
+                <PlayIcon aria-hidden weight="fill" className="ml-1 size-icon-xl" />
               </span>
-            </div>
+            </Card>
             <figcaption className="text-sm text-muted-foreground">{t('landing.about.video')}</figcaption>
           </figure>
         </section>

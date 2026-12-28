@@ -21,7 +21,7 @@ function SignIn() {
         </div>
         <a
           href={links.home}
-          className="self-start rounded-sm outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          className="self-start focus-ring rounded-focus"
         >
           <img src={wordmark} alt="Havn" className="h-10 w-auto lg:h-14" />
         </a>

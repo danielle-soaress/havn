@@ -2,8 +2,10 @@ import { ClockIcon } from '@phosphor-icons/react'
 import { useState, type FormEvent } from 'react'
 import { useTranslation } from 'react-i18next'
 import { MIN_PASSWORD_LENGTH, requestOrganization } from '@/domain/accounts/accounts-service.ts'
+import Notice from '@/shared/components/Notice.tsx'
+import TextLink from '@/shared/components/TextLink.tsx'
 import { BRAZIL_TIME_ZONES, DEFAULT_TIME_ZONE } from '@/shared/config/time-zones.ts'
-import ActionButton from '@/shared/components/ActionButton.tsx'
+import Button from '@/shared/components/Button.tsx'
 import { SelectField, TextField } from '@/shared/components/Field.tsx'
 import SecurityCheck from '@/pages/access/components/SecurityCheck.tsx'
 import { links } from '@/shared/lib/links.ts'
@@ -117,20 +119,16 @@ function SignUpForm({ onSent }: { onSent: (sent: { organizationName: string; ema
         </div>
       </fieldset>
       <SecurityCheck />
-      <p className="flex gap-3 rounded-lg bg-brand/10 px-4 py-3.5 text-xs leading-[1.6]">
-        <ClockIcon aria-hidden className="size-4.5 shrink-0 text-brand-light" />
+      <Notice icon={ClockIcon} tone="brand">
         {t('access.organizationSignUp.approval')}
-      </p>
+      </Notice>
       <div className="flex flex-col-reverse items-center justify-between gap-6 sm:flex-row">
-        <a
-          href={links.signIn}
-          className="rounded-sm text-muted-foreground outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
-        >
+        <TextLink href={links.signIn}>
           {t('common.back')}
-        </a>
-        <ActionButton type="submit" disabled={sending} className="w-full sm:w-auto">
+        </TextLink>
+        <Button type="submit" disabled={sending} className="w-full sm:w-auto">
           {sending ? t('access.organizationSignUp.sending') : t('common.signUpOrganization')}
-        </ActionButton>
+        </Button>
       </div>
     </form>
   )

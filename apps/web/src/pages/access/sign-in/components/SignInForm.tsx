@@ -1,8 +1,9 @@
 import { useState, type FormEvent } from 'react'
 import { useTranslation } from 'react-i18next'
 import { signIn } from '@/domain/accounts/accounts-service.ts'
-import ActionButton from '@/shared/components/ActionButton.tsx'
+import Button from '@/shared/components/Button.tsx'
 import { TextField } from '@/shared/components/Field.tsx'
+import TextLink from '@/shared/components/TextLink.tsx'
 import { links } from '@/shared/lib/links.ts'
 
 function SignInForm() {
@@ -43,27 +44,27 @@ function SignInForm() {
           value={password}
           onChange={(e) => setPassword(e.target.value)}
         />
-        <button
-          type="button"
+        <TextLink
           disabled
+          tone="brand"
           title={t('common.comingSoon')}
-          className="self-end font-semibold text-brand-light disabled:opacity-60"
+          className="self-end"
         >
           {t('access.signIn.forgotPassword')}
-        </button>
-        <ActionButton type="submit" disabled={sending}>
+        </TextLink>
+        <Button type="submit" disabled={sending}>
           {sending ? t('access.signIn.sending') : t('common.signIn')}
-        </ActionButton>
+        </Button>
       </form>
       <div className="flex flex-col gap-3">
         <p className="text-xs text-muted-foreground">{t('access.signIn.noAccount')}</p>
         <div className="flex flex-col gap-2">
-          <ActionButton href={links.demoSignUp} variant="soft" size="sm">
+          <Button href={links.demoSignUp} variant="soft" size="sm">
             {t('common.signUpDemo')}
-          </ActionButton>
-          <ActionButton href={links.organizationSignUp} variant="soft" size="sm">
+          </Button>
+          <Button href={links.organizationSignUp} variant="soft" size="sm">
             {t('common.signUpOrganization')}
-          </ActionButton>
+          </Button>
         </div>
       </div>
     </>

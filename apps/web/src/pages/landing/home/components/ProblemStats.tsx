@@ -1,5 +1,6 @@
 import { useTranslation } from 'react-i18next'
 import SiteContainer from '@/pages/landing/components/SiteContainer.tsx'
+import TextLink from '@/shared/components/TextLink.tsx'
 import CountUp from './CountUp.tsx'
 
 const stats = [
@@ -36,12 +37,9 @@ function ProblemStats() {
               </p>
               <p className="text-lg leading-snug">{t(`landing.home.stats.${name}.text`)}</p>
               <p className="mt-auto pt-2 text-xs leading-snug text-muted-foreground">
-                <a
-                  href={href}
-                  className="rounded-sm underline underline-offset-3 outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
-                >
+                <TextLink href={href} underline>
                   {t(`landing.home.stats.${name}.source`)}
-                </a>
+                </TextLink>
               </p>
             </li>
           ))}

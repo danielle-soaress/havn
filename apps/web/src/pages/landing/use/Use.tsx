@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next'
-import ActionButton from '@/shared/components/ActionButton.tsx'
+import Button from '@/shared/components/Button.tsx'
 import ComingSoon from '@/pages/landing/components/ComingSoon.tsx'
 import PageHero from '@/pages/landing/components/PageHero.tsx'
 import SectionTitle from '@/pages/landing/components/SectionTitle.tsx'
@@ -19,16 +19,16 @@ function Use() {
             {t('landing.use.organizations.text')}
           </p>
           <ComingSoon className="h-60">{t('landing.use.organizations.howTo')}</ComingSoon>
-          <ActionButton href={links.organizationSignUp} arrow>
+          <Button href={links.organizationSignUp} arrow>
             {t('common.signUpOrganization')}
-          </ActionButton>
+          </Button>
         </section>
         <section id="developers" className="flex scroll-mt-8 flex-col items-start gap-6">
           <SectionTitle>{t('landing.use.developers.title')}</SectionTitle>
           <p className="text-base text-muted-foreground md:text-lg">
             {t('landing.use.developers.text')}
           </p>
-          <div className="flex h-60 w-full flex-col gap-4 rounded-lg bg-brand-ground p-6">
+          <div className="flex h-60 w-full flex-col gap-4 rounded-card bg-brand-ground p-6">
             <div aria-hidden className="flex gap-2">
               <span className="size-2.5 rounded-full bg-muted" />
               <span className="size-2.5 rounded-full bg-muted" />
@@ -36,9 +36,9 @@ function Use() {
             </div>
             <ComingSoon className="flex-1">{t('landing.use.developers.howTo')}</ComingSoon>
           </div>
-          <ActionButton href={links.detector} variant="soft">
+          <Button href={links.detector} variant="soft">
             {t('common.viewOnGitHub')}
-          </ActionButton>
+          </Button>
         </section>
       </SiteContainer>
     </SitePage>
