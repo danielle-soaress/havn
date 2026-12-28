@@ -45,7 +45,7 @@ function AlertItem({
       className={cn(
         'group/item relative flex shrink-0 items-start gap-3.5',
         variant === 'timeline' && 'px-2 pb-8',
-        variant === 'waiting' && (card ? 'rounded-[1.25rem] bg-muted py-4.5 pr-4.5 pl-4' : 'px-2 pt-2 pb-3'),
+        variant === 'waiting' && (card ? 'rounded-tile bg-muted py-4.5 pr-4.5 pl-4' : 'px-2 pt-2 pb-3'),
         selected && 'bg-[color-mix(in_oklab,var(--card),var(--foreground)_18%)]',
       )}
     >
@@ -64,7 +64,7 @@ function AlertItem({
               onClick={onOpen}
               aria-current={selected || undefined}
               className={cn(
-                'max-w-full truncate text-left align-top outline-none after:absolute after:cursor-pointer after:rounded-[1.25rem] hover:after:bg-foreground/4 focus-visible:after:ring-2 focus-visible:after:ring-ring focus-visible:after:ring-inset',
+                'max-w-full truncate text-left align-top outline-none after:absolute after:cursor-pointer after:rounded-tile hover:after:bg-foreground/4 focus-visible:after:ring-2 focus-visible:after:ring-ring focus-visible:after:ring-inset',
                 card ? 'after:inset-0' : 'after:inset-x-0 after:-top-2 after:bottom-4',
               )}
             >
@@ -77,7 +77,7 @@ function AlertItem({
         <p className="truncate text-sm leading-5 text-muted-foreground">{place}</p>
         <p className={cn('mt-1 flex items-center justify-between gap-3 text-sm leading-none font-semibold', card && 'mt-2')}>
           <span className={cn('inline-flex items-center gap-1.5', textColors[status])}>
-            {late && <ClockIcon aria-hidden className="size-3.5" />}
+            {late && <ClockIcon aria-hidden className="size-icon-sm" />}
             {t(`monitoringCenter.alerts.${label}`)}
           </span>
           <time dateTime={createdAt.toISOString()} className={cn('tabular-nums', closed && 'text-muted-foreground')}>

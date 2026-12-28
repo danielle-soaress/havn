@@ -13,7 +13,7 @@ function SettingsTabs({ current }: { current: SettingsTab }) {
           key={tab}
           href={settingsHash(tab)}
           aria-current={tab === current ? 'page' : undefined}
-          className="flex h-12 shrink-0 items-center rounded-t-sm border-b-3 border-transparent pt-0.75 text-base font-semibold text-muted-foreground outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset aria-[current]:border-brand aria-[current]:text-foreground"
+          className="flex h-12 shrink-0 items-center focus-ring rounded-t-focus border-b-3 border-transparent pt-0.75 text-base font-semibold text-muted-foreground hover:text-foreground focus-visible:ring-inset aria-[current]:border-brand aria-[current]:text-foreground"
         >
           {t(`monitoringCenter.settings.tabs.${tab}`)}
         </a>

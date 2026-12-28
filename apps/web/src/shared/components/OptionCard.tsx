@@ -12,7 +12,7 @@ function OptionCard({
   onSelect: () => void
 }) {
   return (
-    <label className="group flex cursor-pointer items-start gap-3 rounded-lg bg-muted p-4 hover:bg-[color-mix(in_oklch,var(--muted),var(--foreground)_6%)] has-checked:bg-brand-deep has-focus-visible:ring-2 has-focus-visible:ring-ring">
+    <label className="group flex cursor-pointer items-start gap-3 rounded-control bg-muted p-4 hover:bg-muted-hover has-checked:bg-brand-deep has-focus-visible:ring-2 has-focus-visible:ring-ring">
       <input type="radio" name={name} checked={checked} onChange={onSelect} className="peer sr-only" />
       <span
         aria-hidden

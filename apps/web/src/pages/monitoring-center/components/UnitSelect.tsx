@@ -2,7 +2,7 @@ import { BuildingsIcon } from '@phosphor-icons/react'
 import { useTranslation } from 'react-i18next'
 import { countOnline, locationsInUnit, pointsInLocations, unitTree } from '@/domain/points/points-service.ts'
 import type { Location, Point, Unit } from '@/domain/points/points.ts'
-import SelectMenu from '@/shared/components/SelectMenu.tsx'
+import SelectFilter from '@/shared/components/filters/SelectFilter.tsx'
 
 const ALL = 'all'
 
@@ -38,7 +38,7 @@ function UnitSelect({
   ]
 
   return (
-    <SelectMenu
+    <SelectFilter
       label={t('monitoringCenter.points.unit')}
       icon={BuildingsIcon}
       options={options}

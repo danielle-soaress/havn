@@ -1,10 +1,10 @@
 import { useId, useState, type FormEvent } from 'react'
 import { useTranslation } from 'react-i18next'
 import type { NewMembership, Role } from '@/domain/memberships/memberships.ts'
-import ActionButton from '@/shared/components/ActionButton.tsx'
+import Button from '@/shared/components/Button.tsx'
+import Dialog, { DialogActions } from '@/shared/components/Dialog.tsx'
 import { TextField } from '@/shared/components/Field.tsx'
-import Modal from './Modal.tsx'
-import OptionCard from './OptionCard.tsx'
+import OptionCard from '@/shared/components/OptionCard.tsx'
 
 const ROLES: Role[] = ['operator', 'admin']
 
@@ -36,7 +36,7 @@ function AddOperatorDialog({
   }
 
   return (
-    <Modal title={t('monitoringCenter.settings.operators.add.action')} onClose={onClose}>
+    <Dialog title={t('monitoringCenter.settings.operators.add.action')} onClose={onClose}>
       <form onSubmit={submit} className="flex flex-col gap-5">
         <TextField
           label={t('monitoringCenter.settings.operators.add.name')}
@@ -73,16 +73,16 @@ function AddOperatorDialog({
             ))}
           </div>
         </fieldset>
-        <div className="mt-1 flex justify-end gap-2">
-          <ActionButton type="button" variant="ghost" size="sm" onClick={onClose}>
+        <DialogActions>
+          <Button variant="ghost" size="sm" onClick={onClose}>
             {t('common.cancel')}
-          </ActionButton>
-          <ActionButton type="submit" size="sm" disabled={sending}>
+          </Button>
+          <Button type="submit" size="sm" disabled={sending}>
             {t('monitoringCenter.settings.operators.add.submit')}
-          </ActionButton>
-        </div>
+          </Button>
+        </DialogActions>
       </form>
-    </Modal>
+    </Dialog>
   )
 }
 

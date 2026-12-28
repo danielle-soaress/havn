@@ -6,8 +6,8 @@ import type { Alert, PointStatus } from '@/domain/alerts/alerts.ts'
 import { countOnline, pointsInLocations } from '@/domain/points/points-service.ts'
 import type { Location, Point, Unit } from '@/domain/points/points.ts'
 import Panel from '@/shared/components/Panel.tsx'
-import SegmentedControl, { type SegmentedOption } from '@/shared/components/SegmentedControl.tsx'
-import SelectMenu from '@/shared/components/SelectMenu.tsx'
+import OptionsFilter, { type FilterOption } from '@/shared/components/filters/OptionsFilter.tsx'
+import SelectFilter from '@/shared/components/filters/SelectFilter.tsx'
 import { formatElapsed } from '@/shared/lib/time.ts'
 import LocationCard from './LocationCard.tsx'
 import PointItem from '../../../components/PointItem.tsx'
@@ -35,7 +35,7 @@ function PointsPanel({
   const [locationId, setLocationId] = useState(ALL)
   const [status, setStatus] = useState<StatusFilter>(ALL)
 
-  const filterOptions: SegmentedOption<StatusFilter>[] = [
+  const filterOptions: FilterOption<StatusFilter>[] = [
     { value: ALL, label: t('monitoringCenter.points.allStatuses') },
     ...statuses.map((option) => ({
       value: option,
@@ -73,7 +73,7 @@ function PointsPanel({
     <Panel
       title={t('monitoringCenter.points.title')}
       action={
-        <SelectMenu
+        <SelectFilter
           label={t('monitoringCenter.points.location')}
           icon={MapPinIcon}
           options={locationOptions}
@@ -87,11 +87,11 @@ function PointsPanel({
           {countOnline(shownPoints)}
           <span className="text-xl font-semibold tracking-normal text-muted-foreground">{t('monitoringCenter.ofTotal', { total: shownPoints.length })}</span>
         </p>
-        <SegmentedControl label={t('monitoringCenter.points.filter')} options={filterOptions} value={status} onChange={setStatus} />
+        <OptionsFilter label={t('monitoringCenter.points.filter')} options={filterOptions} value={status} onChange={setStatus} />
       </div>
 
       {groups.length > 0 ? (
-        <div className="no-scrollbar relative mt-1 flex min-h-0 flex-1 flex-col gap-3 rounded-t-[1.25rem] outline-none focus-visible:ring-2 focus-visible:ring-ring xl:overflow-y-auto xl:mask-b-from-[calc(100%-3.5rem)] xl:pb-6">
+        <div className="no-scrollbar relative mt-1 flex min-h-0 flex-1 flex-col gap-3 focus-ring rounded-t-tile xl:overflow-y-auto xl:mask-b-from-[calc(100%-3.5rem)] xl:pb-6">
           {groups.map((group) => (
             <LocationCard key={group.location.id} name={group.location.name} unitName={group.unitName}>
               {group.points.map((item) => (

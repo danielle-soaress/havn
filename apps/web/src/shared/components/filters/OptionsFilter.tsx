@@ -1,19 +1,19 @@
 import { useId, type ReactNode } from 'react'
 
-export type SegmentedOption<Value extends string> = {
+export type FilterOption<Value extends string> = {
   value: Value
   label: string
   icon?: ReactNode
 }
 
-function SegmentedControl<Value extends string>({
+function OptionsFilter<Value extends string>({
   label,
   options,
   value,
   onChange,
 }: {
   label: string
-  options: SegmentedOption<Value>[]
+  options: FilterOption<Value>[]
   value: Value
   onChange: (value: Value) => void
 }) {
@@ -46,4 +46,4 @@ function SegmentedControl<Value extends string>({
   )
 }
 
-export default SegmentedControl
+export default OptionsFilter

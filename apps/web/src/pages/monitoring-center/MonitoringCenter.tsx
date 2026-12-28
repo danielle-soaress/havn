@@ -5,13 +5,13 @@ import { alertsInCase, countNew, loadAlerts, RESOLVE_MINUTES, waitingAlerts } fr
 import type { Alert, Operator } from '@/domain/alerts/alerts.ts'
 import type { Role } from '@/domain/memberships/memberships.ts'
 import { describePoint, loadPoints } from '@/domain/points/points-service.ts'
+import NoticeDialog from '@/shared/components/NoticeDialog.tsx'
 import Sidebar from '@/shared/components/Sidebar.tsx'
 import AlertArrivalDialog from './components/AlertArrivalDialog.tsx'
 import AlertPage from './components/AlertPage.tsx'
 import CentralSection from './sections/central/CentralSection.tsx'
 import CaseCameras from './components/CaseCameras.tsx'
 import EnableWarningsDialog from './components/EnableWarningsDialog.tsx'
-import NoticeDialog from './components/NoticeDialog.tsx'
 import PointsSection from './sections/points/PointsSection.tsx'
 import SettingsSection from './sections/settings/SettingsSection.tsx'
 import WaitingAlerts from './components/WaitingAlerts.tsx'
@@ -182,7 +182,7 @@ function LoadedMonitoringCenter({ data }: { data: ReturnType<typeof loadData> })
   return (
     <div className="flex min-h-dvh bg-sidebar font-app">
       <Sidebar items={items} userName={user.name} signOutHref={import.meta.env.BASE_URL} />
-      <main className="my-3 mr-3 flex min-w-0 flex-1 flex-col gap-8 rounded-[1.75rem] bg-background px-4 py-8 md:px-10 md:pt-11 md:pb-10 xl:h-[calc(100dvh-1.5rem)] xl:min-h-160">
+      <main className="my-3 mr-3 flex min-w-0 flex-1 flex-col gap-8 rounded-card bg-background px-4 py-8 md:px-10 md:pt-11 md:pb-10 xl:h-[calc(100dvh-1.5rem)] xl:min-h-160">
         {current === 'central' ? (
           <CentralSection
             title={t('monitoringCenter.sections.central.title')}

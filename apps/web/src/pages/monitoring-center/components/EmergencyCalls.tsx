@@ -1,6 +1,5 @@
 import { useTranslation } from 'react-i18next'
-import { buttonVariants } from '@/shared/components/ui/button.tsx'
-import { cn } from '@/shared/lib/utils.ts'
+import Button from '@/shared/components/Button.tsx'
 
 const otherServices = [
   { name: 'ambulance', number: '192' },
@@ -11,29 +10,20 @@ function EmergencyCalls({ onCall }: { onCall: (number: string) => void }) {
   const { t } = useTranslation()
   return (
     <div className="flex flex-col gap-2.5">
-      <a
-        href="tel:190"
-        onClick={() => onCall('190')}
-        className={cn(
-          buttonVariants(),
-          'h-13 rounded-full bg-destructive text-base font-semibold text-brand-ground hover:bg-destructive/85',
-        )}
-      >
+      <Button href="tel:190" variant="danger" onClick={() => onCall('190')}>
         {t('monitoringCenter.alert.callPolice')} · 190
-      </a>
+      </Button>
       <div className="grid grid-cols-2 gap-2.5">
         {otherServices.map(({ name, number }) => (
-          <a
+          <Button
             key={number}
             href={`tel:${number}`}
+            variant="ghost"
+            size="sm"
             onClick={() => onCall(number)}
-            className={cn(
-              buttonVariants({ variant: 'ghost' }),
-              'h-10 rounded-full font-semibold text-muted-foreground',
-            )}
           >
             {t(`monitoringCenter.alert.${name}`)} · {number}
-          </a>
+          </Button>
         ))}
       </div>
     </div>

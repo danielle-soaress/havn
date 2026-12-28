@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next'
-import { Button } from '@/shared/components/ui/button.tsx'
+import Button from '@/shared/components/Button.tsx'
 import Tray from './Tray.tsx'
 
 function PendingCloseNotice({ operatorName, onContinue }: { operatorName?: string; onContinue: () => void }) {
@@ -10,7 +10,7 @@ function PendingCloseNotice({ operatorName, onContinue }: { operatorName?: strin
 
   return (
     <Tray title={title}>
-      <Button onClick={onContinue} className="h-10 rounded-full">
+      <Button variant="brand" onClick={onContinue} size="sm">
         {t('monitoringCenter.alert.continue')}
       </Button>
     </Tray>

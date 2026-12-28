@@ -5,9 +5,10 @@ import type { Alert } from '@/domain/alerts/alerts.ts'
 import { groupByUnit, locationsInUnit, pointsInLocations } from '@/domain/points/points-service.ts'
 import type { Point, PointsData } from '@/domain/points/points.ts'
 import PageHeader from '@/shared/components/PageHeader.tsx'
-import SearchField from '@/shared/components/SearchField.tsx'
+import SearchFilter from '@/shared/components/filters/SearchFilter.tsx'
+import ToggleFilter from '@/shared/components/filters/ToggleFilter.tsx'
 import { formatElapsed } from '@/shared/lib/time.ts'
-import OfflineFilter from './components/OfflineFilter.tsx'
+import StatusIcon from '../../components/StatusIcon.tsx'
 import PointItem from '../../components/PointItem.tsx'
 import PointsLocationCard from './components/PointsLocationCard.tsx'
 import PointsUnitGroup from './components/PointsUnitGroup.tsx'
@@ -28,7 +29,7 @@ function PointsSection({ data, alerts }: { data: PointsData; alerts: Alert[] }) 
     <>
       <PageHeader title={t('monitoringCenter.sections.points.title')} />
       <div className="-mt-1 flex shrink-0 flex-wrap items-center gap-3">
-        <SearchField
+        <SearchFilter
           label={t('monitoringCenter.points.search')}
           clearLabel={t('monitoringCenter.points.clearSearch')}
           value={query}
@@ -45,10 +46,16 @@ function PointsSection({ data, alerts }: { data: PointsData; alerts: Alert[] }) 
             onChange={setUnitId}
           />
         )}
-        <OfflineFilter count={offlineCount} active={offlineOnly} onChange={setOfflineOnly} />
+        <ToggleFilter
+          label={t('monitoringCenter.status.offline')}
+          icon={<StatusIcon status="offline" size="sm" />}
+          count={offlineCount}
+          active={offlineOnly}
+          onChange={setOfflineOnly}
+        />
       </div>
       {groups.length > 0 ? (
-        <div className="no-scrollbar relative -mt-1 flex min-h-0 flex-1 flex-col gap-5 outline-none focus-visible:ring-2 focus-visible:ring-ring xl:-mb-10 xl:overflow-y-auto xl:mask-b-from-[calc(100%-4.5rem)] xl:pb-18">
+        <div className="no-scrollbar relative -mt-1 flex min-h-0 flex-1 flex-col gap-5 focus-ring xl:-mb-10 xl:overflow-y-auto xl:mask-b-from-[calc(100%-4.5rem)] xl:pb-18">
           {groups.map(({ unit, parentName, locations: shown }) => (
             <PointsUnitGroup
               key={unit?.id ?? 'no-unit'}

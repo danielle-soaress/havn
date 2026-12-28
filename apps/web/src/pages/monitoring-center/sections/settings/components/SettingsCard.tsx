@@ -1,4 +1,5 @@
 import { useId, type ReactNode } from 'react'
+import Card from '@/shared/components/Card.tsx'
 import { cn } from '@/shared/lib/utils.ts'
 
 function SettingsCard({
@@ -12,10 +13,11 @@ function SettingsCard({
 }) {
   const titleId = useId()
   return (
-    <section
+    <Card
+      as="section"
       aria-labelledby={titleId}
       className={cn(
-        'grid shrink-0 gap-5 rounded-[1.75rem] bg-card p-5 md:p-7',
+        'grid shrink-0 gap-5',
         titleBeside && 'xl:grid-cols-[13.75rem_minmax(0,1fr)] xl:gap-8',
       )}
     >
@@ -23,7 +25,7 @@ function SettingsCard({
         {title}
       </h2>
       {children}
-    </section>
+    </Card>
   )
 }
 

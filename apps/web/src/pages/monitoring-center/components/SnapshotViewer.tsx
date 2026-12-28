@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { secondsFromSignal, signalSnapshot } from '@/domain/alerts/alerts-service.ts'
 import type { Alert, Snapshot } from '@/domain/alerts/alerts.ts'
+import Card from '@/shared/components/Card.tsx'
 import { formatOffset, formatTimeWithSeconds } from '@/shared/lib/time.ts'
 import { cn } from '@/shared/lib/utils.ts'
 import { useScrollEdges } from '../hooks/useScrollEdges.ts'
@@ -28,9 +29,9 @@ function SnapshotViewer({ alert, snapshots }: { alert: Alert; snapshots: Snapsho
 
   if (!current) {
     return (
-      <p className="grid aspect-4/3 place-items-center rounded-[1.25rem] bg-muted text-sm text-muted-foreground">
+      <Card as="p" level="tile" flush className="grid aspect-4/3 place-items-center text-sm text-muted-foreground">
         {t('monitoringCenter.alert.noSnapshots')}
-      </p>
+      </Card>
     )
   }
 
@@ -39,7 +40,7 @@ function SnapshotViewer({ alert, snapshots }: { alert: Alert; snapshots: Snapsho
 
   return (
     <div className="flex min-w-0 flex-col gap-4">
-      <div className="relative overflow-hidden rounded-[1.25rem] bg-muted">
+      <Card level="tile" flush className="relative overflow-hidden">
         <img
           src={current.url}
           alt={
@@ -50,7 +51,7 @@ function SnapshotViewer({ alert, snapshots }: { alert: Alert; snapshots: Snapsho
           className="block aspect-[auto_4/3] w-full"
         />
         {current.handBox && <HandMark box={current.handBox} />}
-      </div>
+      </Card>
       <ul
         ref={ref}
         aria-label={t('monitoringCenter.alert.snapshots')}
@@ -71,7 +72,7 @@ function SnapshotViewer({ alert, snapshots }: { alert: Alert; snapshots: Snapsho
               <img
                 src={snapshot.url}
                 alt=""
-                className="block aspect-16/10 w-full rounded-[0.875rem] bg-muted object-cover outline-2 outline-offset-2 outline-transparent group-hover:outline-border group-focus-visible:outline-foreground group-aria-pressed:outline-brand group-aria-pressed:group-focus-visible:outline-foreground"
+                className="block aspect-16/10 w-full rounded-control bg-muted object-cover outline-2 outline-offset-2 outline-transparent group-hover:outline-border group-focus-visible:outline-foreground group-aria-pressed:outline-brand group-aria-pressed:group-focus-visible:outline-foreground"
               />
               {label(snapshot)}
             </button>

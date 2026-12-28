@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next'
 import type { HandlingCheck } from '@/domain/alerts/alerts.ts'
-import { Button } from '@/shared/components/ui/button.tsx'
+import Button from '@/shared/components/Button.tsx'
 import Tray from './Tray.tsx'
 
 function HandlingNotice({ check, onConfirm }: { check: HandlingCheck; onConfirm: () => void }) {
@@ -18,7 +18,7 @@ function HandlingNotice({ check, onConfirm }: { check: HandlingCheck; onConfirm:
 
   return (
     <Tray title={t('monitoringCenter.alert.stillHandling')}>
-      <Button variant="neutral" onClick={onConfirm} className="h-10 rounded-full">
+      <Button variant="neutral" onClick={onConfirm} size="sm">
         {t('monitoringCenter.alert.confirmHandling')}
       </Button>
     </Tray>

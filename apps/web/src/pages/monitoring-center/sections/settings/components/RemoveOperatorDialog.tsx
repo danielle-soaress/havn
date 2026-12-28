@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import ActionButton from '@/shared/components/ActionButton.tsx'
-import Modal from './Modal.tsx'
+import Button from '@/shared/components/Button.tsx'
+import Dialog, { DialogActions } from '@/shared/components/Dialog.tsx'
 
 function RemoveOperatorDialog({
   name,
@@ -21,20 +21,20 @@ function RemoveOperatorDialog({
   }
 
   return (
-    <Modal
+    <Dialog
       title={t('monitoringCenter.settings.operators.remove.title', { name })}
       description={t('monitoringCenter.settings.operators.remove.text')}
       onClose={onClose}
     >
-      <div className="flex justify-end gap-2">
-        <ActionButton type="button" variant="ghost" size="sm" onClick={onClose}>
+      <DialogActions>
+        <Button variant="ghost" size="sm" onClick={onClose}>
           {t('common.cancel')}
-        </ActionButton>
-        <ActionButton type="button" size="sm" disabled={sending} onClick={() => void remove()}>
+        </Button>
+        <Button size="sm" disabled={sending} onClick={() => void remove()}>
           {t('monitoringCenter.settings.operators.remove.action')}
-        </ActionButton>
-      </div>
-    </Modal>
+        </Button>
+      </DialogActions>
+    </Dialog>
   )
 }
 

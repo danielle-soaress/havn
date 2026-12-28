@@ -1,7 +1,8 @@
 import { CaretLeftIcon, CaretRightIcon, type Icon } from '@phosphor-icons/react'
 import { useTranslation } from 'react-i18next'
 import type { Alert } from '@/domain/alerts/alerts.ts'
-import { Button } from '@/shared/components/ui/button.tsx'
+import Button from '@/shared/components/Button.tsx'
+import IconButton from '@/shared/components/IconButton.tsx'
 import { formatTime } from '@/shared/lib/time.ts'
 import { cn } from '@/shared/lib/utils.ts'
 import { useScrollEdges } from '../hooks/useScrollEdges.ts'
@@ -27,15 +28,12 @@ function CaseCameras({
   const { t } = useTranslation()
   const { ref, edges } = useScrollEdges<HTMLUListElement>(cameras.map(({ alert }) => alert.id).join())
 
-  const arrow = (label: string, Glyph: Icon, direction: 1 | -1) => (
-    <button
-      type="button"
-      aria-label={label}
+  const arrow = (label: string, glyph: Icon, direction: 1 | -1) => (
+    <IconButton
+      icon={glyph}
+      label={label}
       onClick={() => ref.current?.scrollBy({ left: direction * SCROLL_STEP * ref.current.clientWidth })}
-      className="grid size-11 shrink-0 cursor-pointer place-items-center rounded-full bg-muted outline-none hover:bg-[color-mix(in_oklch,var(--muted),var(--foreground)_6%)] focus-visible:ring-2 focus-visible:ring-ring"
-    >
-      <Glyph aria-hidden className="size-5" />
-    </button>
+    />
   )
 
   return (
@@ -55,7 +53,7 @@ function CaseCameras({
             <a
               href={alertHash(alert.id)}
               aria-current={alert.id === currentId}
-              className="flex min-w-58 items-center gap-3 rounded-[0.875rem] py-2.5 pr-4 pl-2.5 outline-none hover:bg-foreground/6 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset aria-[current=true]:bg-foreground/12"
+              className="flex min-w-58 items-center gap-3 focus-ring rounded-control py-2.5 pr-4 pl-2.5 hover:bg-foreground/6 focus-visible:ring-inset aria-[current=true]:bg-foreground/12"
             >
               <StatusIcon status={alert.status} />
               <span className="flex min-w-0 flex-1 flex-col gap-1.5 text-sm leading-none font-semibold">
@@ -72,7 +70,7 @@ function CaseCameras({
         ))}
       </ul>
       {edges.after && arrow(t('monitoringCenter.alert.nextCameras'), CaretRightIcon, 1)}
-      <Button variant="ghost" onClick={onSplit} className="ml-auto h-10 rounded-full px-4 text-muted-foreground">
+      <Button variant="ghost" size="sm" onClick={onSplit} className="ml-auto">
         {t('monitoringCenter.alert.splitCase')}
       </Button>
     </div>

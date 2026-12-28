@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next'
 import type { SnapshotRequest } from '@/domain/alerts/alerts.ts'
-import { Button } from '@/shared/components/ui/button.tsx'
+import Button from '@/shared/components/Button.tsx'
 import Tray from './Tray.tsx'
 
 function SnapshotRequestNotice({ request, onRequest }: { request: SnapshotRequest; onRequest: () => void }) {
@@ -10,7 +10,7 @@ function SnapshotRequestNotice({ request, onRequest }: { request: SnapshotReques
 
   return (
     <Tray role="status" title={t('monitoringCenter.alert.snapshotFailed')}>
-      <Button variant="neutral" onClick={onRequest} className="h-10 rounded-full">
+      <Button variant="neutral" onClick={onRequest} size="sm">
         {t('monitoringCenter.alert.requestAgain')}
       </Button>
     </Tray>

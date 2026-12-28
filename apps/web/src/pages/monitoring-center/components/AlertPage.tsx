@@ -3,7 +3,8 @@ import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { canRequestSnapshot, handlingCheck, lastOperatorName } from '@/domain/alerts/alerts-service.ts'
 import type { Alert, AlertDetails, AlertOutcome, SnapshotRequest } from '@/domain/alerts/alerts.ts'
-import { Button } from '@/shared/components/ui/button.tsx'
+import Button from '@/shared/components/Button.tsx'
+import IconButton from '@/shared/components/IconButton.tsx'
 import { cn } from '@/shared/lib/utils.ts'
 import AlertFacts from './AlertFacts.tsx'
 import AlertHistory from './AlertHistory.tsx'
@@ -63,16 +64,15 @@ function AlertPage({
 
   return (
     <div className="flex min-h-dvh bg-sidebar p-3 font-app">
-      <main className="grid min-w-0 flex-1 gap-8 rounded-[1.75rem] bg-background p-4 md:p-7 xl:grid-cols-[minmax(0,1fr)_20.25rem] xl:pl-10">
+      <main className="grid min-w-0 flex-1 gap-8 rounded-card bg-background p-4 md:p-7 xl:grid-cols-[minmax(0,1fr)_20.25rem] xl:pl-10">
         <div className="flex min-w-0 flex-col gap-6">
           <header className="flex items-center gap-4 md:gap-5">
-            <a
+            <IconButton
               href="#central"
-              aria-label={t('monitoringCenter.alert.backToCenter')}
-              className="grid size-12 shrink-0 place-items-center rounded-full bg-muted outline-none hover:bg-[color-mix(in_oklch,var(--muted),var(--foreground)_6%)] focus-visible:ring-2 focus-visible:ring-ring"
-            >
-              <ArrowLeftIcon aria-hidden className="size-5.5" />
-            </a>
+              icon={ArrowLeftIcon}
+              label={t('monitoringCenter.alert.backToCenter')}
+              size="lg"
+            />
             <div className="min-w-0">
               <div className="flex flex-wrap items-center gap-x-3.5 gap-y-1">
                 <h1
@@ -119,15 +119,16 @@ function AlertPage({
                   ) : (
                     <div className="grid auto-cols-fr grid-flow-col gap-2">
                       <Button
+                        variant="brand"
+                        size="sm"
+                        icon={CheckCircleIcon}
                         autoFocus={step === 'returned'}
                         onClick={() => setStep('closing')}
-                        className="h-10 rounded-full"
                       >
-                        <CheckCircleIcon aria-hidden className="size-5" />
                         {t('monitoringCenter.alert.finish')}
                       </Button>
                       {!snapshotRequest && canRequestSnapshot(details.snapshots) && (
-                        <Button variant="neutral" onClick={onRequestSnapshot} className="h-10 rounded-full">
+                        <Button variant="neutral" size="sm" onClick={onRequestSnapshot}>
                           {t('monitoringCenter.alert.requestSnapshot')}
                         </Button>
                       )}

@@ -3,6 +3,7 @@ import { alertsTimeline, canOpen, hasOpenAlerts, isHandledBy } from '@/domain/al
 import type { Alert } from '@/domain/alerts/alerts.ts'
 import { describePoint } from '@/domain/points/points-service.ts'
 import type { Location, Point, Unit } from '@/domain/points/points.ts'
+import Card from '@/shared/components/Card.tsx'
 import Panel from '@/shared/components/Panel.tsx'
 import AlertItem from '../../../components/AlertItem.tsx'
 
@@ -29,10 +30,10 @@ function AlertsPanel({
     <Panel title={t('monitoringCenter.alerts.title')} className={className}>
       <div className="no-scrollbar relative -mx-2 flex min-h-0 flex-1 flex-col gap-7 xl:-mb-7 xl:overflow-y-auto xl:mask-b-from-[calc(100%-4.5rem)] xl:pb-10">
         {!hasOpenAlerts(alerts) && (
-          <div className="shrink-0 rounded-[1.25rem] bg-muted px-5 py-4.5">
+          <Card level="tile" className="shrink-0">
             <p className="text-base leading-5 font-bold">{t('monitoringCenter.alerts.empty')}</p>
             <p className="mt-1 text-sm text-balance text-muted-foreground">{t('monitoringCenter.alerts.keepOpen')}</p>
-          </div>
+          </Card>
         )}
         <ol className="flex flex-col pt-2">
           {alertsTimeline(alerts).map((alert) => {
