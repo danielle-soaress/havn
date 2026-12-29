@@ -244,39 +244,6 @@ isOneToOne: false
             "add_alert_snapshot":
 { Args: { "captured_at": string,"evidence_hash": string,"hand_box"?: Json,"signal_id": string,"snapshot_path": string }; Returns: number
                            },
-"add_requested_snapshot":
-{ Args: { "captured_at": string,"evidence_hash": string,"request_id": string,"snapshot_path": string }; Returns: number
-                           },
-"confirm_handling":
-{ Args: { "alert_id": string }; Returns: {
-              "assigned_at": string | null,
-"assigned_to": string | null,
-"case_id": string | null,
-"confirmed_at": string | null,
-"created_at": string,
-"detected_at": string,
-"ended_at": string | null,
-"gps_accuracy_m": number | null,
-"help_called_at": string | null,
-"id": string,
-"latitude": number | null,
-"longitude": number | null,
-"operator_seen_at": string | null,
-"org_id": string,
-"org_notified_at": string | null,
-"point_id": string,
-"rules_version": string,
-"status": string,
-"trigger_type": string,
-"unit_notified_at": string | null,
-"waiting_since": string
-            }[]
-                          SetofOptions: {
-        from: "*"
-        to: "alerts"
-        isOneToOne: false
-        isSetofReturn: true
-      } },
 "finish_case":
 { Args: { "alert_id": string,"outcome": string }; Returns: {
               "assigned_at": string | null,
@@ -307,7 +274,7 @@ isOneToOne: false
         isOneToOne: false
         isSetofReturn: true
       } },
-"join_case":
+"keep_handling_case":
 { Args: { "alert_id": string }; Returns: {
               "assigned_at": string | null,
 "assigned_to": string | null,
@@ -337,7 +304,7 @@ isOneToOne: false
         isOneToOne: false
         isSetofReturn: true
       } },
-"leave_case":
+"leave_case_open":
 { Args: Record<PropertyKey, never>; Returns: {
               "assigned_at": string | null,
 "assigned_to": string | null,
@@ -367,7 +334,67 @@ isOneToOne: false
         isOneToOne: false
         isSetofReturn: true
       } },
-"record_help_called":
+"mark_as_another_case":
+{ Args: { "alert_id": string }; Returns: {
+              "assigned_at": string | null,
+"assigned_to": string | null,
+"case_id": string | null,
+"confirmed_at": string | null,
+"created_at": string,
+"detected_at": string,
+"ended_at": string | null,
+"gps_accuracy_m": number | null,
+"help_called_at": string | null,
+"id": string,
+"latitude": number | null,
+"longitude": number | null,
+"operator_seen_at": string | null,
+"org_id": string,
+"org_notified_at": string | null,
+"point_id": string,
+"rules_version": string,
+"status": string,
+"trigger_type": string,
+"unit_notified_at": string | null,
+"waiting_since": string
+            }[]
+                          SetofOptions: {
+        from: "*"
+        to: "alerts"
+        isOneToOne: false
+        isSetofReturn: true
+      } },
+"mark_as_same_case":
+{ Args: { "alert_id": string }; Returns: {
+              "assigned_at": string | null,
+"assigned_to": string | null,
+"case_id": string | null,
+"confirmed_at": string | null,
+"created_at": string,
+"detected_at": string,
+"ended_at": string | null,
+"gps_accuracy_m": number | null,
+"help_called_at": string | null,
+"id": string,
+"latitude": number | null,
+"longitude": number | null,
+"operator_seen_at": string | null,
+"org_id": string,
+"org_notified_at": string | null,
+"point_id": string,
+"rules_version": string,
+"status": string,
+"trigger_type": string,
+"unit_notified_at": string | null,
+"waiting_since": string
+            }[]
+                          SetofOptions: {
+        from: "*"
+        to: "alerts"
+        isOneToOne: false
+        isSetofReturn: true
+      } },
+"record_emergency_call":
 { Args: { "alert_id": string,"called_number": string }; Returns: {
               "assigned_at": string | null,
 "assigned_to": string | null,
@@ -403,36 +430,12 @@ isOneToOne: false
 "request_snapshot":
 { Args: { "alert_id": string }; Returns: string
                            },
-"split_case":
-{ Args: { "alert_id": string }; Returns: {
-              "assigned_at": string | null,
-"assigned_to": string | null,
-"case_id": string | null,
-"confirmed_at": string | null,
-"created_at": string,
-"detected_at": string,
-"ended_at": string | null,
-"gps_accuracy_m": number | null,
-"help_called_at": string | null,
-"id": string,
-"latitude": number | null,
-"longitude": number | null,
-"operator_seen_at": string | null,
-"org_id": string,
-"org_notified_at": string | null,
-"point_id": string,
-"rules_version": string,
-"status": string,
-"trigger_type": string,
-"unit_notified_at": string | null,
-"waiting_since": string
-            }[]
-                          SetofOptions: {
-        from: "*"
-        to: "alerts"
-        isOneToOne: false
-        isSetofReturn: true
-      } },
+"send_requested_snapshot":
+{ Args: { "captured_at": string,"evidence_hash": string,"request_id": string,"snapshot_path": string }; Returns: number
+                           },
+"server_time":
+{ Args: Record<PropertyKey, never>; Returns: string
+                           },
 "submit_alert":
 { Args: { "detected_at": string,"evidence_hash": string,"gps_accuracy_m"?: number,"hand_box"?: Json,"latitude"?: number,"longitude"?: number,"preset": string,"rules_version": string,"signal_id": string,"snapshot_path": string }; Returns: string
                            },

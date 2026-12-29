@@ -143,7 +143,7 @@ pnpm install
 pnpm db:start
 ```
 
-`db:start` applies the migrations in `apps/supabase/`, loads the sample data in `seed.sql` and prints the local API URL and the publishable (`anon`) key. `pnpm db:reset` rebuilds the local database from scratch, and `pnpm db:stop` shuts it down. After changing a migration, `pnpm db:types` updates the database types the website uses.
+`db:start` applies the migrations in `apps/supabase/`, loads the sample data in `seed.sql` and prints the local API URL and the publishable (`anon`) key. After pulling a new migration, `pnpm db:migrate` applies it and keeps your local data. `pnpm db:reset` rebuilds the local database from scratch, and `pnpm db:stop` shuts it down. After changing a migration, `pnpm db:types` updates the database types the website uses.
 
 **3. Configure the environment**
 
