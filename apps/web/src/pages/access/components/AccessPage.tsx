@@ -16,7 +16,7 @@ function AccessPage({
 }) {
   const { t } = useTranslation()
   return (
-    <div hidden={hidden} className="grid flex-1 font-app text-sm leading-[1.6] lg:grid-cols-[2fr_3fr]">
+    <div hidden={hidden} className="grid flex-1 font-app text-sm leading-[1.6] lg:grid-cols-[11fr_9fr]">
       {panel}
       <main className="relative -mt-px flex min-w-0 flex-col gap-10 bg-background px-6 py-12 md:px-18 lg:mt-0 lg:-ml-px lg:px-[2.5vw]">
         {showSignIn && (

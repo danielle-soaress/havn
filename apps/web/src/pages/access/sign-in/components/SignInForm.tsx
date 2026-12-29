@@ -54,7 +54,7 @@ function SignInForm({ confirmation }: { confirmation: EmailConfirmation | null }
   )
 
   return (
-    <>
+    <div className="mx-auto flex w-full max-w-120 flex-col gap-8">
       <div>
         <h1 className="text-[2rem] leading-[1.15] font-bold">{t('common.signIn')}</h1>
         <p className="mt-2 text-muted-foreground">{t('access.signIn.text')}</p>
@@ -98,7 +98,7 @@ function SignInForm({ confirmation }: { confirmation: EmailConfirmation | null }
       </form>
       <div className="flex flex-col gap-3">
         <p className="text-xs text-muted-foreground">{t('access.signIn.noAccount')}</p>
-        <div className="grid gap-2 sm:grid-cols-2">
+        <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
           <Button href={links.demoSignUp} variant="soft" size="sm">
             {t('common.signUpDemo')}
           </Button>
@@ -107,7 +107,7 @@ function SignInForm({ confirmation }: { confirmation: EmailConfirmation | null }
           </Button>
         </div>
       </div>
-    </>
+    </div>
   )
 }
 
