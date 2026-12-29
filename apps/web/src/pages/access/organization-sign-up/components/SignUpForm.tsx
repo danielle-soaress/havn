@@ -1,15 +1,13 @@
-import { LaptopIcon, WarningCircleIcon } from '@phosphor-icons/react'
+import { WarningCircleIcon } from '@phosphor-icons/react'
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { useTranslation } from 'react-i18next'
 import { MAX_NAME_LENGTH, MIN_PASSWORD_LENGTH } from '@/domain/accounts/accounts-service.ts'
 import type { OrganizationSignUp, SignUpFailure } from '@/domain/accounts/accounts.ts'
-import SignUpChoice from '@/pages/access/components/SignUpChoice.tsx'
 import Notice from '@/shared/components/Notice.tsx'
 import Panel from '@/shared/components/Panel.tsx'
 import { BRAZIL_TIME_ZONES, DEFAULT_TIME_ZONE } from '@/shared/config/time-zones.ts'
 import Button from '@/shared/components/Button.tsx'
 import { SelectField, TextField } from '@/shared/components/Field.tsx'
-import { links } from '@/shared/lib/links.ts'
 
 const sideBySideWhenFits =
   'grid grid-cols-[repeat(auto-fit,minmax(min(100%,max(15.25rem,40%)),1fr))] gap-x-6 gap-y-7'
@@ -131,12 +129,7 @@ function SignUpForm({
           />
         </div>
       </Panel>
-      <div className="flex flex-wrap-reverse gap-3 *:grow *:basis-68">
-        <SignUpChoice href={links.demoSignUp} icon={LaptopIcon} question={t('access.organizationSignUp.onlyTesting')}>
-          {t('access.demoSignUp.title')}
-        </SignUpChoice>
-        <Button type="submit">{t('common.signUpOrganization')}</Button>
-      </div>
+      <Button type="submit">{t('common.signUpOrganization')}</Button>
       {failure && (
         <div ref={failureNotice} role="alert">
           <Notice icon={WarningCircleIcon} tone="danger">

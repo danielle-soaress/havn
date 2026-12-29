@@ -5,9 +5,11 @@ import { DEMO_SIGN_UP_OPEN, createDemoAccount } from '@/domain/accounts/accounts
 import type { DemoSignUp as SignUp } from '@/domain/accounts/accounts.ts'
 import AccessComingSoon from '@/pages/access/components/AccessComingSoon.tsx'
 import AccessPage from '@/pages/access/components/AccessPage.tsx'
+import OtherSignUpLink from '@/pages/access/components/OtherSignUpLink.tsx'
 import PhotoPanel from '@/pages/access/components/PhotoPanel.tsx'
 import LoadingScreen from '@/shared/components/LoadingScreen.tsx'
 import Notice from '@/shared/components/Notice.tsx'
+import { links } from '@/shared/lib/links.ts'
 import { withTimeToRead } from '@/shared/lib/withTimeToRead.ts'
 import laptop from './assets/laptop.webp'
 import DemoSignUpForm from './components/DemoSignUpForm.tsx'
@@ -41,6 +43,11 @@ function DemoSignUp() {
       <AccessPage
         hidden={creatingAccount}
         showSignIn={DEMO_SIGN_UP_OPEN && !sentTo}
+        otherSignUp={
+          <OtherSignUpLink href={links.organizationSignUp} question={t('access.demoSignUp.forOrganization')}>
+            {t('common.signUpOrganization')}
+          </OtherSignUpLink>
+        }
         panel={
           <PhotoPanel
             photo={laptop}
