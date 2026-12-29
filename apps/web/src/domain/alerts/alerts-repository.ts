@@ -21,7 +21,7 @@ const LOAD_TIMEOUT_MS = 10_000
 
 let simulation: { startedAt: number; pace: number } | null = null
 
-export function serverTime(): Date {
+export function currentTime(): Date {
   if (!simulation) return new Date()
   return new Date(mockNow.getTime() + (Date.now() - simulation.startedAt) * simulation.pace)
 }
@@ -122,13 +122,13 @@ export async function recordEvents(
   events: NewAlertEvent[],
   userName?: string,
 ): Promise<AlertEvent[]> {
-  return events.map((event) => ({ ...event, at: serverTime(), userName }))
+  return events.map((event) => ({ ...event, at: currentTime(), userName }))
 }
 
 export async function takeAlert(alert: Alert, operator: Operator): Promise<TakenAlert> {
   const other = takenByOthers[alert.id]
   return {
-    alert: { ...alert, status: 'acknowledged', assignedTo: (other ?? operator).id, assignedAt: serverTime() },
+    alert: { ...alert, status: 'acknowledged', assignedTo: (other ?? operator).id, assignedAt: currentTime() },
     takenBy: other?.name ?? null,
   }
 }
@@ -151,31 +151,31 @@ export async function returnToUnit(alert: Alert): Promise<Alert> {
     assignedAt: null,
     helpCalledAt: null,
     confirmedAt: null,
-    waitingSince: serverTime(),
+    waitingSince: currentTime(),
     unitNotifiedAt: null,
     orgNotifiedAt: null,
   }
 }
 
 export async function notifyUnit(alert: Alert): Promise<Alert> {
-  return { ...alert, unitNotifiedAt: serverTime() }
+  return { ...alert, unitNotifiedAt: currentTime() }
 }
 
 export async function notifyOrganization(alert: Alert): Promise<Alert> {
-  return { ...alert, orgNotifiedAt: serverTime() }
+  return { ...alert, orgNotifiedAt: currentTime() }
 }
 
 export async function markHelpCalled(alerts: Alert[]): Promise<Alert[]> {
-  return alerts.map((alert) => ({ ...alert, helpCalledAt: serverTime() }))
+  return alerts.map((alert) => ({ ...alert, helpCalledAt: currentTime() }))
 }
 
 export async function confirmHandling(alerts: Alert[]): Promise<Alert[]> {
-  return alerts.map((alert) => ({ ...alert, confirmedAt: serverTime() }))
+  return alerts.map((alert) => ({ ...alert, confirmedAt: currentTime() }))
 }
 
 export async function requestSnapshot(alert: Alert): Promise<Snapshot> {
   const url = await answerFromCamera(alert)
-  const capturedAt = serverTime()
+  const capturedAt = currentTime()
   return { id: `${alert.id}-${capturedAt.getTime()}`, url, capturedAt, handBox: null, requested: true }
 }
 
