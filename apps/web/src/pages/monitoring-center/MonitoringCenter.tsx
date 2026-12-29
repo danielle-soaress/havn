@@ -64,12 +64,7 @@ function LoadedMonitoringCenter({
   const current = sectionFromHash(useHash(), user.role)
   const { audio, enable } = useWarningPermission()
   const now = useNow()
-  const { pointsData, alerts, notice, failure, inHands, opened, openAlert, ...actions } = useAlerts(
-    initialAlerts,
-    initialPoints,
-    user,
-    audio !== null,
-  )
+  const { pointsData, alerts, notice, failure, inHands, opened, openAlert, ...actions } = useAlerts(initialAlerts, initialPoints, user)
   const describe = (alert: Alert) => {
     const { name, ...point } = describePoint(alert.pointId, pointsData)
     return { ...point, alert, pointName: name }

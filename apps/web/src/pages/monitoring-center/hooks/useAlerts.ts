@@ -12,7 +12,6 @@ import {
   recordSnapshotsViewed,
   requestSnapshot as sendSnapshotRequest,
   markAsAnotherCase as sendAnotherCase,
-  startSimulation,
   takeAlert,
   watchAlerts,
   watchDetails,
@@ -40,7 +39,7 @@ function showCenter() {
   window.location.hash = '#central'
 }
 
-export function useAlerts(initialAlerts: Alert[], initialPoints: PointsData, operator: SignedInUser, ready: boolean) {
+export function useAlerts(initialAlerts: Alert[], initialPoints: PointsData, operator: SignedInUser) {
   const [pointsData, setPointsData] = useState(initialPoints)
   const [alerts, setAlerts] = useState(initialAlerts)
   const [details, setDetails] = useState<{ alertId: string; loaded: AlertDetails } | null>(null)
@@ -152,15 +151,6 @@ export function useAlerts(initialAlerts: Alert[], initialPoints: PointsData, ope
   useEffect(() => {
     if (openedAlertId) return watchDetails(openedAlertId, (loaded) => setDetails({ alertId: openedAlertId, loaded }))
   }, [openedAlertId])
-
-  const showInHands = useEffectEvent(() => {
-    if (inHands) show(inHands)
-  })
-  const simulate = useEffectEvent(() => startSimulation(operator))
-
-  useEffect(() => {
-    if (ready && simulate()) showInHands()
-  }, [ready])
 
   return {
     pointsData,
