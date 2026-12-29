@@ -7,6 +7,8 @@ const PREVIOUS_ALERTS_MAX = 20
 const TIMEOUT_MS = 5_000
 const IMAGE_TIMEOUT_MS = 10_000
 const SNAPSHOTS_BUCKET = 'snapshots'
+const ALERT_SUMMARY =
+  'id, point_id, status, assigned_to, case_id, detected_at, created_at, waiting_since, unit_notified_at, org_notified_at, assigned_at, help_called_at, confirmed_at'
 
 const historyEvents: AlertEventType[] = [
   'signal_confirmed',
@@ -40,7 +42,12 @@ export async function syncClock(): Promise<void> {
 
 const dateOrNull = (value: string | null) => (value === null ? null : new Date(value))
 
-function toAlert(row: Tables<'alerts'>): Alert {
+type AlertSummary = Omit<
+  Tables<'alerts'>,
+  'org_id' | 'trigger_type' | 'rules_version' | 'operator_seen_at' | 'ended_at'
+>
+
+function toAlert(row: AlertSummary): Alert {
   return {
     id: row.id,
     pointId: row.point_id,
@@ -63,7 +70,7 @@ export async function loadAlerts(): Promise<Alert[]> {
   const since = new Date(currentTime().getTime() - TIMELINE_HOURS * 3_600_000).toISOString()
   const { data } = await supabase()
     .from('alerts')
-    .select('*')
+    .select(ALERT_SUMMARY)
     .or(`status.in.(new,acknowledged,pending_close),created_at.gte.${since}`)
     .order('created_at', { ascending: false })
     .abortSignal(timeout())
@@ -151,12 +158,12 @@ function toEvent(row: Pick<Tables<'alert_events'>, 'event_type' | 'recorded_at' 
 export async function loadDetails(id: string, images: Map<string, string>): Promise<AlertDetails> {
   const { data: alert } = await supabase()
     .from('alerts')
-    .select('point_id, latitude, longitude, gps_accuracy_m')
+    .select('point_id')
     .eq('id', id)
     .abortSignal(timeout())
     .single()
     .throwOnError()
-  const [snapshots, events, previous] = await Promise.all([
+  const [snapshots, events, position, previous] = await Promise.all([
     supabase().from('alert_snapshots').select('*').eq('alert_id', id).order('captured_at').abortSignal(timeout()).throwOnError(),
     supabase()
       .from('alert_events')
@@ -165,6 +172,13 @@ export async function loadDetails(id: string, images: Map<string, string>): Prom
       .in('event_type', historyEvents)
       .order('id')
       .abortSignal(timeout())
+      .throwOnError(),
+    supabase()
+      .from('alert_positions')
+      .select('latitude, longitude, gps_accuracy_m')
+      .eq('alert_id', id)
+      .abortSignal(timeout())
+      .maybeSingle()
       .throwOnError(),
     supabase()
       .from('alerts')
@@ -181,13 +195,12 @@ export async function loadDetails(id: string, images: Map<string, string>): Prom
     Promise.all(snapshots.data.map((row) => toSnapshot(row, images))),
     loadNames([...new Set(events.data.flatMap(({ actor_id }) => actor_id ?? []))]),
   ])
-  const { latitude, longitude, gps_accuracy_m } = alert
+  const gps = position.data
 
   return {
     snapshots: loaded.filter((snapshot) => snapshot !== null),
     events: events.data.map(toEvent),
-    gps:
-      latitude === null || longitude === null ? null : { latitude, longitude, accuracyMeters: gps_accuracy_m ?? 0 },
+    gps: gps && { latitude: gps.latitude, longitude: gps.longitude, accuracyMeters: gps.gps_accuracy_m ?? 0 },
     previous: previous.data.map(({ id: previousId, created_at, status }) => ({
       id: previousId,
       at: new Date(created_at),

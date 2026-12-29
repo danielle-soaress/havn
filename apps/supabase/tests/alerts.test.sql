@@ -3,7 +3,7 @@ begin;
 create extension if not exists pgtap with schema extensions;
 set local search_path = public, extensions;
 
-select plan(50);
+select plan(56);
 
 create function pg_temp.sign_in(user_number int) returns void language sql as $$
   select set_config('role', 'authenticated', true), set_config(
@@ -104,17 +104,19 @@ reset role;
 select is((select count(*)::int from alerts), 3, 'three alerts were created');
 select results_eq($$ select event_type from alert_events where alert_id = pg_temp.signal(1) order by id $$, array['signal_confirmed', 'signal_repeated'], 'the history keeps both signals');
 select is((select count(*)::int from alert_snapshots where alert_id = pg_temp.signal(1)), 3, 'the images of both signals are in the alert');
-select is((select latitude from alerts where id = pg_temp.signal(1)), -23.5::float8, 'an alert from a vehicle keeps its position');
-select is((select latitude from alerts where id = pg_temp.signal(4)), null::float8, 'an alert from a fixed place does not keep a position');
+select is((select latitude from alert_positions where alert_id = pg_temp.signal(1)), -23.5::float8, 'an alert from a vehicle keeps its position');
+select is((select latitude from alert_positions where alert_id = pg_temp.signal(4)), null::float8, 'an alert from a fixed place does not keep a position');
 
 select pg_temp.sign_in(1);
 select is((select count(*)::int from alerts), 3, 'an operator reads the alerts of their unit');
 select is((select count(*)::int from alert_snapshots) + (select count(*)::int from storage.objects), 0, 'an operator does not read images before taking the alert');
+select is((select count(*)::int from alert_positions), 0, 'nor its position');
 select throws_ok($$ update alerts set status = 'ended' $$, '42501', null, 'the web cannot change alerts directly');
 select pg_temp.sign_in(3);
 select is((select count(*)::int from alerts), 0, 'an operator of another unit does not read the alert');
 select pg_temp.sign_in(4);
 select is((select count(*)::int from alerts), 0, 'another organization does not read the alert');
+select is((select count(*)::int from alert_positions), 0, 'nor its position');
 
 reset role;
 update alerts set status = 'acknowledged', assigned_to = '10000000-0000-4000-8000-000000000001', assigned_at = now() where id = pg_temp.signal(1);
@@ -123,9 +125,12 @@ update alerts set org_notified_at = now() where id = pg_temp.signal(4);
 select pg_temp.sign_in(1);
 select results_eq('select distinct alert_id from alert_snapshots order by 1', array[pg_temp.signal(1), pg_temp.signal(3)], 'whoever handles an alert reads its images and the ones from the same location');
 select is((select count(*)::int from storage.objects), 4, 'and only those files');
+select results_eq('select alert_id from alert_positions order by 1', array[pg_temp.signal(1), pg_temp.signal(3)], 'and the positions of the same alerts');
 select pg_temp.sign_in(2);
 select is((select count(*)::int from alerts), 3, 'a colleague still sees the alert on the timeline');
 select is((select count(*)::int from alert_snapshots), 0, 'a colleague does not read its images');
+select is((select count(*)::int from alert_positions), 0, 'nor its position');
+select hasnt_column('public', 'alerts', 'latitude', 'the list of alerts does not carry the position');
 select pg_temp.sign_in(3);
 select results_eq('select id from alerts', array[pg_temp.signal(4)], 'the other units see an alert after they are notified');
 select results_eq('select name from locations', array['Terminal'], 'and where it comes from');
@@ -141,10 +146,11 @@ select results_eq(
 );
 
 update alerts set
-  status = 'pending_close', assigned_to = null, help_called_at = now(), case_id = pg_temp.signal(1), latitude = -10,
+  status = 'pending_close', assigned_to = null, help_called_at = now(), case_id = pg_temp.signal(1),
   detected_at = now() - interval '1 hour', waiting_since = now() - interval '1 hour',
   unit_notified_at = now(), org_notified_at = now()
 where id = pg_temp.signal(1);
+update alert_positions set latitude = -10 where alert_id = pg_temp.signal(1);
 select pg_temp.sign_in(2);
 select is((select count(*)::int from alert_snapshots where alert_id = pg_temp.signal(1)), 4, 'an alert that is pending close opens for the unit');
 
@@ -152,7 +158,7 @@ select pg_temp.sign_in(5);
 select is(pg_temp.submit(1, 16), pg_temp.signal(1), 'a repeated signal joins an alert that is pending close');
 reset role;
 select results_eq(
-  $$ select status, waiting_since, latitude from alerts
+  $$ select status, waiting_since, latitude from alerts join alert_positions on alert_id = id
      where id = pg_temp.signal(1) and num_nulls(assigned_to, help_called_at, case_id, unit_notified_at, org_notified_at) = 5 $$,
   $$ values ('new', now(), -23.5::float8) $$,
   'which is new again, waits from the start and has the latest position'
@@ -169,6 +175,7 @@ reset role;
 update alerts set status = 'ended', ended_at = now() where id = pg_temp.signal(1);
 select pg_temp.sign_in(2);
 select is((select count(*)::int from alert_snapshots where alert_id = pg_temp.signal(1)), 0, 'an ended alert does not open');
+select is((select count(*)::int from alert_positions where alert_id = pg_temp.signal(1)), 0, 'and does not show its position');
 
 select pg_temp.sign_in(5);
 select is(pg_temp.submit(1, 11), pg_temp.signal(11), 'a signal after the alert ended opens a new one');
