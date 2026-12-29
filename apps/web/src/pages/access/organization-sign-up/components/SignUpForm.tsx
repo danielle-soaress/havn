@@ -1,18 +1,15 @@
-import { ClockIcon } from '@phosphor-icons/react'
 import { useState, type FormEvent } from 'react'
 import { useTranslation } from 'react-i18next'
-import { MIN_PASSWORD_LENGTH, requestOrganization } from '@/domain/accounts/accounts-service.ts'
-import Notice from '@/shared/components/Notice.tsx'
+import { MIN_PASSWORD_LENGTH } from '@/domain/accounts/accounts-service.ts'
+import type { OrganizationSignUp } from '@/domain/accounts/accounts.ts'
+import Panel from '@/shared/components/Panel.tsx'
 import TextLink from '@/shared/components/TextLink.tsx'
 import { BRAZIL_TIME_ZONES, DEFAULT_TIME_ZONE } from '@/shared/config/time-zones.ts'
 import Button from '@/shared/components/Button.tsx'
 import { SelectField, TextField } from '@/shared/components/Field.tsx'
-import SecurityCheck from '@/pages/access/components/SecurityCheck.tsx'
 import { links } from '@/shared/lib/links.ts'
 
-const legend = 'mb-3 text-[0.6875rem] font-semibold tracking-[0.06em] text-muted-foreground uppercase'
-
-function SignUpForm({ onSent }: { onSent: (sent: { organizationName: string; email: string }) => void }) {
+function SignUpForm({ onSubmit }: { onSubmit: (signUp: OrganizationSignUp) => void }) {
   const { t } = useTranslation()
   const [organizationName, setOrganizationName] = useState('')
   const [timeZone, setTimeZone] = useState<string>(DEFAULT_TIME_ZONE)
@@ -21,30 +18,25 @@ function SignUpForm({ onSent }: { onSent: (sent: { organizationName: string; ema
   const [password, setPassword] = useState('')
   const [repeatedPassword, setRepeatedPassword] = useState('')
   const [mismatch, setMismatch] = useState(false)
-  const [sending, setSending] = useState(false)
 
-  async function submit(event: FormEvent) {
+  function submit(event: FormEvent) {
     event.preventDefault()
     if (password !== repeatedPassword) {
       setMismatch(true)
       return
     }
-    setSending(true)
-    await requestOrganization({ organizationName, timeZone, adminName, email, password })
-    onSent({ organizationName, email })
+    onSubmit({ organizationName, timeZone, adminName, email, password })
   }
 
   return (
-    <form onSubmit={submit} className="mx-auto flex w-full max-w-190 flex-col gap-6 pt-10">
-      <div>
-        <h1 className="text-[2rem] leading-[1.15] font-bold">{t('common.signUpOrganization')}</h1>
-        <p className="mt-1.5 text-muted-foreground">
-          {t('access.organizationSignUp.text')}
-        </p>
-      </div>
-      <fieldset>
-        <legend className={legend}>{t('access.organizationSignUp.organization')}</legend>
-        <div className="grid gap-4 md:grid-cols-2">
+    <form onSubmit={submit} className="flex w-full max-w-190 flex-col gap-8">
+      <h1 className="text-[2rem] leading-[1.15] font-bold">{t('common.signUpOrganization')}</h1>
+      <Panel
+        title={t('access.organizationSignUp.organization')}
+        description={t('access.organizationSignUp.organizationText')}
+        className="gap-7"
+      >
+        <div className="grid gap-x-6 gap-y-7 md:grid-cols-2">
           <TextField
             label={t('access.organizationSignUp.organizationName')}
             name="organization"
@@ -66,10 +58,13 @@ function SignUpForm({ onSent }: { onSent: (sent: { organizationName: string; ema
             ))}
           </SelectField>
         </div>
-      </fieldset>
-      <fieldset>
-        <legend className={legend}>{t('access.organizationSignUp.admin')}</legend>
-        <div className="grid gap-4 md:grid-cols-2">
+      </Panel>
+      <Panel
+        title={t('access.organizationSignUp.admin')}
+        description={t('access.organizationSignUp.adminText')}
+        className="gap-7"
+      >
+        <div className="grid gap-x-6 gap-y-7 md:grid-cols-2">
           <TextField
             label={t('access.fields.name')}
             name="name"
@@ -117,17 +112,13 @@ function SignUpForm({ onSent }: { onSent: (sent: { organizationName: string; ema
             }}
           />
         </div>
-      </fieldset>
-      <SecurityCheck />
-      <Notice icon={ClockIcon} tone="brand">
-        {t('access.organizationSignUp.approval')}
-      </Notice>
+      </Panel>
       <div className="flex flex-col-reverse items-center justify-between gap-6 sm:flex-row">
         <TextLink href={links.signIn}>
           {t('common.back')}
         </TextLink>
-        <Button type="submit" disabled={sending} className="w-full sm:w-auto">
-          {sending ? t('access.organizationSignUp.sending') : t('common.signUpOrganization')}
+        <Button type="submit" className="w-full sm:w-auto">
+          {t('common.signUpOrganization')}
         </Button>
       </div>
     </form>

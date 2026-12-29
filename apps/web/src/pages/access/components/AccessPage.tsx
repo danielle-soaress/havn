@@ -1,27 +1,48 @@
 import type { ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
-import wordmark from '@/shared/brand/havn-wordmark.svg'
 import TextLink from '@/shared/components/TextLink.tsx'
 import { links } from '@/shared/lib/links.ts'
+import { cn } from '@/shared/lib/utils.ts'
 
-function AccessPage({ showSignIn = true, children }: { showSignIn?: boolean; children: ReactNode }) {
+const columns = {
+  narrow: 'lg:grid-cols-[1fr_35rem] xl:grid-cols-[1fr_max(37.5rem,38%)]',
+  medium: 'lg:grid-cols-2',
+  wide: 'lg:grid-cols-[2fr_3fr]',
+}
+
+function AccessPage({
+  panel,
+  form = 'narrow',
+  showSignIn = true,
+  hidden = false,
+  children,
+}: {
+  panel: ReactNode
+  form?: keyof typeof columns
+  showSignIn?: boolean
+  hidden?: boolean
+  children: ReactNode
+}) {
   const { t } = useTranslation()
   return (
-    <div className="flex flex-1 flex-col font-app text-sm leading-[1.6]">
-      <header className="flex h-18 shrink-0 items-center justify-between gap-4 px-6 md:px-12">
-        <a href={links.home} className="focus-ring rounded-focus">
-          <img src={wordmark} alt="Havn" className="h-6 w-auto md:h-7" />
-        </a>
+    <div hidden={hidden} className={cn('grid flex-1 font-app text-sm leading-[1.6]', columns[form])}>
+      {panel}
+      <main
+        className={cn(
+          'relative -mt-px flex min-w-0 flex-col gap-10 bg-background px-6 py-12 md:px-18 lg:mt-0 lg:-ml-px',
+          form !== 'narrow' && 'lg:px-12 xl:px-18',
+        )}
+      >
         {showSignIn && (
-          <p className="text-muted-foreground">
-            {t('access.hasAccount')}{' '}
+          <p className="flex flex-wrap items-center gap-x-4 text-muted-foreground lg:self-end">
+            {t('access.hasAccount')}
             <TextLink href={links.signIn} tone="brand">
               {t('common.signIn')}
             </TextLink>
           </p>
         )}
-      </header>
-      <main className="flex-1 px-6 pb-16">{children}</main>
+        <div className="my-auto flex flex-col gap-8">{children}</div>
+      </main>
     </div>
   )
 }
