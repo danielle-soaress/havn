@@ -58,7 +58,6 @@ const sample = (
   fromOtherUnit: false,
 })
 
-const recent = sample('alert-1', 'platform-3', 'new', null, '15:52:08', '15:52:11')
 const handled = sample('alert-2', 'bus-2041-front', 'acknowledged', MARINA, '15:37:12', '15:40:05', '15:53:31')
 const open: Alert[] = [
   sample('alert-3', 'bus-2041-rear', 'new', null, '15:20:14', '15:31:02'),
@@ -153,10 +152,9 @@ function sampleDetails(alert: Alert): AlertDetails {
 const scene = (alerts: Alert[], arriving?: Alert): AlertsData => ({
   alerts,
   arriving,
+  simulated: true,
   details: Object.fromEntries([...alerts, ...(arriving ? [arriving] : [])].map((alert) => [alert.id, sampleDetails(alert)])),
 })
-
-export const mockAlerts: AlertsData = scene([recent, handled, ...open, ...closed])
 
 export const mockScenes: Record<SampleScene, AlertsData> = {
   alone: scene([{ ...handled, assignedTo: PAULA }, ...open, ...closed], arrivingAt('platform-3')),

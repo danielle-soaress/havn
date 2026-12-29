@@ -19,6 +19,7 @@ export interface SignedInUser {
   id: string
   name: string
   role: Role
+  unitIds: (string | null)[]
 }
 
 export type SignInFailure =

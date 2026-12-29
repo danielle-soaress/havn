@@ -2,6 +2,7 @@ import type { Point } from '../points/points.ts'
 import * as alertsRepository from './alerts-repository.ts'
 import type {
   Alert,
+  AlertDetails,
   AlertEvent,
   AlertOutcome,
   AlertsData,
@@ -25,6 +26,7 @@ const RETURN_WARNING_MINUTES = 2
 
 const EXTRA_SNAPSHOTS_MAX = 3
 const SNAPSHOT_TIMEOUT_MS = 15_000
+const REFRESH_MS = 30_000
 
 export const RESOLVE_MINUTES = 10
 
@@ -162,8 +164,47 @@ export function currentTime(): Date {
   return alertsRepository.serverTime()
 }
 
-export function loadAlerts(sample: SampleOptions = { scene: null, pace: 1 }): Promise<AlertsData> {
-  return alertsRepository.loadAlerts(sample)
+export async function loadAlerts({ scene, pace }: SampleOptions = { scene: null, pace: 1 }): Promise<AlertsData> {
+  if (scene) return alertsRepository.loadScene(scene, pace)
+  return { alerts: await alertsRepository.loadAlerts(), details: {}, simulated: false }
+}
+
+export function loadDetails(alertId: string): Promise<AlertDetails> {
+  return alertsRepository.loadDetails(alertId)
+}
+
+export function watchAlerts(onAlerts: (alerts: Alert[]) => Promise<void>): () => void {
+  let watching = true
+  let refreshing = false
+  let changedMeanwhile = false
+
+  const refresh = async () => {
+    changedMeanwhile = true
+    if (refreshing) return
+    refreshing = true
+    while (watching && changedMeanwhile) {
+      changedMeanwhile = false
+      const alerts = await alertsRepository.loadAlerts().catch(() => null)
+      if (watching && alerts) await onAlerts(alerts)
+    }
+    refreshing = false
+  }
+
+  const stopListening = alertsRepository.onAlertsChange(() => void refresh())
+  const timer = setInterval(() => void refresh(), REFRESH_MS)
+  return () => {
+    watching = false
+    stopListening()
+    clearInterval(timer)
+  }
+}
+
+export function mergeReceived(shown: Alert[], previous: Alert[], received: Alert[]): Alert[] {
+  return received.map((alert) => {
+    const before = previous.find(({ id }) => id === alert.id)
+    const unchanged = JSON.stringify(before) === JSON.stringify(alert)
+    return (unchanged && shown.find(({ id }) => id === alert.id)) || alert
+  })
 }
 
 export function recordEvents(alertId: string, events: NewAlertEvent[], userName?: string): Promise<AlertEvent[]> {

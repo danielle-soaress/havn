@@ -34,7 +34,7 @@ export async function loadSignedInUser(): Promise<SignedInUser | null> {
   const [memberships, profile] = await Promise.all([
     supabase()
       .from('memberships')
-      .select('role, organizations!inner(status)')
+      .select('role, unit_id, organizations!inner(status)')
       .eq('user_id', id)
       .eq('organizations.status', 'approved')
       .throwOnError(),
@@ -46,6 +46,7 @@ export async function loadSignedInUser(): Promise<SignedInUser | null> {
     id,
     name: profile.data?.full_name ?? email,
     role: memberships.data.some(({ role }) => role === 'admin') ? 'admin' : 'operator',
+    unitIds: memberships.data.map(({ unit_id }) => unit_id),
   }
 }
 

@@ -10,7 +10,7 @@ const credentials = { email: ' marina@example.com ', password: ' with spaces ' }
 beforeEach(() => {
   vi.resetAllMocks()
   repository.signIn.mockResolvedValue('signed-in')
-  repository.loadSignedInUser.mockResolvedValue({ id: 'marina', name: 'Marina', role: 'admin' })
+  repository.loadSignedInUser.mockResolvedValue({ id: 'marina', name: 'Marina', role: 'admin', unitIds: [null] })
 })
 
 describe('signIn', () => {

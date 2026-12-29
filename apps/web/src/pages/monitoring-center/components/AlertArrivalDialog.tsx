@@ -4,7 +4,7 @@ import Card from '@/shared/components/Card.tsx'
 import NoticeDialog from '@/shared/components/NoticeDialog.tsx'
 import { formatAgo, formatTime } from '@/shared/lib/time.ts'
 import { cn } from '@/shared/lib/utils.ts'
-import type { EmergencyNotice } from '../hooks/useAlerts.ts'
+import type { EmergencyNotice } from '../lib/alertNotices.ts'
 import { useNow } from '../hooks/useNow.ts'
 
 function AlertArrivalDialog({

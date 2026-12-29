@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { countOnline, describePoint, groupByLocation, groupByUnit, locationsInUnit, pointsInLocations, unitTree } from '@/domain/points/points-service'
+import { countOnline, describePoint, groupByLocation, groupByUnit, isPointInUnits, locationsInUnit, pointsInLocations, unitTree } from '@/domain/points/points-service'
 import type { Location, Point, Unit } from '@/domain/points/points'
 
 const units: Unit[] = [
@@ -31,6 +31,17 @@ describe('locationsInUnit', () => {
 
   it('returns every location when no unit is chosen', () => {
     expect(locationsInUnit(locations, units, null)).toEqual(locations)
+  })
+})
+
+describe('isPointInUnits', () => {
+  const isOwn = (pointId: string, ...unitIds: (string | null)[]) => isPointInUnits(pointId, unitIds, { points, locations, units })
+
+  it('covers the units below, and everything for who has no unit', () => {
+    expect(isOwn('front', 'north')).toBe(true)
+    expect(isOwn('front', 'terminals')).toBe(false)
+    expect(isOwn('front', 'terminals', 'line-1')).toBe(true)
+    expect(isOwn('front', null)).toBe(true)
   })
 })
 
