@@ -42,7 +42,7 @@ function SignUpForm({
   }
 
   return (
-    <form onSubmit={submit} className="flex w-full max-w-190 flex-col gap-8">
+    <form onSubmit={submit} className="flex flex-col gap-8">
       <h1 className="text-[2rem] leading-[1.15] font-bold">{t('common.signUpOrganization')}</h1>
       <Panel
         title={t('access.organizationSignUp.organization')}
