@@ -4,7 +4,7 @@ import type { Credentials, DemoSignUp, OrganizationSignUp, SignedInUser, SignInR
 
 export const SIGN_IN_OPEN: boolean = SUPABASE_CONFIGURED
 
-export const SIGN_UP_OPEN: boolean = false
+export const SIGN_UP_OPEN: boolean = import.meta.env.VITE_APP_ENV !== 'prod'
 
 export const MIN_PASSWORD_LENGTH = 12
 
