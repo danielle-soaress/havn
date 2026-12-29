@@ -24,7 +24,7 @@ const historyEvents: AlertEventType[] = [
 ]
 
 let clockOffsetMs = 0
-const names = new Map<string, string>()
+const operatorNames = new Map<string, string>()
 
 const timeout = () => AbortSignal.timeout(TIMEOUT_MS)
 
@@ -94,7 +94,7 @@ export function subscribeToDetails(id: string, callback: () => void): () => void
 }
 
 async function loadNames(ids: string[]): Promise<void> {
-  const unknown = ids.filter((id) => !names.has(id))
+  const unknown = ids.filter((id) => !operatorNames.has(id))
   if (unknown.length === 0) return
   const { data } = await supabase()
     .from('profiles')
@@ -102,12 +102,12 @@ async function loadNames(ids: string[]): Promise<void> {
     .in('id', unknown)
     .abortSignal(timeout())
     .throwOnError()
-  for (const { id, full_name } of data) names.set(id, full_name)
+  for (const { id, full_name } of data) operatorNames.set(id, full_name)
 }
 
 export async function operatorName(id: string): Promise<string | null> {
   await loadNames([id])
-  return names.get(id) ?? null
+  return operatorNames.get(id) ?? null
 }
 
 async function imageUrl(path: string, images: Map<string, string>): Promise<string | null> {
@@ -142,7 +142,7 @@ function toEvent(row: Pick<Tables<'alert_events'>, 'event_type' | 'recorded_at' 
   return {
     type: row.event_type as AlertEventType,
     at: new Date(row.recorded_at),
-    userName: row.actor_id ? names.get(row.actor_id) : undefined,
+    userName: row.actor_id ? operatorNames.get(row.actor_id) : undefined,
     calledNumber: called_number,
     requestId: request_id,
   }
