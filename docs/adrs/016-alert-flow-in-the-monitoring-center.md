@@ -20,7 +20,7 @@ The alert arrives with sound and a visual cue; the operator sees the images and 
 - **Sound:** browsers block sound until a click, so on entry the monitoring center asks to enable sound and notifications. The tab title flashes too.
 - **Images:** about 5 snapshots per alert, no live video, in `alert_snapshots`. `submit_alert` carries the first; the rest go through `add_alert_snapshot()`.
 - **Burst:** the moment the signal is confirmed, plus 2 images before and 2 after, ~2 s apart (−4, −2, 0, +2, +4 s). The operator can also request a new image.
-- **GPS:** a point in a vehicle sends latitude, longitude and accuracy with the alert. No location history.
+- **GPS:** a point in a vehicle sends latitude, longitude and accuracy with the alert. No location history. The position is in `alert_positions`, not in `alerts`: like the images, only who can open the alert reads it (ADR-029).
 - **Calling the police:** the operator calls. The button shows 190 (police), 193 (fire department) and 192 (ambulance) with the location, opens `tel:190` on a phone and records `police_called`.
 - **Status:** `new → acknowledged → ended` or `dismissed`. Every action is an event in `alert_events` (`signal_confirmed`, `acknowledged`, `snapshots_viewed`, `snapshot_requested`, `police_called`, `note`, `integrity_checked`, `dismissed`, `ended`).
 - **Retry:** the point keeps trying for up to **24 h** (`retry_window_hours`, which each organization can set from 5 to 48 h), then keeps a record of the unsent alert on the device.

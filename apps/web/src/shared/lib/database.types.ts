@@ -31,6 +31,32 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"alert_positions": {
+                  Row: {
+                    "alert_id": string,"gps_accuracy_m": number | null,"latitude": number,"longitude": number,"org_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "alert_id": string,"gps_accuracy_m"?: number | null,"latitude": number,"longitude": number,"org_id": string
+                  }
+                  Update: {
+                    "alert_id"?: string,"gps_accuracy_m"?: number | null,"latitude"?: number,"longitude"?: number,"org_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "alert_positions_org_id_alert_id_fkey"
+      columns: ["org_id","alert_id"]
+isOneToOne: false
+      referencedRelation: "alerts"
+      referencedColumns: ["org_id","id"]
+    },{
+      foreignKeyName: "alert_positions_org_id_fkey"
+      columns: ["org_id"]
+isOneToOne: false
+      referencedRelation: "organizations"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"alert_snapshots": {
                   Row: {
                     "alert_id": string,"captured_at": string,"evidence_hash": string,"hand_box": Json | null,"org_id": string,"path": string,"request_id": string | null,"seq": number
@@ -59,14 +85,14 @@ isOneToOne: false
                   ]
                 },"alerts": {
                   Row: {
-                    "assigned_at": string | null,"assigned_to": string | null,"case_id": string | null,"confirmed_at": string | null,"created_at": string,"detected_at": string,"ended_at": string | null,"gps_accuracy_m": number | null,"help_called_at": string | null,"id": string,"latitude": number | null,"longitude": number | null,"operator_seen_at": string | null,"org_id": string,"org_notified_at": string | null,"point_id": string,"rules_version": string,"status": string,"trigger_type": string,"unit_notified_at": string | null,"waiting_since": string
+                    "assigned_at": string | null,"assigned_to": string | null,"case_id": string | null,"confirmed_at": string | null,"created_at": string,"detected_at": string,"ended_at": string | null,"help_called_at": string | null,"id": string,"operator_seen_at": string | null,"org_id": string,"org_notified_at": string | null,"point_id": string,"rules_version": string,"status": string,"trigger_type": string,"unit_notified_at": string | null,"waiting_since": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "assigned_at"?: string | null,"assigned_to"?: string | null,"case_id"?: string | null,"confirmed_at"?: string | null,"created_at"?: string,"detected_at": string,"ended_at"?: string | null,"gps_accuracy_m"?: number | null,"help_called_at"?: string | null,"id": string,"latitude"?: number | null,"longitude"?: number | null,"operator_seen_at"?: string | null,"org_id": string,"org_notified_at"?: string | null,"point_id": string,"rules_version": string,"status"?: string,"trigger_type": string,"unit_notified_at"?: string | null,"waiting_since"?: string
+                    "assigned_at"?: string | null,"assigned_to"?: string | null,"case_id"?: string | null,"confirmed_at"?: string | null,"created_at"?: string,"detected_at": string,"ended_at"?: string | null,"help_called_at"?: string | null,"id": string,"operator_seen_at"?: string | null,"org_id": string,"org_notified_at"?: string | null,"point_id": string,"rules_version": string,"status"?: string,"trigger_type": string,"unit_notified_at"?: string | null,"waiting_since"?: string
                   }
                   Update: {
-                    "assigned_at"?: string | null,"assigned_to"?: string | null,"case_id"?: string | null,"confirmed_at"?: string | null,"created_at"?: string,"detected_at"?: string,"ended_at"?: string | null,"gps_accuracy_m"?: number | null,"help_called_at"?: string | null,"id"?: string,"latitude"?: number | null,"longitude"?: number | null,"operator_seen_at"?: string | null,"org_id"?: string,"org_notified_at"?: string | null,"point_id"?: string,"rules_version"?: string,"status"?: string,"trigger_type"?: string,"unit_notified_at"?: string | null,"waiting_since"?: string
+                    "assigned_at"?: string | null,"assigned_to"?: string | null,"case_id"?: string | null,"confirmed_at"?: string | null,"created_at"?: string,"detected_at"?: string,"ended_at"?: string | null,"help_called_at"?: string | null,"id"?: string,"operator_seen_at"?: string | null,"org_id"?: string,"org_notified_at"?: string | null,"point_id"?: string,"rules_version"?: string,"status"?: string,"trigger_type"?: string,"unit_notified_at"?: string | null,"waiting_since"?: string
                   }
                   Relationships: [
                     {
@@ -253,11 +279,8 @@ isOneToOne: false
 "created_at": string,
 "detected_at": string,
 "ended_at": string | null,
-"gps_accuracy_m": number | null,
 "help_called_at": string | null,
 "id": string,
-"latitude": number | null,
-"longitude": number | null,
 "operator_seen_at": string | null,
 "org_id": string,
 "org_notified_at": string | null,
@@ -283,11 +306,8 @@ isOneToOne: false
 "created_at": string,
 "detected_at": string,
 "ended_at": string | null,
-"gps_accuracy_m": number | null,
 "help_called_at": string | null,
 "id": string,
-"latitude": number | null,
-"longitude": number | null,
 "operator_seen_at": string | null,
 "org_id": string,
 "org_notified_at": string | null,
@@ -313,11 +333,8 @@ isOneToOne: false
 "created_at": string,
 "detected_at": string,
 "ended_at": string | null,
-"gps_accuracy_m": number | null,
 "help_called_at": string | null,
 "id": string,
-"latitude": number | null,
-"longitude": number | null,
 "operator_seen_at": string | null,
 "org_id": string,
 "org_notified_at": string | null,
@@ -343,11 +360,8 @@ isOneToOne: false
 "created_at": string,
 "detected_at": string,
 "ended_at": string | null,
-"gps_accuracy_m": number | null,
 "help_called_at": string | null,
 "id": string,
-"latitude": number | null,
-"longitude": number | null,
 "operator_seen_at": string | null,
 "org_id": string,
 "org_notified_at": string | null,
@@ -373,11 +387,8 @@ isOneToOne: false
 "created_at": string,
 "detected_at": string,
 "ended_at": string | null,
-"gps_accuracy_m": number | null,
 "help_called_at": string | null,
 "id": string,
-"latitude": number | null,
-"longitude": number | null,
 "operator_seen_at": string | null,
 "org_id": string,
 "org_notified_at": string | null,
@@ -403,11 +414,8 @@ isOneToOne: false
 "created_at": string,
 "detected_at": string,
 "ended_at": string | null,
-"gps_accuracy_m": number | null,
 "help_called_at": string | null,
 "id": string,
-"latitude": number | null,
-"longitude": number | null,
 "operator_seen_at": string | null,
 "org_id": string,
 "org_notified_at": string | null,
@@ -448,11 +456,8 @@ isOneToOne: false
 "created_at": string,
 "detected_at": string,
 "ended_at": string | null,
-"gps_accuracy_m": number | null,
 "help_called_at": string | null,
 "id": string,
-"latitude": number | null,
-"longitude": number | null,
 "operator_seen_at": string | null,
 "org_id": string,
 "org_notified_at": string | null,
