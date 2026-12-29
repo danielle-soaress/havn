@@ -109,6 +109,20 @@ isOneToOne: false
       referencedColumns: ["org_id","id"]
     }
                   ]
+                },"demo_limits": {
+                  Row: {
+                    "alerts_per_day": number,"lifetime_days": number,"only_row": boolean,"operators": number,"points": number,"units": number
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "alerts_per_day": number,"lifetime_days": number,"only_row"?: boolean,"operators": number,"points": number,"units": number
+                  }
+                  Update: {
+                    "alerts_per_day"?: number,"lifetime_days"?: number,"only_row"?: boolean,"operators"?: number,"points"?: number,"units"?: number
+                  }
+                  Relationships: [
+                    
+                  ]
                 },"locations": {
                   Row: {
                     "address": string | null,"archived_at": string | null,"city": string | null,"created_at": string,"id": string,"latitude": number | null,"location_type": string,"longitude": number | null,"name": string,"org_id": string,"state": string | null,"unit_id": string | null

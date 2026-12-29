@@ -9,6 +9,7 @@ A new concept goes here first, before it gets a name in code.
 | Term | Portuguese | Meaning | Avoid | In code |
 |---|---|---|---|---|
 | **Organization** | Empresa | The Havn customer and the data isolation boundary (ADR-014) | company, customer, tenant | `organizations`, `org_id` |
+| **Demo account** | Conta de demonstração | An organization of a visitor's own, to try Havn, with usage limits and deleted after a few days (ADR-018) | trial, sandbox | `is_demo`, `demo_limits` |
 | **Unit** | Unidade | A division inside an organization, at any depth. "Branch" and "Fleet" are labels a customer gives to units, not entities | branch, fleet (as entities) | `units` |
 | **Location** | Local | Where alerts come from: `vehicle`, `fixed_site` or `remote` | place, site | `locations` |
 | **Point** | Ponto | One camera and the node that watches it, at a location, with its own account (ADR-005) | device, camera (for the entity) | `points` |
