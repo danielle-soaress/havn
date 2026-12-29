@@ -4,7 +4,8 @@ import type { Alert, AlertDetails, AlertEvent, AlertEventType, AlertOutcome, Sna
 
 const TIMELINE_HOURS = 24
 const PREVIOUS_ALERTS_MAX = 20
-const TIMEOUT_MS = 10_000
+const TIMEOUT_MS = 5_000
+const IMAGE_TIMEOUT_MS = 10_000
 const SNAPSHOTS_BUCKET = 'snapshots'
 
 const historyEvents: AlertEventType[] = [
@@ -112,7 +113,10 @@ export async function operatorName(id: string): Promise<string | null> {
 async function imageUrl(path: string, images: Map<string, string>): Promise<string | null> {
   const known = images.get(path)
   if (known) return known
-  const { data } = await supabase().storage.from(SNAPSHOTS_BUCKET).download(path)
+  const { data } = await supabase()
+    .storage.from(SNAPSHOTS_BUCKET)
+    .download(path, {}, { signal: AbortSignal.timeout(IMAGE_TIMEOUT_MS) })
+    .catch(() => ({ data: null }))
   if (!data) return null
   const url = URL.createObjectURL(data)
   images.set(path, url)
