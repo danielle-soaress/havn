@@ -1,11 +1,11 @@
-import { WarningCircleIcon } from '@phosphor-icons/react'
+import { LaptopIcon, WarningCircleIcon } from '@phosphor-icons/react'
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { useTranslation } from 'react-i18next'
 import { MAX_NAME_LENGTH, MIN_PASSWORD_LENGTH } from '@/domain/accounts/accounts-service.ts'
 import type { OrganizationSignUp, SignUpFailure } from '@/domain/accounts/accounts.ts'
+import SignUpChoice from '@/pages/access/components/SignUpChoice.tsx'
 import Notice from '@/shared/components/Notice.tsx'
 import Panel from '@/shared/components/Panel.tsx'
-import TextLink from '@/shared/components/TextLink.tsx'
 import { BRAZIL_TIME_ZONES, DEFAULT_TIME_ZONE } from '@/shared/config/time-zones.ts'
 import Button from '@/shared/components/Button.tsx'
 import { SelectField, TextField } from '@/shared/components/Field.tsx'
@@ -131,13 +131,11 @@ function SignUpForm({
           />
         </div>
       </Panel>
-      <div className="flex flex-col-reverse items-center justify-between gap-6 sm:flex-row">
-        <TextLink href={links.signIn}>
-          {t('common.back')}
-        </TextLink>
-        <Button type="submit" className="w-full sm:w-auto">
-          {t('common.signUpOrganization')}
-        </Button>
+      <div className="flex flex-wrap-reverse gap-3 *:grow *:basis-68">
+        <SignUpChoice href={links.demoSignUp} icon={LaptopIcon} question={t('access.organizationSignUp.onlyTesting')}>
+          {t('access.demoSignUp.title')}
+        </SignUpChoice>
+        <Button type="submit">{t('common.signUpOrganization')}</Button>
       </div>
       {failure && (
         <div ref={failureNotice} role="alert">

@@ -175,6 +175,7 @@
       "workEmail": "E-mail de trabalho",
       "repeatPassword": "Repita a senha",
       "passwordMismatch": "As senhas não são iguais.",
+      "onlyTesting": "Só quer testar?",
       "approval": "Depois de confirmar o e-mail, a empresa fica pendente até a equipe da Havn aprovar o cadastro. Só então a central e os pontos ficam disponíveis.",
       "comingSoon": "O cadastro de empresas ainda não está aberto. Quando abrir, é por aqui que a sua empresa começa a usar a Havn.",
       "failures": {
@@ -209,6 +210,7 @@
       "claim": "Faça o gesto para a câmera do seu computador e veja o alerta chegar.",
       "title": "Conta de demonstração",
       "text": "Uma empresa só sua, para testar a central e um ponto com a câmera do seu computador. Nada daqui chega a uma central real.",
+      "forOrganization": "É para a sua empresa?",
       "limitsTitle": "Limites da conta",
       "limits": {
         "points": {
