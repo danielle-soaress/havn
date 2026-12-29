@@ -1,31 +1,31 @@
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { beforeEach, describe, expect, it, vi } from 'vitest'
+import * as alertsRepository from '@/domain/alerts/alerts-repository'
 import {
   alertInHands,
   alertsInCase,
   alertsTimeline,
-  applyTimeLimits,
   canOpen,
   canRequestSnapshot,
-  finishAlerts,
+  finishCase,
   handlingCheck,
   hasOpenAlerts,
   historyOf,
   isLate,
-  joinCase,
   lastOperatorName,
-  loadAlerts,
-  requestSnapshot,
   pointStatus,
   secondsFromSignal,
   showsBothTimes,
   signalSnapshot,
-  splitCase,
+  snapshotRequestOf,
   takeAlert,
   waitingAlerts,
 } from '@/domain/alerts/alerts-service'
 import type { Alert, AlertEvent, AlertStatus, Snapshot } from '@/domain/alerts/alerts'
 import type { Point } from '@/domain/points/points'
 
+vi.mock('@/domain/alerts/alerts-repository')
+
+const repository = vi.mocked(alertsRepository)
 const at = (minutes: number) => new Date(minutes * 60_000)
 const alert = (id: string, status: AlertStatus, created: number, detected = created, assignedTo: string | null = null): Alert => ({
   id,
@@ -67,7 +67,7 @@ describe('snapshots', () => {
     url: '',
     capturedAt: new Date(signal.detectedAt.getTime() + seconds * 1000),
     handBox: null,
-    requested: false,
+    requestId: null,
   })
 
   it('tells how far each one is from the signal', () => {
@@ -121,69 +121,6 @@ describe('canOpen', () => {
   })
 })
 
-describe('cases', () => {
-  const first = taken('first', 'marina', 10)
-
-  it('joins an alert to the one in hands, which stays the main one', async () => {
-    const joined = await joinCase(alert('older', 'new', 5), first)
-    const alerts = [...joined, alert('other', 'new', 1)]
-    expect(joined.every((item) => item.status === 'acknowledged' && item.assignedTo === 'marina')).toBe(true)
-    expect(idsOf(alertsInCase(joined[1], alerts))).toEqual(['first', 'older'])
-    expect(alertInHands(alerts, 'marina')?.id).toBe('first')
-  })
-
-  it('adds a third camera to the same case', async () => {
-    const [main, second] = await joinCase(alert('second', 'new', 11), first)
-    const [again, third] = await joinCase(alert('third', 'new', 12), main)
-    expect(idsOf(alertsInCase(main, [third, second, again]))).toEqual(['first', 'second', 'third'])
-  })
-
-  it('returns an alert split from the case to the waiting list', async () => {
-    const [main, second] = await joinCase(alert('second', 'new', 11), first)
-    const alerts = [main, await splitCase(second)]
-    expect(idsOf(waitingAlerts(alerts))).toEqual(['second'])
-    expect(idsOf(alertsInCase(main, alerts))).toEqual(['first'])
-  })
-
-  it('keeps a case in hands when its first alert is split from it', async () => {
-    const [main, second] = await joinCase(alert('second', 'new', 11), first)
-    expect(alertInHands([await splitCase(main), second], 'marina')?.id).toBe('second')
-  })
-
-  it('ends every alert of the case', async () => {
-    const joined = await joinCase(alert('second', 'new', 11), first)
-    const ended = await finishAlerts(joined, 'ended')
-    expect(ended.map(({ status }) => status)).toEqual(['ended', 'ended'])
-  })
-})
-
-describe('applyTimeLimits', () => {
-  const eventsAt = async (minute: number, item: Alert) =>
-    (await applyTimeLimits([item], at(minute))).map(({ event }) => event)
-
-  it('notifies the unit again after 3 min and the other units after 5 min', async () => {
-    const waiting = alert('a', 'new', 0)
-    expect(await eventsAt(2.9, waiting)).toEqual([])
-    expect(await eventsAt(3, waiting)).toEqual(['unit_notified'])
-    const notified = { ...waiting, unitNotifiedAt: at(3) }
-    expect(await eventsAt(4.9, notified)).toEqual([])
-    expect(await eventsAt(5, notified)).toEqual(['org_notified'])
-    expect(await eventsAt(30, { ...notified, orgNotifiedAt: at(5) })).toEqual([])
-  })
-
-  it('returns an alert to the unit after 10 min without a call', async () => {
-    const mine = { ...taken('a', 'marina'), assignedAt: at(0), caseId: 'a' }
-    expect(await eventsAt(9.9, mine)).toEqual([])
-    const [{ alert: returned, event }] = await applyTimeLimits([mine], at(10))
-    expect(event).toBe('returned_to_unit')
-    expect(returned).toMatchObject({ status: 'new', assignedTo: null, assignedAt: null, caseId: null })
-  })
-
-  it('never takes the alert from an operator who called for help', async () => {
-    expect(await eventsAt(60, { ...taken('a', 'marina'), assignedAt: at(0), helpCalledAt: at(1) })).toEqual([])
-  })
-})
-
 describe('handlingCheck', () => {
   const mine: Alert = { ...taken('a', 'marina'), assignedAt: at(0) }
 
@@ -202,30 +139,37 @@ describe('handlingCheck', () => {
   })
 })
 
-describe('requesting a new image', () => {
-  beforeEach(() => void vi.useFakeTimers())
-  afterEach(() => void vi.useRealTimers())
+describe('cases', () => {
+  const inCase = (id: string, created: number): Alert => ({ ...taken(id, 'marina', created), caseId: 'first' })
+  const alerts = [inCase('older', 5), inCase('first', 10), alert('other', 'new', 1)]
 
-  it('brings one more image from a camera that answers', async () => {
-    const request = requestSnapshot(alert('a', 'acknowledged', 0))
-    await vi.advanceTimersByTimeAsync(5000)
-    expect(await request).toMatchObject({ requested: true, handBox: null })
+  it('keeps the alert that started the case as the main one', () => {
+    expect(alertInHands(alerts, 'marina')?.id).toBe('first')
+    expect(idsOf(alertsInCase(alerts[0], alerts))).toEqual(['first', 'older'])
   })
 
-  it('gives up after 15 s without an answer', async () => {
-    const answered = vi.fn()
-    void requestSnapshot({ ...alert('a', 'acknowledged', 0), pointId: 'e0000000-0000-4000-8000-000000000009' }).then(answered)
-    await vi.advanceTimersByTimeAsync(14_900)
-    expect(answered).not.toHaveBeenCalled()
-    await vi.advanceTimersByTimeAsync(100)
-    expect(answered).toHaveBeenCalledWith(null)
+  it('keeps a case in hands when its first alert is split from it', () => {
+    expect(alertInHands([inCase('older', 5), alert('first', 'new', 10)], 'marina')?.id).toBe('older')
+  })
+})
+
+describe('extra images', () => {
+  const image = (requestId: string | null): Snapshot => ({ id: '', url: '', capturedAt: at(0), handBox: null, requestId })
+  const request = (requestId: string, minute: number): AlertEvent => ({ type: 'snapshot_requested', at: at(minute), requestId })
+
+  it('allows 3 per alert, besides the first ones', () => {
+    const first = Array.from({ length: 5 }, () => image(null))
+    expect(canRequestSnapshot([...first, image('1'), image('2')])).toBe(true)
+    expect(canRequestSnapshot([...first, image('1'), image('2'), image('3')])).toBe(false)
   })
 
-  it('allows 3 extra images per alert, besides the first ones', () => {
-    const image = (requested: boolean): Snapshot => ({ id: '', url: '', capturedAt: at(0), handBox: null, requested })
-    const first = Array.from({ length: 5 }, () => image(false))
-    expect(canRequestSnapshot([...first, image(true), image(true)])).toBe(true)
-    expect(canRequestSnapshot([...first, image(true), image(true), image(true)])).toBe(false)
+  it('waits 15 s for the camera, and accepts an image that comes later', () => {
+    const events = [request('1', 1)]
+    expect(snapshotRequestOf({ events: [], snapshots: [image(null)] }, at(1))).toBeNull()
+    expect(snapshotRequestOf({ events, snapshots: [image(null)] }, at(1.24))).toBe('waiting')
+    expect(snapshotRequestOf({ events, snapshots: [] }, at(1.25))).toBe('failed')
+    expect(snapshotRequestOf({ events, snapshots: [image('1')] }, at(1.3))).toBeNull()
+    expect(snapshotRequestOf({ events: [...events, request('2', 2)], snapshots: [image('1')] }, at(2))).toBe('waiting')
   })
 })
 
@@ -243,27 +187,36 @@ describe('historyOf', () => {
   })
 })
 
-describe('taking and finishing', () => {
+describe('actions', () => {
+  beforeEach(() => void vi.resetAllMocks())
+
   it('puts the alert in the hands of who took it', async () => {
-    const { alert: mine, takenBy } = await takeAlert(alert('a', 'new', 1), { id: 'marina', name: 'Marina' })
-    const alerts = [mine, taken('b', 'paula')]
-    expect(takenBy).toBeNull()
-    expect(mine.assignedAt).not.toBeNull()
-    expect(alertInHands(alerts, 'marina')?.id).toBe('a')
-    expect(alertInHands(alerts, 'ana')).toBeUndefined()
+    const mine = taken('a', 'marina')
+    repository.takeAlert.mockResolvedValue(mine)
+    expect(await takeAlert('a', 'marina')).toEqual({ status: 'done', alerts: [mine] })
   })
 
-  it('tells who took the alert first', async () => {
-    const { arriving } = await loadAlerts({ scene: 'taken-first', pace: 1 })
-    const { alert: lost, takenBy } = await takeAlert(arriving!, { id: 'marina', name: 'Marina' })
-    expect(takenBy).toBe('Paula')
-    expect(alertInHands([lost], 'marina')).toBeUndefined()
+  it('tells who took the alert first, even without a name', async () => {
+    const hers = taken('a', 'paula')
+    repository.takeAlert.mockResolvedValue(hers)
+    repository.operatorName.mockResolvedValueOnce('Paula').mockRejectedValueOnce(new Error('offline'))
+    expect(await takeAlert('a', 'marina')).toEqual({ status: 'taken', alert: hers, by: 'Paula' })
+    expect(await takeAlert('a', 'marina')).toEqual({ status: 'taken', alert: hers, by: null })
   })
 
-  it('frees the operator when the alert ends', async () => {
-    const [ended] = await finishAlerts([taken('a', 'marina')], 'ended')
-    expect(ended.status).toBe('ended')
-    expect(alertInHands([ended], 'marina')).toBeUndefined()
+  it('says the alert changed when it already ended', async () => {
+    repository.takeAlert.mockResolvedValue(alert('a', 'ended', 1, 1, 'marina'))
+    expect(await takeAlert('a', 'marina')).toEqual({ status: 'changed' })
+  })
+
+  it('tells a situation that changed from a refused action and a lost connection', async () => {
+    repository.finishCase
+      .mockRejectedValueOnce({ code: 'PT409' })
+      .mockRejectedValueOnce({ code: '23514' })
+      .mockRejectedValueOnce(new TypeError('Failed to fetch'))
+    expect(await finishCase('a', 'ended')).toEqual({ status: 'changed' })
+    expect(await finishCase('a', 'ended')).toEqual({ status: 'refused' })
+    expect(await finishCase('a', 'ended')).toEqual({ status: 'unavailable' })
   })
 })
 

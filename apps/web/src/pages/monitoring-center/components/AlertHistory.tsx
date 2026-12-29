@@ -15,7 +15,7 @@ function AlertHistory({ events }: { events: AlertEvent[] }) {
           at: event.at,
           time: formatTimeWithSeconds(event.at),
           text: t(`monitoringCenter.alert.events.${event.type}`, {
-            name: event.userName,
+            name: event.userName ?? t('monitoringCenter.someone'),
             number: event.calledNumber,
             count: event.count,
           }),

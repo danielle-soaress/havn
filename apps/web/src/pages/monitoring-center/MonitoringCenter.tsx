@@ -6,6 +6,7 @@ import type { Alert } from '@/domain/alerts/alerts.ts'
 import { describePoint } from '@/domain/points/points-service.ts'
 import NoticeDialog from '@/shared/components/NoticeDialog.tsx'
 import Sidebar from '@/shared/components/Sidebar.tsx'
+import ActionFailureDialog from './components/ActionFailureDialog.tsx'
 import AlertArrivalDialog from './components/AlertArrivalDialog.tsx'
 import AlertPage from './components/AlertPage.tsx'
 import CentralSection from './sections/central/CentralSection.tsx'
@@ -53,13 +54,18 @@ function CenterOrFailure({
   return loaded ? <LoadedMonitoringCenter {...loaded} onSignOut={onSignOut} /> : <LoadFailed onRetry={onRetry} />
 }
 
-function LoadedMonitoringCenter({ user, pointsData: initialPoints, alertsData, onSignOut }: Center & { onSignOut: () => void }) {
+function LoadedMonitoringCenter({
+  user,
+  pointsData: initialPoints,
+  alerts: initialAlerts,
+  onSignOut,
+}: Center & { onSignOut: () => void }) {
   const { t } = useTranslation()
   const current = sectionFromHash(useHash(), user.role)
   const { audio, enable } = useWarningPermission()
   const now = useNow()
-  const { pointsData, alerts, notice, inHands, opened, openAlert, ...actions } = useAlerts(
-    alertsData,
+  const { pointsData, alerts, notice, failure, inHands, opened, openAlert, ...actions } = useAlerts(
+    initialAlerts,
     initialPoints,
     user,
     audio !== null,
@@ -86,7 +92,7 @@ function LoadedMonitoringCenter({ user, pointsData: initialPoints, alertsData, o
   const warnings = (
     <>
       {!audio && !notice && <EnableWarningsDialog onEnable={enable} />}
-      {emergency && emergencyPoint && !inHands && (
+      {emergency && emergencyPoint && !inHands && !failure && (
         <AlertArrivalDialog
           key={emergencyId}
           notice={emergency}
@@ -99,7 +105,7 @@ function LoadedMonitoringCenter({ user, pointsData: initialPoints, alertsData, o
         <NoticeDialog
           tone="success"
           icon={HeadsetIcon}
-          title={t('monitoringCenter.notices.taken', { name: notice.by })}
+          title={t('monitoringCenter.notices.taken', { name: notice.by ?? t('monitoringCenter.someone') })}
           action={t('monitoringCenter.notices.seeOthers')}
           onAction={actions.closeNotice}
         >
@@ -121,6 +127,7 @@ function LoadedMonitoringCenter({ user, pointsData: initialPoints, alertsData, o
           </p>
         </NoticeDialog>
       )}
+      {failure && <ActionFailureDialog failure={failure} onClose={actions.closeFailure} />}
       <p role="status" className="sr-only">
         {inHands && emergency && `${emergencyTitle}: ${emergencyPlace}`}
       </p>
@@ -138,7 +145,6 @@ function LoadedMonitoringCenter({ user, pointsData: initialPoints, alertsData, o
           key={opened.alert.id}
           alert={opened.alert}
           details={opened.details}
-          snapshotRequest={opened.snapshotRequest}
           pointName={openedPoint.name}
           place={openedPoint.place}
           address={openedPoint.address}
@@ -147,7 +153,7 @@ function LoadedMonitoringCenter({ user, pointsData: initialPoints, alertsData, o
               <CaseCameras
                 cameras={inCase.map(describe)}
                 currentId={opened.alert.id}
-                onSplit={() => void actions.splitCase(opened.alert)}
+                onSplit={() => void actions.markAsAnotherCase(opened.alert)}
               />
             )
           }
@@ -163,13 +169,13 @@ function LoadedMonitoringCenter({ user, pointsData: initialPoints, alertsData, o
           }
           now={now}
           onContinue={() => void actions.continueAlert(opened.alert)}
-          onSameCase={() => void actions.joinCase(opened.alert)}
+          onSameCase={() => void actions.markAsSameCase(opened.alert)}
           onAnotherCase={() => {
             if (inHands) void openAlert(inHands)
           }}
           onCall={(number) => void actions.recordCall(opened.alert, number)}
           onRequestSnapshot={() => void actions.requestSnapshot(opened.alert)}
-          onConfirm={() => void actions.confirmHandling(opened.alert)}
+          onConfirm={() => void actions.keepHandlingCase(opened.alert)}
           onFinish={(outcome) => void actions.finishAlert(opened.alert, outcome)}
         />
         {warnings}
@@ -188,7 +194,7 @@ function LoadedMonitoringCenter({ user, pointsData: initialPoints, alertsData, o
 
   return (
     <div className="flex min-h-dvh bg-sidebar font-app">
-      <Sidebar items={items} userName={user.name} onSignOut={onSignOut} />
+      <Sidebar items={items} userName={user.name} onSignOut={() => void actions.leave(onSignOut)} />
       <main className="my-3 mr-3 flex min-w-0 flex-1 flex-col gap-8 rounded-card bg-background px-4 py-8 md:px-10 md:pt-11 md:pb-10 xl:h-[calc(100dvh-1.5rem)] xl:min-h-160">
         {current === 'central' ? (
           <CentralSection

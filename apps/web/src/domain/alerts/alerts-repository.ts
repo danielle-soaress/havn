@@ -1,34 +1,40 @@
 import { supabase } from '@/shared/lib/supabase.ts'
 import type { Tables } from '@/shared/lib/database.types.ts'
-import { answerFromCamera, mockNow, mockScenes, takenByOthers } from './alerts-mock.ts'
-import type {
-  Alert,
-  AlertDetails,
-  AlertEvent,
-  AlertOutcome,
-  AlertsData,
-  NewAlertEvent,
-  Operator,
-  SampleOptions,
-  SampleScene,
-  Snapshot,
-  TakenAlert,
-} from './alerts.ts'
+import type { Alert, AlertDetails, AlertEvent, AlertEventType, AlertOutcome, Snapshot } from './alerts.ts'
 
 const TIMELINE_HOURS = 24
 const PREVIOUS_ALERTS_MAX = 20
-const LOAD_TIMEOUT_MS = 10_000
+const TIMEOUT_MS = 10_000
+const SNAPSHOTS_BUCKET = 'snapshots'
 
-let simulation: { startedAt: number; pace: number } | null = null
+const historyEvents: AlertEventType[] = [
+  'signal_confirmed',
+  'signal_repeated',
+  'acknowledged',
+  'snapshots_viewed',
+  'police_called',
+  'operator_left',
+  'case_joined',
+  'case_split',
+  'snapshot_requested',
+  'unit_notified',
+  'org_notified',
+  'returned_to_unit',
+]
+
+let clockOffsetMs = 0
+const names = new Map<string, string>()
+
+const timeout = () => AbortSignal.timeout(TIMEOUT_MS)
 
 export function currentTime(): Date {
-  if (!simulation) return new Date()
-  return new Date(mockNow.getTime() + (Date.now() - simulation.startedAt) * simulation.pace)
+  return new Date(Date.now() + clockOffsetMs)
 }
 
-export function loadScene(scene: SampleScene, pace: SampleOptions['pace']): AlertsData {
-  simulation = { startedAt: Date.now(), pace }
-  return mockScenes[scene]
+export async function syncClock(): Promise<void> {
+  const askedAt = Date.now()
+  const { data } = await supabase().rpc('server_time').abortSignal(timeout()).throwOnError()
+  clockOffsetMs = new Date(data).getTime() - (askedAt + Date.now()) / 2
 }
 
 const dateOrNull = (value: string | null) => (value === null ? null : new Date(value))
@@ -53,13 +59,13 @@ function toAlert(row: Tables<'alerts'>): Alert {
 }
 
 export async function loadAlerts(): Promise<Alert[]> {
-  const since = new Date(Date.now() - TIMELINE_HOURS * 3_600_000).toISOString()
+  const since = new Date(currentTime().getTime() - TIMELINE_HOURS * 3_600_000).toISOString()
   const { data } = await supabase()
     .from('alerts')
     .select('*')
     .or(`status.in.(new,acknowledged,pending_close),created_at.gte.${since}`)
     .order('created_at', { ascending: false })
-    .abortSignal(AbortSignal.timeout(LOAD_TIMEOUT_MS))
+    .abortSignal(timeout())
     .throwOnError()
   return data.map(toAlert)
 }
@@ -74,20 +80,87 @@ export function subscribeToAlerts(callback: () => void): () => void {
   return () => void supabase().removeChannel(channel)
 }
 
-export async function loadDetails(id: string): Promise<AlertDetails> {
+export function subscribeToDetails(id: string, callback: () => void): () => void {
+  const added = { event: 'INSERT', schema: 'public', filter: `alert_id=eq.${id}` } as const
+  const channel = supabase()
+    .channel(`alert-${crypto.randomUUID()}`)
+    .on('postgres_changes', { ...added, table: 'alert_events' }, callback)
+    .on('postgres_changes', { ...added, table: 'alert_snapshots' }, callback)
+    .subscribe((status) => {
+      if (status === 'SUBSCRIBED') callback()
+    })
+  return () => void supabase().removeChannel(channel)
+}
+
+async function loadNames(ids: string[]): Promise<void> {
+  const unknown = ids.filter((id) => !names.has(id))
+  if (unknown.length === 0) return
+  const { data } = await supabase()
+    .from('profiles')
+    .select('id, full_name')
+    .in('id', unknown)
+    .abortSignal(timeout())
+    .throwOnError()
+  for (const { id, full_name } of data) names.set(id, full_name)
+}
+
+export async function operatorName(id: string): Promise<string | null> {
+  await loadNames([id])
+  return names.get(id) ?? null
+}
+
+async function imageUrl(path: string, images: Map<string, string>): Promise<string | null> {
+  const known = images.get(path)
+  if (known) return known
+  const { data } = await supabase().storage.from(SNAPSHOTS_BUCKET).download(path)
+  if (!data) return null
+  const url = URL.createObjectURL(data)
+  images.set(path, url)
+  return url
+}
+
+async function toSnapshot(row: Tables<'alert_snapshots'>, images: Map<string, string>): Promise<Snapshot | null> {
+  const url = await imageUrl(row.path, images)
+  const box = row.hand_box as { x: number; y: number; w: number; h: number } | null
+  return (
+    url && {
+      id: `${row.alert_id}-${row.seq}`,
+      url,
+      capturedAt: new Date(row.captured_at),
+      handBox: box && { x: box.x, y: box.y, width: box.w, height: box.h },
+      requestId: row.request_id,
+    }
+  ) || null
+}
+
+function toEvent(row: Pick<Tables<'alert_events'>, 'event_type' | 'recorded_at' | 'actor_id' | 'payload'>): AlertEvent {
+  const { called_number, request_id } = row.payload as { called_number?: string; request_id?: string }
+  return {
+    type: row.event_type as AlertEventType,
+    at: new Date(row.recorded_at),
+    userName: row.actor_id ? names.get(row.actor_id) : undefined,
+    calledNumber: called_number,
+    requestId: request_id,
+  }
+}
+
+export async function loadDetails(id: string, images: Map<string, string>): Promise<AlertDetails> {
   const { data: alert } = await supabase()
     .from('alerts')
     .select('point_id, latitude, longitude, gps_accuracy_m')
     .eq('id', id)
+    .abortSignal(timeout())
     .single()
     .throwOnError()
-  const [signals, previous] = await Promise.all([
+  const [snapshots, events, previous] = await Promise.all([
+    supabase().from('alert_snapshots').select('*').eq('alert_id', id).order('captured_at').abortSignal(timeout()).throwOnError(),
     supabase()
       .from('alert_events')
-      .select('event_type, recorded_at')
+      .select('event_type, recorded_at, actor_id, payload')
       .eq('alert_id', id)
-      .in('event_type', ['signal_confirmed', 'signal_repeated'])
+      .in('event_type', historyEvents)
       .order('id')
+      .abortSignal(timeout())
       .throwOnError(),
     supabase()
       .from('alerts')
@@ -97,16 +170,18 @@ export async function loadDetails(id: string): Promise<AlertDetails> {
       .in('status', ['ended', 'dismissed'])
       .order('created_at', { ascending: false })
       .limit(PREVIOUS_ALERTS_MAX)
+      .abortSignal(timeout())
       .throwOnError(),
+  ])
+  const [loaded] = await Promise.all([
+    Promise.all(snapshots.data.map((row) => toSnapshot(row, images))),
+    loadNames([...new Set(events.data.flatMap(({ actor_id }) => actor_id ?? []))]),
   ])
   const { latitude, longitude, gps_accuracy_m } = alert
 
   return {
-    snapshots: [],
-    events: signals.data.map(({ event_type, recorded_at }) => ({
-      type: event_type as AlertEvent['type'],
-      at: new Date(recorded_at),
-    })),
+    snapshots: loaded.filter((snapshot) => snapshot !== null),
+    events: events.data.map(toEvent),
     gps:
       latitude === null || longitude === null ? null : { latitude, longitude, accuracyMeters: gps_accuracy_m ?? 0 },
     previous: previous.data.map(({ id: previousId, created_at, status }) => ({
@@ -117,68 +192,48 @@ export async function loadDetails(id: string): Promise<AlertDetails> {
   }
 }
 
-export async function recordEvents(
-  _alertId: string,
-  events: NewAlertEvent[],
-  userName?: string,
-): Promise<AlertEvent[]> {
-  return events.map((event) => ({ ...event, at: currentTime(), userName }))
+export async function takeAlert(id: string): Promise<Alert> {
+  const { data } = await supabase().rpc('take_alert', { alert_id: id }).abortSignal(timeout()).throwOnError()
+  return toAlert(data)
 }
 
-export async function takeAlert(alert: Alert, operator: Operator): Promise<TakenAlert> {
-  const other = takenByOthers[alert.id]
-  return {
-    alert: { ...alert, status: 'acknowledged', assignedTo: (other ?? operator).id, assignedAt: currentTime() },
-    takenBy: other?.name ?? null,
-  }
+export async function recordSnapshotsViewed(id: string): Promise<void> {
+  await supabase().rpc('record_snapshots_viewed', { alert_id: id }).abortSignal(timeout()).throwOnError()
 }
 
-export async function joinCase(alert: Alert, inHands: Alert): Promise<Alert[]> {
-  const { assignedTo, assignedAt, helpCalledAt, confirmedAt } = inHands
-  const caseId = inHands.caseId ?? inHands.id
-  return [
-    { ...inHands, caseId },
-    { ...alert, status: 'acknowledged', assignedTo, assignedAt, helpCalledAt, confirmedAt, caseId },
-  ]
+export async function markAsSameCase(id: string): Promise<Alert[]> {
+  const { data } = await supabase().rpc('mark_as_same_case', { alert_id: id }).abortSignal(timeout()).throwOnError()
+  return data.map(toAlert)
 }
 
-export async function returnToUnit(alert: Alert): Promise<Alert> {
-  return {
-    ...alert,
-    status: 'new',
-    caseId: null,
-    assignedTo: null,
-    assignedAt: null,
-    helpCalledAt: null,
-    confirmedAt: null,
-    waitingSince: currentTime(),
-    unitNotifiedAt: null,
-    orgNotifiedAt: null,
-  }
+export async function markAsAnotherCase(id: string): Promise<Alert[]> {
+  const { data } = await supabase().rpc('mark_as_another_case', { alert_id: id }).abortSignal(timeout()).throwOnError()
+  return data.map(toAlert)
 }
 
-export async function notifyUnit(alert: Alert): Promise<Alert> {
-  return { ...alert, unitNotifiedAt: currentTime() }
+export async function recordEmergencyCall(id: string, calledNumber: string): Promise<Alert[]> {
+  const { data } = await supabase()
+    .rpc('record_emergency_call', { alert_id: id, called_number: calledNumber })
+    .abortSignal(timeout())
+    .throwOnError()
+  return data.map(toAlert)
 }
 
-export async function notifyOrganization(alert: Alert): Promise<Alert> {
-  return { ...alert, orgNotifiedAt: currentTime() }
+export async function keepHandlingCase(id: string): Promise<Alert[]> {
+  const { data } = await supabase().rpc('keep_handling_case', { alert_id: id }).abortSignal(timeout()).throwOnError()
+  return data.map(toAlert)
 }
 
-export async function markHelpCalled(alerts: Alert[]): Promise<Alert[]> {
-  return alerts.map((alert) => ({ ...alert, helpCalledAt: currentTime() }))
+export async function finishCase(id: string, outcome: AlertOutcome): Promise<Alert[]> {
+  const { data } = await supabase().rpc('finish_case', { alert_id: id, outcome }).abortSignal(timeout()).throwOnError()
+  return data.map(toAlert)
 }
 
-export async function confirmHandling(alerts: Alert[]): Promise<Alert[]> {
-  return alerts.map((alert) => ({ ...alert, confirmedAt: currentTime() }))
+export async function leaveCaseOpen(): Promise<Alert[]> {
+  const { data } = await supabase().rpc('leave_case_open').abortSignal(timeout()).throwOnError()
+  return data.map(toAlert)
 }
 
-export async function requestSnapshot(alert: Alert): Promise<Snapshot> {
-  const url = await answerFromCamera(alert)
-  const capturedAt = currentTime()
-  return { id: `${alert.id}-${capturedAt.getTime()}`, url, capturedAt, handBox: null, requested: true }
-}
-
-export async function finishAlerts(alerts: Alert[], outcome: AlertOutcome): Promise<Alert[]> {
-  return alerts.map((alert) => ({ ...alert, status: outcome }))
+export async function requestSnapshot(id: string): Promise<void> {
+  await supabase().rpc('request_snapshot', { alert_id: id }).abortSignal(timeout()).throwOnError()
 }

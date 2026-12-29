@@ -2,54 +2,55 @@ import { useEffect, useEffectEvent, useRef, useState } from 'react'
 import {
   alertInHands,
   alertsInCase,
-  applyTimeLimits,
   canOpen,
-  confirmHandling as sendConfirmation,
-  currentTime,
-  finishAlerts,
-  joinCase as sendJoin,
-  loadDetails,
-  markHelpCalled,
-  mergeReceived,
-  recordEvents,
+  keepHandlingCase as sendKeepHandling,
+  finishCase,
+  isHandledBy,
+  markAsSameCase as sendSameCase,
+  leaveCaseOpen,
+  recordEmergencyCall,
+  recordSnapshotsViewed,
   requestSnapshot as sendSnapshotRequest,
-  splitCase as sendSplit,
+  markAsAnotherCase as sendAnotherCase,
+  startSimulation,
   takeAlert,
   watchAlerts,
+  watchDetails,
+  type Watcher,
 } from '@/domain/alerts/alerts-service.ts'
-import type {
-  Alert,
-  AlertDetails,
-  AlertOutcome,
-  AlertsData,
-  NewAlertEvent,
-  SnapshotRequest,
-} from '@/domain/alerts/alerts.ts'
+import type { ActionResult, Alert, AlertDetails, AlertOutcome } from '@/domain/alerts/alerts.ts'
 import type { SignedInUser } from '@/domain/accounts/accounts.ts'
 import type { PointsData } from '@/domain/points/points.ts'
-import { arrivalNotice, keepNotice, limitNotice, receivedNotice, type Notice } from '../lib/alertNotices.ts'
+import { keepNotice, receivedNotice, type Notice } from '../lib/alertNotices.ts'
 import { placeAlerts } from '../lib/loadCenter.ts'
 import { alertHash, alertIdFromHash } from '../navigation.ts'
 import { useHash } from './useHash.ts'
 
-const ARRIVAL_DELAY_MS = 1500
-const LIMITS_CHECK_MS = 1000
+type Action = 'open' | 'call' | 'leave' | 'save'
 
-const noDetails: AlertDetails = { snapshots: [], events: [], gps: null, previous: [] }
+export type ActionFailure =
+  | { type: 'changed' | 'refused' }
+  | { type: 'unavailable'; action: Action; retry: () => void }
 
 function show(alert: Alert) {
   window.location.hash = alertHash(alert.id)
 }
 
-export function useAlerts(initial: AlertsData, initialPoints: PointsData, operator: SignedInUser, ready: boolean) {
+function showCenter() {
+  window.location.hash = '#central'
+}
+
+export function useAlerts(initialAlerts: Alert[], initialPoints: PointsData, operator: SignedInUser, ready: boolean) {
   const [pointsData, setPointsData] = useState(initialPoints)
-  const { points } = pointsData
-  const received = useRef(initial.alerts)
-  const [alerts, setAlerts] = useState(initial.alerts)
-  const [details, setDetails] = useState(initial.details)
-  const [snapshotRequests, setSnapshotRequests] = useState<Record<string, SnapshotRequest | undefined>>({})
+  const [alerts, setAlerts] = useState(initialAlerts)
+  const [details, setDetails] = useState<{ alertId: string; loaded: AlertDetails } | null>(null)
   const [notice, setNotice] = useState<Notice | null>(null)
+  const [failure, setFailure] = useState<ActionFailure | null>(null)
+  const known = useRef(initialAlerts)
+  const watcher = useRef<Watcher | null>(null)
+  const pending = useRef(new Set<string>())
   const openedId = alertIdFromHash(useHash())
+  const { points } = pointsData
 
   const inHands = alertInHands(alerts, operator.id)
   const opened = alerts.find(
@@ -57,169 +58,127 @@ export function useAlerts(initial: AlertsData, initialPoints: PointsData, operat
       alert.id === openedId && (inHands || alert.status !== 'new') && canOpen(alert, alerts, operator.id, points),
   )
 
-  const replace = (...changed: Alert[]) =>
-    setAlerts((current) => current.map((alert) => changed.find(({ id }) => id === alert.id) ?? alert))
-
-  const record = async (id: string, events: NewAlertEvent[], userName?: string) => {
-    const recorded = await recordEvents(id, events, userName)
-    setDetails((current) => ({
-      ...current,
-      [id]: { ...(current[id] ?? noDetails), events: [...(current[id] ?? noDetails).events, ...recorded] },
-    }))
+  const replace = (changed: Alert[]) => {
+    known.current = known.current.map((alert) => {
+      const next = changed.find(({ id }) => id === alert.id)
+      return next ? { ...next, fromOtherUnit: alert.fromOtherUnit } : alert
+    })
+    setAlerts(known.current)
   }
 
-  const recordOwn = (id: string, ...events: NewAlertEvent[]) => void record(id, events, operator.name)
+  const act = async (action: Action, id: string, send: () => Promise<ActionResult>, onDone?: () => void) => {
+    if (pending.current.has(id)) return
+    pending.current.add(id)
+    setFailure(null)
+    const result = await (watcher.current?.during(send) ?? send())
+    pending.current.delete(id)
 
-  const take = async (alert: Alert): Promise<boolean> => {
-    const { alert: taken, takenBy } = await takeAlert(alert, operator)
-    replace(taken)
-    setNotice(takenBy === null ? null : { type: 'taken', alert, by: takenBy })
-    return takenBy === null
+    if (result.status === 'done') {
+      replace(result.alerts)
+      onDone?.()
+    } else if (result.status === 'taken') {
+      replace([result.alert])
+      setNotice({ type: 'taken', alert: result.alert, by: result.by })
+    } else if (result.status !== 'unavailable') {
+      setFailure({ type: result.status })
+    } else {
+      setFailure({ type: 'unavailable', action, retry: () => void act(action, id, send, onDone) })
+    }
   }
 
   const openAlert = async (alert: Alert) => {
     if (!canOpen(alert, alerts, operator.id, points)) return
-    setNotice(null)
-    if (alert.status === 'new' && !inHands) {
-      if (!(await take(alert))) return
-      recordOwn(alert.id, { type: 'acknowledged' }, { type: 'snapshots_viewed' })
-    } else if (alert.status !== 'acknowledged') {
-      recordOwn(alert.id, { type: 'snapshots_viewed' })
+    const showOpened = () => {
+      setNotice(null)
+      show(alert)
     }
-    show(alert)
+    if (isHandledBy(alert, operator.id)) return showOpened()
+    const open = () =>
+      alert.status === 'new' && !inHands ? takeAlert(alert.id, operator.id) : recordSnapshotsViewed(alert.id)
+    await act('open', 'open', open, showOpened)
   }
 
-  const continueAlert = async (alert: Alert) => {
-    if (await take(alert)) recordOwn(alert.id, { type: 'acknowledged' })
+  const continueAlert = (alert: Alert) => act('save', 'take', () => takeAlert(alert.id, operator.id))
+
+  const markAsSameCase = async (alert: Alert) => {
+    if (inHands) await act('save', 'join', () => sendSameCase(alert.id), () => show(inHands))
   }
 
-  const joinCase = async (alert: Alert) => {
-    if (!inHands) return
-    replace(...(await sendJoin(alert, inHands)))
-    recordOwn(inHands.id, { type: 'case_joined' })
-    recordOwn(alert.id, { type: 'acknowledged' })
-    show(inHands)
+  const markAsAnotherCase = async (alert: Alert) => {
+    const next = alertsInCase(alert, alerts).find(({ id }) => id !== alert.id)
+    if (next) await act('save', 'split', () => sendAnotherCase(alert.id), () => show(next))
   }
 
-  const splitCase = async (alert: Alert) => {
-    const [next] = alertsInCase(alert, alerts).filter(({ id }) => id !== alert.id)
-    if (!next) return
-    replace(await sendSplit(alert))
-    recordOwn(next.id, { type: 'case_split' })
-    recordOwn(alert.id, { type: 'case_split' })
-    show(next)
-  }
+  const recordCall = (alert: Alert, calledNumber: string) =>
+    act('call', `call-${calledNumber}`, () => recordEmergencyCall(alert.id, calledNumber))
 
-  const recordCall = async (alert: Alert, calledNumber: string) => {
-    const inCase = alertsInCase(alert, alerts)
-    for (const { id } of inCase) recordOwn(id, { type: 'police_called', calledNumber })
-    replace(...(await markHelpCalled(inCase)))
-  }
+  const requestSnapshot = (alert: Alert) => act('save', 'snapshot', () => sendSnapshotRequest(alert.id))
 
-  const requestSnapshot = async (alert: Alert) => {
-    const { id } = alert
-    setSnapshotRequests((current) => ({ ...current, [id]: 'waiting' }))
-    recordOwn(id, { type: 'snapshot_requested' })
-    const snapshot = await sendSnapshotRequest(alert)
-    setSnapshotRequests((current) => ({ ...current, [id]: snapshot ? undefined : 'failed' }))
-    if (!snapshot) return
-    setDetails((current) => ({
-      ...current,
-      [id]: { ...(current[id] ?? noDetails), snapshots: [...(current[id] ?? noDetails).snapshots, snapshot] },
-    }))
-  }
+  const keepHandlingCase = (alert: Alert) => act('save', 'confirm', () => sendKeepHandling(alert.id))
 
-  const confirmHandling = async (alert: Alert) => {
-    replace(...(await sendConfirmation(alertsInCase(alert, alerts))))
-  }
+  const finishAlert = (alert: Alert, outcome: AlertOutcome) =>
+    act('save', 'finish', () => finishCase(alert.id, outcome), closeNotice)
 
-  const finishAlert = async (alert: Alert, outcome: AlertOutcome) => {
-    replace(...(await finishAlerts(alertsInCase(alert, alerts), outcome)))
-    closeNotice()
+  const leave = async (onLeft: () => void) => {
+    if (!inHands) return onLeft()
+    await act('leave', 'leave', leaveCaseOpen, onLeft)
   }
 
   const closeNotice = () => {
     setNotice(null)
-    window.location.hash = '#central'
+    showCenter()
   }
 
-  const enforceTimeLimits = useEffectEvent(async () => {
-    const changes = await applyTimeLimits(alerts, currentTime())
-    if (changes.length === 0) return
-    replace(...changes.map(({ alert }) => alert))
-    for (const { alert, event } of changes) void record(alert.id, [{ type: event }])
-    const next = limitNotice(changes, inHands)
-    if (next) setNotice(next)
-  })
-
-  useEffect(() => {
-    if (!ready || !initial.simulated) return
-    const check = setInterval(() => void enforceTimeLimits(), LIMITS_CHECK_MS)
-    return () => clearInterval(check)
-  }, [initial, ready])
-
-  const receive = useEffectEvent(async (loaded: Alert[]) => {
+  const receive = useEffectEvent(async (loaded: Alert[], isCurrent: () => boolean) => {
     const placed = await placeAlerts(loaded, operator, pointsData)
-    const previous = received.current
-    received.current = placed.alerts
+    if (!isCurrent()) return
+    const next = receivedNotice(known.current, placed.alerts, operator.id)
+    known.current = placed.alerts
     setPointsData(placed.pointsData)
-    setAlerts((current) => mergeReceived(current, previous, placed.alerts))
-    const next = receivedNotice(previous, placed.alerts, operator.id)
-    setNotice((current) => next ?? keepNotice(current, placed.alerts, initial.alerts))
+    setAlerts(placed.alerts)
+    setNotice((current) => next ?? keepNotice(current, placed.alerts, initialAlerts))
   })
 
   useEffect(() => {
-    if (!initial.simulated) return watchAlerts((loaded) => receive(loaded))
-  }, [initial])
+    const watching = watchAlerts((loaded, isCurrent) => receive(loaded, isCurrent))
+    watcher.current = watching
+    return () => {
+      watcher.current = null
+      watching.stop()
+    }
+  }, [])
 
   const openedAlertId = opened?.id
-  const showDetails = useEffectEvent((id: string, loaded: AlertDetails) => {
-    setDetails((current) => {
-      const { events, snapshots } = current[id] ?? noDetails
-      const recorded = events.filter(({ type }) => type !== 'signal_confirmed' && type !== 'signal_repeated')
-      return { ...current, [id]: { ...loaded, snapshots, events: [...loaded.events, ...recorded] } }
-    })
-  })
-
   useEffect(() => {
-    if (!openedAlertId || initial.simulated) return
-    loadDetails(openedAlertId).then(
-      (loaded) => showDetails(openedAlertId, loaded),
-      () => {},
-    )
-  }, [initial, openedAlertId])
+    if (openedAlertId) return watchDetails(openedAlertId, (loaded) => setDetails({ alertId: openedAlertId, loaded }))
+  }, [openedAlertId])
 
   const showInHands = useEffectEvent(() => {
     if (inHands) show(inHands)
   })
+  const simulate = useEffectEvent(() => startSimulation(operator))
 
   useEffect(() => {
-    const { arriving: newest } = initial
-    if (!newest || !ready) return
-    showInHands()
-    const arrival = setTimeout(() => {
-      setAlerts((current) => [newest, ...current])
-      setNotice(arrivalNotice(newest))
-    }, ARRIVAL_DELAY_MS)
-    return () => clearTimeout(arrival)
-  }, [initial, ready])
+    if (ready && simulate()) showInHands()
+  }, [ready])
 
   return {
     pointsData,
     alerts,
     notice,
     closeNotice,
+    failure,
+    closeFailure: () => setFailure(null),
     inHands,
-    opened: opened
-      ? { alert: opened, details: details[opened.id] ?? noDetails, snapshotRequest: snapshotRequests[opened.id] }
-      : null,
+    opened: opened ? { alert: opened, details: details?.alertId === opened.id ? details.loaded : null } : null,
     openAlert,
     continueAlert,
-    joinCase,
-    splitCase,
+    markAsSameCase,
+    markAsAnotherCase,
     recordCall,
     requestSnapshot,
-    confirmHandling,
+    keepHandlingCase,
     finishAlert,
+    leave,
   }
 }

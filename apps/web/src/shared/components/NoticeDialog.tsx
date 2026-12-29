@@ -1,6 +1,7 @@
 import { Dialog as BaseDialog } from '@base-ui/react/dialog'
 import type { Icon } from '@phosphor-icons/react'
 import type { ReactNode } from 'react'
+import { useTranslation } from 'react-i18next'
 import { cn } from '@/shared/lib/utils.ts'
 import Button from './Button.tsx'
 import DialogFrame from './DialogFrame.tsx'
@@ -13,6 +14,7 @@ function NoticeDialog({
   title,
   action,
   onAction,
+  onClose,
   children,
 }: {
   tone: 'danger' | 'success' | 'neutral'
@@ -20,8 +22,10 @@ function NoticeDialog({
   title: string
   action: string
   onAction: () => void
+  onClose?: () => void
   children: ReactNode
 }) {
+  const { t } = useTranslation()
   const urgent = tone === 'danger'
   return (
     <DialogFrame
@@ -44,6 +48,11 @@ function NoticeDialog({
       <Button variant="brand" onClick={onAction} className="mt-6 w-full">
         {action}
       </Button>
+      {onClose && (
+        <Button variant="ghost" size="sm" onClick={onClose} className="mt-2 w-full">
+          {t('common.close')}
+        </Button>
+      )}
     </DialogFrame>
   )
 }

@@ -244,6 +244,39 @@
       "returnedText": "Passaram {{minutes}} minutos sem ligar nem encerrar.",
       "seeCenter": "Ver a central"
     },
+    "failures": {
+      "changed": {
+        "title": "Este alerta mudou",
+        "text": "A central já mostra a situação atual.",
+        "action": "Entendi"
+      },
+      "refused": {
+        "title": "O sistema não aceitou esta ação",
+        "text": "Atualize a página e tente de novo.",
+        "action": "Entendi"
+      },
+      "open": {
+        "title": "Não foi possível abrir o alerta",
+        "text": "Verifique a internet e tente de novo.",
+        "action": "Tentar de novo"
+      },
+      "call": {
+        "title": "A ligação não foi registrada",
+        "text": "Verifique a internet e registre de novo. O sistema não liga outra vez.",
+        "action": "Registrar de novo"
+      },
+      "leave": {
+        "title": "Não foi possível sair",
+        "text": "O alerta continua com você. Verifique a internet e tente de novo.",
+        "action": "Tentar de novo"
+      },
+      "save": {
+        "title": "Não foi possível salvar",
+        "text": "Verifique a internet e tente de novo.",
+        "action": "Tentar de novo"
+      }
+    },
+    "someone": "Outra pessoa",
     "newAlertTitle": "({{total}}) Novo alerta · Havn",
     "newAlertCount_one": "alerta novo",
     "newAlertCount_other": "alertas novos",
