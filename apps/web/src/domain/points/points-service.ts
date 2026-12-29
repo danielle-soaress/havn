@@ -19,8 +19,8 @@ export function isPointInUnits(
   { points, locations, units }: Pick<PointsData, 'points' | 'locations' | 'units'>,
 ): boolean {
   const point = points.find(({ id }) => id === pointId)
-  const own = locations.filter(({ id }) => id === point?.locationId)
-  return own.length === 0 || unitIds.some((unitId) => locationsInUnit(own, units, unitId).length > 0)
+  const pointLocation = locations.filter(({ id }) => id === point?.locationId)
+  return pointLocation.length === 0 || unitIds.some((unitId) => locationsInUnit(pointLocation, units, unitId).length > 0)
 }
 
 export function pointsInLocations(points: Point[], locations: Location[]): Point[] {

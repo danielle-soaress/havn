@@ -161,7 +161,7 @@ export function requestSnapshot(alert: Alert): Promise<Snapshot | null> {
 }
 
 export function currentTime(): Date {
-  return alertsRepository.serverTime()
+  return alertsRepository.currentTime()
 }
 
 export async function loadAlerts({ scene, pace }: SampleOptions = { scene: null, pace: 1 }): Promise<AlertsData> {
