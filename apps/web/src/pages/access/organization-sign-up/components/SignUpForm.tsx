@@ -1,7 +1,9 @@
-import { useState, type FormEvent } from 'react'
+import { WarningCircleIcon } from '@phosphor-icons/react'
+import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { useTranslation } from 'react-i18next'
-import { MIN_PASSWORD_LENGTH } from '@/domain/accounts/accounts-service.ts'
-import type { OrganizationSignUp } from '@/domain/accounts/accounts.ts'
+import { MAX_NAME_LENGTH, MIN_PASSWORD_LENGTH } from '@/domain/accounts/accounts-service.ts'
+import type { OrganizationSignUp, SignUpFailure } from '@/domain/accounts/accounts.ts'
+import Notice from '@/shared/components/Notice.tsx'
 import Panel from '@/shared/components/Panel.tsx'
 import TextLink from '@/shared/components/TextLink.tsx'
 import { BRAZIL_TIME_ZONES, DEFAULT_TIME_ZONE } from '@/shared/config/time-zones.ts'
@@ -9,7 +11,13 @@ import Button from '@/shared/components/Button.tsx'
 import { SelectField, TextField } from '@/shared/components/Field.tsx'
 import { links } from '@/shared/lib/links.ts'
 
-function SignUpForm({ onSubmit }: { onSubmit: (signUp: OrganizationSignUp) => void }) {
+function SignUpForm({
+  failure,
+  onSubmit,
+}: {
+  failure: SignUpFailure | null
+  onSubmit: (signUp: OrganizationSignUp) => void
+}) {
   const { t } = useTranslation()
   const [organizationName, setOrganizationName] = useState('')
   const [timeZone, setTimeZone] = useState<string>(DEFAULT_TIME_ZONE)
@@ -18,6 +26,11 @@ function SignUpForm({ onSubmit }: { onSubmit: (signUp: OrganizationSignUp) => vo
   const [password, setPassword] = useState('')
   const [repeatedPassword, setRepeatedPassword] = useState('')
   const [mismatch, setMismatch] = useState(false)
+  const failureNotice = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    if (failure) failureNotice.current?.scrollIntoView({ block: 'center' })
+  }, [failure])
 
   function submit(event: FormEvent) {
     event.preventDefault()
@@ -41,6 +54,7 @@ function SignUpForm({ onSubmit }: { onSubmit: (signUp: OrganizationSignUp) => vo
             label={t('access.organizationSignUp.organizationName')}
             name="organization"
             autoComplete="organization"
+            maxLength={MAX_NAME_LENGTH}
             required
             value={organizationName}
             onChange={(e) => setOrganizationName(e.target.value)}
@@ -69,6 +83,7 @@ function SignUpForm({ onSubmit }: { onSubmit: (signUp: OrganizationSignUp) => vo
             label={t('access.fields.name')}
             name="name"
             autoComplete="name"
+            maxLength={MAX_NAME_LENGTH}
             required
             value={adminName}
             onChange={(e) => setAdminName(e.target.value)}
@@ -121,6 +136,13 @@ function SignUpForm({ onSubmit }: { onSubmit: (signUp: OrganizationSignUp) => vo
           {t('common.signUpOrganization')}
         </Button>
       </div>
+      {failure && (
+        <div ref={failureNotice} role="alert">
+          <Notice icon={WarningCircleIcon} tone="danger">
+            {t(`access.organizationSignUp.failures.${failure}`)}
+          </Notice>
+        </div>
+      )}
     </form>
   )
 }

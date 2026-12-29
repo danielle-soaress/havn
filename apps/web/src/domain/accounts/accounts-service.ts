@@ -1,19 +1,32 @@
 import { SUPABASE_CONFIGURED } from '@/shared/lib/supabase.ts'
 import * as accountsRepository from './accounts-repository.ts'
-import type { Credentials, DemoSignUp, OrganizationSignUp, SignedInUser, SignInResult } from './accounts.ts'
+import type {
+  Credentials,
+  DemoSignUp,
+  EmailConfirmation,
+  OrganizationSignUp,
+  SignedInUser,
+  SignInResult,
+  SignUpResult,
+} from './accounts.ts'
 
 export const SIGN_IN_OPEN: boolean = SUPABASE_CONFIGURED
 
-export const SIGN_UP_OPEN: boolean = import.meta.env.VITE_APP_ENV !== 'prod'
+export const DEMO_SIGN_UP_OPEN: boolean = import.meta.env.VITE_APP_ENV !== 'prod'
+
+export const ORGANIZATION_SIGN_UP_OPEN: boolean = SUPABASE_CONFIGURED && import.meta.env.VITE_APP_ENV !== 'prod'
 
 export const MIN_PASSWORD_LENGTH = 12
+
+export const MAX_NAME_LENGTH = 120
 
 export async function signIn({ email, password }: Credentials): Promise<SignInResult> {
   try {
     const result = await accountsRepository.signIn({ email: email.trim(), password })
     if (result !== 'signed-in' || (await accountsRepository.loadSignedInUser())) return result
+    const awaitingApproval = await accountsRepository.isAwaitingApproval()
     await accountsRepository.signOut()
-    return 'no-access'
+    return awaitingApproval ? 'awaiting-approval' : 'no-access'
   } catch {
     return 'unavailable'
   }
@@ -31,14 +44,23 @@ export function onSignOut(callback: () => void): () => void {
   return SIGN_IN_OPEN ? accountsRepository.onSignOut(callback) : () => {}
 }
 
-export function requestOrganization(signUp: OrganizationSignUp): Promise<void> {
-  return accountsRepository.requestOrganization(signUp)
+export function requestOrganization(signUp: OrganizationSignUp): Promise<SignUpResult> {
+  return accountsRepository.requestOrganization({
+    ...signUp,
+    organizationName: signUp.organizationName.trim(),
+    adminName: signUp.adminName.trim(),
+    email: signUp.email.trim(),
+  })
 }
 
 export function createDemoAccount(signUp: DemoSignUp): Promise<void> {
   return accountsRepository.createDemoAccount(signUp)
 }
 
-export function resendConfirmation(email: string): Promise<void> {
-  return accountsRepository.resendConfirmation(email)
+export function resendConfirmation(email: string): Promise<boolean> {
+  return accountsRepository.resendConfirmation(email.trim())
+}
+
+export function readConfirmationLink(address: URL): EmailConfirmation | null {
+  return accountsRepository.readConfirmationLink(address)
 }

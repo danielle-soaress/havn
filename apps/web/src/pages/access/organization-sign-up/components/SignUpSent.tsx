@@ -1,8 +1,6 @@
 import { ClockIcon } from '@phosphor-icons/react'
-import { useState } from 'react'
 import { Trans, useTranslation } from 'react-i18next'
-import { resendConfirmation } from '@/domain/accounts/accounts-service.ts'
-import Button from '@/shared/components/Button.tsx'
+import ResendConfirmation from '@/pages/access/components/ResendConfirmation.tsx'
 import Card from '@/shared/components/Card.tsx'
 import IconCircle from '@/shared/components/IconCircle.tsx'
 import TextLink from '@/shared/components/TextLink.tsx'
@@ -13,13 +11,6 @@ const steps = ['confirm', 'approval', 'start'] as const
 
 function SignUpSent({ organizationName, email }: { organizationName: string; email: string }) {
   const { t } = useTranslation()
-  const [resend, setResend] = useState<'idle' | 'sending' | 'sent'>('idle')
-
-  async function resendEmail() {
-    setResend('sending')
-    await resendConfirmation(email)
-    setResend('sent')
-  }
 
   return (
     <div className="flex w-full max-w-140 flex-col gap-8">
@@ -61,10 +52,9 @@ function SignUpSent({ organizationName, email }: { organizationName: string; ema
           )
         })}
       </Card>
+      <p className="text-muted-foreground">{t('access.organizationSignUp.sent.notReceived')}</p>
       <div className="flex flex-wrap items-center gap-x-3 gap-y-4">
-        <Button variant="soft" size="sm" disabled={resend !== 'idle'} onClick={resendEmail}>
-          {t(`access.organizationSignUp.sent.resend.${resend}`)}
-        </Button>
+        <ResendConfirmation email={email} />
         <TextLink href={links.signIn}>
           {t('access.organizationSignUp.sent.backToSignIn')}
         </TextLink>
