@@ -1,4 +1,11 @@
-import { CheckCircleIcon, ClockIcon, WarningCircleIcon, type Icon } from '@phosphor-icons/react'
+import {
+  BuildingsIcon,
+  CheckCircleIcon,
+  ClockIcon,
+  LaptopIcon,
+  WarningCircleIcon,
+  type Icon,
+} from '@phosphor-icons/react'
 import { useState, type FormEvent } from 'react'
 import { useTranslation } from 'react-i18next'
 import { signIn } from '@/domain/accounts/accounts-service.ts'
@@ -100,10 +107,10 @@ function SignInForm({ confirmation }: { confirmation: EmailConfirmation | null }
       <div className="flex flex-col gap-3">
         <p className="text-xs text-muted-foreground">{t('access.signIn.noAccount')}</p>
         <div className="grid grid-cols-[repeat(auto-fit,minmax(14.5rem,1fr))] gap-2">
-          <SignUpChoice href={links.demoSignUp} emoji="💻">
+          <SignUpChoice href={links.demoSignUp} icon={LaptopIcon}>
             {t('access.demoSignUp.title')}
           </SignUpChoice>
-          <SignUpChoice href={links.organizationSignUp} emoji="🏢">
+          <SignUpChoice href={links.organizationSignUp} icon={BuildingsIcon}>
             {t('common.signUpOrganization')}
           </SignUpChoice>
         </div>
