@@ -18,7 +18,7 @@ function AccessPage({
   return (
     <div hidden={hidden} className="grid flex-1 font-app text-sm leading-[1.6] lg:grid-cols-[2fr_3fr]">
       {panel}
-      <main className="relative -mt-px flex min-w-0 flex-col gap-10 bg-background px-6 py-12 md:px-18 lg:mt-0 lg:-ml-px lg:px-12 xl:px-18">
+      <main className="relative -mt-px flex min-w-0 flex-col gap-10 bg-background px-6 py-12 md:px-18 lg:mt-0 lg:-ml-px lg:px-[2.5vw]">
         {showSignIn && (
           <p className="flex flex-wrap items-center gap-x-4 text-muted-foreground lg:self-end">
             {t('access.hasAccount')}

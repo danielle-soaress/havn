@@ -13,11 +13,11 @@ function SignUpSent({ organizationName, email }: { organizationName: string; ema
   const { t } = useTranslation()
 
   return (
-    <div className="flex w-full max-w-140 flex-col gap-8">
+    <>
       <div role="status">
         <IconCircle icon={ClockIcon} tone="brand" size="xl" className="mb-4" />
         <h1 className="text-[2rem] leading-[1.15] font-bold">{t('access.organizationSignUp.sent.title')}</h1>
-        <p className="mt-2 text-muted-foreground">
+        <p className="mt-2 max-w-[72ch] text-pretty text-muted-foreground">
           <Trans
             i18nKey="access.organizationSignUp.sent.text"
             values={{ organizationName, email }}
@@ -52,14 +52,14 @@ function SignUpSent({ organizationName, email }: { organizationName: string; ema
           )
         })}
       </Card>
-      <p className="text-muted-foreground">{t('access.organizationSignUp.sent.notReceived')}</p>
+      <p className="max-w-[72ch] text-pretty text-muted-foreground">{t('access.organizationSignUp.sent.notReceived')}</p>
       <div className="flex flex-wrap items-center gap-x-3 gap-y-4">
         <ResendConfirmation email={email} />
         <TextLink href={links.signIn}>
           {t('access.organizationSignUp.sent.backToSignIn')}
         </TextLink>
       </div>
-    </div>
+    </>
   )
 }
 

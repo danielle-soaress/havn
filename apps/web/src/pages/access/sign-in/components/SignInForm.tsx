@@ -5,6 +5,7 @@ import { signIn } from '@/domain/accounts/accounts-service.ts'
 import type { EmailConfirmation, SignInFailure } from '@/domain/accounts/accounts.ts'
 import ResendConfirmation from '@/pages/access/components/ResendConfirmation.tsx'
 import Button from '@/shared/components/Button.tsx'
+import Card from '@/shared/components/Card.tsx'
 import { TextField } from '@/shared/components/Field.tsx'
 import Notice from '@/shared/components/Notice.tsx'
 import TextLink from '@/shared/components/TextLink.tsx'
@@ -53,47 +54,51 @@ function SignInForm({ confirmation }: { confirmation: EmailConfirmation | null }
   )
 
   return (
-    <div className="flex w-full max-w-140 flex-col gap-8">
+    <>
       <div>
         <h1 className="text-[2rem] leading-[1.15] font-bold">{t('common.signIn')}</h1>
         <p className="mt-2 text-muted-foreground">{t('access.signIn.text')}</p>
       </div>
       {confirmation && noticeArea}
-      <form onSubmit={submit} className="flex flex-col gap-4">
-        <TextField
-          label={t('access.fields.email')}
-          type="email"
-          name="email"
-          autoComplete="email"
-          required
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
-        />
-        <TextField
-          label={t('access.fields.password')}
-          type="password"
-          name="password"
-          autoComplete="current-password"
-          required
-          value={password}
-          onChange={(e) => setPassword(e.target.value)}
-        />
-        <TextLink
-          disabled
-          tone="brand"
-          title={t('common.comingSoon')}
-          className="self-end"
-        >
-          {t('access.signIn.forgotPassword')}
-        </TextLink>
-        <Button type="submit" disabled={sending}>
-          {sending ? t('access.signIn.sending') : t('common.signIn')}
-        </Button>
-        {!confirmation && noticeArea}
+      <form onSubmit={submit} className="flex flex-col gap-8">
+        <Card className="flex flex-col gap-7">
+          <TextField
+            label={t('access.fields.email')}
+            type="email"
+            name="email"
+            autoComplete="email"
+            required
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+          />
+          <TextField
+            label={t('access.fields.password')}
+            type="password"
+            name="password"
+            autoComplete="current-password"
+            required
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+          />
+          <TextLink
+            disabled
+            tone="brand"
+            title={t('common.comingSoon')}
+            className="-mt-3 self-end"
+          >
+            {t('access.signIn.forgotPassword')}
+          </TextLink>
+        </Card>
+        <div className="flex flex-col gap-4">
+          <Button type="submit" disabled={sending}>
+            {sending ? t('access.signIn.sending') : t('common.signIn')}
+          </Button>
+          {!confirmation && noticeArea}
+        </div>
       </form>
       <div className="flex flex-col gap-3">
         <p className="text-xs text-muted-foreground">{t('access.signIn.noAccount')}</p>
-        <div className="flex flex-col gap-2">
+        <div className="grid gap-2 sm:grid-cols-2">
           <Button href={links.demoSignUp} variant="soft" size="sm">
             {t('common.signUpDemo')}
           </Button>
@@ -102,7 +107,7 @@ function SignInForm({ confirmation }: { confirmation: EmailConfirmation | null }
           </Button>
         </div>
       </div>
-    </div>
+    </>
   )
 }
 
