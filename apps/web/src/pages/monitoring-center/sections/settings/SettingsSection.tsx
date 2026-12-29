@@ -51,7 +51,7 @@ function LoadedSettings({ settings, memberships, userId }: LoadedData & { userId
 
   return (
     <>
-      {(settings.isDemo || simulatingDemo) && <DemoNotice limits={settings.demoLimits} />}
+      {(settings.isDemo || simulatingDemo) && <DemoNotice />}
       <div className="flex min-h-0 flex-1 flex-col gap-6">
         <SettingsTabs current={tab} />
         <OrganizationForm initial={settings.organization} hidden={tab !== 'organization'} />

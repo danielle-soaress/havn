@@ -1,15 +1,18 @@
-import { BellIcon, TrashIcon, UsersIcon, VideoCameraIcon } from '@phosphor-icons/react'
-import { useState, type FormEvent } from 'react'
+import { BellIcon, BuildingsIcon, TrashIcon, UsersIcon, VideoCameraIcon } from '@phosphor-icons/react'
+import { useEffect, useState, type FormEvent } from 'react'
 import { useTranslation } from 'react-i18next'
 import { MIN_PASSWORD_LENGTH } from '@/domain/accounts/accounts-service.ts'
 import type { DemoSignUp } from '@/domain/accounts/accounts.ts'
+import { loadDemoLimits } from '@/domain/demo/demo-service.ts'
+import type { DemoLimits } from '@/domain/demo/demo.ts'
 import Button from '@/shared/components/Button.tsx'
 import { TextField } from '@/shared/components/Field.tsx'
 import IconCircle from '@/shared/components/IconCircle.tsx'
 import Panel from '@/shared/components/Panel.tsx'
 
-const limits = [
+const limitItems = [
   { icon: VideoCameraIcon, name: 'points' },
+  { icon: BuildingsIcon, name: 'units' },
   { icon: UsersIcon, name: 'operators' },
   { icon: BellIcon, name: 'alerts' },
   { icon: TrashIcon, name: 'expiry' },
@@ -20,6 +23,11 @@ function DemoSignUpForm({ onSubmit }: { onSubmit: (signUp: DemoSignUp) => void }
   const [name, setName] = useState('')
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
+  const [limits, setLimits] = useState<DemoLimits | null>(null)
+
+  useEffect(() => {
+    void loadDemoLimits().then(setLimits)
+  }, [])
 
   function submit(event: FormEvent) {
     event.preventDefault()
@@ -34,12 +42,12 @@ function DemoSignUpForm({ onSubmit }: { onSubmit: (signUp: DemoSignUp) => void }
       </div>
       <Panel title={t('access.demoSignUp.limitsTitle')}>
         <dl className="grid gap-x-5 gap-y-6 sm:grid-cols-2">
-          {limits.map(({ icon, name }) => (
-            <div key={name} className="flex items-center gap-3">
+          {limitItems.map(({ icon, name }) => (
+            <div key={name} className="flex items-center gap-3 last:sm:col-span-2">
               <IconCircle icon={icon} tone="brand" />
               <div className="flex min-w-0 flex-col-reverse">
                 <dt className="text-xs text-muted-foreground">{t(`access.demoSignUp.limits.${name}.label`)}</dt>
-                <dd className="font-semibold">{t(`access.demoSignUp.limits.${name}.value`)}</dd>
+                <dd className="font-semibold">{limits ? t(`access.demoSignUp.limits.${name}.value`, { ...limits }) : '—'}</dd>
               </div>
             </div>
           ))}

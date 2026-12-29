@@ -1,12 +1,20 @@
 import { InfoIcon } from '@phosphor-icons/react'
+import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import type { DemoLimits } from '@/domain/settings/settings.ts'
+import { loadDemoLimits } from '@/domain/demo/demo-service.ts'
+import type { DemoLimits } from '@/domain/demo/demo.ts'
 import Notice from '@/shared/components/Notice.tsx'
 import TextLink from '@/shared/components/TextLink.tsx'
 import { links } from '@/shared/lib/links.ts'
 
-function DemoNotice({ limits }: { limits: DemoLimits }) {
+function DemoNotice() {
   const { t } = useTranslation()
+  const [limits, setLimits] = useState<DemoLimits | null>(null)
+
+  useEffect(() => {
+    void loadDemoLimits().then(setLimits)
+  }, [])
+
   return (
     <Notice
       icon={InfoIcon}
@@ -17,7 +25,7 @@ function DemoNotice({ limits }: { limits: DemoLimits }) {
         </TextLink>
       }
     >
-      {t('monitoringCenter.settings.demo', { ...limits })}
+      {limits ? t('monitoringCenter.settings.demo', { ...limits }) : t('monitoringCenter.settings.demoWithoutLimits')}
     </Notice>
   )
 }
