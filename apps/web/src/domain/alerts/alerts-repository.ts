@@ -64,7 +64,7 @@ export async function loadAlerts(): Promise<Alert[]> {
   return data.map(toAlert)
 }
 
-export function onAlertsChange(callback: () => void): () => void {
+export function subscribeToAlerts(callback: () => void): () => void {
   const channel = supabase()
     .channel(`alerts-${crypto.randomUUID()}`)
     .on('postgres_changes', { event: '*', schema: 'public', table: 'alerts' }, callback)
