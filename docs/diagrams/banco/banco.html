@@ -36,7 +36,7 @@
     <div class="diagram-container">
     <svg viewBox="0 0 1464 1388" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="havn-banco-title havn-banco-desc">
       <title id="havn-banco-title">Modelo do banco de dados</title>
-      <desc id="havn-banco-desc">Esquema físico das dez tabelas do Havn, com as preferências de cada empresa numa tabela própria e o status de aprovação de cada empresa: agrupamentos em árvore, locais, pontos e alertas em cadeia, vínculos de acesso (admin ou operator) apagados junto com o agrupamento, snapshots e eventos apagados junto com o alerta, e as colunas que dizem quem atende cada alerta, desde quando ele espera e a que caso pertence.</desc>
+      <desc id="havn-banco-desc">Esquema físico das doze tabelas do Havn, com as preferências de cada empresa numa tabela própria, os limites de todas as contas de demonstração em demo_limits e o status de aprovação de cada empresa: agrupamentos em árvore, locais, pontos e alertas em cadeia, vínculos de acesso (admin ou operator) apagados junto com o agrupamento, snapshots e eventos apagados junto com o alerta, e as colunas que dizem quem atende cada alerta, desde quando ele espera e a que caso pertence.</desc>
       <defs>
         <pattern id="havn-banco-dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#d6d6d6"/></pattern>
         <marker id="havn-banco-arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><polygon points="0 0, 10 4, 0 8" fill="#444a57"/></marker>
@@ -44,7 +44,7 @@
       </defs>
       <rect width="100%" height="100%" fill="#f2f2f2"/>
       <rect width="100%" height="100%" fill="url(#havn-banco-dots)"/>
-      <text x="24" y="46" fill="#4a4a4a" font-size="13" font-weight="600" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">Estrutura, acesso e alertas · 11 tabelas</text>
+      <text x="24" y="46" fill="#4a4a4a" font-size="13" font-weight="600" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">Estrutura, acesso e alertas · 12 tabelas</text>
       <rect x="24" y="56" width="1416" height="1240" rx="4" fill="#ffffff" stroke="#e2e2e2" stroke-width="1"/>
       <path d="M 328,216 H 344 Q 352,216 352,208 V 172 Q 352,164 344,164 H 328" fill="none" stroke="#444a57" stroke-width="1.6" marker-end="url(#havn-banco-arrow)"/>
       <path d="M 424,216 H 404 Q 396,216 396,208 V 148 Q 396,140 388,140 H 328" fill="none" stroke="#444a57" stroke-width="1.6" marker-end="url(#havn-banco-arrow)"/>
@@ -405,11 +405,11 @@
       <text x="790" y="922" fill="#3d3510" font-size="12.5" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">case_id igual = mesmo caso.</text>
       <text x="790" y="940" fill="#3d3510" font-size="12.5" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">status pending_close =</text>
       <text x="790" y="958" fill="#3d3510" font-size="12.5" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">falta encerrar.</text>
-      <rect x="74" y="963" width="256" height="80" rx="2" fill="rgba(0,0,0,0.06)"/>
-      <rect x="72" y="960" width="256" height="80" rx="2" fill="#fff4a3"/>
-      <text x="86" y="986" fill="#3d3510" font-size="12.5" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">Uma tarefa agendada no banco</text>
-      <text x="86" y="1004" fill="#3d3510" font-size="12.5" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">confere os prazos a cada 30 s.</text>
-      <text x="86" y="1022" fill="#3d3510" font-size="12.5" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">Não depende da tela aberta.</text>
+      <rect x="74" y="907" width="256" height="80" rx="2" fill="rgba(0,0,0,0.06)"/>
+      <rect x="72" y="904" width="256" height="80" rx="2" fill="#fff4a3"/>
+      <text x="86" y="930" fill="#3d3510" font-size="12.5" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">Uma tarefa agendada no banco</text>
+      <text x="86" y="948" fill="#3d3510" font-size="12.5" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">confere os prazos a cada 30 s.</text>
+      <text x="86" y="966" fill="#3d3510" font-size="12.5" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">Não depende da tela aberta.</text>
       <rect x="1128" y="712" width="256" height="264" rx="8" fill="#ffffff"/>
       <rect x="1128" y="712" width="256" height="40" rx="8" fill="#eaf1ff"/>
       <rect x="1128" y="740" width="256" height="12" fill="#eaf1ff"/>
@@ -447,16 +447,16 @@
       <text x="1370" y="964" fill="#5b6170" font-size="11" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="end">jsonb</text>
       <line x1="1128" y1="752" x2="1384" y2="752" stroke="rgba(61,114,230,0.35)" stroke-width="1"/>
       <rect x="1128" y="712" width="256" height="264" rx="8" fill="none" stroke="#3d72e6" stroke-width="1.5"/>
-      <rect x="74" y="755" width="256" height="80" rx="2" fill="rgba(0,0,0,0.06)"/>
-      <rect x="72" y="752" width="256" height="80" rx="2" fill="#fff4a3"/>
-      <text x="86" y="778" fill="#3d3510" font-size="12.5" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">Toda tabela tem org_id →</text>
-      <text x="86" y="796" fill="#3d3510" font-size="12.5" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">organizations (RESTRICT).</text>
-      <text x="86" y="814" fill="#3d3510" font-size="12.5" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">Setas omitidas.</text>
-      <rect x="74" y="859" width="256" height="80" rx="2" fill="rgba(0,0,0,0.06)"/>
-      <rect x="72" y="856" width="256" height="80" rx="2" fill="#fff4a3"/>
-      <text x="86" y="882" fill="#3d3510" font-size="12.5" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">user_id, auth_user_id,</text>
-      <text x="86" y="900" fill="#3d3510" font-size="12.5" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">assigned_to e updated_by</text>
-      <text x="86" y="918" fill="#3d3510" font-size="12.5" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">→ auth.users (Supabase Auth).</text>
+      <rect x="74" y="715" width="256" height="80" rx="2" fill="rgba(0,0,0,0.06)"/>
+      <rect x="72" y="712" width="256" height="80" rx="2" fill="#fff4a3"/>
+      <text x="86" y="738" fill="#3d3510" font-size="12.5" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">Toda coluna org_id →</text>
+      <text x="86" y="756" fill="#3d3510" font-size="12.5" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">organizations (RESTRICT).</text>
+      <text x="86" y="774" fill="#3d3510" font-size="12.5" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">Setas omitidas.</text>
+      <rect x="74" y="811" width="256" height="80" rx="2" fill="rgba(0,0,0,0.06)"/>
+      <rect x="72" y="808" width="256" height="80" rx="2" fill="#fff4a3"/>
+      <text x="86" y="834" fill="#3d3510" font-size="12.5" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">user_id, auth_user_id,</text>
+      <text x="86" y="852" fill="#3d3510" font-size="12.5" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">assigned_to e updated_by</text>
+      <text x="86" y="870" fill="#3d3510" font-size="12.5" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">→ auth.users (Supabase Auth).</text>
       <rect x="776" y="1008" width="256" height="136" rx="8" fill="#ffffff"/>
       <rect x="776" y="1008" width="256" height="40" rx="8" fill="#eaf1ff"/>
       <rect x="776" y="1036" width="256" height="12" fill="#eaf1ff"/>
@@ -507,6 +507,34 @@
       <text x="1370" y="1260" fill="#5b6170" font-size="11" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="end">timestamptz</text>
       <line x1="1128" y1="1080" x2="1384" y2="1080" stroke="rgba(61,114,230,0.35)" stroke-width="1"/>
       <rect x="1128" y="1040" width="256" height="232" rx="8" fill="none" stroke="#3d72e6" stroke-width="1.5"/>
+      <rect x="72" y="1016" width="256" height="232" rx="8" fill="#ffffff"/>
+      <rect x="72" y="1016" width="256" height="40" rx="8" fill="#eaf1ff"/>
+      <rect x="72" y="1044" width="256" height="12" fill="#eaf1ff"/>
+      <text x="86" y="1041" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" font-size="13"><tspan fill="#5b6170" font-weight="400">public.</tspan><tspan fill="#1f2329" font-weight="700">demo_limits</tspan></text>
+      <text x="86" y="1076" fill="#1f2329" font-size="12" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">only_row</text>
+      <rect x="147" y="1065" width="22" height="14" rx="3" fill="#2f5bbf" stroke="#2f5bbf" stroke-width="0.8"/>
+      <text x="158" y="1075.5" fill="#ffffff" font-size="8.5" font-weight="700" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="middle">PK</text>
+      <text x="314" y="1076" fill="#5b6170" font-size="11" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="end">bool</text>
+      <rect x="73" y="1088" width="254" height="32" fill="#f7f9fc"/>
+      <line x1="73" y1="1088" x2="327" y2="1088" stroke="rgba(31,35,41,0.06)" stroke-width="1"/>
+      <text x="86" y="1108" fill="#1f2329" font-size="12" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">points</text>
+      <text x="314" y="1108" fill="#5b6170" font-size="11" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="end">int</text>
+      <line x1="73" y1="1120" x2="327" y2="1120" stroke="rgba(31,35,41,0.06)" stroke-width="1"/>
+      <text x="86" y="1140" fill="#1f2329" font-size="12" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">units</text>
+      <text x="314" y="1140" fill="#5b6170" font-size="11" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="end">int</text>
+      <rect x="73" y="1152" width="254" height="32" fill="#f7f9fc"/>
+      <line x1="73" y1="1152" x2="327" y2="1152" stroke="rgba(31,35,41,0.06)" stroke-width="1"/>
+      <text x="86" y="1172" fill="#1f2329" font-size="12" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">operators</text>
+      <text x="314" y="1172" fill="#5b6170" font-size="11" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="end">int</text>
+      <line x1="73" y1="1184" x2="327" y2="1184" stroke="rgba(31,35,41,0.06)" stroke-width="1"/>
+      <text x="86" y="1204" fill="#1f2329" font-size="12" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">alerts_per_day</text>
+      <text x="314" y="1204" fill="#5b6170" font-size="11" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="end">int</text>
+      <rect x="73" y="1216" width="254" height="32" fill="#f7f9fc"/>
+      <line x1="73" y1="1216" x2="327" y2="1216" stroke="rgba(31,35,41,0.06)" stroke-width="1"/>
+      <text x="86" y="1236" fill="#1f2329" font-size="12" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">lifetime_days</text>
+      <text x="314" y="1236" fill="#5b6170" font-size="11" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif" text-anchor="end">int</text>
+      <line x1="72" y1="1056" x2="328" y2="1056" stroke="rgba(61,114,230,0.35)" stroke-width="1"/>
+      <rect x="72" y="1016" width="256" height="232" rx="8" fill="none" stroke="#3d72e6" stroke-width="1.5"/>
       <rect x="24" y="1320" width="1416" height="44" rx="6" fill="#ffffff" stroke="#e2e2e2" stroke-width="1"/>
       <text x="44" y="1346" fill="#1f2329" font-size="12" font-weight="700" font-family="'Open Sans', 'Segoe UI', system-ui, sans-serif">Legenda</text>
       <rect x="124" y="1335" width="22" height="14" rx="3" fill="#2f5bbf" stroke="#2f5bbf" stroke-width="0.8"/>
