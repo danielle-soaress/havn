@@ -26,5 +26,4 @@ export const mockSettings: SettingsData = {
     },
   },
   isDemo: false,
-  demoLimits: { points: 3, operators: 2, days: 7 },
 }

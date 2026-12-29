@@ -27,15 +27,8 @@ export interface AlertSettings {
   limits: AlertLimits
 }
 
-export interface DemoLimits {
-  points: number
-  operators: number
-  days: number
-}
-
 export interface SettingsData {
   organization: OrganizationSettings
   alerts: AlertSettings
   isDemo: boolean
-  demoLimits: DemoLimits
 }

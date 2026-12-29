@@ -215,19 +215,23 @@
       "limits": {
         "points": {
           "label": "Pontos",
-          "value": "a definir"
+          "value": "{{points}}"
+        },
+        "units": {
+          "label": "Unidades",
+          "value": "{{units}}"
         },
         "operators": {
-          "label": "Operadores",
-          "value": "a definir"
+          "label": "Operadores, além de você",
+          "value": "{{operators}}"
         },
         "alerts": {
           "label": "Alertas",
-          "value": "a definir"
+          "value": "{{alertsPerDay}} por dia"
         },
         "expiry": {
           "label": "A conta e tudo nela são apagados",
-          "value": "após alguns dias"
+          "value": "após {{days}} dias"
         }
       },
       "formTitle": "Seus dados",
@@ -416,7 +420,8 @@
         "alerts": "Alertas",
         "operators": "Operadores"
       },
-      "demo": "Conta de demonstração: até {{points}} câmeras e {{operators}} operadores. Apagada em {{days}} dias.",
+      "demo": "Conta de demonstração: até {{points}} câmeras, {{units}} unidades, {{operators}} operadores e {{alertsPerDay}} alertas por dia. Apagada {{days}} dias depois de criada.",
+      "demoWithoutLimits": "Conta de demonstração, com limites de uso e prazo para ser apagada.",
       "save": "Salvar alterações",
       "discard": "Descartar alterações",
       "saved": "Alterações salvas",
