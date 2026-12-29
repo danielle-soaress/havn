@@ -11,6 +11,9 @@ import Button from '@/shared/components/Button.tsx'
 import { SelectField, TextField } from '@/shared/components/Field.tsx'
 import { links } from '@/shared/lib/links.ts'
 
+const sideBySideWhenFits =
+  'grid grid-cols-[repeat(auto-fit,minmax(min(100%,max(15.25rem,40%)),1fr))] gap-x-6 gap-y-7'
+
 function SignUpForm({
   failure,
   onSubmit,
@@ -49,7 +52,7 @@ function SignUpForm({
         description={t('access.organizationSignUp.organizationText')}
         className="gap-7"
       >
-        <div className="grid gap-x-6 gap-y-7 md:grid-cols-2">
+        <div className={sideBySideWhenFits}>
           <TextField
             label={t('access.organizationSignUp.organizationName')}
             name="organization"
@@ -78,7 +81,7 @@ function SignUpForm({
         description={t('access.organizationSignUp.adminText')}
         className="gap-7"
       >
-        <div className="grid gap-x-6 gap-y-7 md:grid-cols-2">
+        <div className={sideBySideWhenFits}>
           <TextField
             label={t('access.fields.name')}
             name="name"
