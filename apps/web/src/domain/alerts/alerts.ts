@@ -2,11 +2,6 @@ export type AlertOutcome = 'ended' | 'dismissed'
 export type AlertStatus = 'new' | 'acknowledged' | 'pending_close' | AlertOutcome
 export type PointStatus = 'new' | 'acknowledged' | 'online' | 'offline'
 
-export interface Operator {
-  id: string
-  name: string
-}
-
 export interface Alert {
   id: string
   pointId: string
@@ -23,8 +18,6 @@ export interface Alert {
   confirmedAt: Date | null
   fromOtherUnit: boolean
 }
-
-export type TimeLimitEvent = 'unit_notified' | 'org_notified' | 'returned_to_unit'
 
 export type ActionResult =
   | { status: 'done'; alerts: Alert[] }
@@ -62,7 +55,9 @@ export type AlertEventType =
   | 'case_joined'
   | 'case_split'
   | 'snapshot_requested'
-  | TimeLimitEvent
+  | 'unit_notified'
+  | 'org_notified'
+  | 'returned_to_unit'
 
 export interface AlertEvent {
   type: AlertEventType
@@ -93,30 +88,4 @@ export interface AlertDetails {
   events: AlertEvent[]
   gps: GpsPosition | null
   previous: PreviousAlert[]
-}
-
-export interface AlertsSource {
-  currentTime: () => Date
-  syncClock: () => Promise<void>
-  loadAlerts: () => Promise<Alert[]>
-  subscribeToAlerts: (callback: () => void) => () => void
-  loadDetails: (id: string, images: Map<string, string>) => Promise<AlertDetails>
-  subscribeToDetails: (id: string, callback: () => void) => () => void
-  operatorName: (id: string) => Promise<string | null>
-  takeAlert: (id: string) => Promise<Alert>
-  recordSnapshotsViewed: (id: string) => Promise<void>
-  markAsSameCase: (id: string) => Promise<Alert[]>
-  markAsAnotherCase: (id: string) => Promise<Alert[]>
-  recordEmergencyCall: (id: string, calledNumber: string) => Promise<Alert[]>
-  keepHandlingCase: (id: string) => Promise<Alert[]>
-  finishCase: (id: string, outcome: AlertOutcome) => Promise<Alert[]>
-  leaveCaseOpen: () => Promise<Alert[]>
-  requestSnapshot: (id: string) => Promise<void>
-}
-
-export type SampleScene = 'alone' | 'during-another' | 'many' | 'taken-first' | 'other-unit'
-
-export interface SampleOptions {
-  scene: SampleScene | null
-  pace: number
 }

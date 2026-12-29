@@ -5,7 +5,6 @@ import type { Alert } from '@/domain/alerts/alerts.ts'
 import { isPointInUnits, loadPoints } from '@/domain/points/points-service.ts'
 import type { PointsData } from '@/domain/points/points.ts'
 import { links } from '@/shared/lib/links.ts'
-import { sampleOptions } from '../config.ts'
 
 export interface Center {
   user: SignedInUser
@@ -31,7 +30,7 @@ export async function placeAlerts(
       .filter((alert) => isPlaced(pointsData, alert) || hasOpenAlerts([alert]))
       .map((alert) => ({
         ...alert,
-        fromOtherUnit: alert.fromOtherUnit || !isPointInUnits(alert.pointId, user.unitIds, pointsData),
+        fromOtherUnit: !isPointInUnits(alert.pointId, user.unitIds, pointsData),
       })),
   }
 }
@@ -43,10 +42,7 @@ export async function loadCenter(): Promise<Center | null> {
       goToSignIn()
       return await new Promise<never>(() => {})
     }
-    const [pointsData, alerts] = await Promise.all([
-      loadPoints(),
-      loadAlerts(import.meta.env.VITE_APP_ENV === 'prod' ? undefined : sampleOptions(window.location.search)),
-    ])
+    const [pointsData, alerts] = await Promise.all([loadPoints(), loadAlerts()])
     return { user, ...(await placeAlerts(alerts, user, pointsData)) }
   } catch {
     return null
