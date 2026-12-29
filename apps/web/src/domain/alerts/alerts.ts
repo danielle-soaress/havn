@@ -26,15 +26,12 @@ export interface Alert {
 
 export type TimeLimitEvent = 'unit_notified' | 'org_notified' | 'returned_to_unit'
 
-export interface TimeLimitChange {
-  alert: Alert
-  event: TimeLimitEvent
-}
-
-export interface TakenAlert {
-  alert: Alert
-  takenBy: string | null
-}
+export type ActionResult =
+  | { status: 'done'; alerts: Alert[] }
+  | { status: 'taken'; alert: Alert; by: string | null }
+  | { status: 'changed' }
+  | { status: 'refused' }
+  | { status: 'unavailable' }
 
 export type HandlingCheck = { type: 'returning'; minutesLeft: number } | { type: 'still-handling' }
 
@@ -50,7 +47,7 @@ export interface Snapshot {
   url: string
   capturedAt: Date
   handBox: HandBox | null
-  requested: boolean
+  requestId: string | null
 }
 
 export type SnapshotRequest = 'waiting' | 'failed'
@@ -72,6 +69,7 @@ export interface AlertEvent {
   at: Date
   userName?: string
   calledNumber?: string
+  requestId?: string
 }
 
 export interface HistoryItem extends AlertEvent {
@@ -97,13 +95,23 @@ export interface AlertDetails {
   previous: PreviousAlert[]
 }
 
-export type NewAlertEvent = Pick<AlertEvent, 'type' | 'calledNumber'>
-
-export interface AlertsData {
-  alerts: Alert[]
-  details: Record<string, AlertDetails>
-  simulated: boolean
-  arriving?: Alert
+export interface AlertsSource {
+  currentTime: () => Date
+  syncClock: () => Promise<void>
+  loadAlerts: () => Promise<Alert[]>
+  subscribeToAlerts: (callback: () => void) => () => void
+  loadDetails: (id: string, images: Map<string, string>) => Promise<AlertDetails>
+  subscribeToDetails: (id: string, callback: () => void) => () => void
+  operatorName: (id: string) => Promise<string | null>
+  takeAlert: (id: string) => Promise<Alert>
+  recordSnapshotsViewed: (id: string) => Promise<void>
+  markAsSameCase: (id: string) => Promise<Alert[]>
+  markAsAnotherCase: (id: string) => Promise<Alert[]>
+  recordEmergencyCall: (id: string, calledNumber: string) => Promise<Alert[]>
+  keepHandlingCase: (id: string) => Promise<Alert[]>
+  finishCase: (id: string, outcome: AlertOutcome) => Promise<Alert[]>
+  leaveCaseOpen: () => Promise<Alert[]>
+  requestSnapshot: (id: string) => Promise<void>
 }
 
 export type SampleScene = 'alone' | 'during-another' | 'many' | 'taken-first' | 'other-unit'

@@ -1,9 +1,10 @@
 import { ArrowLeftIcon, CheckCircleIcon } from '@phosphor-icons/react'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
-import { canRequestSnapshot, handlingCheck, lastOperatorName } from '@/domain/alerts/alerts-service.ts'
-import type { Alert, AlertDetails, AlertOutcome, SnapshotRequest } from '@/domain/alerts/alerts.ts'
+import { canRequestSnapshot, handlingCheck, lastOperatorName, snapshotRequestOf } from '@/domain/alerts/alerts-service.ts'
+import type { Alert, AlertDetails, AlertOutcome } from '@/domain/alerts/alerts.ts'
 import Button from '@/shared/components/Button.tsx'
+import Card from '@/shared/components/Card.tsx'
 import IconButton from '@/shared/components/IconButton.tsx'
 import { cn } from '@/shared/lib/utils.ts'
 import AlertFacts from './AlertFacts.tsx'
@@ -18,10 +19,11 @@ import SnapshotRequestNotice from './SnapshotRequestNotice.tsx'
 import SnapshotViewer from './SnapshotViewer.tsx'
 import StatusBadge from './StatusBadge.tsx'
 
+const noDetails: AlertDetails = { snapshots: [], events: [], gps: null, previous: [] }
+
 function AlertPage({
   alert,
   details,
-  snapshotRequest,
   pointName,
   place,
   address,
@@ -37,8 +39,7 @@ function AlertPage({
   onFinish,
 }: {
   alert: Alert
-  details: AlertDetails
-  snapshotRequest?: SnapshotRequest
+  details: AlertDetails | null
   pointName: string
   place: string
   address?: string
@@ -59,6 +60,8 @@ function AlertPage({
   const pending = alert.status === 'pending_close'
   const checking = alert.status === 'new'
   const check = handlingCheck(alert, now)
+  const { snapshots, events, gps, previous } = details ?? noDetails
+  const snapshotRequest = snapshotRequestOf({ events, snapshots }, now)
 
   useEffect(() => titleRef.current?.focus(), [])
 
@@ -95,19 +98,23 @@ function AlertPage({
             )}
           >
             <div className="flex min-w-0 flex-col justify-between gap-6">
-              <SnapshotViewer alert={alert} snapshots={details.snapshots} />
-              <AlertFacts alert={alert} address={address} gps={details.gps} />
+              {details ? (
+                <SnapshotViewer alert={alert} snapshots={snapshots} />
+              ) : (
+                <Card level="tile" flush aria-busy className="aspect-4/3" />
+              )}
+              <AlertFacts alert={alert} address={address} gps={gps} />
             </div>
             <div className="flex min-w-0 flex-col gap-7">
               {pending ? (
-                <PendingCloseNotice operatorName={lastOperatorName(details.events)} onContinue={onContinue} />
+                <PendingCloseNotice operatorName={lastOperatorName(events)} onContinue={onContinue} />
               ) : checking ? (
                 <SameCaseQuestion onSame={onSameCase} onAnother={onAnotherCase} />
               ) : (
                 <EmergencyCalls onCall={onCall} />
               )}
-              <AlertHistory events={details.events} />
-              <PreviousAlerts alerts={details.previous} />
+              <AlertHistory events={events} />
+              <PreviousAlerts alerts={previous} />
               {!pending && !checking && (
                 <div className="mt-auto flex flex-col gap-4">
                   {check && step !== 'closing' && <HandlingNotice check={check} onConfirm={onConfirm} />}
@@ -127,7 +134,7 @@ function AlertPage({
                       >
                         {t('monitoringCenter.alert.finish')}
                       </Button>
-                      {!snapshotRequest && canRequestSnapshot(details.snapshots) && (
+                      {!snapshotRequest && canRequestSnapshot(snapshots) && (
                         <Button variant="neutral" size="sm" onClick={onRequestSnapshot}>
                           {t('monitoringCenter.alert.requestSnapshot')}
                         </Button>

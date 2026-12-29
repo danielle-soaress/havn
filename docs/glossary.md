@@ -64,6 +64,8 @@ What happens in each situation of the monitoring center. The times are defaults 
 | The operator neither calls for help nor ends the alert within the time limit (10 min, set by each organization) | The alert leaves them and returns to the whole unit as new, with the emergency sound | ADR-029 |
 | The operator called for help and the time limit passes | They keep the alert; the screen only asks whether they are still handling it | ADR-029 |
 | An operator opens an alert that is pending close | They see the case, and take it only by choosing to continue | ADR-029 |
+| An action cannot reach the server | The alert stays as it was, and the screen says so and offers to try again. After a call, only the record is sent again: the phone does not dial twice | ADR-029 |
+| The operator signs out without connection, with an alert in hands | They stay signed in, because the alert could not return to the unit | ADR-029 |
 | The operator signs out, or stays 2 min without connection | It counts as leaving: the alert returns to the whole unit | ADR-029 |
 | The camera has no connection when it sees the signal | It keeps the alert and tries to send it again for up to 24 h (5 to 48 h, set by each organization) | ADR-009, ADR-016 |
 | The operator wants to see the place again | They ask the camera for up to 3 extra images per alert (0 to 10, set by each organization; 0 turns requests off) | ADR-016 |

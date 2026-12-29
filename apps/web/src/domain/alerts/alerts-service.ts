@@ -1,34 +1,36 @@
 import type { Point } from '../points/points.ts'
 import * as alertsRepository from './alerts-repository.ts'
+import { createSimulation, type Simulation } from './alerts-simulation.ts'
 import type {
+  ActionResult,
   Alert,
   AlertDetails,
   AlertEvent,
   AlertOutcome,
-  AlertsData,
+  AlertsSource,
   HandlingCheck,
   HistoryItem,
-  NewAlertEvent,
   Operator,
   PointStatus,
   SampleOptions,
   Snapshot,
-  TakenAlert,
-  TimeLimitChange,
-  TimeLimitEvent,
+  SnapshotRequest,
 } from './alerts.ts'
 
 const LATE_ALERT_MINUTES = 5
 const CLOSE_TIMES_SECONDS = 60
-const UNIT_NOTICE_MINUTES = 3
-const ORG_NOTICE_MINUTES = 5
 const RETURN_WARNING_MINUTES = 2
 
 const EXTRA_SNAPSHOTS_MAX = 3
 const SNAPSHOT_TIMEOUT_MS = 15_000
 const REFRESH_MS = 30_000
 
+const CHANGED_CODES = ['PT404', 'PT409', '42501']
+
 export const RESOLVE_MINUTES = 10
+
+let source: AlertsSource = alertsRepository
+let simulation: Simulation | null = null
 
 const minutesBetween = (start: Date, end: Date) => (end.getTime() - start.getTime()) / 60_000
 
@@ -117,32 +119,6 @@ export function pointStatus(point: Point, alerts: Alert[]): PointStatus {
   return point.online ? 'online' : 'offline'
 }
 
-function reachedLimit(alert: Alert, now: Date): TimeLimitEvent | null {
-  if (alert.status === 'new') {
-    const waited = minutesBetween(alert.waitingSince, now)
-    if (!alert.unitNotifiedAt && waited >= UNIT_NOTICE_MINUTES) return 'unit_notified'
-    if (!alert.orgNotifiedAt && waited >= ORG_NOTICE_MINUTES) return 'org_notified'
-  }
-  if (alert.status === 'acknowledged' && alert.assignedAt && !alert.helpCalledAt) {
-    if (minutesBetween(alert.assignedAt, now) >= RESOLVE_MINUTES) return 'returned_to_unit'
-  }
-  return null
-}
-
-const applyLimit: Record<TimeLimitEvent, (alert: Alert) => Promise<Alert>> = {
-  unit_notified: alertsRepository.notifyUnit,
-  org_notified: alertsRepository.notifyOrganization,
-  returned_to_unit: alertsRepository.returnToUnit,
-}
-
-export async function applyTimeLimits(alerts: Alert[], now: Date): Promise<TimeLimitChange[]> {
-  const changes = alerts.map(async (alert) => {
-    const event = reachedLimit(alert, now)
-    return event && { alert: await applyLimit[event](alert), event }
-  })
-  return (await Promise.all(changes)).filter((change) => change !== null)
-}
-
 export function handlingCheck(alert: Alert, now: Date): HandlingCheck | null {
   if (alert.status !== 'acknowledged' || !alert.assignedAt) return null
   const minutesLeft = RESOLVE_MINUTES - minutesBetween(alert.confirmedAt ?? alert.assignedAt, now)
@@ -152,31 +128,51 @@ export function handlingCheck(alert: Alert, now: Date): HandlingCheck | null {
 }
 
 export function canRequestSnapshot(snapshots: Snapshot[]): boolean {
-  return snapshots.filter(({ requested }) => requested).length < EXTRA_SNAPSHOTS_MAX
+  return snapshots.filter(({ requestId }) => requestId !== null).length < EXTRA_SNAPSHOTS_MAX
 }
 
-export function requestSnapshot(alert: Alert): Promise<Snapshot | null> {
-  const timeout = new Promise<null>((resolve) => setTimeout(() => resolve(null), SNAPSHOT_TIMEOUT_MS))
-  return Promise.race([alertsRepository.requestSnapshot(alert), timeout])
+export function snapshotRequestOf(
+  { events, snapshots }: Pick<AlertDetails, 'events' | 'snapshots'>,
+  now: Date,
+): SnapshotRequest | null {
+  const last = events.findLast(({ type }) => type === 'snapshot_requested')
+  if (!last || snapshots.some(({ requestId }) => requestId !== null && requestId === last.requestId)) return null
+  return now.getTime() - last.at.getTime() < SNAPSHOT_TIMEOUT_MS ? 'waiting' : 'failed'
 }
 
 export function currentTime(): Date {
-  return alertsRepository.currentTime()
+  return source.currentTime()
 }
 
-export async function loadAlerts({ scene, pace }: SampleOptions = { scene: null, pace: 1 }): Promise<AlertsData> {
-  if (scene) return alertsRepository.loadScene(scene, pace)
-  return { alerts: await alertsRepository.loadAlerts(), details: {}, simulated: false }
+export async function loadAlerts({ scene, pace }: SampleOptions = { scene: null, pace: 1 }): Promise<Alert[]> {
+  if (scene) {
+    simulation = createSimulation(scene, pace)
+    source = simulation
+  }
+  const [alerts] = await Promise.all([source.loadAlerts(), source.syncClock().catch(() => {})])
+  return alerts
 }
 
-export function loadDetails(alertId: string): Promise<AlertDetails> {
-  return alertsRepository.loadDetails(alertId)
+export function startSimulation(operator: Operator): boolean {
+  simulation?.start(operator)
+  return simulation !== null
 }
 
-export function watchAlerts(onAlerts: (alerts: Alert[]) => Promise<void>): () => void {
+export interface Watcher {
+  stop: () => void
+  during: <T>(action: () => Promise<T>) => Promise<T>
+}
+
+function keepUpdated<T>(
+  subscribe: (callback: () => void) => () => void,
+  load: () => Promise<T>,
+  onLoaded: (loaded: T, isCurrent: () => boolean) => Promise<void> | void,
+): Watcher {
   let watching = true
   let refreshing = false
   let changedMeanwhile = false
+  let acting = 0
+  let actions = 0
 
   const refresh = async () => {
     changedMeanwhile = true
@@ -184,53 +180,124 @@ export function watchAlerts(onAlerts: (alerts: Alert[]) => Promise<void>): () =>
     refreshing = true
     while (watching && changedMeanwhile) {
       changedMeanwhile = false
-      const alerts = await alertsRepository.loadAlerts().catch(() => null)
-      if (watching && alerts) await onAlerts(alerts)
+      const before = actions
+      const isCurrent = () => watching && acting === 0 && actions === before
+      const loaded = await load().catch(() => null)
+      if (loaded !== null && isCurrent()) await onLoaded(loaded, isCurrent)
     }
     refreshing = false
   }
 
-  const unsubscribe = alertsRepository.subscribeToAlerts(() => void refresh())
+  const unsubscribe = subscribe(() => void refresh())
   const timer = setInterval(() => void refresh(), REFRESH_MS)
-  return () => {
-    watching = false
-    unsubscribe()
-    clearInterval(timer)
+  return {
+    stop: () => {
+      watching = false
+      unsubscribe()
+      clearInterval(timer)
+    },
+    during: async (action) => {
+      acting += 1
+      actions += 1
+      try {
+        return await action()
+      } finally {
+        acting -= 1
+        void refresh()
+      }
+    },
   }
 }
 
-export function mergeReceived(shown: Alert[], previous: Alert[], received: Alert[]): Alert[] {
-  return received.map((alert) => {
-    const before = previous.find(({ id }) => id === alert.id)
-    const unchanged = JSON.stringify(before) === JSON.stringify(alert)
-    return (unchanged && shown.find(({ id }) => id === alert.id)) || alert
-  })
+export function watchAlerts(onAlerts: (alerts: Alert[], isCurrent: () => boolean) => Promise<void>): Watcher {
+  const watcher = keepUpdated(source.subscribeToAlerts, source.loadAlerts, onAlerts)
+  const clock = setInterval(() => void source.syncClock().catch(() => {}), REFRESH_MS)
+  return {
+    ...watcher,
+    stop: () => {
+      watcher.stop()
+      clearInterval(clock)
+    },
+  }
 }
 
-export function recordEvents(alertId: string, events: NewAlertEvent[], userName?: string): Promise<AlertEvent[]> {
-  return alertsRepository.recordEvents(alertId, events, userName)
+export function watchDetails(alertId: string, onDetails: (details: AlertDetails) => void): () => void {
+  const images = new Map<string, string>()
+  let watching = true
+  const release = () => {
+    images.forEach((url) => URL.revokeObjectURL(url))
+    images.clear()
+  }
+
+  const { stop } = keepUpdated(
+    (callback) => source.subscribeToDetails(alertId, callback),
+    async () => {
+      const details = await source.loadDetails(alertId, images)
+      if (!watching) release()
+      return details
+    },
+    onDetails,
+  )
+  return () => {
+    watching = false
+    stop()
+    release()
+  }
 }
 
-export function takeAlert(alert: Alert, operator: Operator): Promise<TakenAlert> {
-  return alertsRepository.takeAlert(alert, operator)
+function failureOf(error: unknown): ActionResult {
+  const code = (error as { code?: string } | null)?.code ?? ''
+  if (CHANGED_CODES.includes(code)) return { status: 'changed' }
+  return { status: code ? 'refused' : 'unavailable' }
 }
 
-export function joinCase(alert: Alert, inHands: Alert): Promise<Alert[]> {
-  return alertsRepository.joinCase(alert, inHands)
+async function attempt(action: () => Promise<Alert[] | void>): Promise<ActionResult> {
+  try {
+    return { status: 'done', alerts: (await action()) ?? [] }
+  } catch (error) {
+    return failureOf(error)
+  }
 }
 
-export function splitCase(alert: Alert): Promise<Alert> {
-  return alertsRepository.returnToUnit(alert)
+export async function takeAlert(alertId: string, operatorId: string): Promise<ActionResult> {
+  try {
+    const alert = await source.takeAlert(alertId)
+    if (isHandledBy(alert, operatorId)) return { status: 'done', alerts: [alert] }
+    if (alert.status !== 'acknowledged' || !alert.assignedTo) return { status: 'changed' }
+    return { status: 'taken', alert, by: await source.operatorName(alert.assignedTo).catch(() => null) }
+  } catch (error) {
+    return failureOf(error)
+  }
 }
 
-export function markHelpCalled(alerts: Alert[]): Promise<Alert[]> {
-  return alertsRepository.markHelpCalled(alerts)
+export function recordSnapshotsViewed(alertId: string): Promise<ActionResult> {
+  return attempt(() => source.recordSnapshotsViewed(alertId))
 }
 
-export function confirmHandling(alerts: Alert[]): Promise<Alert[]> {
-  return alertsRepository.confirmHandling(alerts)
+export function markAsSameCase(alertId: string): Promise<ActionResult> {
+  return attempt(() => source.markAsSameCase(alertId))
 }
 
-export function finishAlerts(alerts: Alert[], outcome: AlertOutcome): Promise<Alert[]> {
-  return alertsRepository.finishAlerts(alerts, outcome)
+export function markAsAnotherCase(alertId: string): Promise<ActionResult> {
+  return attempt(() => source.markAsAnotherCase(alertId))
+}
+
+export function recordEmergencyCall(alertId: string, calledNumber: string): Promise<ActionResult> {
+  return attempt(() => source.recordEmergencyCall(alertId, calledNumber))
+}
+
+export function keepHandlingCase(alertId: string): Promise<ActionResult> {
+  return attempt(() => source.keepHandlingCase(alertId))
+}
+
+export function finishCase(alertId: string, outcome: AlertOutcome): Promise<ActionResult> {
+  return attempt(() => source.finishCase(alertId, outcome))
+}
+
+export function leaveCaseOpen(): Promise<ActionResult> {
+  return attempt(() => source.leaveCaseOpen())
+}
+
+export function requestSnapshot(alertId: string): Promise<ActionResult> {
+  return attempt(() => source.requestSnapshot(alertId))
 }

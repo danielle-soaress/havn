@@ -1,4 +1,4 @@
-import type { Alert, AlertDetails, AlertEvent, AlertOutcome, AlertsData, HandBox, PreviousAlert, SampleScene } from './alerts.ts'
+import type { Alert, AlertDetails, AlertEvent, AlertOutcome, HandBox, PreviousAlert, SampleScene } from './alerts.ts'
 
 const at = (time: string) => new Date(`2026-12-24T${time}`)
 
@@ -141,7 +141,7 @@ function sampleDetails(alert: Alert): AlertDetails {
       url,
       capturedAt: new Date(alert.detectedAt.getTime() + seconds * 1000),
       handBox: seconds === 0 ? handBox : null,
-      requested: false,
+      requestId: null,
     })),
     events: [{ type: 'signal_confirmed', at: alert.detectedAt }, ...(laterEvents[alert.id] ?? [])],
     gps: samplePointOf(alert.pointId).startsWith('bus-') ? busPosition : null,
@@ -149,14 +149,19 @@ function sampleDetails(alert: Alert): AlertDetails {
   }
 }
 
-const scene = (alerts: Alert[], arriving?: Alert): AlertsData => ({
+interface Scene {
+  alerts: Alert[]
+  arriving?: Alert
+  details: Record<string, AlertDetails>
+}
+
+const scene = (alerts: Alert[], arriving?: Alert): Scene => ({
   alerts,
   arriving,
-  simulated: true,
   details: Object.fromEntries([...alerts, ...(arriving ? [arriving] : [])].map((alert) => [alert.id, sampleDetails(alert)])),
 })
 
-export const mockScenes: Record<SampleScene, AlertsData> = {
+export const mockScenes: Record<SampleScene, Scene> = {
   alone: scene([{ ...handled, assignedTo: PAULA }, ...open, ...closed], arrivingAt('platform-3')),
   'during-another': scene([handled, ...open, ...closed], arrivingAt('platform-3')),
   many: scene([...many, ...closed], arrivingAt('marina-laptop')),

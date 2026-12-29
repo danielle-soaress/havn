@@ -18,7 +18,8 @@ function SnapshotViewer({ alert, snapshots }: { alert: Alert; snapshots: Snapsho
 
   if (snapshots.length !== knownCount) {
     setKnownCount(snapshots.length)
-    setSelectedId(snapshots.at(-1)?.id ?? null)
+    const latest = snapshots.at(-1)
+    if (latest?.requestId) setSelectedId(latest.id)
   }
 
   useEffect(() => {
@@ -36,7 +37,7 @@ function SnapshotViewer({ alert, snapshots }: { alert: Alert; snapshots: Snapsho
   }
 
   const label = (snapshot: Snapshot) =>
-    snapshot.requested ? formatTimeWithSeconds(snapshot.capturedAt) : formatOffset(secondsFromSignal(snapshot, alert))
+    snapshot.requestId ? formatTimeWithSeconds(snapshot.capturedAt) : formatOffset(secondsFromSignal(snapshot, alert))
 
   return (
     <div className="flex min-w-0 flex-col gap-4">
@@ -44,7 +45,7 @@ function SnapshotViewer({ alert, snapshots }: { alert: Alert; snapshots: Snapsho
         <img
           src={current.url}
           alt={
-            current.requested
+            current.requestId
               ? t('monitoringCenter.alert.requestedDescription', { time: label(current) })
               : t('monitoringCenter.alert.snapshotDescription', { offset: label(current) })
           }
