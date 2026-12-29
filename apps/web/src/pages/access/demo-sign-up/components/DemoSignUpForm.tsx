@@ -27,7 +27,7 @@ function DemoSignUpForm({ onSubmit }: { onSubmit: (signUp: DemoSignUp) => void }
   }
 
   return (
-    <>
+    <div className="flex w-full max-w-140 flex-col gap-8">
       <div>
         <h1 className="text-[2rem] leading-[1.15] font-bold">{t('access.demoSignUp.title')}</h1>
         <p className="mt-2 text-muted-foreground">{t('access.demoSignUp.text')}</p>
@@ -81,7 +81,7 @@ function DemoSignUpForm({ onSubmit }: { onSubmit: (signUp: DemoSignUp) => void }
         </Panel>
         <Button type="submit">{t('common.signUpDemo')}</Button>
       </form>
-    </>
+    </div>
   )
 }
 
