@@ -5,6 +5,7 @@ import { cn } from '@/shared/lib/utils.ts'
 const tones = {
   brand: 'bg-brand/14 text-brand-light',
   neutral: 'bg-foreground/6 text-muted-foreground',
+  warning: 'bg-pending/14 text-pending',
   danger: 'bg-destructive/15 text-destructive',
 }
 
