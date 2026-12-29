@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next'
 import { signIn } from '@/domain/accounts/accounts-service.ts'
 import type { EmailConfirmation, SignInFailure } from '@/domain/accounts/accounts.ts'
 import ResendConfirmation from '@/pages/access/components/ResendConfirmation.tsx'
+import SignUpChoice from '@/pages/access/sign-in/components/SignUpChoice.tsx'
 import Button from '@/shared/components/Button.tsx'
 import Card from '@/shared/components/Card.tsx'
 import { TextField } from '@/shared/components/Field.tsx'
@@ -98,13 +99,13 @@ function SignInForm({ confirmation }: { confirmation: EmailConfirmation | null }
       </form>
       <div className="flex flex-col gap-3">
         <p className="text-xs text-muted-foreground">{t('access.signIn.noAccount')}</p>
-        <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
-          <Button href={links.demoSignUp} variant="soft" size="sm">
-            {t('common.signUpDemo')}
-          </Button>
-          <Button href={links.organizationSignUp} variant="soft" size="sm">
+        <div className="grid grid-cols-[repeat(auto-fit,minmax(14.5rem,1fr))] gap-2">
+          <SignUpChoice href={links.demoSignUp} emoji="💻">
+            {t('access.demoSignUp.title')}
+          </SignUpChoice>
+          <SignUpChoice href={links.organizationSignUp} emoji="🏢">
             {t('common.signUpOrganization')}
-          </Button>
+          </SignUpChoice>
         </div>
       </div>
     </div>
