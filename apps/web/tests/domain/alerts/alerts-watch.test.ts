@@ -26,16 +26,16 @@ const alert = (id: string, changes: Partial<Alert> = {}): Alert => ({
 
 describe('watchAlerts', () => {
   let change = () => {}
-  const stopListening = vi.fn()
+  const unsubscribe = vi.fn()
   const received = vi.fn(async (_alerts: Alert[]) => {})
 
   beforeEach(() => {
     vi.useFakeTimers()
     vi.resetAllMocks()
     repository.loadAlerts.mockResolvedValue([alert('a')])
-    repository.onAlertsChange.mockImplementation((callback) => {
+    repository.subscribeToAlerts.mockImplementation((callback) => {
       change = callback
-      return stopListening
+      return unsubscribe
     })
   })
   afterEach(() => vi.useRealTimers())
@@ -77,7 +77,7 @@ describe('watchAlerts', () => {
     watchAlerts(received)()
     change()
     await vi.advanceTimersByTimeAsync(60_000)
-    expect(stopListening).toHaveBeenCalledOnce()
+    expect(unsubscribe).toHaveBeenCalledOnce()
     expect(received).not.toHaveBeenCalled()
   })
 })

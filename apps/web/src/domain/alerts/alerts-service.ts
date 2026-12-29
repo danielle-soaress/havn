@@ -190,11 +190,11 @@ export function watchAlerts(onAlerts: (alerts: Alert[]) => Promise<void>): () =>
     refreshing = false
   }
 
-  const stopListening = alertsRepository.onAlertsChange(() => void refresh())
+  const unsubscribe = alertsRepository.subscribeToAlerts(() => void refresh())
   const timer = setInterval(() => void refresh(), REFRESH_MS)
   return () => {
     watching = false
-    stopListening()
+    unsubscribe()
     clearInterval(timer)
   }
 }
