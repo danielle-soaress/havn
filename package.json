@@ -14,6 +14,7 @@
     "db:start": "supabase start --workdir apps",
     "db:stop": "supabase stop --workdir apps",
     "db:status": "supabase status --workdir apps",
+    "db:migrate": "supabase migration up --workdir apps",
     "db:reset": "supabase db reset --workdir apps",
     "db:test": "supabase test db --workdir apps",
     "db:types": "supabase gen types typescript --local --workdir apps --schema public > apps/web/src/shared/lib/database.types.ts"
