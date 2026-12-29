@@ -22,7 +22,7 @@ function SignUpSent({ organizationName, email }: { organizationName: string; ema
   }
 
   return (
-    <div className="mx-auto flex w-full max-w-140 flex-col gap-8 pt-12 md:pt-30">
+    <div className="flex w-full max-w-140 flex-col gap-8">
       <div role="status">
         <IconCircle icon={ClockIcon} tone="brand" size="xl" className="mb-4" />
         <h1 className="text-[2rem] leading-[1.15] font-bold">{t('access.organizationSignUp.sent.title')}</h1>

@@ -16,7 +16,7 @@ function SolutionSection() {
           {t('landing.home.solution.text')}
         </p>
         <p className="text-xl leading-snug font-semibold text-brand-light lg:text-2xl">
-          {t('landing.home.solution.callToAction')}
+          {t('common.callToAction')}
         </p>
         <Button href={links.useOrganizations} variant="soft">
           {t('landing.home.solution.action')}

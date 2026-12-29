@@ -1,30 +1,69 @@
+import { ClockIcon } from '@phosphor-icons/react'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { SIGN_UP_OPEN } from '@/domain/accounts/accounts-service.ts'
+import { SIGN_UP_OPEN, requestOrganization } from '@/domain/accounts/accounts-service.ts'
+import type { OrganizationSignUp as SignUp } from '@/domain/accounts/accounts.ts'
 import AccessComingSoon from '@/pages/access/components/AccessComingSoon.tsx'
 import AccessPage from '@/pages/access/components/AccessPage.tsx'
+import PhotoPanel from '@/pages/access/components/PhotoPanel.tsx'
+import LoadingScreen from '@/shared/components/LoadingScreen.tsx'
+import Notice from '@/shared/components/Notice.tsx'
+import { withTimeToRead } from '@/shared/lib/withTimeToRead.ts'
+import trains from './assets/trains.webp'
 import SignUpForm from './components/SignUpForm.tsx'
 import SignUpSent from './components/SignUpSent.tsx'
 
+const APPROVAL_READING_MS = 6000
+
 function OrganizationSignUp() {
   const { t } = useTranslation()
-  const [sent, setSent] = useState<{ organizationName: string; email: string } | null>(null)
+  const [creatingAccount, setCreatingAccount] = useState(false)
+  const [sent, setSent] = useState<SignUp | null>(null)
 
-  if (!SIGN_UP_OPEN) {
-    return (
-      <AccessPage showSignIn={false}>
-        <div className="mx-auto w-full max-w-140 pt-12 md:pt-30">
+  async function createAccount(signUp: SignUp) {
+    setCreatingAccount(true)
+    await withTimeToRead(requestOrganization(signUp), APPROVAL_READING_MS)
+    setSent(signUp)
+    setCreatingAccount(false)
+  }
+
+  return (
+    <>
+      {creatingAccount && (
+        <LoadingScreen
+          description={t('access.creatingAccount')}
+          notice={
+            <Notice icon={ClockIcon} tone="brand">
+              {t('access.organizationSignUp.approval')}
+            </Notice>
+          }
+        />
+      )}
+      <AccessPage
+        hidden={creatingAccount}
+        form={SIGN_UP_OPEN ? 'wide' : 'narrow'}
+        showSignIn={SIGN_UP_OPEN && !sent}
+        panel={
+          <PhotoPanel
+            photo={trains}
+            photoClassName="brightness-110 contrast-110"
+            claim={t('common.callToAction')}
+            className="min-h-90"
+          />
+        }
+      >
+        {!SIGN_UP_OPEN ? (
           <AccessComingSoon
             title={t('common.signUpOrganization')}
             text={t('access.organizationSignUp.comingSoon')}
           />
-        </div>
+        ) : sent ? (
+          <SignUpSent organizationName={sent.organizationName} email={sent.email} />
+        ) : (
+          <SignUpForm onSubmit={createAccount} />
+        )}
       </AccessPage>
-    )
-  }
-
-  return (
-    <AccessPage showSignIn={!sent}>{sent ? <SignUpSent {...sent} /> : <SignUpForm onSent={setSent} />}</AccessPage>
+    </>
   )
 }
 
