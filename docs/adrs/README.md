@@ -37,3 +37,4 @@ Each Havn architecture decision lives in its own `XXX-short-description.md` file
 | [027](027-pages-grouped-by-section.md) | Pages grouped by section: `landing/` and `access/`, each with its own components | Accepted |
 | [028](028-interface-texts-with-i18next.md) | Interface texts with i18next: one JSON file per language, Portuguese first | Accepted |
 | [029](029-who-receives-an-alert.md) | Who receives an alert: every operator of the unit, until someone takes it | Accepted |
+| [030](030-cc0-photos-only.md) | Photos on the website: CC0 only, without recognizable faces or company logos | Accepted |
