@@ -1,12 +1,14 @@
-import { BellIcon, TrashIcon, UsersIcon, VideoCameraIcon } from '@phosphor-icons/react'
+import { BellIcon, BuildingsIcon, TrashIcon, UsersIcon, VideoCameraIcon } from '@phosphor-icons/react'
 import { useState, type FormEvent } from 'react'
 import { useTranslation } from 'react-i18next'
 import { MIN_PASSWORD_LENGTH } from '@/domain/accounts/accounts-service.ts'
 import type { DemoSignUp } from '@/domain/accounts/accounts.ts'
+import SignUpChoice from '@/pages/access/components/SignUpChoice.tsx'
 import Button from '@/shared/components/Button.tsx'
 import { TextField } from '@/shared/components/Field.tsx'
 import IconCircle from '@/shared/components/IconCircle.tsx'
 import Panel from '@/shared/components/Panel.tsx'
+import { links } from '@/shared/lib/links.ts'
 
 const limits = [
   { icon: VideoCameraIcon, name: 'points' },
@@ -79,7 +81,16 @@ function DemoSignUpForm({ onSubmit }: { onSubmit: (signUp: DemoSignUp) => void }
             onChange={(e) => setPassword(e.target.value)}
           />
         </Panel>
-        <Button type="submit">{t('common.signUpDemo')}</Button>
+        <div className="flex flex-wrap-reverse gap-3 *:grow *:basis-68">
+          <SignUpChoice
+            href={links.organizationSignUp}
+            icon={BuildingsIcon}
+            question={t('access.demoSignUp.forOrganization')}
+          >
+            {t('common.signUpOrganization')}
+          </SignUpChoice>
+          <Button type="submit">{t('common.signUpDemo')}</Button>
+        </div>
       </form>
     </>
   )
