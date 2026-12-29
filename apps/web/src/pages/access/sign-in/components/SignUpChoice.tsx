@@ -1,14 +1,14 @@
+import type { Icon } from '@phosphor-icons/react'
 import type { ReactNode } from 'react'
+import IconCircle from '@/shared/components/IconCircle.tsx'
 
-function SignUpChoice({ href, emoji, children }: { href: string; emoji: string; children: ReactNode }) {
+function SignUpChoice({ href, icon, children }: { href: string; icon: Icon; children: ReactNode }) {
   return (
     <a
       href={href}
-      className="focus-ring flex items-center gap-2 rounded-control bg-card p-3 text-sm leading-snug font-semibold hover:bg-muted"
+      className="focus-ring flex items-center gap-2 rounded-control bg-card p-2 text-sm leading-snug font-semibold hover:bg-muted"
     >
-      <span aria-hidden className="text-base leading-none">
-        {emoji}
-      </span>
+      <IconCircle icon={icon} tone="brand" className="size-8 [&>svg]:size-4" />
       {children}
     </a>
   )
