@@ -216,12 +216,10 @@
         "alerts": {
           "label": "Alertas",
           "value": "{{alertsPerDay}} por dia"
-        },
-        "expiry": {
-          "label": "A conta e tudo nela são apagados",
-          "value": "após {{days}} dias"
         }
       },
+      "expiry": "Tudo é apagado após {{days}} dias",
+      "expiryWithoutLimits": "Esta conta é temporária",
       "formTitle": "Seus dados",
       "namePlaceholder": "Seu nome",
       "emailPlaceholder": "voce@exemplo.com",
