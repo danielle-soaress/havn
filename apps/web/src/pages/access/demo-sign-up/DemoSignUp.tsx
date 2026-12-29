@@ -40,7 +40,6 @@ function DemoSignUp() {
       )}
       <AccessPage
         hidden={creatingAccount}
-        form={DEMO_SIGN_UP_OPEN ? 'medium' : 'narrow'}
         showSignIn={DEMO_SIGN_UP_OPEN && !sentTo}
         panel={
           <PhotoPanel

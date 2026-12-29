@@ -53,7 +53,7 @@ function SignInForm({ confirmation }: { confirmation: EmailConfirmation | null }
   )
 
   return (
-    <>
+    <div className="flex w-full max-w-140 flex-col gap-8">
       <div>
         <h1 className="text-[2rem] leading-[1.15] font-bold">{t('common.signIn')}</h1>
         <p className="mt-2 text-muted-foreground">{t('access.signIn.text')}</p>
@@ -102,7 +102,7 @@ function SignInForm({ confirmation }: { confirmation: EmailConfirmation | null }
           </Button>
         </div>
       </div>
-    </>
+    </div>
   )
 }
 

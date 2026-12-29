@@ -48,7 +48,6 @@ function OrganizationSignUp() {
       )}
       <AccessPage
         hidden={creatingAccount}
-        form={ORGANIZATION_SIGN_UP_OPEN ? 'wide' : 'narrow'}
         showSignIn={ORGANIZATION_SIGN_UP_OPEN && !sent}
         panel={
           <PhotoPanel
