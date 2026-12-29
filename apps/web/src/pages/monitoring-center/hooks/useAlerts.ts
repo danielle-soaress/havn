@@ -1,4 +1,4 @@
-import { useEffect, useEffectEvent, useState } from 'react'
+import { useEffect, useEffectEvent, useRef, useState } from 'react'
 import {
   alertInHands,
   alertsInCase,
@@ -7,55 +7,44 @@ import {
   confirmHandling as sendConfirmation,
   currentTime,
   finishAlerts,
-  isLate,
   joinCase as sendJoin,
+  loadDetails,
   markHelpCalled,
+  mergeReceived,
   recordEvents,
   requestSnapshot as sendSnapshotRequest,
   splitCase as sendSplit,
   takeAlert,
+  watchAlerts,
 } from '@/domain/alerts/alerts-service.ts'
 import type {
   Alert,
+  AlertDetails,
   AlertOutcome,
   AlertsData,
   NewAlertEvent,
-  Operator,
   SnapshotRequest,
-  TimeLimitChange,
 } from '@/domain/alerts/alerts.ts'
-import type { Point } from '@/domain/points/points.ts'
+import type { SignedInUser } from '@/domain/accounts/accounts.ts'
+import type { PointsData } from '@/domain/points/points.ts'
+import { arrivalNotice, keepNotice, limitNotice, receivedNotice, type Notice } from '../lib/alertNotices.ts'
+import { placeAlerts } from '../lib/loadCenter.ts'
 import { alertHash, alertIdFromHash } from '../navigation.ts'
 import { useHash } from './useHash.ts'
 
 const ARRIVAL_DELAY_MS = 1500
 const LIMITS_CHECK_MS = 1000
 
-export interface EmergencyNotice {
-  type: 'new' | 'unanswered' | 'other-unit'
-  alert: Alert
-}
-
-export type Notice = EmergencyNotice | { type: 'taken'; alert: Alert; by: string } | { type: 'returned' }
-
-function arrivalNotice(alert: Alert): Notice | null {
-  if (alert.fromOtherUnit) return { type: 'other-unit', alert }
-  return isLate(alert) ? null : { type: 'new', alert }
-}
-
-function limitNotice(changes: TimeLimitChange[], inHands?: Alert): Notice | null {
-  const returned = changes.filter(({ event }) => event === 'returned_to_unit').map(({ alert }) => alert)
-  if (returned.some(({ id }) => id === inHands?.id)) return { type: 'returned' }
-  if (returned.length > 0) return { type: 'new', alert: returned[0] }
-  const unanswered = changes.find(({ alert, event }) => event === 'unit_notified' && !alert.fromOtherUnit)
-  return unanswered ? { type: 'unanswered', alert: unanswered.alert } : null
-}
+const noDetails: AlertDetails = { snapshots: [], events: [], gps: null, previous: [] }
 
 function show(alert: Alert) {
   window.location.hash = alertHash(alert.id)
 }
 
-export function useAlerts(initial: AlertsData, points: Point[], operator: Operator, ready: boolean) {
+export function useAlerts(initial: AlertsData, initialPoints: PointsData, operator: SignedInUser, ready: boolean) {
+  const [pointsData, setPointsData] = useState(initialPoints)
+  const { points } = pointsData
+  const received = useRef(initial.alerts)
   const [alerts, setAlerts] = useState(initial.alerts)
   const [details, setDetails] = useState(initial.details)
   const [snapshotRequests, setSnapshotRequests] = useState<Record<string, SnapshotRequest | undefined>>({})
@@ -75,7 +64,7 @@ export function useAlerts(initial: AlertsData, points: Point[], operator: Operat
     const recorded = await recordEvents(id, events, userName)
     setDetails((current) => ({
       ...current,
-      [id]: { ...current[id], events: [...current[id].events, ...recorded] },
+      [id]: { ...(current[id] ?? noDetails), events: [...(current[id] ?? noDetails).events, ...recorded] },
     }))
   }
 
@@ -136,7 +125,7 @@ export function useAlerts(initial: AlertsData, points: Point[], operator: Operat
     if (!snapshot) return
     setDetails((current) => ({
       ...current,
-      [id]: { ...current[id], snapshots: [...current[id].snapshots, snapshot] },
+      [id]: { ...(current[id] ?? noDetails), snapshots: [...(current[id] ?? noDetails).snapshots, snapshot] },
     }))
   }
 
@@ -164,10 +153,41 @@ export function useAlerts(initial: AlertsData, points: Point[], operator: Operat
   })
 
   useEffect(() => {
-    if (!ready) return
+    if (!ready || !initial.simulated) return
     const check = setInterval(() => void enforceTimeLimits(), LIMITS_CHECK_MS)
     return () => clearInterval(check)
-  }, [ready])
+  }, [initial, ready])
+
+  const receive = useEffectEvent(async (loaded: Alert[]) => {
+    const placed = await placeAlerts(loaded, operator, pointsData)
+    const previous = received.current
+    received.current = placed.alerts
+    setPointsData(placed.pointsData)
+    setAlerts((current) => mergeReceived(current, previous, placed.alerts))
+    const next = receivedNotice(previous, placed.alerts, operator.id)
+    setNotice((current) => next ?? keepNotice(current, placed.alerts, initial.alerts))
+  })
+
+  useEffect(() => {
+    if (!initial.simulated) return watchAlerts((loaded) => receive(loaded))
+  }, [initial])
+
+  const openedAlertId = opened?.id
+  const showDetails = useEffectEvent((id: string, loaded: AlertDetails) => {
+    setDetails((current) => {
+      const { events, snapshots } = current[id] ?? noDetails
+      const recorded = events.filter(({ type }) => type !== 'signal_confirmed' && type !== 'signal_repeated')
+      return { ...current, [id]: { ...loaded, snapshots, events: [...loaded.events, ...recorded] } }
+    })
+  })
+
+  useEffect(() => {
+    if (!openedAlertId || initial.simulated) return
+    loadDetails(openedAlertId).then(
+      (loaded) => showDetails(openedAlertId, loaded),
+      () => {},
+    )
+  }, [initial, openedAlertId])
 
   const showInHands = useEffectEvent(() => {
     if (inHands) show(inHands)
@@ -185,12 +205,13 @@ export function useAlerts(initial: AlertsData, points: Point[], operator: Operat
   }, [initial, ready])
 
   return {
+    pointsData,
     alerts,
     notice,
     closeNotice,
     inHands,
     opened: opened
-      ? { alert: opened, details: details[opened.id], snapshotRequest: snapshotRequests[opened.id] }
+      ? { alert: opened, details: details[opened.id] ?? noDetails, snapshotRequest: snapshotRequests[opened.id] }
       : null,
     openAlert,
     continueAlert,

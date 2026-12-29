@@ -1,26 +1,120 @@
-import { answerFromCamera, mockAlerts, mockNow, mockScenes, takenByOthers } from './alerts-mock.ts'
+import { supabase } from '@/shared/lib/supabase.ts'
+import type { Tables } from '@/shared/lib/database.types.ts'
+import { answerFromCamera, mockNow, mockScenes, takenByOthers } from './alerts-mock.ts'
 import type {
   Alert,
+  AlertDetails,
   AlertEvent,
   AlertOutcome,
   AlertsData,
   NewAlertEvent,
   Operator,
   SampleOptions,
+  SampleScene,
   Snapshot,
   TakenAlert,
 } from './alerts.ts'
 
-const startedAt = Date.now()
-let pace = 1
+const TIMELINE_HOURS = 24
+const PREVIOUS_ALERTS_MAX = 20
+const LOAD_TIMEOUT_MS = 10_000
+
+let simulation: { startedAt: number; pace: number } | null = null
 
 export function serverTime(): Date {
-  return new Date(mockNow.getTime() + (Date.now() - startedAt) * pace)
+  if (!simulation) return new Date()
+  return new Date(mockNow.getTime() + (Date.now() - simulation.startedAt) * simulation.pace)
 }
 
-export async function loadAlerts(sample: SampleOptions): Promise<AlertsData> {
-  pace = sample.pace
-  return sample.scene ? mockScenes[sample.scene] : mockAlerts
+export function loadScene(scene: SampleScene, pace: SampleOptions['pace']): AlertsData {
+  simulation = { startedAt: Date.now(), pace }
+  return mockScenes[scene]
+}
+
+const dateOrNull = (value: string | null) => (value === null ? null : new Date(value))
+
+function toAlert(row: Tables<'alerts'>): Alert {
+  return {
+    id: row.id,
+    pointId: row.point_id,
+    status: row.status as Alert['status'],
+    assignedTo: row.assigned_to,
+    caseId: row.case_id,
+    detectedAt: new Date(row.detected_at),
+    createdAt: new Date(row.created_at),
+    waitingSince: new Date(row.waiting_since),
+    unitNotifiedAt: dateOrNull(row.unit_notified_at),
+    orgNotifiedAt: dateOrNull(row.org_notified_at),
+    assignedAt: dateOrNull(row.assigned_at),
+    helpCalledAt: dateOrNull(row.help_called_at),
+    confirmedAt: dateOrNull(row.confirmed_at),
+    fromOtherUnit: false,
+  }
+}
+
+export async function loadAlerts(): Promise<Alert[]> {
+  const since = new Date(Date.now() - TIMELINE_HOURS * 3_600_000).toISOString()
+  const { data } = await supabase()
+    .from('alerts')
+    .select('*')
+    .or(`status.in.(new,acknowledged,pending_close),created_at.gte.${since}`)
+    .order('created_at', { ascending: false })
+    .abortSignal(AbortSignal.timeout(LOAD_TIMEOUT_MS))
+    .throwOnError()
+  return data.map(toAlert)
+}
+
+export function onAlertsChange(callback: () => void): () => void {
+  const channel = supabase()
+    .channel(`alerts-${crypto.randomUUID()}`)
+    .on('postgres_changes', { event: '*', schema: 'public', table: 'alerts' }, callback)
+    .subscribe((status) => {
+      if (status === 'SUBSCRIBED') callback()
+    })
+  return () => void supabase().removeChannel(channel)
+}
+
+export async function loadDetails(id: string): Promise<AlertDetails> {
+  const { data: alert } = await supabase()
+    .from('alerts')
+    .select('point_id, latitude, longitude, gps_accuracy_m')
+    .eq('id', id)
+    .single()
+    .throwOnError()
+  const [signals, previous] = await Promise.all([
+    supabase()
+      .from('alert_events')
+      .select('event_type, recorded_at')
+      .eq('alert_id', id)
+      .in('event_type', ['signal_confirmed', 'signal_repeated'])
+      .order('id')
+      .throwOnError(),
+    supabase()
+      .from('alerts')
+      .select('id, created_at, status')
+      .eq('point_id', alert.point_id)
+      .neq('id', id)
+      .in('status', ['ended', 'dismissed'])
+      .order('created_at', { ascending: false })
+      .limit(PREVIOUS_ALERTS_MAX)
+      .throwOnError(),
+  ])
+  const { latitude, longitude, gps_accuracy_m } = alert
+
+  return {
+    snapshots: [],
+    events: signals.data.map(({ event_type, recorded_at }) => ({
+      type: event_type as AlertEvent['type'],
+      at: new Date(recorded_at),
+    })),
+    gps:
+      latitude === null || longitude === null ? null : { latitude, longitude, accuracyMeters: gps_accuracy_m ?? 0 },
+    previous: previous.data.map(({ id: previousId, created_at, status }) => ({
+      id: previousId,
+      at: new Date(created_at),
+      outcome: status as AlertOutcome,
+    })),
+  }
 }
 
 export async function recordEvents(

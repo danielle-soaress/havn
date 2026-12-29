@@ -53,14 +53,14 @@ function CenterOrFailure({
   return loaded ? <LoadedMonitoringCenter {...loaded} onSignOut={onSignOut} /> : <LoadFailed onRetry={onRetry} />
 }
 
-function LoadedMonitoringCenter({ user, pointsData, alertsData, onSignOut }: Center & { onSignOut: () => void }) {
+function LoadedMonitoringCenter({ user, pointsData: initialPoints, alertsData, onSignOut }: Center & { onSignOut: () => void }) {
   const { t } = useTranslation()
   const current = sectionFromHash(useHash(), user.role)
   const { audio, enable } = useWarningPermission()
   const now = useNow()
-  const { alerts, notice, inHands, opened, openAlert, ...actions } = useAlerts(
+  const { pointsData, alerts, notice, inHands, opened, openAlert, ...actions } = useAlerts(
     alertsData,
-    pointsData.points,
+    initialPoints,
     user,
     audio !== null,
   )

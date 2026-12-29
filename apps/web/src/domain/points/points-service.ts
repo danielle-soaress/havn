@@ -13,6 +13,16 @@ export function locationsInUnit(locations: Location[], units: Unit[], unitId: st
   return locations.filter((location) => location.unitId !== null && ids.has(location.unitId))
 }
 
+export function isPointInUnits(
+  pointId: string,
+  unitIds: (string | null)[],
+  { points, locations, units }: Pick<PointsData, 'points' | 'locations' | 'units'>,
+): boolean {
+  const point = points.find(({ id }) => id === pointId)
+  const own = locations.filter(({ id }) => id === point?.locationId)
+  return own.length === 0 || unitIds.some((unitId) => locationsInUnit(own, units, unitId).length > 0)
+}
+
 export function pointsInLocations(points: Point[], locations: Location[]): Point[] {
   const ids = new Set(locations.map((location) => location.id))
   return points.filter((point) => ids.has(point.locationId))

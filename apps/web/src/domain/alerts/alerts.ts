@@ -102,6 +102,7 @@ export type NewAlertEvent = Pick<AlertEvent, 'type' | 'calledNumber'>
 export interface AlertsData {
   alerts: Alert[]
   details: Record<string, AlertDetails>
+  simulated: boolean
   arriving?: Alert
 }
 
