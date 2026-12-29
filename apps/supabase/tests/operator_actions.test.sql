@@ -79,28 +79,28 @@ select pg_temp.sign_in(2);
 select is((take_alert(pg_temp.alert(1))).assigned_to, pg_temp.person(1), 'the second one gets who is already handling it');
 select is(pg_temp.history(1), array['acknowledged', 'snapshots_viewed'], 'only the first one is in the history');
 select throws_ok($$ select finish_case(pg_temp.alert(1), 'ended') $$, 'PT409', 'you are not handling this alert', 'a colleague cannot end the alert');
-select throws_ok($$ select record_help_called(pg_temp.alert(1), '190') $$, 'PT409', null, 'a colleague cannot record a call');
+select throws_ok($$ select record_emergency_call(pg_temp.alert(1), '190') $$, 'PT409', null, 'a colleague cannot record a call');
 select throws_ok($$ select request_snapshot(pg_temp.alert(1)) $$, 'PT409', null, 'a colleague cannot request an image');
 
 select pg_temp.sign_in(1);
 select throws_ok($$ select take_alert(pg_temp.alert(3)) $$, 'PT409', 'you are already handling a case', 'an operator handles one case at a time');
-select throws_ok($$ select * from join_case(pg_temp.alert(3)) $$, 'PT409', 'only alerts from the same location can share a case', 'an alert from another location cannot join');
+select throws_ok($$ select * from mark_as_same_case(pg_temp.alert(3)) $$, 'PT409', 'only alerts from the same location can share a case', 'an alert from another location cannot join');
 select throws_ok($$ select record_snapshots_viewed(pg_temp.alert(3)) $$, '42501', null, 'an alert from another location does not open');
 select lives_ok($$ select record_snapshots_viewed(pg_temp.alert(2)) $$, 'another camera of the location opens for checking');
 select is((select status from alerts where id = pg_temp.alert(2)), 'new', 'and checking does not take it');
-select throws_ok($$ select * from split_case(pg_temp.alert(1)) $$, 'PT409', 'this case has a single alert', 'a single alert cannot be split');
+select throws_ok($$ select * from mark_as_another_case(pg_temp.alert(1)) $$, 'PT409', 'this case has a single alert', 'a single alert cannot be split');
 select results_eq(
-  $$ select id, status, case_id, assigned_to from join_case(pg_temp.alert(2)) order by id $$,
+  $$ select id, status, case_id, assigned_to from mark_as_same_case(pg_temp.alert(2)) order by id $$,
   $$ values (pg_temp.alert(1), 'acknowledged', pg_temp.alert(1), pg_temp.person(1)), (pg_temp.alert(2), 'acknowledged', pg_temp.alert(1), pg_temp.person(1)) $$,
   'joining puts both alerts in the same case'
 );
-select throws_ok($$ select * from confirm_handling(pg_temp.alert(1)) $$, 'PT409', null, 'before calling for help, only calling or ending keeps the alert');
-select throws_ok($$ select * from record_help_called(pg_temp.alert(1), '911') $$, '23514', null, 'only the emergency numbers on the screen are recorded');
-select is((select count(help_called_at)::int from record_help_called(pg_temp.alert(2), '190')), 2, 'a call counts for the whole case');
-select lives_ok($$ select * from confirm_handling(pg_temp.alert(1)) $$, 'after calling, the operator can say they are still handling it');
+select throws_ok($$ select * from keep_handling_case(pg_temp.alert(1)) $$, 'PT409', null, 'before calling for help, only calling or ending keeps the alert');
+select throws_ok($$ select * from record_emergency_call(pg_temp.alert(1), '911') $$, '23514', null, 'only the emergency numbers on the screen are recorded');
+select is((select count(help_called_at)::int from record_emergency_call(pg_temp.alert(2), '190')), 2, 'a call counts for the whole case');
+select lives_ok($$ select * from keep_handling_case(pg_temp.alert(1)) $$, 'after calling, the operator can say they are still handling it');
 
 select results_eq(
-  $$ select status, num_nulls(case_id, assigned_to, assigned_at, help_called_at, confirmed_at) from split_case(pg_temp.alert(2)) where id = pg_temp.alert(2) $$,
+  $$ select status, num_nulls(case_id, assigned_to, assigned_at, help_called_at, confirmed_at) from mark_as_another_case(pg_temp.alert(2)) where id = pg_temp.alert(2) $$,
   $$ values ('new', 5) $$,
   'an alert that leaves the case waits as a new one'
 );
@@ -112,29 +112,29 @@ select isnt(request_snapshot(pg_temp.alert(1)), null, 'the operator requests a n
 select throws_ok($$ select request_snapshot(pg_temp.alert(1)) $$, 'PT409', 'the camera is still answering the last request', 'one request at a time');
 select pg_temp.sign_in(6);
 select is((select count(*)::int from alert_events), 0, 'another point does not read the request');
-select throws_ok($$ select add_requested_snapshot(pg_temp.last_request(), pg_temp.request_path(2), repeat('a', 64), now()) $$, 'PT404', null, 'and cannot answer it');
+select throws_ok($$ select send_requested_snapshot(pg_temp.last_request(), pg_temp.request_path(2), repeat('a', 64), now()) $$, 'PT404', null, 'and cannot answer it');
 select pg_temp.sign_in(5);
 select results_eq('select event_type from alert_events', array['snapshot_requested'], 'the point reads only the request');
-select throws_ok($$ select add_requested_snapshot(gen_random_uuid(), pg_temp.request_path(1), repeat('a', 64), now()) $$, 'PT404', null, 'a point cannot send an image nobody requested');
+select throws_ok($$ select send_requested_snapshot(gen_random_uuid(), pg_temp.request_path(1), repeat('a', 64), now()) $$, 'PT404', null, 'a point cannot send an image nobody requested');
 select lives_ok($$ insert into storage.objects (bucket_id, name) values ('snapshots', pg_temp.request_path(1)) $$, 'the point uploads the image');
-select is(add_requested_snapshot(pg_temp.last_request(), pg_temp.request_path(1), repeat('a', 64), now()), 1::smallint, 'and answers the request');
-select is(add_requested_snapshot(pg_temp.last_request(), pg_temp.request_path(1), repeat('a', 64), now()), 1::smallint, 'answering again does not repeat the image');
+select is(send_requested_snapshot(pg_temp.last_request(), pg_temp.request_path(1), repeat('a', 64), now()), 1::smallint, 'and answers the request');
+select is(send_requested_snapshot(pg_temp.last_request(), pg_temp.request_path(1), repeat('a', 64), now()), 1::smallint, 'answering again does not repeat the image');
 reset role;
 update organization_settings set extra_snapshots_max = 1;
 select pg_temp.sign_in(1);
 select throws_ok($$ select request_snapshot(pg_temp.alert(1)) $$, 'PT409', 'this alert already has every extra image', 'the organization limits the extra images');
 
 select results_eq(
-  $$ select status, assigned_to, help_called_at is not null from leave_case() $$,
+  $$ select status, assigned_to, help_called_at is not null from leave_case_open() $$,
   $$ values ('pending_close', null::uuid, true) $$,
   'leaving after calling for help makes the alert pending close'
 );
-select is((select count(*)::int from leave_case()), 0, 'leaving with nothing in hands does nothing');
+select is((select count(*)::int from leave_case_open()), 0, 'leaving with nothing in hands does nothing');
 
 select pg_temp.sign_in(2);
 select take_alert(pg_temp.alert(1));
-select * from join_case(pg_temp.alert(2));
-select * from leave_case();
+select * from mark_as_same_case(pg_temp.alert(2));
+select * from leave_case_open();
 select pg_temp.sign_in(1);
 select take_alert(pg_temp.alert(2));
 select is((select count(*)::int from alerts where status = 'acknowledged' and assigned_to = pg_temp.person(1)), 2, 'taking a case that is pending close takes all its alerts');
@@ -144,7 +144,7 @@ select is((take_alert(pg_temp.alert(1))).status, 'ended', 'an ended alert cannot
 
 select take_alert(pg_temp.alert(3));
 select results_eq(
-  $$ select status, num_nulls(assigned_to, assigned_at) from leave_case() $$,
+  $$ select status, num_nulls(assigned_to, assigned_at) from leave_case_open() $$,
   $$ values ('new', 2) $$,
   'leaving without calling for help returns the alert to the unit'
 );
@@ -159,7 +159,7 @@ reset role;
 insert into storage.objects (bucket_id, name) values ('snapshots', pg_temp.request_path(3));
 update alert_events set recorded_at = now() - interval '2 minutes' where payload ->> 'request_id' = pg_temp.last_request()::text;
 select pg_temp.sign_in(7);
-select throws_ok($$ select add_requested_snapshot(pg_temp.last_request(), pg_temp.request_path(3), repeat('a', 64), now()) $$, 'PT409', 'this request is no longer open', 'a point cannot answer an old request');
+select throws_ok($$ select send_requested_snapshot(pg_temp.last_request(), pg_temp.request_path(3), repeat('a', 64), now()) $$, 'PT409', 'this request is no longer open', 'a point cannot answer an old request');
 select throws_ok($$ update alert_events set event_type = 'ended' $$, '42501', null, 'nobody rewrites the history');
 
 reset role;
