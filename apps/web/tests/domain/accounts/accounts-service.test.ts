@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import * as accountsRepository from '@/domain/accounts/accounts-repository'
-import { signIn } from '@/domain/accounts/accounts-service'
+import { requestOrganization, signIn } from '@/domain/accounts/accounts-service'
 
 vi.mock('@/domain/accounts/accounts-repository')
 
@@ -36,8 +36,36 @@ describe('signIn', () => {
     expect(repository.signOut).toHaveBeenCalledOnce()
   })
 
+  it('says the organization is waiting for approval, and does not keep the session', async () => {
+    repository.loadSignedInUser.mockResolvedValue(null)
+    repository.isAwaitingApproval.mockResolvedValue(true)
+    expect(await signIn(credentials)).toBe('awaiting-approval')
+    expect(repository.signOut).toHaveBeenCalledOnce()
+  })
+
   it('says it is unavailable when the connection fails halfway', async () => {
     repository.loadSignedInUser.mockRejectedValue(new Error('offline'))
     expect(await signIn(credentials)).toBe('unavailable')
+  })
+})
+
+describe('requestOrganization', () => {
+  it('trims what the person typed, but never the password', async () => {
+    repository.requestOrganization.mockResolvedValue('requested')
+    const signUp = {
+      organizationName: ' Viação Horizonte ',
+      timeZone: 'America/Manaus',
+      adminName: ' Marina Costa ',
+      email: ' marina@example.com ',
+      password: ' with spaces ',
+    }
+    expect(await requestOrganization(signUp)).toBe('requested')
+    expect(repository.requestOrganization).toHaveBeenCalledWith({
+      organizationName: 'Viação Horizonte',
+      timeZone: 'America/Manaus',
+      adminName: 'Marina Costa',
+      email: 'marina@example.com',
+      password: ' with spaces ',
+    })
   })
 })

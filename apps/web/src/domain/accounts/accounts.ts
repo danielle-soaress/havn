@@ -26,7 +26,14 @@ export type SignInFailure =
   | 'wrong-credentials'
   | 'email-not-confirmed'
   | 'too-many-attempts'
+  | 'awaiting-approval'
   | 'no-access'
   | 'unavailable'
 
 export type SignInResult = 'signed-in' | SignInFailure
+
+export type SignUpFailure = 'invalid-email' | 'too-many-attempts' | 'unavailable'
+
+export type SignUpResult = 'requested' | SignUpFailure
+
+export type EmailConfirmation = 'confirmed' | 'link-expired'

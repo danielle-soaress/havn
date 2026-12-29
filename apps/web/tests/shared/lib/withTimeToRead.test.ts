@@ -36,4 +36,9 @@ describe('withTimeToRead', () => {
   it('does not hold back a request that failed', async () => {
     await expect(withTimeToRead(Promise.reject(new Error('offline')), 6000)).rejects.toThrow('offline')
   })
+
+  it('does not hold back an answer that says it failed', async () => {
+    const answer = withTimeToRead(Promise.resolve('unavailable'), 6000, (result) => result === 'unavailable')
+    await expect(answer).resolves.toBe('unavailable')
+  })
 })

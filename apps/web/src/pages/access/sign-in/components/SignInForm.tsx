@@ -1,33 +1,56 @@
-import { WarningCircleIcon } from '@phosphor-icons/react'
+import { CheckCircleIcon, ClockIcon, WarningCircleIcon, type Icon } from '@phosphor-icons/react'
 import { useState, type FormEvent } from 'react'
 import { useTranslation } from 'react-i18next'
 import { signIn } from '@/domain/accounts/accounts-service.ts'
-import type { SignInFailure } from '@/domain/accounts/accounts.ts'
+import type { EmailConfirmation, SignInFailure } from '@/domain/accounts/accounts.ts'
+import ResendConfirmation from '@/pages/access/components/ResendConfirmation.tsx'
 import Button from '@/shared/components/Button.tsx'
 import { TextField } from '@/shared/components/Field.tsx'
 import Notice from '@/shared/components/Notice.tsx'
 import TextLink from '@/shared/components/TextLink.tsx'
 import { links } from '@/shared/lib/links.ts'
 
-function SignInForm() {
+type SignInNotice = EmailConfirmation | SignInFailure
+
+const calmNotices: Partial<Record<SignInNotice, Icon>> = {
+  confirmed: CheckCircleIcon,
+  'link-expired': ClockIcon,
+  'awaiting-approval': ClockIcon,
+}
+
+function SignInForm({ confirmation }: { confirmation: EmailConfirmation | null }) {
   const { t } = useTranslation()
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [sending, setSending] = useState(false)
-  const [failure, setFailure] = useState<SignInFailure | null>(null)
+  const [notice, setNotice] = useState<SignInNotice | null>(confirmation)
 
   async function submit(event: FormEvent) {
     event.preventDefault()
     setSending(true)
-    setFailure(null)
+    setNotice(null)
     const result = await signIn({ email, password })
     if (result === 'signed-in') {
       window.location.assign(links.monitoringCenter)
       return
     }
-    setFailure(result)
+    setNotice(result)
     setSending(false)
   }
+
+  const noticeArea = (
+    <div role="alert" className="min-h-25">
+      {notice && (
+        <Notice
+          icon={calmNotices[notice] ?? WarningCircleIcon}
+          tone={calmNotices[notice] ? 'brand' : 'danger'}
+          action={notice === 'email-not-confirmed' && <ResendConfirmation email={email} />}
+        >
+          {t(`access.signIn.notices.${notice}`)}
+        </Notice>
+      )}
+    </div>
+  )
 
   return (
     <>
@@ -35,6 +58,7 @@ function SignInForm() {
         <h1 className="text-[2rem] leading-[1.15] font-bold">{t('common.signIn')}</h1>
         <p className="mt-2 text-muted-foreground">{t('access.signIn.text')}</p>
       </div>
+      {confirmation && noticeArea}
       <form onSubmit={submit} className="flex flex-col gap-4">
         <TextField
           label={t('access.fields.email')}
@@ -65,13 +89,7 @@ function SignInForm() {
         <Button type="submit" disabled={sending}>
           {sending ? t('access.signIn.sending') : t('common.signIn')}
         </Button>
-        <div role="alert" className="-mb-4 min-h-24 sm:min-h-18">
-          {failure && (
-            <Notice icon={WarningCircleIcon} tone="danger">
-              {t(`access.signIn.failures.${failure}`)}
-            </Notice>
-          )}
-        </div>
+        {!confirmation && noticeArea}
       </form>
       <div className="flex flex-col gap-3">
         <p className="text-xs text-muted-foreground">{t('access.signIn.noAccount')}</p>

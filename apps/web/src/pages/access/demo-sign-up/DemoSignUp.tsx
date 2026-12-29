@@ -1,7 +1,7 @@
 import { EnvelopeSimpleIcon } from '@phosphor-icons/react'
 import { useState } from 'react'
 import { Trans, useTranslation } from 'react-i18next'
-import { SIGN_UP_OPEN, createDemoAccount } from '@/domain/accounts/accounts-service.ts'
+import { DEMO_SIGN_UP_OPEN, createDemoAccount } from '@/domain/accounts/accounts-service.ts'
 import type { DemoSignUp as SignUp } from '@/domain/accounts/accounts.ts'
 import AccessComingSoon from '@/pages/access/components/AccessComingSoon.tsx'
 import AccessPage from '@/pages/access/components/AccessPage.tsx'
@@ -40,8 +40,8 @@ function DemoSignUp() {
       )}
       <AccessPage
         hidden={creatingAccount}
-        form={SIGN_UP_OPEN ? 'medium' : 'narrow'}
-        showSignIn={SIGN_UP_OPEN && !sentTo}
+        form={DEMO_SIGN_UP_OPEN ? 'medium' : 'narrow'}
+        showSignIn={DEMO_SIGN_UP_OPEN && !sentTo}
         panel={
           <PhotoPanel
             photo={laptop}
@@ -52,7 +52,7 @@ function DemoSignUp() {
           />
         }
       >
-        {!SIGN_UP_OPEN ? (
+        {!DEMO_SIGN_UP_OPEN ? (
           <AccessComingSoon title={t('access.demoSignUp.title')} text={t('access.demoSignUp.comingSoon')} />
         ) : sentTo ? (
           <div role="status">

@@ -1,8 +1,8 @@
 import { ClockIcon } from '@phosphor-icons/react'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { SIGN_UP_OPEN, requestOrganization } from '@/domain/accounts/accounts-service.ts'
-import type { OrganizationSignUp as SignUp } from '@/domain/accounts/accounts.ts'
+import { ORGANIZATION_SIGN_UP_OPEN, requestOrganization } from '@/domain/accounts/accounts-service.ts'
+import type { OrganizationSignUp as SignUp, SignUpFailure } from '@/domain/accounts/accounts.ts'
 import AccessComingSoon from '@/pages/access/components/AccessComingSoon.tsx'
 import AccessPage from '@/pages/access/components/AccessPage.tsx'
 import PhotoPanel from '@/pages/access/components/PhotoPanel.tsx'
@@ -18,12 +18,19 @@ const APPROVAL_READING_MS = 6000
 function OrganizationSignUp() {
   const { t } = useTranslation()
   const [creatingAccount, setCreatingAccount] = useState(false)
+  const [failure, setFailure] = useState<SignUpFailure | null>(null)
   const [sent, setSent] = useState<SignUp | null>(null)
 
   async function createAccount(signUp: SignUp) {
     setCreatingAccount(true)
-    await withTimeToRead(requestOrganization(signUp), APPROVAL_READING_MS)
-    setSent(signUp)
+    setFailure(null)
+    const result = await withTimeToRead(
+      requestOrganization(signUp),
+      APPROVAL_READING_MS,
+      (result) => result !== 'requested',
+    )
+    if (result === 'requested') setSent(signUp)
+    else setFailure(result)
     setCreatingAccount(false)
   }
 
@@ -41,8 +48,8 @@ function OrganizationSignUp() {
       )}
       <AccessPage
         hidden={creatingAccount}
-        form={SIGN_UP_OPEN ? 'wide' : 'narrow'}
-        showSignIn={SIGN_UP_OPEN && !sent}
+        form={ORGANIZATION_SIGN_UP_OPEN ? 'wide' : 'narrow'}
+        showSignIn={ORGANIZATION_SIGN_UP_OPEN && !sent}
         panel={
           <PhotoPanel
             photo={trains}
@@ -52,7 +59,7 @@ function OrganizationSignUp() {
           />
         }
       >
-        {!SIGN_UP_OPEN ? (
+        {!ORGANIZATION_SIGN_UP_OPEN ? (
           <AccessComingSoon
             title={t('common.signUpOrganization')}
             text={t('access.organizationSignUp.comingSoon')}
@@ -60,7 +67,7 @@ function OrganizationSignUp() {
         ) : sent ? (
           <SignUpSent organizationName={sent.organizationName} email={sent.email} />
         ) : (
-          <SignUpForm onSubmit={createAccount} />
+          <SignUpForm failure={failure} onSubmit={createAccount} />
         )}
       </AccessPage>
     </>

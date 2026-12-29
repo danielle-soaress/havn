@@ -1,17 +1,35 @@
 import { isAuthRetryableFetchError } from '@supabase/supabase-js'
+import { links } from '@/shared/lib/links.ts'
 import { supabase } from '@/shared/lib/supabase.ts'
 import { mockRequest } from './accounts-mock.ts'
-import type { Credentials, DemoSignUp, OrganizationSignUp, SignedInUser, SignInResult } from './accounts.ts'
+import type {
+  Credentials,
+  DemoSignUp,
+  EmailConfirmation,
+  OrganizationSignUp,
+  SignedInUser,
+  SignInResult,
+  SignUpResult,
+} from './accounts.ts'
 
-const failures: Record<string, SignInResult> = {
+const CONFIRMATION_LINK = 'confirmation'
+
+const signInFailures: Record<string, SignInResult> = {
   invalid_credentials: 'wrong-credentials',
   email_not_confirmed: 'email-not-confirmed',
   over_request_rate_limit: 'too-many-attempts',
 }
 
+const signUpAnswers: Record<string, SignUpResult> = {
+  user_already_exists: 'requested',
+  email_address_invalid: 'invalid-email',
+  over_email_send_rate_limit: 'too-many-attempts',
+  over_request_rate_limit: 'too-many-attempts',
+}
+
 export async function signIn(credentials: Credentials): Promise<SignInResult> {
   const { error } = await supabase().auth.signInWithPassword(credentials)
-  return error ? (failures[error.code ?? ''] ?? 'unavailable') : 'signed-in'
+  return error ? (signInFailures[error.code ?? ''] ?? 'unavailable') : 'signed-in'
 }
 
 export async function signOut(): Promise<void> {
@@ -50,14 +68,50 @@ export async function loadSignedInUser(): Promise<SignedInUser | null> {
   }
 }
 
-export function requestOrganization(_signUp: OrganizationSignUp): Promise<void> {
-  return mockRequest()
+export async function isAwaitingApproval(): Promise<boolean> {
+  const { data } = await supabase()
+    .from('organizations')
+    .select('id')
+    .eq('status', 'pending')
+    .limit(1)
+    .throwOnError()
+  return data.length > 0
+}
+
+export async function requestOrganization(signUp: OrganizationSignUp): Promise<SignUpResult> {
+  const { error } = await supabase().auth.signUp({
+    email: signUp.email,
+    password: signUp.password,
+    options: {
+      emailRedirectTo: pageAfterConfirming(),
+      data: {
+        organization_name: signUp.organizationName,
+        time_zone: signUp.timeZone,
+        full_name: signUp.adminName,
+      },
+    },
+  })
+  return error ? (signUpAnswers[error.code ?? ''] ?? 'unavailable') : 'requested'
 }
 
 export function createDemoAccount(_signUp: DemoSignUp): Promise<void> {
   return mockRequest()
 }
 
-export function resendConfirmation(_email: string): Promise<void> {
-  return mockRequest()
+export async function resendConfirmation(email: string): Promise<boolean> {
+  const { error } = await supabase().auth.resend({
+    type: 'signup',
+    email,
+    options: { emailRedirectTo: pageAfterConfirming() },
+  })
+  return !error
+}
+
+export function readConfirmationLink(address: URL): EmailConfirmation | null {
+  if (!address.searchParams.has(CONFIRMATION_LINK)) return null
+  return address.searchParams.has('error') ? 'link-expired' : 'confirmed'
+}
+
+function pageAfterConfirming(): string {
+  return new URL(`${links.signIn}?${CONFIRMATION_LINK}`, window.location.origin).href
 }
