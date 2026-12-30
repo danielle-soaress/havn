@@ -542,12 +542,38 @@
     }
   },
   "node": {
+    "connect": {
+      "step": "{{step}} de {{total}}",
+      "title": "Conectar este aparelho",
+      "text": "Cole a credencial que o administrador copiou em Pontos.",
+      "disconnected": "Este aparelho foi desconectado da câmera. Para voltar a usar, cole uma nova credencial.",
+      "comingSoon": "Em breve será possível ligar uma câmera à central por aqui.",
+      "credential": "Credencial",
+      "placeholder": "Cole aqui",
+      "hint": "Vale por 24 h, para um aparelho só.",
+      "continue": "Continuar",
+      "checking": "Conferindo…",
+      "back": "Voltar",
+      "whichCamera": "Qual câmera usar?",
+      "usedBy": "Já usada em {{name}}",
+      "canYouSee": "Dá para ver bem as pessoas e as mãos?",
+      "staysHere": "Se não der, ajuste a posição. A imagem não sai deste aparelho.",
+      "looksGood": "Está boa",
+      "connecting": "Conectando…",
+      "failures": {
+        "wrong-credential": "Essa credencial está errada ou já foi usada. Peça uma nova ao administrador.",
+        "expired-credential": "Essa credencial passou das 24 h. Peça uma nova ao administrador.",
+        "too-many-attempts": "Muitas tentativas seguidas. Espere alguns minutos e tente de novo.",
+        "unavailable": "Não foi possível conectar. Confira a internet e tente de novo."
+      }
+    },
     "camera": {
       "label": "Câmera",
       "numbered": "Câmera {{number}}",
       "start": "Ligar câmera",
       "opening": "Ligando…",
       "retry": "Tentar de novo",
+      "chooseAnother": "Escolher outra câmera",
       "error": "Não foi possível ligar a câmera: {{error}}",
       "errors": {
         "unsupported": "este navegador não dá acesso à câmera. Abra a página em HTTPS ou em localhost.",
@@ -560,7 +586,9 @@
       "error": "Não foi possível iniciar",
       "watching": "Monitorando",
       "starting": "Iniciando…",
-      "off": "Câmera desligada"
+      "off": "Câmera desligada",
+      "offline": "Sem conexão",
+      "paused": "Monitoramento pausado das {{from}} às {{to}}"
     },
     "fullScreen": "Tela cheia",
     "testMode": {

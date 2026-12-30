@@ -1,8 +1,7 @@
 import { lazy, Suspense } from 'react'
 import Header from '@/shared/components/Header.tsx'
-import MonitoringScreen from './components/MonitoringScreen.tsx'
+import PointScreen from './components/PointScreen.tsx'
 import { wantsTestMode } from './config.ts'
-
 
 const TestModeScreen =
   import.meta.env.VITE_APP_ENV !== 'prod' ? lazy(() => import('./components/TestModeScreen.tsx')) : null
@@ -11,16 +10,16 @@ function Node() {
   const testMode = TestModeScreen !== null && wantsTestMode(window.location.search)
 
   return (
-    <>
-      <Header current="node" />
+    <Suspense fallback={null}>
       {testMode ? (
-        <Suspense fallback={null}>
+        <>
+          <Header current="node" />
           <TestModeScreen />
-        </Suspense>
+        </>
       ) : (
-        <MonitoringScreen />
+        <PointScreen />
       )}
-    </>
+    </Suspense>
   )
 }
 

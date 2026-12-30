@@ -7,11 +7,12 @@ const SAVED_CAMERA = 'havn.node.camera'
 
 export type CameraStatus = 'off' | 'opening' | 'on' | 'error'
 
-export function useCamera() {
+export function useCamera(onlyCameraId?: string) {
   const { t } = useTranslation()
   const videoRef = useRef<HTMLVideoElement>(null)
   const streamRef = useRef<MediaStream | null>(null)
   const mountedRef = useRef(false)
+  const attemptRef = useRef(0)
 
   const [status, setStatus] = useState<CameraStatus>('off')
   const [error, setError] = useState('')
@@ -28,6 +29,7 @@ export function useCamera() {
     navigator.mediaDevices?.addEventListener('devicechange', refresh)
     return () => {
       mountedRef.current = false
+      attemptRef.current += 1
       navigator.mediaDevices?.removeEventListener('devicechange', refresh)
       stopStream(streamRef.current)
       streamRef.current = null
@@ -48,21 +50,30 @@ export function useCamera() {
     streamRef.current = null
     setStream(null)
     setStatus('opening')
+    attemptRef.current += 1
+    const attempt = attemptRef.current
+    const isWanted = () => attempt === attemptRef.current
     try {
-      const opened = await openCamera(video, deviceId ?? localStorage.getItem(SAVED_CAMERA) ?? undefined)
-      if (!mountedRef.current) {
-        stopStream(opened.stream)
-        return
-      }
+      const wantedId = onlyCameraId ?? deviceId ?? localStorage.getItem(SAVED_CAMERA) ?? undefined
+      const opened = await openCamera(video, wantedId, { exact: onlyCameraId !== undefined, isWanted })
+      if (!opened) return
+      if (!isWanted()) return stopStream(opened.stream)
       streamRef.current = opened.stream
-      localStorage.setItem(SAVED_CAMERA, opened.deviceId)
+      if (!onlyCameraId) localStorage.setItem(SAVED_CAMERA, opened.deviceId)
+      opened.stream.getVideoTracks()[0]?.addEventListener('ended', () => {
+        if (streamRef.current !== opened.stream) return
+        streamRef.current = null
+        setStream(null)
+        setError(t('node.camera.errors.notFound'))
+        setStatus('error')
+      })
       setStream(opened.stream)
       setCameraId(opened.deviceId)
       setMirrored(opened.mirrored)
       setStatus('on')
       setCameras(await listCameras())
     } catch (e) {
-      if (!mountedRef.current) return
+      if (!isWanted()) return
       setError(cameraError(e, t))
       setStatus('error')
     }
@@ -74,7 +85,7 @@ export function useCamera() {
 function cameraError(e: unknown, t: TFunction): string {
   if (e instanceof DOMException) {
     if (e.name === 'NotAllowedError') return t('node.camera.errors.denied')
-    if (e.name === 'NotFoundError') return t('node.camera.errors.notFound')
+    if (e.name === 'NotFoundError' || e.name === 'OverconstrainedError') return t('node.camera.errors.notFound')
     if (e.name === 'NotReadableError') return t('node.camera.errors.inUse')
   }
   return e instanceof Error ? e.message : String(e)
