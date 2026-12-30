@@ -1,4 +1,4 @@
-import { BellIcon, CheckIcon, HeadsetIcon, HourglassIcon, VideoCameraIcon, XIcon, type Icon } from '@phosphor-icons/react'
+import { BellIcon, CheckIcon, HeadsetIcon, HourglassIcon, PauseIcon, VideoCameraIcon, XIcon, type Icon } from '@phosphor-icons/react'
 import type { AlertStatus, PointStatus } from '@/domain/alerts/alerts.ts'
 import IconCircle, { type IconCircleSize, type IconCircleTone } from '@/shared/components/IconCircle.tsx'
 
@@ -9,6 +9,7 @@ const looks: Record<PointStatus | AlertStatus, { icon?: Icon; tone: IconCircleTo
   ended: { icon: CheckIcon, tone: 'quiet' },
   dismissed: { icon: XIcon, tone: 'quiet' },
   online: { icon: VideoCameraIcon, tone: 'brand' },
+  paused: { icon: PauseIcon, tone: 'neutral' },
   offline: { tone: 'dashed' },
 }
 

@@ -315,6 +315,7 @@
       "online": "Online",
       "new": "Novo alerta",
       "acknowledged": "Atendendo",
+      "paused": "Pausada",
       "offline": "Offline"
     },
     "enableWarnings": {

@@ -1,6 +1,8 @@
+import type { PointConnection } from '../points/points.ts'
+
 export type AlertOutcome = 'ended' | 'dismissed'
 export type AlertStatus = 'new' | 'acknowledged' | 'pending_close' | AlertOutcome
-export type PointStatus = 'new' | 'acknowledged' | 'online' | 'offline'
+export type PointStatus = 'new' | 'acknowledged' | PointConnection
 
 export interface Alert {
   id: string

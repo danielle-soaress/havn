@@ -16,7 +16,7 @@ import StatusIcon from '../../../components/StatusIcon.tsx'
 type StatusFilter = PointStatus | 'all'
 
 const ALL = 'all'
-const statuses: PointStatus[] = ['online', 'new', 'acknowledged', 'offline']
+const statuses: PointStatus[] = ['online', 'new', 'acknowledged', 'paused', 'offline']
 
 function PointsPanel({
   units,

@@ -14,13 +14,13 @@ import PointsLocationCard from './components/PointsLocationCard.tsx'
 import PointsUnitGroup from './components/PointsUnitGroup.tsx'
 import UnitSelect from '../../components/UnitSelect.tsx'
 
-function PointsSection({ data, alerts }: { data: PointsData; alerts: Alert[] }) {
+function PointsSection({ data, alerts, now }: { data: PointsData; alerts: Alert[]; now: Date }) {
   const { t } = useTranslation()
   const [query, setQuery] = useState('')
   const [unitId, setUnitId] = useState<string | null>(null)
   const [offlineOnly, setOfflineOnly] = useState(false)
 
-  const { units, locations, points, checkedAt } = data
+  const { units, locations, points } = data
   const isOffline = (point: Point) => pointStatus(point, alerts) === 'offline'
   const offlineCount = pointsInLocations(points, locationsInUnit(locations, units, unitId)).filter(isOffline).length
   const groups = groupByUnit(data, { unitId, query, only: offlineOnly ? isOffline : undefined })
@@ -73,7 +73,7 @@ function PointsSection({ data, alerts }: { data: PointsData; alerts: Alert[] }) 
                         name={point.name}
                         status={status}
                         offlineFor={
-                          status === 'offline' && point.lastSeenAt ? formatElapsed(point.lastSeenAt, checkedAt) : undefined
+                          status === 'offline' && point.lastSeenAt ? formatElapsed(point.lastSeenAt, now) : undefined
                         }
                       />
                     )

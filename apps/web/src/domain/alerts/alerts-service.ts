@@ -109,7 +109,7 @@ export function pointStatus(point: Point, alerts: Alert[]): PointStatus {
   const own = alerts.filter((alert) => alert.pointId === point.id)
   if (own.some((alert) => alert.status === 'new')) return 'new'
   if (own.some((alert) => alert.status === 'acknowledged')) return 'acknowledged'
-  return point.online ? 'online' : 'offline'
+  return point.connection
 }
 
 export function handlingCheck(alert: Alert, now: Date): HandlingCheck | null {
