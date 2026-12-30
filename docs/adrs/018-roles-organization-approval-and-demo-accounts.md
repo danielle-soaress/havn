@@ -28,7 +28,7 @@ The `viewer` role had no clear purpose. Open organization sign-up on a Free-plan
 
 ## Consequences
 
-- **Database:** `memberships.role` accepts only `admin` and `operator`. `organizations.status` is `pending`, `approved` or `rejected`; until approved, the organization has no points, operators or alerts. Demo organizations are created approved, with `is_demo = true`.
+- **Database:** `memberships.role` accepts only `admin` and `operator`. `organizations.status` is `pending`, `approved` or `rejected`; until approved, the organization has no points, operators or alerts. Demo organizations are created approved, with `is_demo = true`, when the visitor confirms the email.
 - **Demo limits:** 5 points, 2 units, 5 operators besides the person who created the account, 10 new alerts per day for the whole organization, and 7 days of lifetime.
   - Anyone can read the table, because the sign-up page shows it. Only Havn changes it, through a migration or the Supabase dashboard.
   - Triggers on `points`, `units`, `memberships` and `alerts` check it, so no path into the database skips the limits. Over a limit, the error is `PT403`.
