@@ -16,14 +16,22 @@ export async function listCameras(): Promise<Camera[]> {
     .map((device) => ({ deviceId: device.deviceId, label: device.label }))
 }
 
-export async function openCamera(video: HTMLVideoElement, deviceId?: string): Promise<OpenedCamera> {
-  const stream = await getStream(deviceId)
+export async function openCamera(
+  video: HTMLVideoElement,
+  deviceId?: string,
+  { exact = false, isWanted = () => true }: { exact?: boolean; isWanted?: () => boolean } = {},
+): Promise<OpenedCamera | null> {
+  const stream = await getStream(deviceId, exact)
+  if (!isWanted()) {
+    stopStream(stream)
+    return null
+  }
   video.srcObject = stream
   try {
     await video.play()
   } catch (e) {
     stopStream(stream)
-    video.srcObject = null
+    if (video.srcObject === stream) video.srcObject = null
     throw e
   }
 
@@ -39,7 +47,7 @@ export function stopStream(stream: MediaStream | null) {
   stream?.getTracks().forEach((track) => track.stop())
 }
 
-async function getStream(deviceId?: string): Promise<MediaStream> {
+async function getStream(deviceId: string | undefined, exact: boolean): Promise<MediaStream> {
   const size = { width: { ideal: 1280 }, height: { ideal: 720 } }
   if (deviceId) {
     try {
@@ -48,7 +56,7 @@ async function getStream(deviceId?: string): Promise<MediaStream> {
         audio: false,
       })
     } catch (e) {
-      if (!(e instanceof DOMException) || (e.name !== 'OverconstrainedError' && e.name !== 'NotFoundError')) throw e
+      if (exact || !(e instanceof DOMException) || (e.name !== 'OverconstrainedError' && e.name !== 'NotFoundError')) throw e
     }
   }
   return navigator.mediaDevices.getUserMedia({ video: { ...size, facingMode: 'user' }, audio: false })
