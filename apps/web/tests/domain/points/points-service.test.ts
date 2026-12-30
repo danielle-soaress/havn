@@ -129,7 +129,7 @@ describe('groupByUnit', () => {
 })
 
 describe('watchPoints', () => {
-  const change: Record<string, (connection: PointConnection) => void> = {}
+  const change: Record<string, (connection: PointConnection, usedCredentialIds?: string[]) => void> = {}
   const stop = vi.fn()
   let live: LivePoints = new Map()
   const connectionOf = (id: string) => withConnection(points, live).find((point) => point.id === id)?.connection
@@ -150,6 +150,18 @@ describe('watchPoints', () => {
     change.platform('paused')
     expect(connectionOf('platform')).toBe('paused')
     expect(countOnline(withConnection(points, live))).toBe(1)
+  })
+
+  it('tells when another device takes the place of one that was already there', () => {
+    const credentialsOf = () => withConnection(points, live).find(({ id }) => id === 'platform')?.usedCredentialIds
+    watchPoints(['platform'], (changed) => (live = changed))
+    change.platform('online', ['old'])
+    change.platform('online', ['old', 'new'])
+    expect(credentialsOf()).toEqual(['old', 'new'])
+    change.platform('online', ['new'])
+    expect(credentialsOf()).toEqual(['new'])
+    change.platform('offline')
+    expect(credentialsOf()).toEqual([])
   })
 
   it('remembers when a camera left', () => {

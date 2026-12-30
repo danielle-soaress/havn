@@ -18,6 +18,8 @@ import type {
 } from './points.ts'
 
 const UNKNOWN_AFTER_MS = 10_000
+const CREDENTIAL_PREFIX = 'hv_pt_'
+const CREDENTIAL_ID_LENGTH = 12
 
 export function unitTree(units: Unit[], parentId: string | null = null, depth = 0): UnitInTree[] {
   return units
@@ -132,7 +134,14 @@ export function isNameTaken(name: string, others: { name: string }[]): boolean {
 }
 
 export function hideCredential(code: string): string {
-  return `${code.slice(0, 'hv_pt_'.length)}${'•'.repeat(8)}${code.slice(-4)}`
+  return `${code.slice(0, CREDENTIAL_PREFIX.length)}${'•'.repeat(8)}${code.slice(-4)}`
+}
+
+const credentialId = ({ code }: Credential) =>
+  code.slice(CREDENTIAL_PREFIX.length, CREDENTIAL_PREFIX.length + CREDENTIAL_ID_LENGTH).toLowerCase()
+
+export function hasConnectedWith(credential: Credential, { connection, usedCredentialIds }: Partial<Point>): boolean {
+  return isConnected(connection) && !!usedCredentialIds?.includes(credentialId(credential))
 }
 
 const errorCode = (error: unknown) => (error as { code?: string } | null)?.code ?? ''
@@ -172,7 +181,7 @@ export async function createCredentials(pin: string, pointIds: string[]): Promis
   }
 }
 
-export type LivePoints = ReadonlyMap<string, Pick<Point, 'connection'> & Partial<Pick<Point, 'lastSeenAt'>>>
+export type LivePoints = ReadonlyMap<string, Pick<Point, 'connection'> & Partial<Pick<Point, 'lastSeenAt' | 'usedCredentialIds'>>>
 
 export function withConnection(points: Point[], live: LivePoints): Point[] {
   return points.map((point) => ({ ...point, ...live.get(point.id) }))
@@ -186,16 +195,21 @@ export function isConnected(connection?: PointConnection): boolean {
   return connection === 'online' || connection === 'paused'
 }
 
-function changeConnection(live: LivePoints, pointId: string, connection: PointConnection): LivePoints {
+function changeConnection(
+  live: LivePoints,
+  pointId: string,
+  connection: PointConnection,
+  usedCredentialIds: string[] = [],
+): LivePoints {
   const before = live.get(pointId)
   if (!before && connection === 'offline') return live
-  if (before?.connection === connection) return live
+  if (before?.connection === connection && before.usedCredentialIds?.join() === usedCredentialIds.join()) return live
   const lastSeen = isConnected(connection)
     ? { lastSeenAt: null }
     : isConnected(before?.connection)
       ? { lastSeenAt: currentTime() }
       : undefined
-  return new Map(live).set(pointId, { ...before, ...lastSeen, connection })
+  return new Map(live).set(pointId, { ...before, ...lastSeen, connection, usedCredentialIds })
 }
 
 export function watchPoints(pointIds: string[], onChange: (live: LivePoints) => void): () => void {
@@ -203,14 +217,14 @@ export function watchPoints(pointIds: string[], onChange: (live: LivePoints) => 
   let watching = true
   const lost = new Map<string, ReturnType<typeof setTimeout>>()
 
-  const show = (id: string, connection: PointConnection) => {
-    const changed = changeConnection(live, id, connection)
+  const show = (id: string, connection: PointConnection, usedCredentialIds?: string[]) => {
+    const changed = changeConnection(live, id, connection, usedCredentialIds)
     if (changed === live) return
     live = changed
     onChange(live)
   }
   const stops = pointIds.map((id) =>
-    pointsRepository.watchConnection(id, (connection) => {
+    pointsRepository.watchConnection(id, (connection, usedCredentialIds) => {
       if (!watching) return
       if (connection === 'unknown') {
         if (!lost.has(id)) lost.set(id, setTimeout(() => show(id, 'unknown'), UNKNOWN_AFTER_MS))
@@ -218,7 +232,7 @@ export function watchPoints(pointIds: string[], onChange: (live: LivePoints) => 
       }
       clearTimeout(lost.get(id))
       lost.delete(id)
-      show(id, connection)
+      show(id, connection, usedCredentialIds)
     }),
   )
   return () => {

@@ -73,13 +73,19 @@ export async function createCredentials(pin: string, pointIds: string[]): Promis
   return data.map(({ point_id, credential }) => ({ pointId: point_id, code: credential }))
 }
 
-export function watchConnection(pointId: string, callback: (connection: PointConnection) => void): () => void {
+export function watchConnection(
+  pointId: string,
+  callback: (connection: PointConnection, usedCredentialIds?: string[]) => void,
+): () => void {
   return openPresence(supabase(), `point:${pointId}`, undefined, (channel) => {
     channel
       .on('presence', { event: 'sync' }, () => {
-        const devices = Object.values(channel.presenceState<{ state: string }>()).flat()
+        const devices = Object.values(channel.presenceState<{ state: string; credentialId?: string }>()).flat()
         if (devices.length === 0) return callback('offline')
-        callback(devices.some(({ state }) => state === 'watching') ? 'online' : 'paused')
+        callback(
+          devices.some(({ state }) => state === 'watching') ? 'online' : 'paused',
+          devices.flatMap(({ credentialId }) => credentialId ?? []),
+        )
       })
       .subscribe((status) => {
         if (status !== 'SUBSCRIBED') callback('unknown')

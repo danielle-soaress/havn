@@ -89,9 +89,14 @@ export function joinPresence(pointId: string, initial: WatchState): Presence {
   let state = initial
   let announce: (() => void) | undefined
 
-  const leave = openPresence(pointSupabase(), `point:${pointId}`, pointId, (channel) => {
+  const session = pointSupabase()
+  const leave = openPresence(session, `point:${pointId}`, pointId, (channel) => {
+    const sayWhoIsHere = async () => {
+      const { data } = await session.auth.getSession()
+      await channel.track({ state, credentialId: data.session?.user.email?.split('@')[0] })
+    }
     channel.subscribe((status) => {
-      announce = status === 'SUBSCRIBED' ? () => void channel.track({ state }) : undefined
+      announce = status === 'SUBSCRIBED' ? () => void sayWhoIsHere() : undefined
       announce?.()
     })
   })

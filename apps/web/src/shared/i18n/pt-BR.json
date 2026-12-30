@@ -465,6 +465,7 @@
         "title": "Conectar",
         "pinText": "A credencial liga um aparelho a uma câmera. Para gerar, confirme que é você.",
         "replaceText": "Se o aparelho desta câmera só está desligado, basta ligar de novo. Uma credencial nova desconecta o aparelho atual.",
+        "cameBack": "Esta câmera voltou a se conectar e não precisa de uma credencial nova.",
         "pin": "Seu PIN de administrador",
         "pinHint": "Seu nome e o horário ficam registrados.",
         "generate_one": "Gerar credencial",

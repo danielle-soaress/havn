@@ -1,7 +1,15 @@
 import { useState } from 'react'
 import { Trans, useTranslation } from 'react-i18next'
-import { addPoints } from '@/domain/points/points-service.ts'
-import type { Credential, LocationType, LocationWithPoints, NewLocation, NewPoint, PointsData } from '@/domain/points/points.ts'
+import { addPoints, isConnected } from '@/domain/points/points-service.ts'
+import type {
+  Credential,
+  LocationType,
+  LocationWithPoints,
+  NewLocation,
+  NewPoint,
+  Point,
+  PointsData,
+} from '@/domain/points/points.ts'
 import Dialog from '@/shared/components/Dialog.tsx'
 import StepProgress from '@/shared/components/StepProgress.tsx'
 import TextLink from '@/shared/components/TextLink.tsx'
@@ -16,7 +24,7 @@ const STEPS = 3
 export type AddCameraStart =
   | { step: 'place'; type?: LocationType }
   | { step: 'cameras'; location: LocationWithPoints }
-  | { step: 'connect'; points: NewPoint[] }
+  | { step: 'connect'; points: Point[] }
 
 function AddCameraDialog({
   start,
@@ -38,12 +46,13 @@ function AddCameraDialog({
     address: '',
   })
   const [cameraNames, setCameraNames] = useState<string[]>([])
-  const [added, setAdded] = useState(start.step === 'connect' ? start.points : [])
+  const [added, setAdded] = useState<NewPoint[]>(start.step === 'connect' ? start.points : [])
   const [credentials, setCredentials] = useState<Credential[] | null>(null)
 
   const existing = start.step === 'cameras' ? start.location : null
   const points = added.map((point) => ({ ...point, ...data.points.find(({ id }) => id === point.id) }))
-  const replacesDevice = start.step === 'connect' && points.some(({ lastSeenAt }) => lastSeenAt)
+  const replacesDevice = start.step === 'connect' && start.points.some(({ lastSeenAt }) => lastSeenAt)
+  const cameBack = start.step === 'connect' && !credentials && points.every(({ connection }) => isConnected(connection))
 
   async function save(names: string[]) {
     const result = await addPoints(existing ?? place, names)
@@ -59,6 +68,8 @@ function AddCameraDialog({
       i18nKey="monitoringCenter.points.connect.text"
       components={{ page: <TextLink href={links.node} target="_blank" tone="brand" /> }}
     />
+  ) : cameBack ? (
+    t('monitoringCenter.points.connect.cameBack')
   ) : (
     t(replacesDevice ? 'monitoringCenter.points.connect.replaceText' : 'monitoringCenter.points.connect.pinText')
   )
@@ -98,10 +109,10 @@ function AddCameraDialog({
           onCancel={onClose}
         />
       )}
-      {step === 'connect' && !credentials && (
+      {step === 'connect' && !credentials && !cameBack && (
         <ConfirmPinStep pointIds={added.map(({ id }) => id)} onCreated={setCredentials} onLater={onClose} />
       )}
-      {step === 'connect' && credentials && <ConnectStep points={points} credentials={credentials} onClose={onClose} />}
+      {step === 'connect' && (credentials || cameBack) && <ConnectStep points={points} credentials={credentials} onClose={onClose} />}
     </Dialog>
   )
 }
