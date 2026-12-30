@@ -66,3 +66,6 @@ insert into public.points (id, org_id, location_id, name) values
 
 update public.points set node_type = 'web', auth_user_id = 'a0000000-0000-4000-8000-000000000004' where id = 'e0000000-0000-4000-8000-000000000001';
 update public.points set node_type = 'web', auth_user_id = 'a0000000-0000-4000-8000-000000000005' where id = 'e0000000-0000-4000-8000-000000000002';
+
+insert into private.admin_pins (user_id, pin_hash) values
+  ('a0000000-0000-4000-8000-000000000001', extensions.crypt('274913', extensions.gen_salt('bf')));

@@ -284,6 +284,16 @@ isOneToOne: false
             "add_alert_snapshot":
 { Args: { "captured_at": string,"evidence_hash": string,"hand_box"?: Json,"signal_id": string,"snapshot_path": string }; Returns: number
                            },
+"add_location":
+{ Args: { "address"?: string,"location_name": string,"location_type": string,"point_names": (string)[],"unit_id"?: string }; Returns: {
+              "point_id": string,"point_name": string
+            }[]
+                           },
+"add_points":
+{ Args: { "location_id": string,"point_names": (string)[] }; Returns: {
+              "point_id": string,"point_name": string
+            }[]
+                           },
 "check_credential":
 { Args: Record<PropertyKey, never>; Returns: {
               "location_name": string,"point_id": string,"point_name": string
@@ -291,6 +301,14 @@ isOneToOne: false
                            },
 "connect_device":
 { Args: { "node_type": string }; Returns: undefined
+                           },
+"create_credentials":
+{ Args: { "pin": string,"point_ids": (string)[] }; Returns: {
+              "credential": string,"pin_answer": string,"point_id": string
+            }[]
+                           },
+"create_pin":
+{ Args: { "pin": string }; Returns: undefined
                            },
 "finish_case":
 { Args: { "alert_id": string,"outcome": string }; Returns: {
@@ -319,6 +337,9 @@ isOneToOne: false
         isOneToOne: false
         isSetofReturn: true
       } },
+"has_pin":
+{ Args: Record<PropertyKey, never>; Returns: boolean
+                           },
 "keep_handling_case":
 { Args: { "alert_id": string }; Returns: {
               "assigned_at": string | null,
