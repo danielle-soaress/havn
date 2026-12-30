@@ -4,6 +4,7 @@ import type {
   Credentials,
   DemoSignUp,
   EmailConfirmation,
+  NewAccount,
   OrganizationSignUp,
   SignedInUser,
   SignInResult,
@@ -12,9 +13,7 @@ import type {
 
 export const SIGN_IN_OPEN: boolean = SUPABASE_CONFIGURED
 
-export const DEMO_SIGN_UP_OPEN: boolean = import.meta.env.VITE_APP_ENV !== 'prod'
-
-export const ORGANIZATION_SIGN_UP_OPEN: boolean = SUPABASE_CONFIGURED && import.meta.env.VITE_APP_ENV !== 'prod'
+export const SIGN_UP_OPEN: boolean = SUPABASE_CONFIGURED && import.meta.env.VITE_APP_ENV !== 'prod'
 
 export const MIN_PASSWORD_LENGTH = 12
 
@@ -53,12 +52,16 @@ export function requestOrganization(signUp: OrganizationSignUp): Promise<SignUpR
   })
 }
 
-export function createDemoAccount(signUp: DemoSignUp): Promise<void> {
-  return accountsRepository.createDemoAccount(signUp)
+export function createDemoAccount(signUp: DemoSignUp): Promise<SignUpResult> {
+  return accountsRepository.createDemoAccount({
+    ...signUp,
+    name: signUp.name.trim(),
+    email: signUp.email.trim(),
+  })
 }
 
-export function resendConfirmation(email: string): Promise<boolean> {
-  return accountsRepository.resendConfirmation(email.trim())
+export function resendConfirmation(email: string, newAccount?: NewAccount): Promise<boolean> {
+  return accountsRepository.resendConfirmation(email.trim(), newAccount)
 }
 
 export function readConfirmationLink(address: URL): EmailConfirmation | null {

@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import * as accountsRepository from '@/domain/accounts/accounts-repository'
-import { requestOrganization, signIn } from '@/domain/accounts/accounts-service'
+import { createDemoAccount, requestOrganization, signIn } from '@/domain/accounts/accounts-service'
 
 vi.mock('@/domain/accounts/accounts-repository')
 
@@ -65,6 +65,18 @@ describe('requestOrganization', () => {
       timeZone: 'America/Manaus',
       adminName: 'Marina Costa',
       email: 'marina@example.com',
+      password: ' with spaces ',
+    })
+  })
+})
+
+describe('createDemoAccount', () => {
+  it('trims what the person typed, but never the password', async () => {
+    repository.createDemoAccount.mockResolvedValue('requested')
+    expect(await createDemoAccount({ name: ' Ana Souza ', email: ' ana@example.com ', password: ' with spaces ' })).toBe('requested')
+    expect(repository.createDemoAccount).toHaveBeenCalledWith({
+      name: 'Ana Souza',
+      email: 'ana@example.com',
       password: ' with spaces ',
     })
   })

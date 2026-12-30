@@ -1,11 +1,11 @@
 import { isAuthRetryableFetchError } from '@supabase/supabase-js'
 import { links } from '@/shared/lib/links.ts'
 import { supabase } from '@/shared/lib/supabase.ts'
-import { mockRequest } from './accounts-mock.ts'
 import type {
   Credentials,
   DemoSignUp,
   EmailConfirmation,
+  NewAccount,
   OrganizationSignUp,
   SignedInUser,
   SignInResult,
@@ -78,40 +78,43 @@ export async function isAwaitingApproval(): Promise<boolean> {
   return data.length > 0
 }
 
-export async function requestOrganization(signUp: OrganizationSignUp): Promise<SignUpResult> {
+export function requestOrganization(signUp: OrganizationSignUp): Promise<SignUpResult> {
+  return signUpFor('organization', signUp, {
+    organization_name: signUp.organizationName,
+    time_zone: signUp.timeZone,
+    full_name: signUp.adminName,
+  })
+}
+
+export function createDemoAccount(signUp: DemoSignUp): Promise<SignUpResult> {
+  return signUpFor('demo', signUp, { demo_account: true, full_name: signUp.name })
+}
+
+async function signUpFor(newAccount: NewAccount, { email, password }: Credentials, data: object): Promise<SignUpResult> {
   const { error } = await supabase().auth.signUp({
-    email: signUp.email,
-    password: signUp.password,
-    options: {
-      emailRedirectTo: pageAfterConfirming(),
-      data: {
-        organization_name: signUp.organizationName,
-        time_zone: signUp.timeZone,
-        full_name: signUp.adminName,
-      },
-    },
+    email,
+    password,
+    options: { emailRedirectTo: pageAfterConfirming(newAccount), data },
   })
   return error ? (signUpAnswers[error.code ?? ''] ?? 'unavailable') : 'requested'
 }
 
-export function createDemoAccount(_signUp: DemoSignUp): Promise<void> {
-  return mockRequest()
-}
-
-export async function resendConfirmation(email: string): Promise<boolean> {
+export async function resendConfirmation(email: string, newAccount?: NewAccount): Promise<boolean> {
   const { error } = await supabase().auth.resend({
     type: 'signup',
     email,
-    options: { emailRedirectTo: pageAfterConfirming() },
+    options: { emailRedirectTo: pageAfterConfirming(newAccount) },
   })
   return !error
 }
 
 export function readConfirmationLink(address: URL): EmailConfirmation | null {
-  if (!address.searchParams.has(CONFIRMATION_LINK)) return null
-  return address.searchParams.has('error') ? 'link-expired' : 'confirmed'
+  const newAccount = address.searchParams.get(CONFIRMATION_LINK)
+  if (newAccount === null) return null
+  if (address.searchParams.has('error')) return 'link-expired'
+  return newAccount === 'organization' || newAccount === 'demo' ? `${newAccount}-confirmed` : 'confirmed'
 }
 
-function pageAfterConfirming(): string {
-  return new URL(`${links.signIn}?${CONFIRMATION_LINK}`, window.location.origin).href
+function pageAfterConfirming(newAccount: NewAccount | '' = ''): string {
+  return new URL(`${links.signIn}?${CONFIRMATION_LINK}=${newAccount}`, window.location.origin).href
 }

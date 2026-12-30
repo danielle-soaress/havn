@@ -141,6 +141,15 @@
       "sent": "E-mail reenviado",
       "failed": "Não deu certo. Espere um minuto e tente de novo"
     },
+    "emailNotReceived": {
+      "text": "Não chegou? Procure também no spam. Se este e-mail já tem uma conta na Havn, não enviamos outro link: é só entrar.",
+      "backToSignIn": "Voltar para Entrar"
+    },
+    "signUpFailures": {
+      "invalid-email": "Este e-mail não foi aceito. Confira o endereço e tente de novo.",
+      "too-many-attempts": "Foram muitas tentativas. Espere alguns minutos e tente de novo.",
+      "unavailable": "Não foi possível criar a conta agora. Verifique a internet e tente de novo."
+    },
     "fields": {
       "email": "E-mail",
       "name": "Nome",
@@ -153,7 +162,9 @@
       "forgotPassword": "Esqueci minha senha",
       "sending": "Entrando…",
       "notices": {
-        "confirmed": "E-mail confirmado. Agora a equipe da Havn confere o cadastro, e você entra por aqui quando a empresa for aprovada.",
+        "organization-confirmed": "E-mail confirmado. Agora a equipe da Havn confere o cadastro, e você entra por aqui quando a empresa for aprovada.",
+        "demo-confirmed": "E-mail confirmado. A sua conta de demonstração está pronta: é só entrar.",
+        "confirmed": "E-mail confirmado. Entre para continuar.",
         "link-expired": "Este link venceu ou já foi usado. Tente entrar: se ainda faltar confirmar o e-mail, você pode pedir outro link.",
         "wrong-credentials": "E-mail ou senha incorretos.",
         "email-not-confirmed": "Falta confirmar seu e-mail.",
@@ -178,15 +189,9 @@
       "onlyTesting": "Só quer testar?",
       "approval": "Depois de confirmar o e-mail, a empresa fica pendente até a equipe da Havn aprovar o cadastro. Só então a central e os pontos ficam disponíveis.",
       "comingSoon": "O cadastro de empresas ainda não está aberto. Quando abrir, é por aqui que a sua empresa começa a usar a Havn.",
-      "failures": {
-        "invalid-email": "Este e-mail não foi aceito. Confira o endereço e tente de novo.",
-        "too-many-attempts": "Foram muitas tentativas. Espere alguns minutos e tente de novo.",
-        "unavailable": "Não foi possível criar a conta agora. Verifique a internet e tente de novo."
-      },
       "sent": {
         "title": "Falta confirmar o e-mail",
         "text": "Enviamos um link para <email>{{email}}</email>. O cadastro da empresa {{organizationName}} chega à equipe da Havn depois que você confirmar.",
-        "notReceived": "Não chegou? Procure também no spam. Se este e-mail já tem uma conta na Havn, não enviamos outro link: é só entrar.",
         "now": "agora",
         "later": "depois",
         "steps": {
@@ -202,8 +207,7 @@
             "title": "Entrar e criar os pontos",
             "text": "Com a empresa aprovada, você entra na central e cadastra locais, pontos e operadores."
           }
-        },
-        "backToSignIn": "Voltar para Entrar"
+        }
       }
     },
     "demoSignUp": {
@@ -235,9 +239,9 @@
       "formTitle": "Seus dados",
       "namePlaceholder": "Seu nome",
       "emailPlaceholder": "voce@exemplo.com",
-      "confirmationNotice": "Enviamos um link de confirmação para o e-mail informado.",
+      "confirmationNotice": "Vamos enviar um link de confirmação para o e-mail informado.",
       "sentTitle": "Confirme seu e-mail",
-      "sentText": "Enviamos um link de confirmação para <email>{{email}}</email>.",
+      "sentText": "Enviamos um link para <email>{{email}}</email>, que vale por 1 hora. Depois de confirmar, a sua conta já está pronta: é só entrar.",
       "comingSoon": "A conta de demonstração ainda não está aberta. Com ela, você vai testar a central e um ponto com a câmera do seu computador."
     }
   },

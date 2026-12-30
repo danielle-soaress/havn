@@ -133,7 +133,7 @@ function SignUpForm({
       {failure && (
         <div ref={failureNotice} role="alert">
           <Notice icon={WarningCircleIcon} tone="danger">
-            {t(`access.organizationSignUp.failures.${failure}`)}
+            {t(`access.signUpFailures.${failure}`)}
           </Notice>
         </div>
       )}

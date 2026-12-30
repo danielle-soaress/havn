@@ -1,8 +1,8 @@
-import { BellIcon, BuildingsIcon, UsersIcon, VideoCameraIcon, WarningIcon } from '@phosphor-icons/react'
-import { useEffect, useState, type FormEvent } from 'react'
+import { BellIcon, BuildingsIcon, UsersIcon, VideoCameraIcon, WarningCircleIcon, WarningIcon } from '@phosphor-icons/react'
+import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { useTranslation } from 'react-i18next'
-import { MIN_PASSWORD_LENGTH } from '@/domain/accounts/accounts-service.ts'
-import type { DemoSignUp } from '@/domain/accounts/accounts.ts'
+import { MAX_NAME_LENGTH, MIN_PASSWORD_LENGTH } from '@/domain/accounts/accounts-service.ts'
+import type { DemoSignUp, SignUpFailure } from '@/domain/accounts/accounts.ts'
 import { loadDemoLimits } from '@/domain/demo/demo-service.ts'
 import type { DemoLimits } from '@/domain/demo/demo.ts'
 import Button from '@/shared/components/Button.tsx'
@@ -10,6 +10,7 @@ import { TextField } from '@/shared/components/Field.tsx'
 import IconCircle from '@/shared/components/IconCircle.tsx'
 import Notice from '@/shared/components/Notice.tsx'
 import Panel from '@/shared/components/Panel.tsx'
+import { cn } from '@/shared/lib/utils.ts'
 
 const limitItems = [
   { icon: VideoCameraIcon, name: 'points' },
@@ -18,16 +19,27 @@ const limitItems = [
   { icon: BellIcon, name: 'alerts' },
 ] as const
 
-function DemoSignUpForm({ onSubmit }: { onSubmit: (signUp: DemoSignUp) => void }) {
+function DemoSignUpForm({
+  failure,
+  onSubmit,
+}: {
+  failure: SignUpFailure | null
+  onSubmit: (signUp: DemoSignUp) => void
+}) {
   const { t } = useTranslation()
   const [name, setName] = useState('')
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [limits, setLimits] = useState<DemoLimits | null>(null)
+  const failureNotice = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
     void loadDemoLimits().then(setLimits)
   }, [])
+
+  useEffect(() => {
+    if (failure) failureNotice.current?.scrollIntoView({ block: 'center' })
+  }, [failure])
 
   function submit(event: FormEvent) {
     event.preventDefault()
@@ -44,7 +56,11 @@ function DemoSignUpForm({ onSubmit }: { onSubmit: (signUp: DemoSignUp) => void }
         title={t('access.demoSignUp.limitsTitle')}
         className="gap-6"
         action={
-          <Notice icon={WarningIcon} tone="warning" className="shrink px-4 py-3 font-semibold sm:min-w-62">
+          <Notice
+            icon={WarningIcon}
+            tone="warning"
+            className={cn('shrink px-4 py-3 font-semibold sm:min-w-62', failure && 'invisible')}
+          >
             {limits ? t('access.demoSignUp.expiry', { days: limits.days }) : t('access.demoSignUp.expiryWithoutLimits')}
           </Notice>
         }
@@ -68,6 +84,7 @@ function DemoSignUpForm({ onSubmit }: { onSubmit: (signUp: DemoSignUp) => void }
             name="name"
             autoComplete="name"
             placeholder={t('access.demoSignUp.namePlaceholder')}
+            maxLength={MAX_NAME_LENGTH}
             required
             value={name}
             onChange={(e) => setName(e.target.value)}
@@ -96,6 +113,13 @@ function DemoSignUpForm({ onSubmit }: { onSubmit: (signUp: DemoSignUp) => void }
           />
         </Panel>
         <Button type="submit">{t('common.signUpDemo')}</Button>
+        {failure && (
+          <div ref={failureNotice} role="alert">
+            <Notice icon={WarningCircleIcon} tone="danger">
+              {t(`access.signUpFailures.${failure}`)}
+            </Notice>
+          </div>
+        )}
       </form>
     </>
   )
