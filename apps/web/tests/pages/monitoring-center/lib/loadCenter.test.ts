@@ -1,0 +1,49 @@
+import { beforeEach, describe, expect, it, vi } from 'vitest'
+import * as accountsService from '@/domain/accounts/accounts-service'
+import type { SignedInUser } from '@/domain/accounts/accounts'
+import * as alertsRepository from '@/domain/alerts/alerts-repository'
+import type { Alert } from '@/domain/alerts/alerts'
+import * as pinRepository from '@/domain/pin/pin-repository'
+import * as pointsRepository from '@/domain/points/points-repository'
+import { loadCenter } from '@/pages/monitoring-center/lib/loadCenter'
+
+vi.mock('@/domain/accounts/accounts-service')
+vi.mock('@/domain/alerts/alerts-repository')
+vi.mock('@/domain/pin/pin-repository')
+vi.mock('@/domain/points/points-repository')
+
+const admin: SignedInUser = { id: 'marina', name: 'Marina', role: 'admin', unitIds: [null] }
+const alert = { id: 'signal', pointId: 'front', status: 'new' } as Alert
+
+beforeEach(() => {
+  vi.resetAllMocks()
+  vi.mocked(accountsService.loadSignedInUser).mockResolvedValue(admin)
+  vi.mocked(alertsRepository.loadAlerts).mockResolvedValue([alert])
+  vi.mocked(alertsRepository.syncClock).mockResolvedValue()
+  vi.mocked(pointsRepository.loadPoints).mockResolvedValue({
+    units: [],
+    locations: [{ id: 'bus', name: 'Bus', type: 'vehicle', unitId: null }],
+    points: [{ id: 'front', name: 'Front', locationId: 'bus', connection: 'offline', lastSeenAt: null }],
+  })
+})
+
+describe('loadCenter', () => {
+  it('brings the alerts to an admin who has no PIN yet', async () => {
+    vi.mocked(pinRepository.hasPin).mockResolvedValue(false)
+    const center = await loadCenter()
+    expect(center?.mustCreatePin).toBe(true)
+    expect(center?.alerts.map(({ id }) => id)).toEqual(['signal'])
+  })
+
+  it('asks for no PIN when the admin already has one', async () => {
+    vi.mocked(pinRepository.hasPin).mockResolvedValue(true)
+    expect((await loadCenter())?.mustCreatePin).toBe(false)
+  })
+
+  it('opens even when it cannot find out whether there is a PIN', async () => {
+    vi.mocked(pinRepository.hasPin).mockRejectedValue(new Error('unavailable'))
+    const center = await loadCenter()
+    expect(center?.mustCreatePin).toBe(false)
+    expect(center?.alerts).toHaveLength(1)
+  })
+})
