@@ -590,7 +590,7 @@
       }
     },
     "status": {
-      "error": "Não foi possível iniciar",
+      "error": "Parado. Tentando de novo…",
       "watching": "Monitorando",
       "starting": "Iniciando…",
       "tooSlow": "Aparelho lento demais",
