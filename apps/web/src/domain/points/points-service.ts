@@ -1,8 +1,13 @@
 import { currentTime } from '@/shared/lib/clock.ts'
 import * as pointsRepository from './points-repository.ts'
 import type {
+  AddPointsFailure,
+  Credential,
+  CredentialFailure,
   Location,
   LocationWithPoints,
+  NewLocation,
+  NewPoint,
   Point,
   PointConnection,
   PointsData,
@@ -118,6 +123,55 @@ export function loadPoints(): Promise<PointsData> {
   return pointsRepository.loadPoints()
 }
 
+function isSameName(one: string, other: string): boolean {
+  return one.trim().toLowerCase() === other.trim().toLowerCase()
+}
+
+export function isNameTaken(name: string, others: { name: string }[]): boolean {
+  return others.some((other) => isSameName(name, other.name))
+}
+
+export function hideCredential(code: string): string {
+  return `${code.slice(0, 'hv_pt_'.length)}${'•'.repeat(8)}${code.slice(-4)}`
+}
+
+const errorCode = (error: unknown) => (error as { code?: string } | null)?.code ?? ''
+
+const addFailures: Record<string, AddPointsFailure> = {
+  '23505': 'name-taken',
+  PT403: 'demo-limit',
+  PT404: 'refused',
+  '42501': 'refused',
+}
+
+const credentialFailures: Record<string, CredentialFailure> = {
+  PT409: 'open-alert',
+  PT404: 'refused',
+  '42501': 'refused',
+}
+
+export async function addPoints(
+  place: NewLocation | Pick<Location, 'id'>,
+  pointNames: string[],
+): Promise<NewPoint[] | AddPointsFailure> {
+  try {
+    return await ('id' in place
+      ? pointsRepository.addPoints(place.id, pointNames)
+      : pointsRepository.addLocation(place, pointNames))
+  } catch (error) {
+    return addFailures[errorCode(error)] ?? 'unavailable'
+  }
+}
+
+export async function createCredentials(pin: string, pointIds: string[]): Promise<Credential[] | CredentialFailure> {
+  try {
+    const answer = await pointsRepository.createCredentials(pin, pointIds)
+    return typeof answer === 'string' ? `${answer}-pin` : answer
+  } catch (error) {
+    return credentialFailures[errorCode(error)] ?? 'unavailable'
+  }
+}
+
 export type LivePoints = ReadonlyMap<string, Pick<Point, 'connection'> & Partial<Pick<Point, 'lastSeenAt'>>>
 
 export function withConnection(points: Point[], live: LivePoints): Point[] {
@@ -128,15 +182,17 @@ export function withUnknownConnection(points: Point[]): Point[] {
   return points.map((point) => ({ ...point, connection: 'unknown' }))
 }
 
-const isThere = (connection?: PointConnection) => connection === 'online' || connection === 'paused'
+export function isConnected(connection?: PointConnection): boolean {
+  return connection === 'online' || connection === 'paused'
+}
 
 function changeConnection(live: LivePoints, pointId: string, connection: PointConnection): LivePoints {
   const before = live.get(pointId)
   if (!before && connection === 'offline') return live
   if (before?.connection === connection) return live
-  const lastSeen = isThere(connection)
+  const lastSeen = isConnected(connection)
     ? { lastSeenAt: null }
-    : isThere(before?.connection)
+    : isConnected(before?.connection)
       ? { lastSeenAt: currentTime() }
       : undefined
   return new Map(live).set(pointId, { ...before, ...lastSeen, connection })

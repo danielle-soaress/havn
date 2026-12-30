@@ -1,9 +1,20 @@
+import type { ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import type { PointStatus } from '@/domain/alerts/alerts.ts'
 import { cn } from '@/shared/lib/utils.ts'
 import StatusIcon from './StatusIcon.tsx'
 
-function PointItem({ name, status, offlineFor }: { name: string; status: PointStatus; offlineFor?: string }) {
+function PointItem({
+  name,
+  status,
+  offlineFor,
+  action,
+}: {
+  name: string
+  status: PointStatus
+  offlineFor?: string
+  action?: ReactNode
+}) {
   const { t } = useTranslation()
   const label = t(`monitoringCenter.status.${status}`)
 
@@ -21,6 +32,7 @@ function PointItem({ name, status, offlineFor }: { name: string; status: PointSt
           , {offlineFor ? t('monitoringCenter.points.statusFor', { status: label, duration: offlineFor }) : label}
         </span>
       </span>
+      {action}
     </li>
   )
 }

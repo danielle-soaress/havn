@@ -19,7 +19,13 @@ import {
 } from '@/domain/alerts/alerts-service.ts'
 import type { ActionResult, Alert, AlertDetails, AlertOutcome } from '@/domain/alerts/alerts.ts'
 import type { SignedInUser } from '@/domain/accounts/accounts.ts'
-import { watchPoints, withConnection, withUnknownConnection, type LivePoints } from '@/domain/points/points-service.ts'
+import {
+  loadPoints,
+  watchPoints,
+  withConnection,
+  withUnknownConnection,
+  type LivePoints,
+} from '@/domain/points/points-service.ts'
 import type { PointsData } from '@/domain/points/points.ts'
 import { keepNotice, receivedNotice, type Notice } from '../lib/alertNotices.ts'
 import { placeAlerts } from '../lib/loadCenter.ts'
@@ -129,6 +135,11 @@ export function useAlerts(initialAlerts: Alert[], initialPoints: PointsData, ope
     await act('leave', 'leave', leaveCaseOpen, onLeft)
   }
 
+  const reloadPoints = async () => {
+    const loaded = await loadPoints().catch(() => null)
+    if (loaded) setPointsData(loaded)
+  }
+
   const closeNotice = () => {
     setNotice(null)
     showCenter()
@@ -182,5 +193,6 @@ export function useAlerts(initialAlerts: Alert[], initialPoints: PointsData, ope
     keepHandlingCase,
     finishAlert,
     leave,
+    reloadPoints,
   }
 }

@@ -13,12 +13,14 @@ function DialogFrame({
   layer = 'page',
   behind,
   onClose,
+  closesOutside = true,
   className,
   children,
 }: {
   layer?: keyof typeof layers
   behind?: ReactNode
   onClose?: () => void
+  closesOutside?: boolean
   className?: string
   children: ReactNode
 }) {
@@ -42,7 +44,7 @@ function DialogFrame({
 
   if (!onClose) return <AlertDialog.Root open>{frame}</AlertDialog.Root>
   return (
-    <Dialog.Root open onOpenChange={(open) => !open && onClose()}>
+    <Dialog.Root open disablePointerDismissal={!closesOutside} onOpenChange={(open) => !open && onClose()}>
       {frame}
     </Dialog.Root>
   )

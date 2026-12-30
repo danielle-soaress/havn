@@ -25,9 +25,9 @@ const units: Unit[] = [
   { id: 'line-1', name: 'Line 1', parentId: 'north' },
 ]
 const locations: Location[] = [
-  { id: 'bus', name: 'Bus', unitId: 'line-1' },
-  { id: 'terminal', name: 'Terminal', unitId: 'terminals' },
-  { id: 'remote', name: 'Remote', unitId: null },
+  { id: 'bus', name: 'Bus', type: 'vehicle', unitId: 'line-1' },
+  { id: 'terminal', name: 'Terminal', type: 'fixed_site', unitId: 'terminals' },
+  { id: 'remote', name: 'Remote', type: 'remote', unitId: null },
 ]
 const lastSeenAt = new Date(0)
 const points: Point[] = [
@@ -86,10 +86,10 @@ describe('groupByUnit', () => {
   const data: PointsData = {
     units: [...units, { id: 'empty', name: 'Empty', parentId: null }],
     locations: [
-      { id: 'bus-10', name: 'Ônibus 10', unitId: 'line-1' },
-      { id: 'bus-9', name: 'Ônibus 9', unitId: 'line-1' },
-      { id: 'terminal', name: 'Terminal', unitId: 'terminals' },
-      { id: 'remote', name: 'Remote', unitId: null },
+      { id: 'bus-10', name: 'Ônibus 10', type: 'vehicle', unitId: 'line-1' },
+      { id: 'bus-9', name: 'Ônibus 9', type: 'vehicle', unitId: 'line-1' },
+      { id: 'terminal', name: 'Terminal', type: 'fixed_site', unitId: 'terminals' },
+      { id: 'remote', name: 'Remote', type: 'remote', unitId: null },
     ],
     points: [
       { id: 'rear', name: 'Rear', locationId: 'bus-9', connection: 'offline', lastSeenAt },

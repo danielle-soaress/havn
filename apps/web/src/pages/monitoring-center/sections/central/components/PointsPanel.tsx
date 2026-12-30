@@ -1,10 +1,11 @@
-import { MapPinIcon } from '@phosphor-icons/react'
+import { MapPinIcon, PlusIcon } from '@phosphor-icons/react'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { pointStatus } from '@/domain/alerts/alerts-service.ts'
 import type { Alert, PointStatus } from '@/domain/alerts/alerts.ts'
 import { countOnline, pointsInLocations } from '@/domain/points/points-service.ts'
 import type { Location, Point, Unit } from '@/domain/points/points.ts'
+import Button from '@/shared/components/Button.tsx'
 import Panel from '@/shared/components/Panel.tsx'
 import OptionsFilter, { type FilterOption } from '@/shared/components/filters/OptionsFilter.tsx'
 import SelectFilter from '@/shared/components/filters/SelectFilter.tsx'
@@ -24,12 +25,14 @@ function PointsPanel({
   points,
   alerts,
   now,
+  addCameraHref,
 }: {
   units: Unit[]
   locations: Location[]
   points: Point[]
   alerts: Alert[]
   now: Date
+  addCameraHref?: string
 }) {
   const { t } = useTranslation()
   const [locationId, setLocationId] = useState(ALL)
@@ -108,7 +111,14 @@ function PointsPanel({
           ))}
         </div>
       ) : (
-        <p className="py-10 text-center text-sm text-muted-foreground">{t('monitoringCenter.points.empty')}</p>
+        <div className="flex flex-col items-center gap-5 py-10 text-center text-sm text-muted-foreground">
+          <p>{t(points.length > 0 ? 'monitoringCenter.points.empty' : 'monitoringCenter.points.noCameras')}</p>
+          {points.length === 0 && addCameraHref && (
+            <Button href={addCameraHref} size="sm" icon={PlusIcon}>
+              {t('monitoringCenter.points.add.first')}
+            </Button>
+          )}
+        </div>
       )}
     </Panel>
   )

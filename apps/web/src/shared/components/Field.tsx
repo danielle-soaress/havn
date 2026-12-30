@@ -1,5 +1,5 @@
 import { CaretDownIcon } from '@phosphor-icons/react'
-import { useId, type InputHTMLAttributes, type ReactNode, type SelectHTMLAttributes } from 'react'
+import { useId, type InputHTMLAttributes, type ReactNode, type Ref, type SelectHTMLAttributes } from 'react'
 import { cn } from '@/shared/lib/utils.ts'
 
 const control =
@@ -39,6 +39,57 @@ export function TextField({ label, hint, error, ...props }: FieldProps & InputHT
         className={control}
         {...props}
       />
+    </FieldShell>
+  )
+}
+
+export function PinField({
+  label,
+  hint,
+  error,
+  length,
+  value,
+  onChange,
+  ...props
+}: FieldProps & {
+  length: number
+  value: string
+  onChange: (pin: string) => void
+  ref?: Ref<HTMLInputElement>
+} & Pick<InputHTMLAttributes<HTMLInputElement>, 'autoFocus' | 'required'>) {
+  const id = useId()
+  return (
+    <FieldShell id={id} label={label} hint={hint} error={error}>
+      <div className="group relative">
+        <input
+          id={id}
+          type="password"
+          inputMode="numeric"
+          autoComplete="one-time-code"
+          minLength={length}
+          maxLength={length}
+          value={value}
+          onChange={(event) => onChange(event.target.value.replace(/\D/g, ''))}
+          aria-invalid={error ? true : undefined}
+          aria-describedby={error || hint ? `${id}-message` : undefined}
+          className="absolute inset-0 z-10 size-full cursor-text opacity-0"
+          {...props}
+        />
+        <div aria-hidden className="grid auto-cols-fr grid-flow-col gap-2">
+          {Array.from({ length: length }, (_, index) => (
+            <span
+              key={index}
+              className={cn(
+                'grid h-13 place-items-center rounded-control bg-foreground/8',
+                error && 'bg-destructive/15',
+                index === Math.min(value.length, length - 1) && 'ring-ring group-focus-within:ring-2',
+              )}
+            >
+              {index < value.length && <span className="size-2.5 rounded-full bg-foreground" />}
+            </span>
+          ))}
+        </div>
+      </div>
     </FieldShell>
   )
 }
