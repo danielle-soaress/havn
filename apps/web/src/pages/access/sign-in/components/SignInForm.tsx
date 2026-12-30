@@ -22,8 +22,6 @@ import { links } from '@/shared/lib/links.ts'
 type SignInNotice = EmailConfirmation | SignInFailure
 
 const calmNotices: Partial<Record<SignInNotice, Icon>> = {
-  'organization-confirmed': CheckCircleIcon,
-  'demo-confirmed': CheckCircleIcon,
   confirmed: CheckCircleIcon,
   'link-expired': ClockIcon,
   'awaiting-approval': ClockIcon,

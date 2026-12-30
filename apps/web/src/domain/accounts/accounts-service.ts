@@ -4,7 +4,6 @@ import type {
   Credentials,
   DemoSignUp,
   EmailConfirmation,
-  NewAccount,
   OrganizationSignUp,
   SignedInUser,
   SignInResult,
@@ -60,8 +59,8 @@ export function createDemoAccount(signUp: DemoSignUp): Promise<SignUpResult> {
   })
 }
 
-export function resendConfirmation(email: string, newAccount?: NewAccount): Promise<boolean> {
-  return accountsRepository.resendConfirmation(email.trim(), newAccount)
+export function resendConfirmation(email: string): Promise<boolean> {
+  return accountsRepository.resendConfirmation(email.trim())
 }
 
 export function readConfirmationLink(address: URL): EmailConfirmation | null {

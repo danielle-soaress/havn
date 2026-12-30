@@ -114,12 +114,12 @@ function SignUpForm({
             }}
           />
           <TextField
-            label={t('access.organizationSignUp.repeatPassword')}
+            label={t('access.fields.repeatPassword')}
             type="password"
             name="repeated-password"
             autoComplete="new-password"
-            placeholder={t('access.organizationSignUp.repeatPassword')}
-            error={mismatch ? t('access.organizationSignUp.passwordMismatch') : undefined}
+            placeholder={t('access.fields.repeatPassword')}
+            error={mismatch ? t('access.fields.passwordMismatch') : undefined}
             required
             value={repeatedPassword}
             onChange={(e) => {

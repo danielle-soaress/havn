@@ -36,6 +36,4 @@ export type SignUpFailure = 'invalid-email' | 'too-many-attempts' | 'unavailable
 
 export type SignUpResult = 'requested' | SignUpFailure
 
-export type NewAccount = 'organization' | 'demo'
-
-export type EmailConfirmation = 'organization-confirmed' | 'demo-confirmed' | 'confirmed' | 'link-expired'
+export type EmailConfirmation = 'confirmed' | 'link-expired'
