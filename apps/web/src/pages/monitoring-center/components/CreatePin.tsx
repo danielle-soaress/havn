@@ -1,4 +1,4 @@
-import { useRef, useState, type FormEvent } from 'react'
+import { useRef, useState, type FormEvent, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { createPin, isEasyPin, PIN_LENGTH } from '@/domain/pin/pin-service.ts'
 import wordmark from '@/shared/brand/havn-wordmark.svg'
@@ -6,7 +6,15 @@ import Button from '@/shared/components/Button.tsx'
 import { PinField } from '@/shared/components/Field.tsx'
 import TextLink from '@/shared/components/TextLink.tsx'
 
-function CreatePin({ onCreated, onSignOut }: { onCreated: () => void; onSignOut: () => void }) {
+function CreatePin({
+  notice,
+  onCreated,
+  onSignOut,
+}: {
+  notice: ReactNode
+  onCreated: () => void
+  onSignOut: () => void
+}) {
   const { t } = useTranslation()
   const [pin, setPin] = useState('')
   const [repeated, setRepeated] = useState('')
@@ -36,8 +44,9 @@ function CreatePin({ onCreated, onSignOut }: { onCreated: () => void; onSignOut:
 
   return (
     <div className="flex min-h-dvh flex-col px-6 py-5 font-app md:px-12">
-      <header className="flex items-center justify-between gap-4">
+      <header className="flex h-8 items-center justify-between gap-4">
         <img src={wordmark} alt="Havn" className="h-8 w-auto" />
+        {notice}
         <TextLink onClick={onSignOut} className="text-sm">
           {t('common.signOut')}
         </TextLink>

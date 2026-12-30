@@ -15,6 +15,7 @@ import CreatePin from './components/CreatePin.tsx'
 import EnableWarningsDialog from './components/EnableWarningsDialog.tsx'
 import LoadFailed from './components/LoadFailed.tsx'
 import Loading from './components/Loading.tsx'
+import NoConnectionNotice from './components/NoConnectionNotice.tsx'
 import PointsSection from './sections/points/PointsSection.tsx'
 import SettingsSection from './sections/settings/SettingsSection.tsx'
 import WaitingAlerts from './components/WaitingAlerts.tsx'
@@ -47,13 +48,12 @@ function CenterOrFailure({
   onSignOut,
   onReload,
 }: {
-  center: Promise<Center | 'needs-pin' | null>
+  center: Promise<Center | null>
   onSignOut: () => void
   onReload: () => void
 }) {
   const loaded = use(center)
   if (!loaded) return <LoadFailed onRetry={onReload} />
-  if (loaded === 'needs-pin') return <CreatePin onCreated={onReload} onSignOut={onSignOut} />
   return <LoadedMonitoringCenter {...loaded} onSignOut={onSignOut} />
 }
 
@@ -61,11 +61,13 @@ function LoadedMonitoringCenter({
   user,
   pointsData: initialPoints,
   alerts: initialAlerts,
+  mustCreatePin: hadNoPin,
   onSignOut,
 }: Center & { onSignOut: () => void }) {
   const { t } = useTranslation()
   const current = sectionFromHash(useHash(), user.role)
   const { audio, enable } = useWarningPermission()
+  const [mustCreatePin, setMustCreatePin] = useState(hadNoPin)
   const now = useNow()
   const { connected, pointsData, alerts, notice, failure, inHands, opened, openAlert, ...actions } = useAlerts(initialAlerts, initialPoints, user)
   const describe = (alert: Alert) => {
@@ -182,6 +184,19 @@ function LoadedMonitoringCenter({
           onRequestSnapshot={() => void actions.requestSnapshot(opened.alert)}
           onConfirm={() => void actions.keepHandlingCase(opened.alert)}
           onFinish={(outcome) => void actions.finishAlert(opened.alert, outcome)}
+        />
+        {warnings}
+      </>
+    )
+  }
+
+  if (mustCreatePin && !inHands && newAlerts === 0) {
+    return (
+      <>
+        <CreatePin
+          notice={!connected && <NoConnectionNotice />}
+          onCreated={() => setMustCreatePin(false)}
+          onSignOut={onSignOut}
         />
         {warnings}
       </>

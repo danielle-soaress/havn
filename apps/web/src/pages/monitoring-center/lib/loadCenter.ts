@@ -11,6 +11,7 @@ export interface Center {
   user: SignedInUser
   pointsData: PointsData
   alerts: Alert[]
+  mustCreatePin: boolean
 }
 
 export function goToSignIn() {
@@ -36,16 +37,19 @@ export async function placeAlerts(
   }
 }
 
-export async function loadCenter(): Promise<Center | 'needs-pin' | null> {
+export async function loadCenter(): Promise<Center | null> {
   try {
     const user = await loadSignedInUser()
     if (!user) {
       goToSignIn()
       return await new Promise<never>(() => {})
     }
-    if (await needsPin(user)) return 'needs-pin'
-    const [pointsData, alerts] = await Promise.all([loadPoints(), loadAlerts()])
-    return { user, ...(await placeAlerts(alerts, user, pointsData)) }
+    const [pointsData, alerts, mustCreatePin] = await Promise.all([
+      loadPoints(),
+      loadAlerts(),
+      needsPin(user).catch(() => false),
+    ])
+    return { user, mustCreatePin, ...(await placeAlerts(alerts, user, pointsData)) }
   } catch {
     return null
   }
