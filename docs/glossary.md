@@ -81,6 +81,7 @@ What happens in each situation of the monitoring center. The times are defaults 
 | An offline camera comes back while the admin types the PIN to generate a new credential | The dialog says that it is back and generates nothing, so the working device stays connected | ADR-024 |
 | The same credential is entered on two devices | Only the first one to confirm the camera connects. The other learns that the credential was already used, and cannot act for the camera | ADR-024 |
 | A point receives a new credential, or is disabled | The device that was connected stops watching and asks for a credential | ADR-024 |
+| A replaced device still has alerts that it could not send | For 24 h it can deliver them, and nothing else. They arrive as alerts of that camera. Disabling the camera stops this at once | ADR-009, ADR-024 |
 | The camera has no connection when it sees the signal | It keeps the alert and tries to send it again for up to 24 h (5 to 48 h, set by each organization) | ADR-009, ADR-016 |
 | The operator wants to see the place again | They ask the camera for up to 3 extra images per alert (0 to 10, set by each organization; 0 turns requests off) | ADR-016 |
 | A requested image does not arrive within 15 s | The screen says that the camera did not answer and lets the operator ask again; calling stays available | ADR-016 |

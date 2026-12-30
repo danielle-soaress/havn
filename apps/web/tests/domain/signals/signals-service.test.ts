@@ -1,10 +1,10 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import type { CapturedSnapshot } from '@/domain/detection/snapshot'
 import * as signalsRepository from '@/domain/signals/signals-repository'
-import { answerSnapshotRequests, discardUnsentSignals, watchForSignals } from '@/domain/signals/signals-service'
+import { answerSnapshotRequests, deliverUnsentSignals, watchForSignals } from '@/domain/signals/signals-service'
 
 vi.mock('@/domain/signals/signals-repository')
-vi.mock('@/domain/device/device-service', () => ({ pointReport: async () => ({ orgId: 'org' }) }))
+vi.mock('@/domain/device/device-service', () => ({ pointAccess: async () => ({ orgId: 'org', session: 'current' }) }))
 
 const repository = vi.mocked(signalsRepository)
 const handBox = { x: 0.1, y: 0.2, w: 0.3, h: 0.4 }
@@ -20,8 +20,10 @@ beforeEach(() => {
   repository.sendRequestedSnapshot.mockResolvedValue()
   vi.stubGlobal('window', new EventTarget())
 })
-afterEach(() => {
-  discardUnsentSignals()
+afterEach(async () => {
+  const finished = deliverUnsentSignals(null)
+  await vi.advanceTimersByTimeAsync(5_000)
+  await finished
   vi.unstubAllGlobals()
   vi.useRealTimers()
 })
@@ -34,7 +36,7 @@ describe('watchForSignals', () => {
     await vi.advanceTimersByTimeAsync(0)
     expect(repository.submitSignal).toHaveBeenCalledOnce()
     const [folder, signal, first] = repository.submitSignal.mock.calls[0]
-    expect(folder).toEqual({ orgId: 'org', pointId: 'front' })
+    expect(folder).toEqual({ orgId: 'org', pointId: 'front', session: 'current' })
     expect(signal).toMatchObject({ detectedAt: 10_000, handBox, preset: 'standard', rulesVersion: '0.2.0', position: null })
     expect(first.capturedAt).toBe(10_000)
 
@@ -108,15 +110,62 @@ describe('watchForSignals', () => {
     watch.stop()
   })
 
-  it('stops trying when the device is disconnected from the point', async () => {
-    repository.submitSignal.mockRejectedValue({ code: '42501' })
-    const watch = watchForSignals('front', capture, () => null)
-    watch.confirm(handBox, 'standard', '0.2.0')
-    await vi.advanceTimersByTimeAsync(0)
-    discardUnsentSignals()
-    await vi.advanceTimersByTimeAsync(120_000)
-    expect(repository.submitSignal).toHaveBeenCalledTimes(1)
-    watch.stop()
+  describe('when a new credential replaces the device', () => {
+    const previous = { orgId: 'org', session: 'previous' as never }
+    const offline = new TypeError('Failed to fetch')
+
+    async function keepSignalWithoutInternet() {
+      repository.submitSignal.mockRejectedValueOnce(offline)
+      const watch = watchForSignals('front', capture, () => null)
+      watch.confirm(handBox, 'standard', '0.2.0')
+      await vi.advanceTimersByTimeAsync(0)
+      watch.stop()
+    }
+
+    it('delivers at once the signal that it kept, with all its images', async () => {
+      await keepSignalWithoutInternet()
+      const delivered = deliverUnsentSignals(previous)
+      await vi.advanceTimersByTimeAsync(4_000)
+      await delivered
+      const [[, first], [folder, second]] = repository.submitSignal.mock.calls
+      expect(second).toBe(first)
+      expect(folder).toEqual({ ...previous, pointId: 'front' })
+      expect(repository.addSnapshot.mock.calls.map(([to]) => to.session)).toEqual(['previous', 'previous'])
+    })
+
+    it('never sends it as the camera that the device connects to next', async () => {
+      await keepSignalWithoutInternet()
+      repository.submitSignal.mockRejectedValueOnce(offline)
+      const delivered = deliverUnsentSignals(previous)
+      const next = watchForSignals('rear', capture, () => null)
+      next.confirm(handBox, 'standard', '0.2.0')
+      await vi.advanceTimersByTimeAsync(10_000)
+      next.stop()
+      await delivered
+      const sentTo = repository.submitSignal.mock.calls.map(([{ pointId, session }]) => `${pointId} ${session as unknown as string}`)
+      expect(new Set(sentTo.slice(1))).toEqual(new Set(['front previous', 'rear current']))
+    })
+
+    it.each([
+      ['its alert', { code: '42501' }],
+      ['its image', { statusCode: '403' }],
+    ])('gives up when the server no longer accepts %s', async (_, refusal) => {
+      await keepSignalWithoutInternet()
+      repository.submitSignal.mockRejectedValue(refusal)
+      const delivered = deliverUnsentSignals(previous)
+      await vi.advanceTimersByTimeAsync(120_000)
+      await delivered
+      expect(repository.submitSignal).toHaveBeenCalledTimes(2)
+    })
+
+    it('keeps trying while it does not know that it was replaced', async () => {
+      repository.submitSignal.mockRejectedValue({ code: '42501' })
+      const watch = watchForSignals('front', capture, () => null)
+      watch.confirm(handBox, 'standard', '0.2.0')
+      await vi.advanceTimersByTimeAsync(10_000)
+      expect(repository.submitSignal.mock.calls.length).toBeGreaterThan(1)
+      watch.stop()
+    })
   })
 })
 
@@ -133,7 +182,7 @@ describe('answerSnapshotRequests', () => {
     arrive()
     await vi.advanceTimersByTimeAsync(0)
     expect(repository.sendRequestedSnapshot).toHaveBeenCalledExactlyOnceWith(
-      { orgId: 'org', pointId: 'front' },
+      { orgId: 'org', pointId: 'front', session: 'current' },
       'request',
       expect.objectContaining({ capturedAt: 0 }),
     )

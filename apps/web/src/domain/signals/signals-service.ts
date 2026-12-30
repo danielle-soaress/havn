@@ -1,7 +1,7 @@
 import type { HandBox, Preset } from '@havn/sfh-detector'
 import { deviceTime } from '@/shared/lib/clock.ts'
 import type { CapturedSnapshot } from '../detection/snapshot.ts'
-import { pointReport } from '../device/device-service.ts'
+import { pointAccess, type PointAccess } from '../device/device-service.ts'
 import * as signalsRepository from './signals-repository.ts'
 import type { SnapshotFolder } from './signals-repository.ts'
 import type { Position, Signal } from './signals.ts'
@@ -17,50 +17,67 @@ const LONGEST_RETRY_MS = 60_000
 const MAX_UNSENT_SIGNALS = 50
 
 const REFUSED_CODES = ['23514', 'PT403', 'PT404', 'PT409']
+const NO_ACCESS_CODES = ['42501', '403']
 
 type Capture = () => Promise<CapturedSnapshot | null>
 
+interface Connection {
+  access: () => Promise<PointAccess | null>
+  left: AbortController
+  sending: Set<Promise<void>>
+}
+
+const openConnection = (): Connection => ({ access: pointAccess, left: new AbortController(), sending: new Set() })
+
 let unsent = 0
-let device = new AbortController()
+let connection = openConnection()
 
 const wait = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms))
 
-function waitForNextTry(attempt: number, disconnected: AbortSignal): Promise<void> {
+function waitForNextTry(attempt: number, left: AbortSignal): Promise<void> {
   const delay = Math.min(FIRST_RETRY_MS * 2 ** attempt, LONGEST_RETRY_MS) * (0.75 + Math.random() / 4)
   return new Promise((resolve) => {
     const finish = () => {
       clearTimeout(timer)
       window.removeEventListener('online', finish)
-      disconnected.removeEventListener('abort', finish)
+      left.removeEventListener('abort', finish)
       resolve()
     }
     const timer = setTimeout(finish, delay)
     window.addEventListener('online', finish)
-    disconnected.addEventListener('abort', finish)
+    left.addEventListener('abort', finish)
   })
 }
 
+const codeOf = (error: unknown) => {
+  const { code, statusCode } = (error ?? {}) as { code?: string; statusCode?: string }
+  return code ?? statusCode ?? ''
+}
+
 async function keepTrying(
-  send: () => Promise<void>,
-  { until, isRefused, disconnected }: { until: number; isRefused?: (code: string) => boolean; disconnected: AbortSignal },
+  pointId: string,
+  from: Connection,
+  send: (folder: SnapshotFolder) => Promise<void>,
+  until: number,
 ): Promise<boolean> {
-  for (let attempt = 0; deviceTime() < until && !disconnected.aborted; attempt += 1) {
+  for (let attempt = 0; deviceTime() < until; attempt += 1) {
     try {
-      await send()
+      const access = await from.access()
+      if (!access) return false
+      await send({ ...access, pointId })
       return true
     } catch (error) {
-      if (isRefused?.((error as { code?: string } | null)?.code ?? '')) return false
-      await waitForNextTry(attempt, disconnected)
+      const code = codeOf(error)
+      if (REFUSED_CODES.includes(code) || (from.left.signal.aborted && NO_ACCESS_CODES.includes(code))) return false
+      await waitForNextTry(attempt, from.left.signal)
     }
   }
   return false
 }
 
-const folderOf = async (pointId: string): Promise<SnapshotFolder> => ({ orgId: (await pointReport()).orgId, pointId })
-const wasRefused = (code: string) => REFUSED_CODES.includes(code)
-
 async function sendSignal(
   pointId: string,
+  from: Connection,
   signal: Signal,
   snapshot: CapturedSnapshot,
   others: Promise<CapturedSnapshot | null>[],
@@ -68,24 +85,35 @@ async function sendSignal(
   if (unsent >= MAX_UNSENT_SIGNALS) return
   unsent += 1
   const until = signal.detectedAt + KEEP_TRYING_MS
-  const disconnected = device.signal
   try {
     const accepted = await keepTrying(
-      async () => signalsRepository.submitSignal(await folderOf(pointId), signal, snapshot),
-      { until, disconnected, isRefused: wasRefused },
+      pointId,
+      from,
+      (folder) => signalsRepository.submitSignal(folder, signal, snapshot),
+      until,
     )
     if (!accepted) return
     for (const [index, other] of others.entries()) {
       const image = await other
       if (!image) continue
       await keepTrying(
-        async () => signalsRepository.addSnapshot(await folderOf(pointId), signal.id, index + 2, image),
-        { until, disconnected, isRefused: wasRefused },
+        pointId,
+        from,
+        (folder) => signalsRepository.addSnapshot(folder, signal.id, index + 2, image),
+        until,
       )
     }
   } finally {
     unsent -= 1
   }
+}
+
+export async function deliverUnsentSignals(access: PointAccess | null): Promise<void> {
+  const { left, sending } = connection
+  connection.access = async () => access
+  connection = openConnection()
+  left.abort()
+  await Promise.allSettled(sending)
 }
 
 export interface SignalWatch {
@@ -107,7 +135,7 @@ export function watchForSignals(pointId: string, capture: Capture, position: () 
       .slice(-IMAGES_BEFORE)
       .toReversed()
 
-  const confirm = async (handBox: HandBox, preset: Preset, rulesVersion: string) => {
+  const confirm = async (from: Connection, handBox: HandBox, preset: Preset, rulesVersion: string) => {
     const detectedAt = deviceTime()
     const inBurst = detectedAt < burstUntil
     const captured = capture().catch(() => null)
@@ -120,24 +148,31 @@ export function watchForSignals(pointId: string, capture: Capture, position: () 
     const snapshot = await captured
     if (!snapshot) return
     const signal = { id: crypto.randomUUID(), detectedAt, handBox, preset, rulesVersion, position: position() }
-    await sendSignal(pointId, signal, snapshot, [...before, ...after])
+    await sendSignal(pointId, from, signal, snapshot, [...before, ...after])
   }
 
   return {
-    confirm: (...signal) => void confirm(...signal),
+    confirm: (...signal) => {
+      const { sending } = connection
+      const sent = confirm(connection, ...signal).finally(() => sending.delete(sent))
+      sending.add(sent)
+    },
     stop: () => clearInterval(keepRecent),
   }
 }
 
 export function answerSnapshotRequests(pointId: string, capture: Capture): () => void {
   const answered = new Set<string>()
+  const from = connection
 
   const answer = async (requestId: string) => {
     const snapshot = await capture()
     if (!snapshot) return
     await keepTrying(
-      async () => signalsRepository.sendRequestedSnapshot(await folderOf(pointId), requestId, snapshot),
-      { until: snapshot.capturedAt + REQUEST_LIFETIME_MS, disconnected: device.signal, isRefused: wasRefused },
+      pointId,
+      from,
+      (folder) => signalsRepository.sendRequestedSnapshot(folder, requestId, snapshot),
+      snapshot.capturedAt + REQUEST_LIFETIME_MS,
     )
   }
 
@@ -149,9 +184,4 @@ export function answerSnapshotRequests(pointId: string, capture: Capture): () =>
       void answer(requestId).catch(() => {})
     }
   })
-}
-
-export function discardUnsentSignals() {
-  device.abort()
-  device = new AbortController()
 }
