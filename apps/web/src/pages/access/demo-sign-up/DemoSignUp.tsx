@@ -1,8 +1,8 @@
 import { EnvelopeSimpleIcon } from '@phosphor-icons/react'
 import { useState } from 'react'
-import { Trans, useTranslation } from 'react-i18next'
-import { DEMO_SIGN_UP_OPEN, createDemoAccount } from '@/domain/accounts/accounts-service.ts'
-import type { DemoSignUp as SignUp } from '@/domain/accounts/accounts.ts'
+import { useTranslation } from 'react-i18next'
+import { SIGN_UP_OPEN, createDemoAccount } from '@/domain/accounts/accounts-service.ts'
+import type { DemoSignUp as SignUp, SignUpFailure } from '@/domain/accounts/accounts.ts'
 import AccessComingSoon from '@/pages/access/components/AccessComingSoon.tsx'
 import AccessPage from '@/pages/access/components/AccessPage.tsx'
 import OtherSignUpLink from '@/pages/access/components/OtherSignUpLink.tsx'
@@ -13,18 +13,26 @@ import { links } from '@/shared/lib/links.ts'
 import { withTimeToRead } from '@/shared/lib/withTimeToRead.ts'
 import laptop from './assets/laptop.webp'
 import DemoSignUpForm from './components/DemoSignUpForm.tsx'
+import DemoSignUpSent from './components/DemoSignUpSent.tsx'
 
 const CONFIRMATION_READING_MS = 3000
 
 function DemoSignUp() {
   const { t } = useTranslation()
   const [creatingAccount, setCreatingAccount] = useState(false)
+  const [failure, setFailure] = useState<SignUpFailure | null>(null)
   const [sentTo, setSentTo] = useState<string | null>(null)
 
   async function createAccount(signUp: SignUp) {
     setCreatingAccount(true)
-    await withTimeToRead(createDemoAccount(signUp), CONFIRMATION_READING_MS)
-    setSentTo(signUp.email)
+    setFailure(null)
+    const result = await withTimeToRead(
+      createDemoAccount(signUp),
+      CONFIRMATION_READING_MS,
+      (result) => result !== 'requested',
+    )
+    if (result === 'requested') setSentTo(signUp.email)
+    else setFailure(result)
     setCreatingAccount(false)
   }
 
@@ -42,7 +50,7 @@ function DemoSignUp() {
       )}
       <AccessPage
         hidden={creatingAccount}
-        showSignIn={DEMO_SIGN_UP_OPEN && !sentTo}
+        showSignIn={SIGN_UP_OPEN && !sentTo}
         otherSignUp={
           <OtherSignUpLink href={links.organizationSignUp} question={t('access.demoSignUp.forOrganization')}>
             {t('common.signUpOrganization')}
@@ -58,23 +66,12 @@ function DemoSignUp() {
           />
         }
       >
-        {!DEMO_SIGN_UP_OPEN ? (
+        {!SIGN_UP_OPEN ? (
           <AccessComingSoon title={t('access.demoSignUp.title')} text={t('access.demoSignUp.comingSoon')} />
         ) : sentTo ? (
-          <div role="status">
-            <h1 className="text-[2rem] leading-[1.15] font-bold">{t('access.demoSignUp.sentTitle')}</h1>
-            <p className="mt-2 text-muted-foreground">
-              <Trans
-                i18nKey="access.demoSignUp.sentText"
-                values={{ email: sentTo }}
-                components={{ email: <strong className="font-semibold break-words text-foreground" /> }}
-                tOptions={{ interpolation: { escapeValue: true } }}
-                shouldUnescape
-              />
-            </p>
-          </div>
+          <DemoSignUpSent email={sentTo} />
         ) : (
-          <DemoSignUpForm onSubmit={createAccount} />
+          <DemoSignUpForm failure={failure} onSubmit={createAccount} />
         )}
       </AccessPage>
     </>

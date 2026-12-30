@@ -1,7 +1,7 @@
 import { ClockIcon } from '@phosphor-icons/react'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { ORGANIZATION_SIGN_UP_OPEN, requestOrganization } from '@/domain/accounts/accounts-service.ts'
+import { SIGN_UP_OPEN, requestOrganization } from '@/domain/accounts/accounts-service.ts'
 import type { OrganizationSignUp as SignUp, SignUpFailure } from '@/domain/accounts/accounts.ts'
 import AccessComingSoon from '@/pages/access/components/AccessComingSoon.tsx'
 import AccessPage from '@/pages/access/components/AccessPage.tsx'
@@ -50,7 +50,7 @@ function OrganizationSignUp() {
       )}
       <AccessPage
         hidden={creatingAccount}
-        showSignIn={ORGANIZATION_SIGN_UP_OPEN && !sent}
+        showSignIn={SIGN_UP_OPEN && !sent}
         otherSignUp={
           <OtherSignUpLink href={links.demoSignUp} question={t('access.organizationSignUp.onlyTesting')}>
             {t('access.demoSignUp.title')}
@@ -65,7 +65,7 @@ function OrganizationSignUp() {
           />
         }
       >
-        {!ORGANIZATION_SIGN_UP_OPEN ? (
+        {!SIGN_UP_OPEN ? (
           <AccessComingSoon
             title={t('common.signUpOrganization')}
             text={t('access.organizationSignUp.comingSoon')}

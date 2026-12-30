@@ -1,10 +1,8 @@
 import { ClockIcon } from '@phosphor-icons/react'
 import { Trans, useTranslation } from 'react-i18next'
-import ResendConfirmation from '@/pages/access/components/ResendConfirmation.tsx'
+import EmailNotReceived from '@/pages/access/components/EmailNotReceived.tsx'
 import Card from '@/shared/components/Card.tsx'
 import IconCircle from '@/shared/components/IconCircle.tsx'
-import TextLink from '@/shared/components/TextLink.tsx'
-import { links } from '@/shared/lib/links.ts'
 import { cn } from '@/shared/lib/utils.ts'
 
 const steps = ['confirm', 'approval', 'start'] as const
@@ -52,13 +50,7 @@ function SignUpSent({ organizationName, email }: { organizationName: string; ema
           )
         })}
       </Card>
-      <p className="max-w-[72ch] text-pretty text-muted-foreground">{t('access.organizationSignUp.sent.notReceived')}</p>
-      <div className="flex flex-wrap items-center gap-x-3 gap-y-4">
-        <ResendConfirmation email={email} />
-        <TextLink href={links.signIn}>
-          {t('access.organizationSignUp.sent.backToSignIn')}
-        </TextLink>
-      </div>
+      <EmailNotReceived email={email} newAccount="organization" />
     </>
   )
 }
