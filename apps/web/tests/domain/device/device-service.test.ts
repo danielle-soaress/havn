@@ -4,7 +4,7 @@ import {
   changeCamera,
   checkCredential,
   connectDevice,
-  pointReport,
+  pointAccess,
   pointUsingCamera,
   stayConnected,
 } from '@/domain/device/device-service'
@@ -18,6 +18,7 @@ const repository = vi.mocked(deviceRepository)
 const code = 'A1B2C3D4E5F6'
 const secret = '0123456789ABCDEF0123456789ABCDEF'
 const checked = { id: 'front', name: 'Front', locationName: 'Bus' }
+const session = {} as deviceRepository.PointSession
 const report: PointReport = { orgId: 'org', name: 'Front', inVehicle: true, preset: 'standard' }
 const front: SavedPoint = { id: 'front', name: 'Front', cameraId: 'webcam', inVehicle: true, preset: 'standard' }
 
@@ -34,7 +35,9 @@ beforeEach(() => {
   useMemoryStorage()
   vi.stubGlobal('navigator', { locks: { request: async (_name: string, _options: object, hold: (lock: object) => void) => void hold({}) } })
   repository.reportAlive.mockResolvedValue(report)
-  repository.closePointSession.mockResolvedValue()
+  repository.pointSupabase.mockReturnValue(session)
+  repository.leavePoint.mockResolvedValue({ session, accountId: 'device' })
+  repository.closeSession.mockResolvedValue()
 })
 afterEach(() => vi.unstubAllGlobals())
 
@@ -148,20 +151,36 @@ describe('stayConnected', () => {
     expect(on.disconnect).toHaveBeenCalledOnce()
     expect(savedPoints()).toEqual([])
   })
+
+  it('closes its session only after delivering what it kept', async () => {
+    let finishDelivering = () => {}
+    on.disconnect.mockImplementation(() => new Promise<void>((resolve) => (finishDelivering = resolve)))
+    stayConnected(front, on)
+    await vi.advanceTimersByTimeAsync(0)
+    repository.reportAlive.mockRejectedValue({ code: '42501' })
+    repository.lostItsPoint.mockResolvedValue(true)
+    await vi.advanceTimersByTimeAsync(5 * 60_000)
+    expect(on.disconnect).toHaveBeenCalledExactlyOnceWith({ orgId: 'org', session })
+    expect(savedPoints()).toEqual([])
+    expect(repository.closeSession).not.toHaveBeenCalled()
+    finishDelivering()
+    await vi.advanceTimersByTimeAsync(0)
+    expect(repository.closeSession).toHaveBeenCalledExactlyOnceWith({ session, accountId: 'device' })
+  })
 })
 
-describe('pointReport', () => {
+describe('pointAccess', () => {
   afterEach(() => vi.useRealTimers())
 
   it('asks the server for the time again when the clock of the device changed', async () => {
     vi.useFakeTimers({ now: 0 })
     adjustClock(new Date(0), 0)
-    await pointReport()
+    await pointAccess()
     repository.reportAlive.mockClear()
-    await pointReport()
+    await pointAccess()
     expect(repository.reportAlive).not.toHaveBeenCalled()
     vi.setSystemTime(600_000)
-    await pointReport()
+    await pointAccess()
     expect(repository.reportAlive).toHaveBeenCalledOnce()
   })
 })

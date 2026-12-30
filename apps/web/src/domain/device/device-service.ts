@@ -1,6 +1,7 @@
 import { clockChanged } from '@/shared/lib/clock.ts'
 import { SUPABASE_CONFIGURED } from '@/shared/lib/supabase.ts'
 import * as deviceRepository from './device-repository.ts'
+import type { PointSession } from './device-repository.ts'
 import type { CredentialFailure, CredentialPoint, PointReport, SavedPoint, WatchState } from './device.ts'
 import { forgetPoint, reserveForThisWindow, savedPoints, savePoint } from './saved-points.ts'
 
@@ -76,14 +77,23 @@ export function changeCamera(point: SavedPoint, cameraId: string): SavedPoint {
   return changed
 }
 
-export async function pointReport(): Promise<PointReport> {
+export interface PointAccess {
+  orgId: string
+  session: PointSession
+}
+
+export async function pointAccess(): Promise<PointAccess> {
   if (!report || clockChanged()) report = await deviceRepository.reportAlive()
-  return report
+  return { orgId: report.orgId, session: deviceRepository.pointSupabase() }
 }
 
 export function stayConnected(
   point: SavedPoint,
-  on: { connection: (connected: boolean) => void; change: (point: SavedPoint) => void; disconnect: () => void },
+  on: {
+    connection: (connected: boolean) => void
+    change: (point: SavedPoint) => void
+    disconnect: (access: PointAccess | null) => Promise<void>
+  },
 ): () => void {
   let active = true
   let current = point
@@ -99,10 +109,12 @@ export function stayConnected(
       if (await deviceRepository.lostItsPoint(error).catch(() => false)) {
         if (!active) return
         active = false
+        const left = await deviceRepository.leavePoint()
+        const access = report && { orgId: report.orgId, session: left.session }
         report = null
         forgetPoint(point.id)
-        await deviceRepository.closePointSession().catch(() => {})
-        on.disconnect()
+        await on.disconnect(access)
+        await deviceRepository.closeSession(left).catch(() => {})
         return
       }
     }

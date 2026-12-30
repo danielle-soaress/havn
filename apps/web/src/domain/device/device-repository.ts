@@ -6,10 +6,17 @@ import { openPresence } from '@/shared/lib/presence.ts'
 import { createSupabase } from '@/shared/lib/supabase.ts'
 import type { CredentialPoint, PointReport, WatchState } from './device.ts'
 
+export type PointSession = SupabaseClient<Database>
+
+export interface LeftSession {
+  session: PointSession
+  accountId: string | undefined
+}
+
 const TIMEOUT_MS = 20_000
 
-let credentialSession: SupabaseClient<Database> | undefined
-let pointSession: SupabaseClient<Database> | undefined
+let credentialSession: PointSession | undefined
+let pointSession: PointSession | undefined
 
 const fetchWithTimeout: typeof fetch = (input, init) =>
   fetch(input, { ...init, signal: init?.signal ?? AbortSignal.timeout(TIMEOUT_MS) })
@@ -22,12 +29,12 @@ function openSession(auth: { storageKey?: string; persistSession?: boolean; auto
   })
 }
 
-export function openPointSession(pointId: string): SupabaseClient<Database> {
+export function openPointSession(pointId: string): PointSession {
   pointSession = openSession({ storageKey: `havn-point-${pointId}` })
   return pointSession
 }
 
-export function pointSupabase(): SupabaseClient<Database> {
+export function pointSupabase(): PointSession {
   if (!pointSession) throw new Error('This device is not connected to a point')
   return pointSession
 }
@@ -56,10 +63,18 @@ export async function connectDevice(pointId: string): Promise<void> {
   await point.rpc('connect_device', { node_type: 'web' }).throwOnError()
 }
 
-export async function closePointSession(): Promise<void> {
-  await pointSession?.removeAllChannels()
-  await pointSession?.auth.signOut({ scope: 'local' })
+export async function leavePoint(): Promise<LeftSession> {
+  const session = pointSupabase()
+  const { data } = await session.auth.getSession()
   pointSession = undefined
+  return { session, accountId: data.session?.user.id }
+}
+
+export async function closeSession({ session, accountId }: LeftSession): Promise<void> {
+  await session.removeAllChannels()
+  const { data } = await session.auth.getSession()
+  if (data.session?.user.id === accountId) await session.auth.signOut({ scope: 'local' })
+  else await session.auth.stopAutoRefresh()
 }
 
 export async function reportAlive(): Promise<PointReport> {

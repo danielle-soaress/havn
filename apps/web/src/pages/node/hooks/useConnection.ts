@@ -1,7 +1,7 @@
 import { useEffect, useEffectEvent, useState } from 'react'
-import { stayConnected } from '@/domain/device/device-service.ts'
+import { stayConnected, type PointAccess } from '@/domain/device/device-service.ts'
 import type { SavedPoint } from '@/domain/device/device.ts'
-import { discardUnsentSignals } from '@/domain/signals/signals-service.ts'
+import { deliverUnsentSignals } from '@/domain/signals/signals-service.ts'
 
 export function useConnection(
   point: SavedPoint,
@@ -9,9 +9,9 @@ export function useConnection(
 ): boolean {
   const [connected, setConnected] = useState(true)
   const change = useEffectEvent(onChange)
-  const disconnect = useEffectEvent(() => {
-    discardUnsentSignals()
+  const disconnect = useEffectEvent((access: PointAccess | null) => {
     onDisconnected()
+    return deliverUnsentSignals(access)
   })
   const start = useEffectEvent(() => stayConnected(point, { connection: setConnected, change, disconnect }))
 

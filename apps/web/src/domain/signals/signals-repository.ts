@@ -1,19 +1,20 @@
 import { currentTime, toServerTime } from '@/shared/lib/clock.ts'
 import type { CapturedSnapshot } from '../detection/snapshot.ts'
-import { pointSupabase } from '../device/device-repository.ts'
+import { pointSupabase, type PointSession } from '../device/device-repository.ts'
 import type { Signal } from './signals.ts'
 
 const SNAPSHOTS_BUCKET = 'snapshots'
 
 export interface SnapshotFolder {
+  session: PointSession
   orgId: string
   pointId: string
 }
 
 async function upload(folder: SnapshotFolder, id: string, number: number, { image }: CapturedSnapshot): Promise<string> {
   const path = `${folder.orgId}/${folder.pointId}/${id}/${number}.jpg`
-  const { error } = await pointSupabase()
-    .storage.from(SNAPSHOTS_BUCKET)
+  const { error } = await folder.session.storage
+    .from(SNAPSHOTS_BUCKET)
     .upload(path, image, { contentType: 'image/jpeg' })
   const alreadyThere = error && 'statusCode' in error && error.statusCode === '409'
   if (error && !alreadyThere) throw error
@@ -23,7 +24,7 @@ async function upload(folder: SnapshotFolder, id: string, number: number, { imag
 export async function submitSignal(folder: SnapshotFolder, signal: Signal, snapshot: CapturedSnapshot): Promise<void> {
   const path = await upload(folder, signal.id, 1, snapshot)
   const { x, y, w, h } = signal.handBox
-  await pointSupabase()
+  await folder.session
     .rpc('submit_alert', {
       signal_id: signal.id,
       snapshot_path: path,
@@ -46,7 +47,7 @@ export async function addSnapshot(
   snapshot: CapturedSnapshot,
 ): Promise<void> {
   const path = await upload(folder, signalId, number, snapshot)
-  await pointSupabase()
+  await folder.session
     .rpc('add_alert_snapshot', {
       signal_id: signalId,
       snapshot_path: path,
@@ -62,7 +63,7 @@ export async function sendRequestedSnapshot(
   snapshot: CapturedSnapshot,
 ): Promise<void> {
   const path = await upload(folder, requestId, 1, snapshot)
-  await pointSupabase()
+  await folder.session
     .rpc('send_requested_snapshot', {
       request_id: requestId,
       snapshot_path: path,
