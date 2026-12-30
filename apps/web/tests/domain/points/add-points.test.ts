@@ -1,7 +1,14 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import * as pointsRepository from '@/domain/points/points-repository'
-import { addPoints, createCredentials, hideCredential, isConnected, isNameTaken } from '@/domain/points/points-service'
-import type { NewLocation } from '@/domain/points/points'
+import {
+  addPoints,
+  createCredentials,
+  hasConnectedWith,
+  hideCredential,
+  isConnected,
+  isNameTaken,
+} from '@/domain/points/points-service'
+import type { NewLocation, Point } from '@/domain/points/points'
 
 vi.mock('@/domain/points/points-repository')
 
@@ -66,6 +73,24 @@ describe('isConnected', () => {
     [undefined, false],
   ] as const)('a camera that is %s: %s', (connection, connected) => {
     expect(isConnected(connection)).toBe(connected)
+  })
+})
+
+describe('hasConnectedWith', () => {
+  const credential = { pointId: 'front', code: `hv_pt_A1B2C3D4E5F6${'0'.repeat(32)}` }
+
+  it('recognizes the device that used the credential', () => {
+    expect(hasConnectedWith(credential, { connection: 'online', usedCredentialIds: ['a1b2c3d4e5f6'] })).toBe(true)
+    expect(hasConnectedWith(credential, { connection: 'paused', usedCredentialIds: ['000000000000', 'a1b2c3d4e5f6'] })).toBe(true)
+  })
+
+  it.each([
+    ['the previous device is still there', { connection: 'online', usedCredentialIds: ['000000000000'] }],
+    ['the device does not say which credential it used', { connection: 'online' }],
+    ['the device left', { connection: 'offline', usedCredentialIds: ['a1b2c3d4e5f6'] }],
+    ['the monitoring center lost its connection', { connection: 'unknown', usedCredentialIds: ['a1b2c3d4e5f6'] }],
+  ] satisfies [string, Partial<Point>][])('keeps waiting when %s', (_, point) => {
+    expect(hasConnectedWith(credential, point)).toBe(false)
   })
 })
 

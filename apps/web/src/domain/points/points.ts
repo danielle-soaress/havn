@@ -22,6 +22,7 @@ export interface Point {
   locationId: string
   connection: PointConnection
   lastSeenAt: Date | null
+  usedCredentialIds?: string[]
 }
 
 export interface UnitInTree extends Unit {

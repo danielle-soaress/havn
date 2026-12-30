@@ -78,6 +78,7 @@ What happens in each situation of the monitoring center. The times are defaults 
 | The page of the web node opens again on the same device | It returns to the same point and camera by itself, with no credential | ADR-024 |
 | An admin without a PIN opens the monitoring center | They create the PIN before anything else | ADR-024 |
 | An admin gets the PIN wrong five times in a row | No credential can be generated for 15 min; the camera stays saved and can be connected later | ADR-024 |
+| An offline camera comes back while the admin types the PIN to generate a new credential | The dialog says that it is back and generates nothing, so the working device stays connected | ADR-024 |
 | The same credential is entered on two devices | Only the first one to confirm the camera connects. The other learns that the credential was already used, and cannot act for the camera | ADR-024 |
 | A point receives a new credential, or is disabled | The device that was connected stops watching and asks for a credential | ADR-024 |
 | The camera has no connection when it sees the signal | It keeps the alert and tries to send it again for up to 24 h (5 to 48 h, set by each organization) | ADR-009, ADR-016 |

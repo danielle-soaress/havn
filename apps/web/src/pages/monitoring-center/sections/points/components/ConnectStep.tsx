@@ -1,6 +1,6 @@
 import { CheckCircleIcon, InfoIcon } from '@phosphor-icons/react'
 import { useTranslation } from 'react-i18next'
-import { isConnected } from '@/domain/points/points-service.ts'
+import { hasConnectedWith, isConnected } from '@/domain/points/points-service.ts'
 import type { Credential, NewPoint, Point } from '@/domain/points/points.ts'
 import Button from '@/shared/components/Button.tsx'
 import { DialogActions } from '@/shared/components/Dialog.tsx'
@@ -13,22 +13,25 @@ function ConnectStep({
   onClose,
 }: {
   points: (NewPoint & Partial<Point>)[]
-  credentials: Credential[]
+  credentials: Credential[] | null
   onClose: () => void
 }) {
   const { t } = useTranslation()
-  const allConnected = points.every(({ connection }) => isConnected(connection))
+  const rows = points.map((point) => {
+    const credential = credentials?.find(({ pointId }) => pointId === point.id)
+    return {
+      ...point,
+      code: credential?.code ?? '',
+      connected: credential ? hasConnectedWith(credential, point) : isConnected(point.connection),
+    }
+  })
+  const allConnected = rows.every(({ connected }) => connected)
 
   return (
     <div className="flex flex-col gap-6">
       <ul className="flex flex-col gap-2">
-        {points.map((point) => (
-          <CredentialCard
-            key={point.id}
-            name={point.name}
-            code={credentials.find(({ pointId }) => pointId === point.id)?.code ?? ''}
-            connected={isConnected(point.connection)}
-          />
+        {rows.map(({ id, name, code, connected }) => (
+          <CredentialCard key={id} name={name} code={code} connected={connected} />
         ))}
       </ul>
       <div role="status">
