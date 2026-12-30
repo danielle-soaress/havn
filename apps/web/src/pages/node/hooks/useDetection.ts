@@ -1,6 +1,7 @@
 import type { Preset } from '@havn/sfh-detector'
 import type { HandLandmarker } from '@mediapipe/tasks-vision'
 import { useEffect, useRef, useState, type RefObject } from 'react'
+import type { DetectionPace } from '@/domain/detection/detection-pace.ts'
 import { loadHandLandmarker, runDetection, type FrameResult } from '@/domain/detection/detection.ts'
 
 export function useDetection(
@@ -12,6 +13,7 @@ export function useDetection(
   const landmarkerRef = useRef<Promise<HandLandmarker> | null>(null)
   const onFrameRef = useRef(onFrame)
   const [ready, setReady] = useState(false)
+  const [pace, setPace] = useState<DetectionPace>('starting')
   const [error, setError] = useState('')
 
   useEffect(() => {
@@ -35,18 +37,27 @@ export function useDetection(
 
     let cancelled = false
     let stop: (() => void) | undefined
+    const fail = (e: unknown) => {
+      landmarkerRef.current = null
+      setError(e instanceof Error ? e.message : String(e))
+    }
     landmarkerRef.current ??= loadHandLandmarker()
     landmarkerRef.current.then(
       (landmarker) => {
         if (cancelled) return
         setReady(true)
         setError('')
-        stop = runDetection(video, landmarker, preset, (result) => onFrameRef.current(result))
+        stop = runDetection(video, landmarker, preset, {
+          frame: (result) => onFrameRef.current(result),
+          pace: setPace,
+          stopped: (e) => {
+            fail(e)
+            landmarker.close()
+          },
+        })
       },
       (e: unknown) => {
-        if (cancelled) return
-        landmarkerRef.current = null
-        setError(e instanceof Error ? e.message : String(e))
+        if (!cancelled) fail(e)
       },
     )
     return () => {
@@ -55,5 +66,5 @@ export function useDetection(
     }
   }, [videoRef, stream, preset])
 
-  return { ready, error }
+  return { ready, pace, error }
 }
