@@ -35,9 +35,10 @@ function MonitoringScreen({
   const detection = useDetection(camera.videoRef, camera.stream, point.preset, ({ confirmations }) => {
     for (const { hand_box } of confirmations) confirmSignal(hand_box, point.preset, gestureRules.version)
   })
-  const watching = on && detection.ready && !detection.error
+  const running = on && detection.ready && !detection.error
+  const watching = running && detection.pace === 'enough'
   const connected = useConnection(point, { onChange, onDisconnected })
-  usePresence(point.id, watching)
+  usePresence(point.id, running, watching)
   useWakeLock(on)
   const lastPause = usePauses(on).find(({ from, to }) => to && to.getTime() - from.getTime() >= SHORTEST_PAUSE_MS)
 
@@ -55,7 +56,9 @@ function MonitoringScreen({
       ? t('node.status.watching')
       : camera.status === 'error'
         ? t('node.status.off')
-        : t('node.status.starting')
+        : running && detection.pace === 'too-slow'
+          ? t('node.status.tooSlow')
+          : t('node.status.starting')
   const message = !connected
     ? t('node.status.offline')
     : lastPause?.to

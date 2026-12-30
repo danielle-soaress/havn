@@ -70,6 +70,7 @@ What happens in each situation of the monitoring center. The times are defaults 
 | The operator signs out without connection, with an alert in hands | They stay signed in, because the alert could not return to the unit | ADR-029 |
 | The operator signs out, or stays 2 min without connection | It counts as leaving: the alert returns to the whole unit | ADR-029 |
 | The page of the web node is hidden (another tab, or minimized) | The detection pauses, and the monitoring center shows the camera as paused, not online | ADR-007 |
+| The device is too slow to see a whole signal, for more than 10 s | The camera page says so, and the monitoring center shows the camera as paused, not online | ADR-007 |
 | A camera is turned off or loses its connection | The monitoring center shows it as offline and for how long | ADR-007 |
 | The page of the web node opens again on the same device | It returns to the same point and camera by itself, with no credential | ADR-024 |
 | The same credential is entered on two devices | Only the first one to confirm the camera connects. The other learns that the credential was already used, and cannot act for the camera | ADR-024 |

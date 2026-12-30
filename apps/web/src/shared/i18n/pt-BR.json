@@ -587,6 +587,7 @@
       "error": "Não foi possível iniciar",
       "watching": "Monitorando",
       "starting": "Iniciando…",
+      "tooSlow": "Aparelho lento demais",
       "off": "Câmera desligada",
       "offline": "Sem conexão",
       "paused": "Monitoramento pausado das {{from}} às {{to}}"
