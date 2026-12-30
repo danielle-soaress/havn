@@ -36,6 +36,7 @@ ADR-005 gives each point its own account, but not how the device receives it. A 
 - **Generating a credential and disabling a camera ask for the admin's PIN** and record who did it and when. Each admin has their own PIN; operators have none. The PIN is a first step: two-step verification and other confirmations come later.
 - **A camera is never deleted, only disabled.** Its alerts stay. Using it again requires a new credential, entered on the device.
 - **A replaced device is visible:** the camera shows when it was replaced and by whom.
+- **A replaced device still delivers the alerts it kept:** for 24 hours it can send the alerts it could not send without internet (ADR-009), and nothing else. It stops watching as soon as it learns that it was replaced. Disabling the camera ends this at once.
 - **With an open alert,** a camera cannot be disabled or get a new credential.
 
 **Test image, only during setup:**
@@ -51,7 +52,8 @@ ADR-005 gives each point its own account, but not how the device receives it. A 
 - The database stores only hashes of the credential and of the PIN. The PIN is checked on the server, with a limit on wrong attempts.
 - The credential never goes into a URL, a log or browser storage. On the Raspberry Pi, the program asks for it with hidden input, never as a command argument, which would stay in the terminal history.
 - Resetting a PIN needs more than being logged in; otherwise a stolen session could just create a new one.
-- A new credential ends the previous device's session, so the camera stays offline until someone enters it.
+- After a new credential, the previous device no longer counts as the camera, so the camera stays offline until someone enters the credential.
+- **Accepted risk:** a stolen device can also send false alerts during those 24 hours. Disabling the camera stops it, but only after its open alerts are closed. Losing a call for help would be worse.
 - The records of who disabled a camera or replaced its device cannot wait for the general audit log, which ADR-018 leaves for after the MVP.
 - **Remaining risk:** whoever has an admin's account **and** PIN can still do all of this. The rules make it visible, not impossible.
 - **After the competition:** two-step verification for admins, and a notice to the other admins when a camera is disabled or its device is replaced.
