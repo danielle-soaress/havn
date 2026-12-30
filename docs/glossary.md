@@ -15,7 +15,8 @@ A new concept goes here first, before it gets a name in code.
 | **Point** | Ponto | One camera and the node that watches it, at a location, with its own account (ADR-005) | device, camera (for the entity) | `points` |
 | **Device** | Aparelho | The computer that runs one or more nodes: a laptop, desktop, mini PC or single-board computer (ADR-025) | Raspberry Pi, Pi (as the general term), microcontroller | `hardware_model` |
 | **Node** | Node | The software that watches a point's camera: the **web node** (browser) or the **Python node** | Pi node, client, agent | `node.html`, `havn_node`, `node_type` |
-| **Credential** | Credencial | The code that connects one device to one point. It works once, for 24 h, and a new one disconnects the previous device (ADR-024) | password, token, key | `create_point_credential`, `hv_pt_…` |
+| **Credential** | Credencial | The code that connects one device to one point. It works once, for 24 h, and a new one disconnects the previous device (ADR-024) | password, token, key | `create_credentials`, `hv_pt_…` |
+| **PIN** | PIN | Six digits that belong to one admin, asked before generating a credential (ADR-024). Operators have none | password, code | `admin_pins`, `createPin` |
 | **Membership** | Vínculo | A person's role in an organization or unit, inherited below it | member | `memberships` |
 | **Admin** | Administrador | Handles alerts and manages operators, points, units, locations and the organization's settings | manager | `admin` |
 | **Operator** | Operador | Handles alerts | agent, attendant | `operator` |
@@ -75,6 +76,8 @@ What happens in each situation of the monitoring center. The times are defaults 
 | The computer of the monitoring center loses its connection | After two failed tries, the page and the tab title say that alerts do not arrive there, and every camera shows as unknown, not online. It keeps trying every 5 s | ADR-007, ADR-016 |
 | A camera is turned off or loses its connection | The monitoring center shows it as offline and for how long | ADR-007 |
 | The page of the web node opens again on the same device | It returns to the same point and camera by itself, with no credential | ADR-024 |
+| An admin without a PIN opens the monitoring center | They create the PIN before anything else | ADR-024 |
+| An admin gets the PIN wrong five times in a row | No credential can be generated for 15 min; the camera stays saved and can be connected later | ADR-024 |
 | The same credential is entered on two devices | Only the first one to confirm the camera connects. The other learns that the credential was already used, and cannot act for the camera | ADR-024 |
 | A point receives a new credential, or is disabled | The device that was connected stops watching and asks for a credential | ADR-024 |
 | The camera has no connection when it sees the signal | It keeps the alert and tries to send it again for up to 24 h (5 to 48 h, set by each organization) | ADR-009, ADR-016 |

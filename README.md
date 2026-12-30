@@ -159,11 +159,7 @@ Open the address Vite prints: the landing page, the monitoring center and the we
 
 **5. Connect a camera**
 
-A camera only reaches the monitoring center after its device is connected with a credential. Until the monitoring center can create one, create it in the local database (the points and their ids are in Supabase Studio, table `points`):
-
-```bash
-pnpm exec supabase db query "select private.create_point_credential('<point id>')" --workdir apps
-```
+A camera only reaches the monitoring center after its device is connected with a credential. Sign in as an admin, open **Pontos** and choose **Adicionar** for a new camera, or **Conectar** under one that is offline. Confirm with your PIN (the sample admin's PIN is in `apps/supabase/seed.sql`) and copy the credential.
 
 Open `/node.html`, paste the credential and choose the camera. Keep the page visible: a hidden page pauses the detection. A second camera on the same computer uses a second window, with its own credential.
 
