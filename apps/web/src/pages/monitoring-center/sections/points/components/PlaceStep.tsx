@@ -1,6 +1,6 @@
 import { useId, useState, type FormEvent } from 'react'
 import { useTranslation } from 'react-i18next'
-import { isNameTaken, unitTree } from '@/domain/points/points-service.ts'
+import { hasAddress, isNameTaken, unitTree } from '@/domain/points/points-service.ts'
 import type { Location, NewLocation, Unit } from '@/domain/points/points.ts'
 import Button from '@/shared/components/Button.tsx'
 import { DialogActions } from '@/shared/components/Dialog.tsx'
@@ -69,7 +69,7 @@ function PlaceStep({
         value={place.name}
         onChange={(event) => change({ name: event.target.value })}
       />
-      {place.type === 'fixed_site' && (
+      {hasAddress(place.type) && (
         <TextField
           label={t('monitoringCenter.points.add.address')}
           hint={t('monitoringCenter.points.add.addressHint')}

@@ -24,6 +24,16 @@ describe('addPoints', () => {
     expect(pointsRepository.addLocation).toHaveBeenCalledWith(bus, ['Front'])
   })
 
+  it.each([
+    ['fixed_site', 'Rua A, 10'],
+    ['vehicle', ''],
+    ['remote', ''],
+  ] as const)('sends the typed address of a %s as "%s"', async (type, address) => {
+    vi.mocked(pointsRepository.addLocation).mockResolvedValue([front])
+    await addPoints({ ...bus, type, address: 'Rua A, 10' }, ['Front'])
+    expect(pointsRepository.addLocation).toHaveBeenCalledWith({ ...bus, type, address }, ['Front'])
+  })
+
   it('adds cameras to a location that exists', async () => {
     vi.mocked(pointsRepository.addPoints).mockResolvedValue([front])
     expect(await addPoints({ id: 'bus' }, ['Front'])).toEqual([front])

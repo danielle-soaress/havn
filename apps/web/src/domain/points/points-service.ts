@@ -5,6 +5,7 @@ import type {
   Credential,
   CredentialFailure,
   Location,
+  LocationType,
   LocationWithPoints,
   NewLocation,
   NewPoint,
@@ -159,6 +160,10 @@ const credentialFailures: Record<string, CredentialFailure> = {
   '42501': 'refused',
 }
 
+export function hasAddress(type: LocationType): boolean {
+  return type === 'fixed_site'
+}
+
 export async function addPoints(
   place: NewLocation | Pick<Location, 'id'>,
   pointNames: string[],
@@ -166,7 +171,7 @@ export async function addPoints(
   try {
     return await ('id' in place
       ? pointsRepository.addPoints(place.id, pointNames)
-      : pointsRepository.addLocation(place, pointNames))
+      : pointsRepository.addLocation(hasAddress(place.type) ? place : { ...place, address: '' }, pointNames))
   } catch (error) {
     return addFailures[errorCode(error)] ?? 'unavailable'
   }
