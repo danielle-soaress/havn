@@ -20,6 +20,8 @@ const RETURN_WARNING_MINUTES = 2
 const EXTRA_SNAPSHOTS_MAX = 3
 const SNAPSHOT_TIMEOUT_MS = 15_000
 const REFRESH_MS = 30_000
+const RETRY_MS = 5_000
+const FAILURES_WITHOUT_CONNECTION = 2
 
 const CHANGED_CODES = ['PT404', 'PT409', '42501']
 
@@ -149,9 +151,9 @@ export interface Watcher {
 
 function keepUpdated<T>(
   subscribe: (callback: () => void) => () => void,
-  load: () => Promise<T>,
+  load: () => Promise<T | null>,
   onLoaded: (loaded: T, isCurrent: () => boolean) => Promise<void> | void,
-): Watcher {
+): Watcher & { refresh: () => Promise<void> } {
   let watching = true
   let refreshing = false
   let changedMeanwhile = false
@@ -175,6 +177,7 @@ function keepUpdated<T>(
   const unsubscribe = subscribe(() => void refresh())
   const timer = setInterval(() => void refresh(), REFRESH_MS)
   return {
+    refresh,
     stop: () => {
       watching = false
       unsubscribe()
@@ -193,13 +196,33 @@ function keepUpdated<T>(
   }
 }
 
-export function watchAlerts(onAlerts: (alerts: Alert[], isCurrent: () => boolean) => Promise<void>): Watcher {
-  const watcher = keepUpdated(alertsRepository.subscribeToAlerts, alertsRepository.loadAlerts, onAlerts)
+export function watchAlerts(
+  onAlerts: (alerts: Alert[], isCurrent: () => boolean) => Promise<void>,
+  onConnection: (connected: boolean) => void,
+): Watcher {
+  let failures = 0
+  let retry: ReturnType<typeof setTimeout> | undefined
+  let watching = true
+
+  const load = async () => {
+    const alerts = await alertsRepository.loadAlerts().catch(() => null)
+    if (!watching) return null
+    clearTimeout(retry)
+    failures = alerts ? 0 : failures + 1
+    if (alerts) onConnection(true)
+    if (failures === FAILURES_WITHOUT_CONNECTION) onConnection(false)
+    if (failures > 0) retry = setTimeout(() => void watcher.refresh(), RETRY_MS)
+    return alerts
+  }
+
+  const watcher = keepUpdated(alertsRepository.subscribeToAlerts, load, onAlerts)
   const clock = setInterval(() => void alertsRepository.syncClock().catch(() => {}), REFRESH_MS)
   return {
-    ...watcher,
+    during: watcher.during,
     stop: () => {
+      watching = false
       watcher.stop()
+      clearTimeout(retry)
       clearInterval(clock)
     },
   }

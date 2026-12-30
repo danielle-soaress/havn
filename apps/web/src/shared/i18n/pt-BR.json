@@ -291,6 +291,11 @@
       }
     },
     "someone": "Outra pessoa",
+    "noConnection": {
+      "title": "Sem conexão",
+      "text": "Os alertas não chegam aqui",
+      "tabTitle": "Sem conexão · Havn"
+    },
     "newAlertTitle": "({{total}}) Novo alerta · Havn",
     "newAlertCount_one": "alerta novo",
     "newAlertCount_other": "alertas novos",
@@ -316,7 +321,8 @@
       "new": "Novo alerta",
       "acknowledged": "Atendendo",
       "paused": "Pausada",
-      "offline": "Offline"
+      "offline": "Offline",
+      "unknown": "Sem informação"
     },
     "enableWarnings": {
       "title": "Ativar som e avisos",

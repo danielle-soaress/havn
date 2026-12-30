@@ -12,6 +12,7 @@ import AlertHistory from './AlertHistory.tsx'
 import CloseAlertForm from './CloseAlertForm.tsx'
 import EmergencyCalls from './EmergencyCalls.tsx'
 import HandlingNotice from './HandlingNotice.tsx'
+import NoConnectionNotice from './NoConnectionNotice.tsx'
 import PendingCloseNotice from './PendingCloseNotice.tsx'
 import PreviousAlerts from './PreviousAlerts.tsx'
 import SameCaseQuestion from './SameCaseQuestion.tsx'
@@ -29,6 +30,7 @@ function AlertPage({
   address,
   cameras,
   waiting,
+  connected,
   now,
   onContinue,
   onSameCase,
@@ -45,6 +47,7 @@ function AlertPage({
   address?: string
   cameras?: ReactNode
   waiting: ReactNode
+  connected: boolean
   now: Date
   onContinue: () => void
   onSameCase: () => void
@@ -76,7 +79,7 @@ function AlertPage({
               label={t('monitoringCenter.alert.backToCenter')}
               size="lg"
             />
-            <div className="min-w-0">
+            <div className="min-w-0 flex-1">
               <div className="flex flex-wrap items-center gap-x-3.5 gap-y-1">
                 <h1
                   ref={titleRef}
@@ -89,6 +92,7 @@ function AlertPage({
               </div>
               <p className="mt-1 text-base leading-snug text-muted-foreground">{place}</p>
             </div>
+            {!connected && <NoConnectionNotice />}
           </header>
           {cameras}
           <div

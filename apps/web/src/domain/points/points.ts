@@ -11,7 +11,7 @@ export interface Location {
   address?: string
 }
 
-export type PointConnection = 'online' | 'paused' | 'offline'
+export type PointConnection = 'online' | 'paused' | 'offline' | 'unknown'
 
 export interface Point {
   id: string

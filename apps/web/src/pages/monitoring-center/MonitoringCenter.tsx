@@ -64,7 +64,7 @@ function LoadedMonitoringCenter({
   const current = sectionFromHash(useHash(), user.role)
   const { audio, enable } = useWarningPermission()
   const now = useNow()
-  const { pointsData, alerts, notice, failure, inHands, opened, openAlert, ...actions } = useAlerts(initialAlerts, initialPoints, user)
+  const { connected, pointsData, alerts, notice, failure, inHands, opened, openAlert, ...actions } = useAlerts(initialAlerts, initialPoints, user)
   const describe = (alert: Alert) => {
     const { name, ...point } = describePoint(alert.pointId, pointsData)
     return { ...point, alert, pointName: name }
@@ -76,7 +76,13 @@ function LoadedMonitoringCenter({
   const emergencyTitle = t(`monitoringCenter.notices.${emergency?.type ?? 'new'}`)
   const emergencyPlace = emergencyPoint ? `${emergencyPoint.pointName} · ${emergencyPoint.place}` : ''
   const openedPoint = opened && describePoint(opened.alert.pointId, pointsData)
-  useFlashingTitle(emergency ? t('monitoringCenter.newAlertTitle', { total: newAlerts }) : null)
+  useFlashingTitle(
+    emergency
+      ? t('monitoringCenter.newAlertTitle', { total: newAlerts })
+      : connected
+        ? null
+        : t('monitoringCenter.noConnection.tabTitle'),
+  )
   useAlarm(
     audio,
     notice?.type === 'returned' ? notice.type : emergencyId,
@@ -162,6 +168,7 @@ function LoadedMonitoringCenter({
               onOpenAlert={(alert) => void openAlert(alert)}
             />
           }
+          connected={connected}
           now={now}
           onContinue={() => void actions.continueAlert(opened.alert)}
           onSameCase={() => void actions.markAsSameCase(opened.alert)}
@@ -199,11 +206,12 @@ function LoadedMonitoringCenter({
             points={pointsData.points}
             alerts={alerts}
             operatorId={user.id}
+            connected={connected}
             now={now}
             onOpenAlert={(alert) => void openAlert(alert)}
           />
         ) : current === 'points' ? (
-          <PointsSection data={pointsData} alerts={alerts} now={now} />
+          <PointsSection data={pointsData} alerts={alerts} connected={connected} now={now} />
         ) : current === 'settings' ? (
           <SettingsSection userId={user.id} />
         ) : null}
