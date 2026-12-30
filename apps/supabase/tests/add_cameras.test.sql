@@ -3,7 +3,7 @@ begin;
 create extension if not exists pgtap with schema extensions;
 set local search_path = public, extensions;
 
-select plan(46);
+select plan(55);
 
 create function pg_temp.sign_in(account_id uuid) returns void language sql as $$
   select set_config('role', 'authenticated', true), set_config(
@@ -48,7 +48,7 @@ create function pg_temp.location_of(point_name text) returns uuid language sql s
 $$;
 
 create function pg_temp.answer(typed_pin text, point_name text) returns text language sql as $$
-  select max(pin_answer) from public.create_credentials(typed_pin, array[pg_temp.point(point_name)]);
+  select max(pin_answer) from public.create_credentials(public.enter_pin(typed_pin), array[pg_temp.point(point_name)]);
 $$;
 
 grant execute on function
@@ -131,11 +131,11 @@ select throws_ok(
 
 select is(pg_temp.answer('000001', 'Front'), 'wrong', 'a wrong PIN creates no credential');
 select is(
-  (select credential from create_credentials('000001', array[pg_temp.point('Front')])),
+  (select credential from create_credentials(enter_pin('000001'), array[pg_temp.point('Front')])),
   null, 'the answer to a wrong PIN has no credential'
 );
 select is(
-  (select count(*) from create_credentials('274913', array[pg_temp.point('Front'), pg_temp.point('Rear')])
+  (select count(*) from create_credentials(enter_pin('274913'), array[pg_temp.point('Front'), pg_temp.point('Rear')])
     where credential ~ '^hv_pt_[0-9A-F]{44}$'),
   2::bigint, 'the right PIN creates one credential for each camera'
 );
@@ -153,7 +153,24 @@ select is(
 );
 
 select pg_temp.sign_in('10000000-0000-4000-8000-000000000001');
-select pg_temp.answer('000001', 'Front') from generate_series(1, 4);
+select isnt(enter_pin('000001'), null, 'entering a wrong PIN does not tell that it is wrong');
+select throws_ok(
+  $$do $undone$ begin
+    perform create_credentials(gen_random_uuid(), array[pg_temp.point('Front')]);
+    raise exception 'the caller undoes the request' using errcode = 'PT406';
+  end $undone$
+  $$,
+  'PT406', null, 'the caller can undo the request that answers'
+);
+
+reset role;
+select is(
+  (select wrong_attempts from private.admin_pins where user_id = '10000000-0000-4000-8000-000000000001'),
+  1, 'the wrong attempt counts even if the answer is never read'
+);
+
+select pg_temp.sign_in('10000000-0000-4000-8000-000000000001');
+select enter_pin('000001') from generate_series(1, 3);
 select is(pg_temp.answer('000001', 'Front'), 'locked', 'the fifth wrong attempt locks the PIN');
 select is(pg_temp.answer('274913', 'Front'), 'locked', 'a locked PIN refuses even the right one');
 
@@ -164,13 +181,43 @@ where user_id = '10000000-0000-4000-8000-000000000001';
 select pg_temp.sign_in('10000000-0000-4000-8000-000000000001');
 select is(pg_temp.answer('274913', 'Front'), 'correct', 'the PIN works again after the lock ends');
 
+create temporary table attempts as select enter_pin('274913') as attempt;
+select is(
+  (select max(pin_answer) from create_credentials(gen_random_uuid(), array[pg_temp.point('Front')])),
+  'wrong', 'only who entered the PIN can use the attempt'
+);
+select is(
+  (select max(pin_answer) from create_credentials((select attempt from attempts), array[pg_temp.point('Front')])),
+  'correct', 'who entered the PIN uses the attempt'
+);
+select is(
+  (select max(pin_answer) from create_credentials((select attempt from attempts), array[pg_temp.point('Front')])),
+  'wrong', 'an attempt works only once'
+);
+update attempts set attempt = enter_pin('274913');
+
+reset role;
+update private.admin_pins set last_attempt_at = now() - interval '1 minute'
+where user_id = '10000000-0000-4000-8000-000000000001';
+
+select pg_temp.sign_in('10000000-0000-4000-8000-000000000001');
+select is(
+  (select max(pin_answer) from create_credentials((select attempt from attempts), array[pg_temp.point('Front')])),
+  'wrong', 'an attempt works for one minute'
+);
+
 select pg_temp.sign_in('10000000-0000-4000-8000-000000000002');
 select throws_ok($$select create_pin('274913')$$, '42501', null, 'an operator has no PIN');
 select throws_ok($$select add_location('Bus 3', 'vehicle', array['Front'])$$, '42501', null, 'an operator adds no location');
 select throws_ok($$select add_points(pg_temp.location_of('Front'), array['Door'])$$, '42501', null, 'an operator adds no camera');
-select throws_ok($$select pg_temp.answer('274913', 'Front')$$, '42501', null, 'an operator creates no credential');
+select throws_ok($$select enter_pin('274913')$$, '42501', null, 'an operator enters no PIN');
+select throws_ok(
+  $$select create_credentials(gen_random_uuid(), array[pg_temp.point('Front')])$$,
+  '42501', null, 'an operator creates no credential'
+);
 
 select pg_temp.sign_in('10000000-0000-4000-8000-000000000003');
+select isnt(enter_pin('274913'), null, 'entering a PIN does not tell that the admin has none');
 select is(pg_temp.answer('274913', 'Front'), 'missing', 'an admin without a PIN creates no credential');
 select create_pin('385024');
 select throws_ok(
