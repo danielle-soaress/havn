@@ -9,6 +9,7 @@ import { watchPace, type DetectionPace } from './detection-pace.ts'
 const fileset: WasmFileset = { wasmLoaderPath, wasmBinaryPath }
 
 const FAILURES_BEFORE_STOPPING = 10
+const LOAD_AGAIN_MS = 10_000
 
 export interface FrameResult {
   t_ms: number
@@ -23,7 +24,7 @@ export interface DetectionEvents {
   stopped: (error: unknown) => void
 }
 
-export async function loadHandLandmarker(): Promise<HandLandmarker> {
+async function loadHandLandmarker(): Promise<HandLandmarker> {
   const create = (delegate: Delegate) => HandLandmarker.createFromOptions(fileset, landmarkerOptions(delegate))
   try {
     return await create('GPU')
@@ -82,4 +83,56 @@ export function runDetection(
 
   frameRequest = requestAnimationFrame(tick)
   return stop
+}
+
+export interface Detector {
+  watch: (video: HTMLVideoElement, preset: Preset, on: DetectionEvents & { ready: () => void }) => () => void
+  close: () => void
+}
+
+export function createDetector(): Detector {
+  let loading: Promise<HandLandmarker> | null = null
+
+  return {
+    watch: (video, preset, on) => {
+      let watching = true
+      let stop: (() => void) | undefined
+      let retry: ReturnType<typeof setTimeout> | undefined
+
+      const tryAgainLater = (error: unknown) => {
+        loading = null
+        if (!watching) return
+        retry = setTimeout(start, LOAD_AGAIN_MS)
+        on.stopped(error)
+      }
+      const start = () => {
+        loading ??= loadHandLandmarker()
+        loading.then((landmarker) => {
+          if (!watching) return
+          on.ready()
+          stop = runDetection(video, landmarker, preset, {
+            ...on,
+            stopped: (error) => {
+              tryAgainLater(error)
+              landmarker.close()
+            },
+          })
+        }, tryAgainLater)
+      }
+
+      start()
+      return () => {
+        watching = false
+        clearTimeout(retry)
+        stop?.()
+      }
+    },
+    close: () => {
+      loading?.then(
+        (landmarker) => landmarker.close(),
+        () => {},
+      )
+      loading = null
+    },
+  }
 }

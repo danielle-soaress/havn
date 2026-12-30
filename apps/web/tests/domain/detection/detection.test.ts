@@ -1,6 +1,8 @@
-import type { HandLandmarker } from '@mediapipe/tasks-vision'
+import { HandLandmarker } from '@mediapipe/tasks-vision'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { runDetection } from '@/domain/detection/detection'
+import { createDetector, runDetection } from '@/domain/detection/detection'
+
+vi.mock('@mediapipe/tasks-vision', () => ({ HandLandmarker: { createFromOptions: vi.fn() } }))
 
 const page = Object.assign(new EventTarget(), { visibilityState: 'visible' })
 const video = { videoWidth: 1280, videoHeight: 720, currentTime: 0 }
@@ -34,7 +36,6 @@ beforeEach(() => {
     return 1
   })
   vi.stubGlobal('cancelAnimationFrame', () => (nextFrame = undefined))
-  stop = runDetection(video as HTMLVideoElement, { detectForVideo } as unknown as HandLandmarker, 'standard', on)
 })
 afterEach(() => {
   stop()
@@ -43,6 +44,10 @@ afterEach(() => {
 })
 
 describe('runDetection', () => {
+  beforeEach(() => {
+    stop = runDetection(video as HTMLVideoElement, { detectForVideo } as unknown as HandLandmarker, 'standard', on)
+  })
+
   it('says that it sees enough only after a whole signal would have fit', () => {
     expect(on.pace).toHaveBeenLastCalledWith('starting')
     film(3, [100])
@@ -101,5 +106,71 @@ describe('runDetection', () => {
     film(5, [100])
     expect(on.stopped).toHaveBeenCalledExactlyOnceWith(new Error('context lost'))
     expect(nextFrame).toBeUndefined()
+  })
+})
+
+describe('createDetector', () => {
+  const load = vi.mocked(HandLandmarker.createFromOptions)
+  const landmarker = { detectForVideo, close: vi.fn() } as unknown as HandLandmarker
+  const events = { ...on, ready: vi.fn() }
+  const watch = () => {
+    const detector = createDetector()
+    stop = detector.watch(video as HTMLVideoElement, 'standard', events)
+    return detector
+  }
+
+  it('loads again 10 s after it could not load, until it works', async () => {
+    load.mockRejectedValue(new TypeError('Failed to fetch'))
+    watch()
+    await vi.advanceTimersByTimeAsync(0)
+    expect(on.stopped).toHaveBeenCalledOnce()
+    await vi.advanceTimersByTimeAsync(10_000)
+    expect(on.stopped).toHaveBeenCalledTimes(2)
+
+    load.mockResolvedValue(landmarker)
+    expect(events.ready).not.toHaveBeenCalled()
+    await vi.advanceTimersByTimeAsync(10_000)
+    expect(events.ready).toHaveBeenCalledOnce()
+    film(1, [100])
+    expect(on.frame).toHaveBeenCalled()
+  })
+
+  it('loads a new detector when the one in use stops working', async () => {
+    load.mockResolvedValue(landmarker)
+    watch()
+    await vi.advanceTimersByTimeAsync(0)
+    detectForVideo.mockImplementation(() => {
+      throw new Error('context lost')
+    })
+    film(2, [100])
+    expect(on.stopped).toHaveBeenCalledOnce()
+    expect(landmarker.close).toHaveBeenCalledOnce()
+
+    detectForVideo.mockReturnValue({ landmarks: [], worldLandmarks: [], handedness: [] })
+    await vi.advanceTimersByTimeAsync(10_000)
+    expect(events.ready).toHaveBeenCalledTimes(2)
+    film(1, [100])
+    expect(on.frame).toHaveBeenCalled()
+  })
+
+  it('does not load again after the camera page stops watching', async () => {
+    load.mockRejectedValue(new TypeError('Failed to fetch'))
+    watch()
+    await vi.advanceTimersByTimeAsync(0)
+    const tries = load.mock.calls.length
+    stop()
+    await vi.advanceTimersByTimeAsync(60_000)
+    expect(load).toHaveBeenCalledTimes(tries)
+  })
+
+  it('keeps the same detector when only the camera changes', async () => {
+    load.mockResolvedValue(landmarker)
+    const detector = watch()
+    await vi.advanceTimersByTimeAsync(0)
+    stop()
+    stop = detector.watch(video as HTMLVideoElement, 'repetitions', events)
+    await vi.advanceTimersByTimeAsync(0)
+    expect(load).toHaveBeenCalledOnce()
+    expect(events.ready).toHaveBeenCalledTimes(2)
   })
 })
