@@ -20,7 +20,7 @@ function DemoSignUpSent({ email }: { email: string }) {
           />
         </p>
       </div>
-      <EmailNotReceived email={email} newAccount="demo" />
+      <EmailNotReceived email={email} />
     </>
   )
 }

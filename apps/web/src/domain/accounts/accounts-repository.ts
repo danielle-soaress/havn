@@ -5,7 +5,6 @@ import type {
   Credentials,
   DemoSignUp,
   EmailConfirmation,
-  NewAccount,
   OrganizationSignUp,
   SignedInUser,
   SignInResult,
@@ -79,7 +78,7 @@ export async function isAwaitingApproval(): Promise<boolean> {
 }
 
 export function requestOrganization(signUp: OrganizationSignUp): Promise<SignUpResult> {
-  return signUpFor('organization', signUp, {
+  return createAccount(signUp, {
     organization_name: signUp.organizationName,
     time_zone: signUp.timeZone,
     full_name: signUp.adminName,
@@ -87,34 +86,32 @@ export function requestOrganization(signUp: OrganizationSignUp): Promise<SignUpR
 }
 
 export function createDemoAccount(signUp: DemoSignUp): Promise<SignUpResult> {
-  return signUpFor('demo', signUp, { demo_account: true, full_name: signUp.name })
+  return createAccount(signUp, { demo_account: true, full_name: signUp.name })
 }
 
-async function signUpFor(newAccount: NewAccount, { email, password }: Credentials, data: object): Promise<SignUpResult> {
+async function createAccount({ email, password }: Credentials, data: object): Promise<SignUpResult> {
   const { error } = await supabase().auth.signUp({
     email,
     password,
-    options: { emailRedirectTo: pageAfterConfirming(newAccount), data },
+    options: { emailRedirectTo: pageAfterConfirming(), data },
   })
   return error ? (signUpAnswers[error.code ?? ''] ?? 'unavailable') : 'requested'
 }
 
-export async function resendConfirmation(email: string, newAccount?: NewAccount): Promise<boolean> {
+export async function resendConfirmation(email: string): Promise<boolean> {
   const { error } = await supabase().auth.resend({
     type: 'signup',
     email,
-    options: { emailRedirectTo: pageAfterConfirming(newAccount) },
+    options: { emailRedirectTo: pageAfterConfirming() },
   })
   return !error
 }
 
 export function readConfirmationLink(address: URL): EmailConfirmation | null {
-  const newAccount = address.searchParams.get(CONFIRMATION_LINK)
-  if (newAccount === null) return null
-  if (address.searchParams.has('error')) return 'link-expired'
-  return newAccount === 'organization' || newAccount === 'demo' ? `${newAccount}-confirmed` : 'confirmed'
+  if (!address.searchParams.has(CONFIRMATION_LINK)) return null
+  return address.searchParams.has('error') ? 'link-expired' : 'confirmed'
 }
 
-function pageAfterConfirming(newAccount: NewAccount | '' = ''): string {
-  return new URL(`${links.signIn}?${CONFIRMATION_LINK}=${newAccount}`, window.location.origin).href
+function pageAfterConfirming(): string {
+  return new URL(`${links.signIn}?${CONFIRMATION_LINK}`, window.location.origin).href
 }

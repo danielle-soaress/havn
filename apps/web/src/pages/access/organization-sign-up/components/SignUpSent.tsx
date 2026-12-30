@@ -50,7 +50,7 @@ function SignUpSent({ organizationName, email }: { organizationName: string; ema
           )
         })}
       </Card>
-      <EmailNotReceived email={email} newAccount="organization" />
+      <EmailNotReceived email={email} />
     </>
   )
 }

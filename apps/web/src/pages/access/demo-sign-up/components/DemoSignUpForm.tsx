@@ -30,6 +30,8 @@ function DemoSignUpForm({
   const [name, setName] = useState('')
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
+  const [repeatedPassword, setRepeatedPassword] = useState('')
+  const [mismatch, setMismatch] = useState(false)
   const [limits, setLimits] = useState<DemoLimits | null>(null)
   const failureNotice = useRef<HTMLDivElement>(null)
 
@@ -43,6 +45,10 @@ function DemoSignUpForm({
 
   function submit(event: FormEvent) {
     event.preventDefault()
+    if (password !== repeatedPassword) {
+      setMismatch(true)
+      return
+    }
     onSubmit({ name, email, password })
   }
 
@@ -109,7 +115,24 @@ function DemoSignUpForm({
             minLength={MIN_PASSWORD_LENGTH}
             required
             value={password}
-            onChange={(e) => setPassword(e.target.value)}
+            onChange={(e) => {
+              setPassword(e.target.value)
+              setMismatch(false)
+            }}
+          />
+          <TextField
+            label={t('access.fields.repeatPassword')}
+            type="password"
+            name="repeated-password"
+            autoComplete="new-password"
+            placeholder={t('access.fields.repeatPassword')}
+            error={mismatch ? t('access.fields.passwordMismatch') : undefined}
+            required
+            value={repeatedPassword}
+            onChange={(e) => {
+              setRepeatedPassword(e.target.value)
+              setMismatch(false)
+            }}
           />
         </Panel>
         <Button type="submit">{t('common.signUpDemo')}</Button>
