@@ -303,12 +303,15 @@ isOneToOne: false
 { Args: { "node_type": string }; Returns: undefined
                            },
 "create_credentials":
-{ Args: { "pin": string,"point_ids": (string)[] }; Returns: {
+{ Args: { "pin_attempt": string,"point_ids": (string)[] }; Returns: {
               "credential": string,"pin_answer": string,"point_id": string
             }[]
                            },
 "create_pin":
 { Args: { "pin": string }; Returns: undefined
+                           },
+"enter_pin":
+{ Args: { "pin": string }; Returns: string
                            },
 "finish_case":
 { Args: { "alert_id": string,"outcome": string }; Returns: {

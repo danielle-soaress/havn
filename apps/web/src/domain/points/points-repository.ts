@@ -64,7 +64,10 @@ export async function addPoints(locationId: string, pointNames: string[]): Promi
 }
 
 export async function createCredentials(pin: string, pointIds: string[]): Promise<Credential[] | PinRefusal> {
-  const { data } = await supabase().rpc('create_credentials', { pin, point_ids: pointIds }).throwOnError()
+  const { data: attempt } = await supabase().rpc('enter_pin', { pin }).throwOnError()
+  const { data } = await supabase()
+    .rpc('create_credentials', { pin_attempt: attempt, point_ids: pointIds })
+    .throwOnError()
   const refusal = data.find(({ pin_answer }) => pin_answer !== 'correct')
   if (refusal) return refusal.pin_answer as PinRefusal
   return data.map(({ point_id, credential }) => ({ pointId: point_id, code: credential }))
