@@ -157,7 +157,17 @@ pnpm dev
 
 Open the address Vite prints: the landing page, the monitoring center and the web node are served from there.
 
-**5. Run the tests**
+**5. Connect a camera**
+
+A camera only reaches the monitoring center after its device is connected with a credential. Until the monitoring center can create one, create it in the local database (the points and their ids are in Supabase Studio, table `points`):
+
+```bash
+pnpm exec supabase db query "select private.create_point_credential('<point id>')" --workdir apps
+```
+
+Open `/node.html`, paste the credential and choose the camera. Keep the page visible: a hidden page pauses the detection. A second camera on the same computer uses a second window, with its own credential.
+
+**6. Run the tests**
 
 ```bash
 pnpm test      # TypeScript (Vitest)

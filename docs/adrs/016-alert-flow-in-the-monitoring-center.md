@@ -29,7 +29,7 @@ The alert arrives with sound and a visual cue; the operator sees the images and 
 
 ## Consequences
 
-- **Burst:** the point keeps the last 2 frames as JPEG in RAM, overwritten every ~2 s. Nothing goes to disk and nothing leaves without an alert. Each frame is hashed at capture (ADR-010).
+- **Burst:** the point keeps the last few frames as JPEG in RAM, one every ~2 s, and overwrites the oldest. Nothing goes to disk and nothing leaves without an alert. Each frame is hashed at capture (ADR-010).
 - **Retry:** backoff 2, 4, 8… s capped at 60 s with jitter, only when online, with a queue size limit. `submit_alert` rejects disabled points and more than N alerts per minute.
 - **Delay:** measured as `created_at − detected_at`, so the point needs NTP, and a `detected_at` in the future is rejected.
 - **Two clocks:** `detected_at` comes from the point's clock, which can be wrong; `created_at` comes from the server and is the reliable reference (the signal happened at that time or before). When the two are close, the monitoring center shows one time. When they differ, it shows both ("received at 15:40, detected at 14:10 by the point"). Correcting the point's clock (sending the time elapsed since detection, or checking the point's clock in the heartbeat) is left for later, if wrong clocks show up in practice.
