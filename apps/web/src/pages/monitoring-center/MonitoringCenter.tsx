@@ -199,11 +199,11 @@ function LoadedMonitoringCenter({
             points={pointsData.points}
             alerts={alerts}
             operatorId={user.id}
-            now={pointsData.checkedAt}
+            now={now}
             onOpenAlert={(alert) => void openAlert(alert)}
           />
         ) : current === 'points' ? (
-          <PointsSection data={pointsData} alerts={alerts} />
+          <PointsSection data={pointsData} alerts={alerts} now={now} />
         ) : current === 'settings' ? (
           <SettingsSection userId={user.id} />
         ) : null}

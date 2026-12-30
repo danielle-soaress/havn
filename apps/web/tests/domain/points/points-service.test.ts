@@ -1,6 +1,21 @@
-import { describe, expect, it } from 'vitest'
-import { countOnline, describePoint, groupByLocation, groupByUnit, isPointInUnits, locationsInUnit, pointsInLocations, unitTree } from '@/domain/points/points-service'
-import type { Location, Point, Unit } from '@/domain/points/points'
+import { beforeEach, describe, expect, it, vi } from 'vitest'
+import * as pointsRepository from '@/domain/points/points-repository'
+import {
+  countOnline,
+  describePoint,
+  groupByLocation,
+  groupByUnit,
+  isPointInUnits,
+  locationsInUnit,
+  pointsInLocations,
+  unitTree,
+  watchPoints,
+  withConnection,
+  type LivePoints,
+} from '@/domain/points/points-service'
+import type { Location, Point, PointConnection, PointsData, Unit } from '@/domain/points/points'
+
+vi.mock('@/domain/points/points-repository')
 
 const units: Unit[] = [
   { id: 'north', name: 'North', parentId: null },
@@ -14,8 +29,8 @@ const locations: Location[] = [
 ]
 const lastSeenAt = new Date(0)
 const points: Point[] = [
-  { id: 'front', name: 'Front', locationId: 'bus', online: true, lastSeenAt },
-  { id: 'platform', name: 'Platform', locationId: 'terminal', online: false, lastSeenAt },
+  { id: 'front', name: 'Front', locationId: 'bus', connection: 'online', lastSeenAt },
+  { id: 'platform', name: 'Platform', locationId: 'terminal', connection: 'offline', lastSeenAt },
 ]
 
 describe('unitTree', () => {
@@ -66,7 +81,7 @@ describe('points', () => {
 })
 
 describe('groupByUnit', () => {
-  const data = {
+  const data: PointsData = {
     units: [...units, { id: 'empty', name: 'Empty', parentId: null }],
     locations: [
       { id: 'bus-10', name: 'Ônibus 10', unitId: 'line-1' },
@@ -75,9 +90,9 @@ describe('groupByUnit', () => {
       { id: 'remote', name: 'Remote', unitId: null },
     ],
     points: [
-      { id: 'rear', name: 'Rear', locationId: 'bus-9', online: false, lastSeenAt },
-      { id: 'front', name: 'Front', locationId: 'bus-9', online: true, lastSeenAt },
-      { id: 'platform', name: 'Platform', locationId: 'terminal', online: true, lastSeenAt },
+      { id: 'rear', name: 'Rear', locationId: 'bus-9', connection: 'offline', lastSeenAt },
+      { id: 'front', name: 'Front', locationId: 'bus-9', connection: 'online', lastSeenAt },
+      { id: 'platform', name: 'Platform', locationId: 'terminal', connection: 'online', lastSeenAt },
     ],
   }
   const names = (filter = {}) =>
@@ -107,6 +122,53 @@ describe('groupByUnit', () => {
   })
 
   it('keeps only the cameras asked for, and hides the locations left empty', () => {
-    expect(names({ only: (point: Point) => !point.online })).toEqual([['Line 1', ['Ônibus 9', 'Rear']]])
+    expect(names({ only: (point: Point) => point.connection !== 'online' })).toEqual([['Line 1', ['Ônibus 9', 'Rear']]])
+  })
+})
+
+describe('watchPoints', () => {
+  const change: Record<string, (connection: PointConnection) => void> = {}
+  const stop = vi.fn()
+  let live: LivePoints = new Map()
+  const connectionOf = (id: string) => withConnection(points, live).find((point) => point.id === id)?.connection
+
+  beforeEach(() => {
+    vi.resetAllMocks()
+    live = new Map()
+    vi.mocked(pointsRepository.watchConnection).mockImplementation((pointId, callback) => {
+      change[pointId] = callback
+      return stop
+    })
+  })
+
+  it('shows each camera as online, paused or offline as it changes', () => {
+    watchPoints(['front', 'platform'], (changed) => (live = changed))
+    change.platform('online')
+    expect(connectionOf('platform')).toBe('online')
+    change.platform('paused')
+    expect(connectionOf('platform')).toBe('paused')
+    expect(countOnline(withConnection(points, live))).toBe(1)
+  })
+
+  it('remembers when a camera left', () => {
+    watchPoints(['platform'], (changed) => (live = changed))
+    change.platform('online')
+    const before = Date.now()
+    change.platform('offline')
+    const [, platform] = withConnection(points, live)
+    expect(platform.connection).toBe('offline')
+    expect(platform.lastSeenAt?.getTime()).toBeGreaterThanOrEqual(before)
+  })
+
+  it('keeps the time from the database for a camera that was already offline', () => {
+    const onChange = vi.fn()
+    watchPoints(['platform'], onChange)
+    change.platform('offline')
+    expect(onChange).not.toHaveBeenCalled()
+  })
+
+  it('stops following every camera', () => {
+    watchPoints(['front', 'platform'], vi.fn())()
+    expect(stop).toHaveBeenCalledTimes(2)
   })
 })

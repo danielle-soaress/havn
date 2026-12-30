@@ -11,11 +11,13 @@ export interface Location {
   address?: string
 }
 
+export type PointConnection = 'online' | 'paused' | 'offline'
+
 export interface Point {
   id: string
   name: string
   locationId: string
-  online: boolean
+  connection: PointConnection
   lastSeenAt: Date | null
 }
 
@@ -43,5 +45,4 @@ export interface PointsData {
   units: Unit[]
   locations: Location[]
   points: Point[]
-  checkedAt: Date
 }

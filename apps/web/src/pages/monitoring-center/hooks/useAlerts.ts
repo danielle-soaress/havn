@@ -1,4 +1,4 @@
-import { useEffect, useEffectEvent, useRef, useState } from 'react'
+import { useEffect, useEffectEvent, useMemo, useRef, useState } from 'react'
 import {
   alertInHands,
   alertsInCase,
@@ -19,6 +19,7 @@ import {
 } from '@/domain/alerts/alerts-service.ts'
 import type { ActionResult, Alert, AlertDetails, AlertOutcome } from '@/domain/alerts/alerts.ts'
 import type { SignedInUser } from '@/domain/accounts/accounts.ts'
+import { watchPoints, withConnection, type LivePoints } from '@/domain/points/points-service.ts'
 import type { PointsData } from '@/domain/points/points.ts'
 import { keepNotice, receivedNotice, type Notice } from '../lib/alertNotices.ts'
 import { placeAlerts } from '../lib/loadCenter.ts'
@@ -49,7 +50,8 @@ export function useAlerts(initialAlerts: Alert[], initialPoints: PointsData, ope
   const watcher = useRef<Watcher | null>(null)
   const pending = useRef(new Set<string>())
   const openedId = alertIdFromHash(useHash())
-  const { points } = pointsData
+  const [live, setLive] = useState<LivePoints>(new Map())
+  const points = useMemo(() => withConnection(pointsData.points, live), [pointsData.points, live])
 
   const inHands = alertInHands(alerts, operator.id)
   const opened = alerts.find(
@@ -147,13 +149,18 @@ export function useAlerts(initialAlerts: Alert[], initialPoints: PointsData, ope
     }
   }, [])
 
+  const watchedIds = pointsData.points.map(({ id }) => id).join(' ')
+  useEffect(() => {
+    if (watchedIds) return watchPoints(watchedIds.split(' '), setLive)
+  }, [watchedIds])
+
   const openedAlertId = opened?.id
   useEffect(() => {
     if (openedAlertId) return watchDetails(openedAlertId, (loaded) => setDetails({ alertId: openedAlertId, loaded }))
   }, [openedAlertId])
 
   return {
-    pointsData,
+    pointsData: { ...pointsData, points },
     alerts,
     notice,
     closeNotice,

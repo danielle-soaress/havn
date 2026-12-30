@@ -1,5 +1,6 @@
+import { openPresence } from '@/shared/lib/presence.ts'
 import { supabase } from '@/shared/lib/supabase.ts'
-import type { PointsData } from './points.ts'
+import type { PointConnection, PointsData } from './points.ts'
 
 export async function loadPoints(): Promise<PointsData> {
   const [units, locations, points] = await Promise.all([
@@ -30,9 +31,20 @@ export async function loadPoints(): Promise<PointsData> {
       id,
       name,
       locationId: location_id,
-      online: false,
+      connection: 'offline',
       lastSeenAt: last_seen_at === null ? null : new Date(last_seen_at),
     })),
-    checkedAt: new Date(),
   }
+}
+
+export function watchConnection(pointId: string, callback: (connection: PointConnection) => void): () => void {
+  return openPresence(supabase(), `point:${pointId}`, undefined, (channel) => {
+    channel
+      .on('presence', { event: 'sync' }, () => {
+        const devices = Object.values(channel.presenceState<{ state: string }>()).flat()
+        if (devices.length === 0) return callback('offline')
+        callback(devices.some(({ state }) => state === 'watching') ? 'online' : 'paused')
+      })
+      .subscribe()
+  })
 }

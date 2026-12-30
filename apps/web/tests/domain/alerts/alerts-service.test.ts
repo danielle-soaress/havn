@@ -43,7 +43,13 @@ const alert = (id: string, status: AlertStatus, created: number, detected = crea
   confirmedAt: null,
   fromOtherUnit: false,
 })
-const point = (online: boolean, id = 'point', locationId = 'bus'): Point => ({ id, name: 'Point', locationId, online, lastSeenAt: at(0) })
+const point = (online: boolean, id = 'point', locationId = 'bus'): Point => ({
+  id,
+  name: 'Point',
+  locationId,
+  connection: online ? 'online' : 'offline',
+  lastSeenAt: at(0),
+})
 
 describe('isLate', () => {
   it('is late only when it took more than the limit to arrive', () => {
