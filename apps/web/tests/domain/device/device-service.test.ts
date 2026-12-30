@@ -72,6 +72,12 @@ describe('connectDevice', () => {
     expect(await connectDevice(checked, 'webcam')).toBe('unavailable')
     expect(savedPoints()).toEqual([])
   })
+
+  it('does not connect with a credential that another device already used', async () => {
+    repository.connectDevice.mockRejectedValue({ code: '42501' })
+    expect(await connectDevice(checked, 'webcam')).toBe('wrong-credential')
+    expect(savedPoints()).toEqual([])
+  })
 })
 
 describe('cameras of this device', () => {

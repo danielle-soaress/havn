@@ -3,11 +3,13 @@ begin;
 create extension if not exists pgtap with schema extensions;
 set local search_path = public, extensions;
 
-select plan(40);
+select plan(47);
 
-create function pg_temp.sign_in(account_id uuid) returns void language sql as $$
+create function pg_temp.sign_in(account_id uuid, session_id uuid default '70000000-0000-4000-8000-000000000001')
+returns void language sql as $$
   select set_config('role', 'authenticated', true), set_config(
-    'request.jwt.claims', json_build_object('sub', account_id, 'role', 'authenticated')::text, true
+    'request.jwt.claims',
+    json_build_object('sub', account_id, 'role', 'authenticated', 'session_id', session_id)::text, true
   );
 $$;
 
@@ -64,7 +66,7 @@ create function pg_temp.account(credential_name text) returns uuid language sql 
   select account_id from credentials where name = credential_name;
 $$;
 
-grant execute on function pg_temp.sign_in(uuid), pg_temp.account(text) to authenticated;
+grant execute on function pg_temp.sign_in(uuid, uuid), pg_temp.account(text) to authenticated;
 
 select pg_temp.create_credential('front', 1);
 select matches((select credential from credentials where name = 'front'), '^hv_pt_[0-9A-F]{44}$', 'a credential starts with hv_pt_ and is hard to guess');
@@ -72,6 +74,10 @@ select ok((select pg_temp.opens(credential) from credentials where name = 'front
 select is((select auth_user_id from points where name = 'Front'), null, 'which does not belong to the camera yet');
 select throws_ok($$ select private.create_point_credential('50000000-0000-4000-8000-000000000004') $$, 'PT409', 'this point is disabled', 'a disabled camera gets no credential');
 select throws_ok($$ select private.create_point_credential('50000000-0000-4000-8000-000000000099') $$, 'PT404', null, 'a camera that does not exist gets no credential');
+
+insert into auth.sessions (id, user_id) values
+  ('70000000-0000-4000-8000-000000000001', pg_temp.account('front')),
+  ('70000000-0000-4000-8000-000000000002', pg_temp.account('front'));
 
 select pg_temp.sign_in(pg_temp.account('front'));
 select throws_ok($$ select private.create_point_credential('50000000-0000-4000-8000-000000000001') $$, '42501', null, 'nobody creates a credential from the web yet');
@@ -96,7 +102,25 @@ select results_eq(
   'the account now belongs to the camera'
 );
 select ok((select not pg_temp.opens(credential) from credentials where name = 'front'), 'the credential does not open a second device');
+select results_eq(
+  $$ select id from auth.sessions where user_id = pg_temp.account('front') $$,
+  array['70000000-0000-4000-8000-000000000001'::uuid],
+  'and signs out one that was already checking it'
+);
 
+create temporary table own_folder as
+select org_id || '/' || id || '/80000000-0000-4000-8000-000000000001/1.jpg' as snapshot from points where name = 'Front';
+grant select on own_folder to authenticated;
+
+select pg_temp.sign_in(pg_temp.account('front'), '70000000-0000-4000-8000-000000000002');
+select throws_ok($$ select check_credential() $$, '42501', 'another device already used this credential', 'the second device learns that the credential was used');
+select throws_ok($$ select connect_device('web') $$, '42501', 'another device already used this credential', 'and does not connect');
+select throws_ok($$ select point_heartbeat() $$, '42501', 'another device is connected to this point', 'nor acts for the camera while its access lasts');
+select ok((select not private.can_upload_snapshot(snapshot) from own_folder), 'nor sends images');
+select pg_temp.sign_in(pg_temp.account('front'));
+select ok((select private.can_upload_snapshot(snapshot) from own_folder), 'while the connected device does');
+
+reset role;
 update points set last_seen_at = null;
 select pg_temp.sign_in(pg_temp.account('front'));
 select results_eq(
@@ -149,6 +173,9 @@ $$;
 
 select pg_temp.enter('point:50000000-0000-4000-8000-000000000001');
 select lives_ok($$ insert into realtime.messages (topic, extension) values (realtime.topic(), 'presence') $$, 'a camera announces that it is online');
+select pg_temp.sign_in(pg_temp.account('front again'), '70000000-0000-4000-8000-000000000002');
+select throws_ok($$ insert into realtime.messages (topic, extension) values (realtime.topic(), 'presence') $$, '42501', null, 'another device cannot announce it');
+select pg_temp.sign_in(pg_temp.account('front again'));
 select is((select count(*)::int from realtime.messages), 2, 'and reads its own channel, with the two kinds of reading Realtime asks for');
 select throws_ok($$ insert into realtime.messages (topic, extension) values (realtime.topic(), 'broadcast') $$, '42501', null, 'but sends no other message');
 select pg_temp.enter('point:50000000-0000-4000-8000-000000000002');
