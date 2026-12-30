@@ -1,3 +1,4 @@
+import { adjustClock, currentTime } from '@/shared/lib/clock.ts'
 import { supabase } from '@/shared/lib/supabase.ts'
 import type { Tables } from '@/shared/lib/database.types.ts'
 import type { Alert, AlertDetails, AlertEvent, AlertEventType, AlertOutcome, Snapshot } from './alerts.ts'
@@ -25,19 +26,16 @@ const historyEvents: AlertEventType[] = [
   'returned_to_unit',
 ]
 
-let clockOffsetMs = 0
 const operatorNames = new Map<string, string>()
 
 const timeout = () => AbortSignal.timeout(TIMEOUT_MS)
 
-export function currentTime(): Date {
-  return new Date(Date.now() + clockOffsetMs)
-}
+export { currentTime }
 
 export async function syncClock(): Promise<void> {
   const askedAt = Date.now()
   const { data } = await supabase().rpc('server_time').abortSignal(timeout()).throwOnError()
-  clockOffsetMs = new Date(data).getTime() - (askedAt + Date.now()) / 2
+  adjustClock(new Date(data), askedAt)
 }
 
 const dateOrNull = (value: string | null) => (value === null ? null : new Date(value))

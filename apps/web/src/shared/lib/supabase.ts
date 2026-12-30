@@ -1,4 +1,4 @@
-import { createClient, type SupabaseClient } from '@supabase/supabase-js'
+import { createClient, type SupabaseClient, type SupabaseClientOptions } from '@supabase/supabase-js'
 import type { Database } from './database.types.ts'
 
 const url = import.meta.env.VITE_SUPABASE_URL
@@ -8,8 +8,12 @@ export const SUPABASE_CONFIGURED = Boolean(url && publishableKey)
 
 let client: SupabaseClient<Database> | undefined
 
+export function createSupabase(options: SupabaseClientOptions<'public'>): SupabaseClient<Database> {
+  return createClient<Database>(url, publishableKey, options)
+}
+
 export function supabase(): SupabaseClient<Database> {
-  client ??= createClient<Database>(url, publishableKey, {
+  client ??= createSupabase({
     auth: { storageKey: 'havn-monitoring-center', flowType: 'pkce', detectSessionInUrl: false },
   })
   return client
