@@ -19,7 +19,7 @@ import {
 } from '@/domain/alerts/alerts-service.ts'
 import type { ActionResult, Alert, AlertDetails, AlertOutcome } from '@/domain/alerts/alerts.ts'
 import type { SignedInUser } from '@/domain/accounts/accounts.ts'
-import { watchPoints, withConnection, type LivePoints } from '@/domain/points/points-service.ts'
+import { watchPoints, withConnection, withUnknownConnection, type LivePoints } from '@/domain/points/points-service.ts'
 import type { PointsData } from '@/domain/points/points.ts'
 import { keepNotice, receivedNotice, type Notice } from '../lib/alertNotices.ts'
 import { placeAlerts } from '../lib/loadCenter.ts'
@@ -51,7 +51,11 @@ export function useAlerts(initialAlerts: Alert[], initialPoints: PointsData, ope
   const pending = useRef(new Set<string>())
   const openedId = alertIdFromHash(useHash())
   const [live, setLive] = useState<LivePoints>(new Map())
-  const points = useMemo(() => withConnection(pointsData.points, live), [pointsData.points, live])
+  const [connected, setConnected] = useState(true)
+  const points = useMemo(
+    () => (connected ? withConnection(pointsData.points, live) : withUnknownConnection(pointsData.points)),
+    [pointsData.points, live, connected],
+  )
 
   const inHands = alertInHands(alerts, operator.id)
   const opened = alerts.find(
@@ -141,7 +145,7 @@ export function useAlerts(initialAlerts: Alert[], initialPoints: PointsData, ope
   })
 
   useEffect(() => {
-    const watching = watchAlerts((loaded, isCurrent) => receive(loaded, isCurrent))
+    const watching = watchAlerts((loaded, isCurrent) => receive(loaded, isCurrent), setConnected)
     watcher.current = watching
     return () => {
       watcher.current = null
@@ -160,6 +164,7 @@ export function useAlerts(initialAlerts: Alert[], initialPoints: PointsData, ope
   }, [openedAlertId])
 
   return {
+    connected,
     pointsData: { ...pointsData, points },
     alerts,
     notice,

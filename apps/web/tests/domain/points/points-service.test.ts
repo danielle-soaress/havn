@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import * as pointsRepository from '@/domain/points/points-repository'
 import {
   countOnline,
@@ -11,6 +11,7 @@ import {
   unitTree,
   watchPoints,
   withConnection,
+  withUnknownConnection,
   type LivePoints,
 } from '@/domain/points/points-service'
 import type { Location, Point, PointConnection, PointsData, Unit } from '@/domain/points/points'
@@ -171,5 +172,64 @@ describe('watchPoints', () => {
   it('stops following every camera', () => {
     watchPoints(['front', 'platform'], vi.fn())()
     expect(stop).toHaveBeenCalledTimes(2)
+  })
+
+  describe('when the monitoring center loses the connection to a camera', () => {
+    beforeEach(() => vi.useFakeTimers())
+    afterEach(() => vi.useRealTimers())
+
+    it('waits 10 s before saying that it does not know', () => {
+      watchPoints(['platform'], (changed) => (live = changed))
+      change.platform('online')
+      change.platform('unknown')
+      vi.advanceTimersByTime(9_000)
+      expect(connectionOf('platform')).toBe('online')
+      change.platform('online')
+      vi.advanceTimersByTime(60_000)
+      expect(connectionOf('platform')).toBe('online')
+
+      change.platform('unknown')
+      change.platform('unknown')
+      vi.advanceTimersByTime(10_000)
+      expect(connectionOf('platform')).toBe('unknown')
+    })
+
+    it('counts the time offline from when it last heard from the camera', () => {
+      watchPoints(['platform'], (changed) => (live = changed))
+      change.platform('online')
+      change.platform('unknown')
+      vi.advanceTimersByTime(10_000)
+      const lost = withConnection(points, live)[1].lastSeenAt
+      expect(lost).not.toBeNull()
+      vi.advanceTimersByTime(60_000)
+      change.platform('offline')
+      expect(withConnection(points, live)[1]).toMatchObject({ connection: 'offline', lastSeenAt: lost })
+    })
+
+    it('keeps the time from the database for a camera that never came online', () => {
+      watchPoints(['platform'], (changed) => (live = changed))
+      change.platform('unknown')
+      vi.advanceTimersByTime(10_000)
+      change.platform('offline')
+      expect(withConnection(points, live)[1]).toMatchObject({ connection: 'offline', lastSeenAt })
+    })
+
+    it('forgets a camera that it stopped following', () => {
+      const onChange = vi.fn()
+      const stopWatching = watchPoints(['platform'], onChange)
+      change.platform('unknown')
+      stopWatching()
+      change.platform('unknown')
+      vi.advanceTimersByTime(60_000)
+      expect(onChange).not.toHaveBeenCalled()
+    })
+  })
+})
+
+describe('withUnknownConnection', () => {
+  it('counts no camera as online', () => {
+    const unknown = withUnknownConnection(points)
+    expect(unknown.map(({ connection }) => connection)).toEqual(['unknown', 'unknown'])
+    expect(countOnline(unknown)).toBe(0)
   })
 })

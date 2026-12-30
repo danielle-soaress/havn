@@ -13,7 +13,7 @@ function PointItem({ name, status, offlineFor }: { name: string; status: PointSt
       <span
         className={cn(
           'line-clamp-2 max-w-full text-sm leading-4.5 font-semibold text-balance',
-          status === 'offline' && 'text-muted-foreground',
+          (status === 'offline' || status === 'unknown') && 'text-muted-foreground',
         )}
       >
         {name}

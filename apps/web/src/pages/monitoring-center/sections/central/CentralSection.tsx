@@ -3,6 +3,7 @@ import type { Alert } from '@/domain/alerts/alerts.ts'
 import { locationsInUnit } from '@/domain/points/points-service.ts'
 import type { Location, Point, Unit } from '@/domain/points/points.ts'
 import PageHeader from '@/shared/components/PageHeader.tsx'
+import NoConnectionNotice from '../../components/NoConnectionNotice.tsx'
 import AlertsPanel from './components/AlertsPanel.tsx'
 import PointsPanel from './components/PointsPanel.tsx'
 import UnitSelect from '../../components/UnitSelect.tsx'
@@ -14,6 +15,7 @@ function CentralSection({
   points,
   alerts,
   operatorId,
+  connected,
   now,
   onOpenAlert,
 }: {
@@ -23,6 +25,7 @@ function CentralSection({
   points: Point[]
   alerts: Alert[]
   operatorId: string
+  connected: boolean
   now: Date
   onOpenAlert: (alert: Alert) => void
 }) {
@@ -31,6 +34,7 @@ function CentralSection({
   return (
     <>
       <PageHeader title={title}>
+        {!connected && <NoConnectionNotice />}
         <UnitSelect units={units} locations={locations} points={points} value={unitId} onChange={setUnitId} />
       </PageHeader>
       <div className="grid min-h-0 flex-1 gap-4 xl:grid-cols-[minmax(0,1fr)_20.25rem] xl:grid-rows-[minmax(0,1fr)]">

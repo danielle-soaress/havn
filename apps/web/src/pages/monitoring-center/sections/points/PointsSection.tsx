@@ -8,13 +8,24 @@ import PageHeader from '@/shared/components/PageHeader.tsx'
 import SearchFilter from '@/shared/components/filters/SearchFilter.tsx'
 import ToggleFilter from '@/shared/components/filters/ToggleFilter.tsx'
 import { formatElapsed } from '@/shared/lib/time.ts'
+import NoConnectionNotice from '../../components/NoConnectionNotice.tsx'
 import StatusIcon from '../../components/StatusIcon.tsx'
 import PointItem from '../../components/PointItem.tsx'
 import PointsLocationCard from './components/PointsLocationCard.tsx'
 import PointsUnitGroup from './components/PointsUnitGroup.tsx'
 import UnitSelect from '../../components/UnitSelect.tsx'
 
-function PointsSection({ data, alerts, now }: { data: PointsData; alerts: Alert[]; now: Date }) {
+function PointsSection({
+  data,
+  alerts,
+  connected,
+  now,
+}: {
+  data: PointsData
+  alerts: Alert[]
+  connected: boolean
+  now: Date
+}) {
   const { t } = useTranslation()
   const [query, setQuery] = useState('')
   const [unitId, setUnitId] = useState<string | null>(null)
@@ -27,7 +38,7 @@ function PointsSection({ data, alerts, now }: { data: PointsData; alerts: Alert[
 
   return (
     <>
-      <PageHeader title={t('monitoringCenter.sections.points.title')} />
+      <PageHeader title={t('monitoringCenter.sections.points.title')}>{!connected && <NoConnectionNotice />}</PageHeader>
       <div className="-mt-1 flex shrink-0 flex-wrap items-center gap-3">
         <SearchFilter
           label={t('monitoringCenter.points.search')}

@@ -45,6 +45,8 @@ export function watchConnection(pointId: string, callback: (connection: PointCon
         if (devices.length === 0) return callback('offline')
         callback(devices.some(({ state }) => state === 'watching') ? 'online' : 'paused')
       })
-      .subscribe()
+      .subscribe((status) => {
+        if (status !== 'SUBSCRIBED') callback('unknown')
+      })
   })
 }

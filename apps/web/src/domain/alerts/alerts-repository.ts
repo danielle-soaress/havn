@@ -80,10 +80,14 @@ export function subscribeToAlerts(callback: () => void): () => void {
   const channel = supabase()
     .channel(`alerts-${crypto.randomUUID()}`)
     .on('postgres_changes', { event: '*', schema: 'public', table: 'alerts' }, callback)
-    .subscribe((status) => {
-      if (status === 'SUBSCRIBED') callback()
-    })
-  return () => void supabase().removeChannel(channel)
+    .subscribe(() => callback())
+  window.addEventListener('online', callback)
+  window.addEventListener('offline', callback)
+  return () => {
+    window.removeEventListener('online', callback)
+    window.removeEventListener('offline', callback)
+    void supabase().removeChannel(channel)
+  }
 }
 
 export function subscribeToDetails(id: string, callback: () => void): () => void {

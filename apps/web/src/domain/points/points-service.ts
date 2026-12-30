@@ -12,6 +12,8 @@ import type {
   UnitInTree,
 } from './points.ts'
 
+const UNKNOWN_AFTER_MS = 10_000
+
 export function unitTree(units: Unit[], parentId: string | null = null, depth = 0): UnitInTree[] {
   return units
     .filter((unit) => unit.parentId === parentId)
@@ -116,29 +118,56 @@ export function loadPoints(): Promise<PointsData> {
   return pointsRepository.loadPoints()
 }
 
-export type LivePoints = ReadonlyMap<string, Pick<Point, 'connection' | 'lastSeenAt'>>
+export type LivePoints = ReadonlyMap<string, Pick<Point, 'connection'> & Partial<Pick<Point, 'lastSeenAt'>>>
 
 export function withConnection(points: Point[], live: LivePoints): Point[] {
   return points.map((point) => ({ ...point, ...live.get(point.id) }))
 }
 
+export function withUnknownConnection(points: Point[]): Point[] {
+  return points.map((point) => ({ ...point, connection: 'unknown' }))
+}
+
+const isThere = (connection?: PointConnection) => connection === 'online' || connection === 'paused'
+
 function changeConnection(live: LivePoints, pointId: string, connection: PointConnection): LivePoints {
   const before = live.get(pointId)
   if (!before && connection === 'offline') return live
   if (before?.connection === connection) return live
-  const lastSeenAt = connection === 'offline' ? currentTime() : null
-  return new Map(live).set(pointId, { connection, lastSeenAt })
+  const lastSeen = isThere(connection)
+    ? { lastSeenAt: null }
+    : isThere(before?.connection)
+      ? { lastSeenAt: currentTime() }
+      : undefined
+  return new Map(live).set(pointId, { ...before, ...lastSeen, connection })
 }
 
 export function watchPoints(pointIds: string[], onChange: (live: LivePoints) => void): () => void {
   let live: LivePoints = new Map()
+  let watching = true
+  const lost = new Map<string, ReturnType<typeof setTimeout>>()
+
+  const show = (id: string, connection: PointConnection) => {
+    const changed = changeConnection(live, id, connection)
+    if (changed === live) return
+    live = changed
+    onChange(live)
+  }
   const stops = pointIds.map((id) =>
     pointsRepository.watchConnection(id, (connection) => {
-      const changed = changeConnection(live, id, connection)
-      if (changed === live) return
-      live = changed
-      onChange(live)
+      if (!watching) return
+      if (connection === 'unknown') {
+        if (!lost.has(id)) lost.set(id, setTimeout(() => show(id, 'unknown'), UNKNOWN_AFTER_MS))
+        return
+      }
+      clearTimeout(lost.get(id))
+      lost.delete(id)
+      show(id, connection)
     }),
   )
-  return () => stops.forEach((stop) => stop())
+  return () => {
+    watching = false
+    lost.forEach((timer) => clearTimeout(timer))
+    stops.forEach((stop) => stop())
+  }
 }
