@@ -284,6 +284,14 @@ isOneToOne: false
             "add_alert_snapshot":
 { Args: { "captured_at": string,"evidence_hash": string,"hand_box"?: Json,"signal_id": string,"snapshot_path": string }; Returns: number
                            },
+"check_credential":
+{ Args: Record<PropertyKey, never>; Returns: {
+              "location_name": string,"point_id": string,"point_name": string
+            }[]
+                           },
+"connect_device":
+{ Args: { "node_type": string }; Returns: undefined
+                           },
 "finish_case":
 { Args: { "alert_id": string,"outcome": string }; Returns: {
               "assigned_at": string | null,
@@ -419,6 +427,11 @@ isOneToOne: false
         isOneToOne: false
         isSetofReturn: true
       } },
+"point_heartbeat":
+{ Args: Record<PropertyKey, never>; Returns: {
+              "confirmation_preset": string,"in_vehicle": boolean,"org_id": string,"point_name": string,"server_time": string
+            }[]
+                           },
 "record_emergency_call":
 { Args: { "alert_id": string,"called_number": string }; Returns: {
               "assigned_at": string | null,
