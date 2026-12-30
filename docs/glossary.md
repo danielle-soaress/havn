@@ -15,6 +15,7 @@ A new concept goes here first, before it gets a name in code.
 | **Point** | Ponto | One camera and the node that watches it, at a location, with its own account (ADR-005) | device, camera (for the entity) | `points` |
 | **Device** | Aparelho | The computer that runs one or more nodes: a laptop, desktop, mini PC or single-board computer (ADR-025) | Raspberry Pi, Pi (as the general term), microcontroller | `hardware_model` |
 | **Node** | Node | The software that watches a point's camera: the **web node** (browser) or the **Python node** | Pi node, client, agent | `node.html`, `havn_node`, `node_type` |
+| **Credential** | Credencial | The code that connects one device to one point. It works once, for 24 h, and a new one disconnects the previous device (ADR-024) | password, token, key | `create_point_credential`, `hv_pt_…` |
 | **Membership** | Vínculo | A person's role in an organization or unit, inherited below it | member | `memberships` |
 | **Admin** | Administrador | Handles alerts and manages operators, points, units, locations and the organization's settings | manager | `admin` |
 | **Operator** | Operador | Handles alerts | agent, attendant | `operator` |
@@ -68,6 +69,10 @@ What happens in each situation of the monitoring center. The times are defaults 
 | An action cannot reach the server | The alert stays as it was, and the screen says so and offers to try again. After a call, only the record is sent again: the phone does not dial twice | ADR-029 |
 | The operator signs out without connection, with an alert in hands | They stay signed in, because the alert could not return to the unit | ADR-029 |
 | The operator signs out, or stays 2 min without connection | It counts as leaving: the alert returns to the whole unit | ADR-029 |
+| The page of the web node is hidden (another tab, or minimized) | The detection pauses, and the monitoring center shows the camera as paused, not online | ADR-007 |
+| A camera is turned off or loses its connection | The monitoring center shows it as offline and for how long | ADR-007 |
+| The page of the web node opens again on the same device | It returns to the same point and camera by itself, with no credential | ADR-024 |
+| A point receives a new credential, or is disabled | The device that was connected stops watching and asks for a credential | ADR-024 |
 | The camera has no connection when it sees the signal | It keeps the alert and tries to send it again for up to 24 h (5 to 48 h, set by each organization) | ADR-009, ADR-016 |
 | The operator wants to see the place again | They ask the camera for up to 3 extra images per alert (0 to 10, set by each organization; 0 turns requests off) | ADR-016 |
 | A requested image does not arrive within 15 s | The screen says that the camera did not answer and lets the operator ask again; calling stays available | ADR-016 |
