@@ -1,3 +1,5 @@
+import { deviceTime } from '@/shared/lib/clock.ts'
+
 const MAX_WIDTH = 1280
 const JPEG_QUALITY = 0.8
 
@@ -8,7 +10,7 @@ export interface CapturedSnapshot {
 }
 
 export async function captureSnapshot(video: HTMLVideoElement, canvas: HTMLCanvasElement): Promise<CapturedSnapshot | null> {
-  const capturedAt = Date.now()
+  const capturedAt = deviceTime()
   if (video.videoWidth === 0) return null
   const scale = Math.min(1, MAX_WIDTH / video.videoWidth)
   canvas.width = Math.round(video.videoWidth * scale)

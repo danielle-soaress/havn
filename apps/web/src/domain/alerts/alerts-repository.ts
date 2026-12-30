@@ -1,4 +1,4 @@
-import { adjustClock, currentTime } from '@/shared/lib/clock.ts'
+import { adjustClock, currentTime, deviceTime } from '@/shared/lib/clock.ts'
 import { supabase } from '@/shared/lib/supabase.ts'
 import type { Tables } from '@/shared/lib/database.types.ts'
 import type { Alert, AlertDetails, AlertEvent, AlertEventType, AlertOutcome, Snapshot } from './alerts.ts'
@@ -33,7 +33,7 @@ const timeout = () => AbortSignal.timeout(TIMEOUT_MS)
 export { currentTime }
 
 export async function syncClock(): Promise<void> {
-  const askedAt = Date.now()
+  const askedAt = deviceTime()
   const { data } = await supabase().rpc('server_time').abortSignal(timeout()).throwOnError()
   adjustClock(new Date(data), askedAt)
 }

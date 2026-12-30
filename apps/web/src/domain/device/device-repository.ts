@@ -1,6 +1,6 @@
 import type { Preset } from '@havn/sfh-detector'
 import { isAuthRetryableFetchError, type SupabaseClient } from '@supabase/supabase-js'
-import { adjustClock } from '@/shared/lib/clock.ts'
+import { adjustClock, deviceTime } from '@/shared/lib/clock.ts'
 import type { Database } from '@/shared/lib/database.types.ts'
 import { openPresence } from '@/shared/lib/presence.ts'
 import { createSupabase } from '@/shared/lib/supabase.ts'
@@ -63,7 +63,7 @@ export async function closePointSession(): Promise<void> {
 }
 
 export async function reportAlive(): Promise<PointReport> {
-  const askedAt = Date.now()
+  const askedAt = deviceTime()
   const { data } = await pointSupabase().rpc('point_heartbeat').single().throwOnError()
   adjustClock(new Date(data.server_time), askedAt)
   return {
