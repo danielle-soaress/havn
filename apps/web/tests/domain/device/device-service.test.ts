@@ -1,8 +1,16 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import * as deviceRepository from '@/domain/device/device-repository'
-import { changeCamera, checkCredential, connectDevice, pointUsingCamera, stayConnected } from '@/domain/device/device-service'
+import {
+  changeCamera,
+  checkCredential,
+  connectDevice,
+  pointReport,
+  pointUsingCamera,
+  stayConnected,
+} from '@/domain/device/device-service'
 import type { PointReport, SavedPoint } from '@/domain/device/device'
 import { savedPoints, savePoint } from '@/domain/device/saved-points'
+import { adjustClock } from '@/shared/lib/clock'
 
 vi.mock('@/domain/device/device-repository')
 
@@ -133,5 +141,21 @@ describe('stayConnected', () => {
     await vi.advanceTimersByTimeAsync(0)
     expect(on.disconnect).toHaveBeenCalledOnce()
     expect(savedPoints()).toEqual([])
+  })
+})
+
+describe('pointReport', () => {
+  afterEach(() => vi.useRealTimers())
+
+  it('asks the server for the time again when the clock of the device changed', async () => {
+    vi.useFakeTimers({ now: 0 })
+    adjustClock(new Date(0), 0)
+    await pointReport()
+    repository.reportAlive.mockClear()
+    await pointReport()
+    expect(repository.reportAlive).not.toHaveBeenCalled()
+    vi.setSystemTime(600_000)
+    await pointReport()
+    expect(repository.reportAlive).toHaveBeenCalledOnce()
   })
 })

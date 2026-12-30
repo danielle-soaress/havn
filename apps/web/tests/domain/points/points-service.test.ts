@@ -14,6 +14,7 @@ import {
   type LivePoints,
 } from '@/domain/points/points-service'
 import type { Location, Point, PointConnection, PointsData, Unit } from '@/domain/points/points'
+import { currentTime } from '@/shared/lib/clock'
 
 vi.mock('@/domain/points/points-repository')
 
@@ -153,7 +154,7 @@ describe('watchPoints', () => {
   it('remembers when a camera left', () => {
     watchPoints(['platform'], (changed) => (live = changed))
     change.platform('online')
-    const before = Date.now()
+    const before = currentTime().getTime()
     change.platform('offline')
     const [, platform] = withConnection(points, live)
     expect(platform.connection).toBe('offline')

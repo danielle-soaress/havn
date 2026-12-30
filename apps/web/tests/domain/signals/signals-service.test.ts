@@ -59,6 +59,16 @@ describe('watchForSignals', () => {
     watch.stop()
   })
 
+  it('sends the time of the signal even when the system corrects the clock of the device', async () => {
+    const watch = watchForSignals('front', capture, () => null)
+    await vi.advanceTimersByTimeAsync(10_000)
+    vi.setSystemTime(600_000)
+    watch.confirm(handBox, 'standard', '0.2.0')
+    await vi.advanceTimersByTimeAsync(0)
+    expect(repository.submitSignal.mock.calls[0][1].detectedAt).toBe(10_000)
+    watch.stop()
+  })
+
   it('keeps trying with the same signal until the internet returns', async () => {
     repository.submitSignal.mockRejectedValueOnce(new TypeError('Failed to fetch'))
     const watch = watchForSignals('front', capture, () => null)

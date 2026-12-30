@@ -1,4 +1,5 @@
 import type { HandBox, Preset } from '@havn/sfh-detector'
+import { deviceTime } from '@/shared/lib/clock.ts'
 import type { CapturedSnapshot } from '../detection/snapshot.ts'
 import { pointReport } from '../device/device-service.ts'
 import * as signalsRepository from './signals-repository.ts'
@@ -43,7 +44,7 @@ async function keepTrying(
   send: () => Promise<void>,
   { until, isRefused, disconnected }: { until: number; isRefused?: (code: string) => boolean; disconnected: AbortSignal },
 ): Promise<boolean> {
-  for (let attempt = 0; Date.now() < until && !disconnected.aborted; attempt += 1) {
+  for (let attempt = 0; deviceTime() < until && !disconnected.aborted; attempt += 1) {
     try {
       await send()
       return true
@@ -107,7 +108,7 @@ export function watchForSignals(pointId: string, capture: Capture, position: () 
       .toReversed()
 
   const confirm = async (handBox: HandBox, preset: Preset, rulesVersion: string) => {
-    const detectedAt = Date.now()
+    const detectedAt = deviceTime()
     const inBurst = detectedAt < burstUntil
     const captured = capture().catch(() => null)
     const before = inBurst ? [] : lastImagesBefore(detectedAt).map((snapshot) => Promise.resolve(snapshot))

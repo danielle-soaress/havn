@@ -1,3 +1,4 @@
+import { clockChanged } from '@/shared/lib/clock.ts'
 import { SUPABASE_CONFIGURED } from '@/shared/lib/supabase.ts'
 import * as deviceRepository from './device-repository.ts'
 import type { CredentialFailure, CredentialPoint, PointReport, SavedPoint, WatchState } from './device.ts'
@@ -76,7 +77,7 @@ export function changeCamera(point: SavedPoint, cameraId: string): SavedPoint {
 }
 
 export async function pointReport(): Promise<PointReport> {
-  report ??= await deviceRepository.reportAlive()
+  if (!report || clockChanged()) report = await deviceRepository.reportAlive()
   return report
 }
 
