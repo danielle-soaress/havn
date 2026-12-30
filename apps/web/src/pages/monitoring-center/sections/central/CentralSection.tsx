@@ -17,6 +17,7 @@ function CentralSection({
   operatorId,
   connected,
   now,
+  addCameraHref,
   onOpenAlert,
 }: {
   title: string
@@ -27,6 +28,7 @@ function CentralSection({
   operatorId: string
   connected: boolean
   now: Date
+  addCameraHref?: string
   onOpenAlert: (alert: Alert) => void
 }) {
   const [unitId, setUnitId] = useState<string | null>(null)
@@ -45,6 +47,7 @@ function CentralSection({
           points={points}
           alerts={alerts}
           now={now}
+          addCameraHref={addCameraHref}
         />
         <AlertsPanel
           className="max-xl:order-first"

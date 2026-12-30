@@ -2,6 +2,7 @@ import { loadSignedInUser } from '@/domain/accounts/accounts-service.ts'
 import type { SignedInUser } from '@/domain/accounts/accounts.ts'
 import { hasOpenAlerts, loadAlerts } from '@/domain/alerts/alerts-service.ts'
 import type { Alert } from '@/domain/alerts/alerts.ts'
+import { needsPin } from '@/domain/pin/pin-service.ts'
 import { isPointInUnits, loadPoints } from '@/domain/points/points-service.ts'
 import type { PointsData } from '@/domain/points/points.ts'
 import { links } from '@/shared/lib/links.ts'
@@ -35,13 +36,14 @@ export async function placeAlerts(
   }
 }
 
-export async function loadCenter(): Promise<Center | null> {
+export async function loadCenter(): Promise<Center | 'needs-pin' | null> {
   try {
     const user = await loadSignedInUser()
     if (!user) {
       goToSignIn()
       return await new Promise<never>(() => {})
     }
+    if (await needsPin(user)) return 'needs-pin'
     const [pointsData, alerts] = await Promise.all([loadPoints(), loadAlerts()])
     return { user, ...(await placeAlerts(alerts, user, pointsData)) }
   } catch {

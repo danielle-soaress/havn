@@ -4,9 +4,12 @@ export interface Unit {
   parentId: string | null
 }
 
+export type LocationType = 'vehicle' | 'fixed_site' | 'remote'
+
 export interface Location {
   id: string
   name: string
+  type: LocationType
   unitId: string | null
   address?: string
 }
@@ -40,6 +43,26 @@ export interface PointsFilter {
   query?: string
   only?: (point: Point) => boolean
 }
+
+export interface NewLocation {
+  name: string
+  type: LocationType
+  unitId: string | null
+  address: string
+}
+
+export type NewPoint = Pick<Point, 'id' | 'name'>
+
+export type AddPointsFailure = 'name-taken' | 'demo-limit' | 'refused' | 'unavailable'
+
+export interface Credential {
+  pointId: string
+  code: string
+}
+
+export type PinRefusal = 'wrong' | 'locked' | 'missing'
+
+export type CredentialFailure = `${PinRefusal}-pin` | 'open-alert' | 'refused' | 'unavailable'
 
 export interface PointsData {
   units: Unit[]

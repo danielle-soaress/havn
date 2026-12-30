@@ -11,6 +11,7 @@ import AlertArrivalDialog from './components/AlertArrivalDialog.tsx'
 import AlertPage from './components/AlertPage.tsx'
 import CentralSection from './sections/central/CentralSection.tsx'
 import CaseCameras from './components/CaseCameras.tsx'
+import CreatePin from './components/CreatePin.tsx'
 import EnableWarningsDialog from './components/EnableWarningsDialog.tsx'
 import LoadFailed from './components/LoadFailed.tsx'
 import Loading from './components/Loading.tsx'
@@ -36,7 +37,7 @@ function MonitoringCenter() {
 
   return (
     <Suspense fallback={<Loading />}>
-      <CenterOrFailure center={center} onSignOut={signOut} onRetry={() => setCenter(loadCenter())} />
+      <CenterOrFailure center={center} onSignOut={signOut} onReload={() => setCenter(loadCenter())} />
     </Suspense>
   )
 }
@@ -44,14 +45,16 @@ function MonitoringCenter() {
 function CenterOrFailure({
   center,
   onSignOut,
-  onRetry,
+  onReload,
 }: {
-  center: Promise<Center | null>
+  center: Promise<Center | 'needs-pin' | null>
   onSignOut: () => void
-  onRetry: () => void
+  onReload: () => void
 }) {
   const loaded = use(center)
-  return loaded ? <LoadedMonitoringCenter {...loaded} onSignOut={onSignOut} /> : <LoadFailed onRetry={onRetry} />
+  if (!loaded) return <LoadFailed onRetry={onReload} />
+  if (loaded === 'needs-pin') return <CreatePin onCreated={onReload} onSignOut={onSignOut} />
+  return <LoadedMonitoringCenter {...loaded} onSignOut={onSignOut} />
 }
 
 function LoadedMonitoringCenter({
@@ -208,10 +211,17 @@ function LoadedMonitoringCenter({
             operatorId={user.id}
             connected={connected}
             now={now}
+            addCameraHref={sectionsFor(user.role).includes('points') ? '#points' : undefined}
             onOpenAlert={(alert) => void openAlert(alert)}
           />
         ) : current === 'points' ? (
-          <PointsSection data={pointsData} alerts={alerts} connected={connected} now={now} />
+          <PointsSection
+            data={pointsData}
+            alerts={alerts}
+            connected={connected}
+            now={now}
+            onAdded={() => void actions.reloadPoints()}
+          />
         ) : current === 'settings' ? (
           <SettingsSection userId={user.id} />
         ) : null}

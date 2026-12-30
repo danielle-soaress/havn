@@ -1,13 +1,13 @@
 import { openPresence } from '@/shared/lib/presence.ts'
 import { supabase } from '@/shared/lib/supabase.ts'
-import type { PointConnection, PointsData } from './points.ts'
+import type { Credential, LocationType, NewLocation, NewPoint, PinRefusal, PointConnection, PointsData } from './points.ts'
 
 export async function loadPoints(): Promise<PointsData> {
   const [units, locations, points] = await Promise.all([
     supabase().from('units').select('id, name, parent_id').is('archived_at', null).order('name').throwOnError(),
     supabase()
       .from('locations')
-      .select('id, name, unit_id, address')
+      .select('id, name, location_type, unit_id, address')
       .is('archived_at', null)
       .order('name')
       .throwOnError(),
@@ -21,9 +21,10 @@ export async function loadPoints(): Promise<PointsData> {
 
   return {
     units: units.data.map(({ id, name, parent_id }) => ({ id, name, parentId: parent_id })),
-    locations: locations.data.map(({ id, name, unit_id, address }) => ({
+    locations: locations.data.map(({ id, name, location_type, unit_id, address }) => ({
       id,
       name,
+      type: location_type as LocationType,
       unitId: unit_id,
       address: address ?? undefined,
     })),
@@ -35,6 +36,38 @@ export async function loadPoints(): Promise<PointsData> {
       lastSeenAt: last_seen_at === null ? null : new Date(last_seen_at),
     })),
   }
+}
+
+const toNewPoint = ({ point_id, point_name }: { point_id: string; point_name: string }): NewPoint => ({
+  id: point_id,
+  name: point_name,
+})
+
+export async function addLocation(location: NewLocation, pointNames: string[]): Promise<NewPoint[]> {
+  const { data } = await supabase()
+    .rpc('add_location', {
+      location_name: location.name,
+      location_type: location.type,
+      point_names: pointNames,
+      unit_id: location.unitId ?? undefined,
+      address: location.address || undefined,
+    })
+    .throwOnError()
+  return data.map(toNewPoint)
+}
+
+export async function addPoints(locationId: string, pointNames: string[]): Promise<NewPoint[]> {
+  const { data } = await supabase()
+    .rpc('add_points', { location_id: locationId, point_names: pointNames })
+    .throwOnError()
+  return data.map(toNewPoint)
+}
+
+export async function createCredentials(pin: string, pointIds: string[]): Promise<Credential[] | PinRefusal> {
+  const { data } = await supabase().rpc('create_credentials', { pin, point_ids: pointIds }).throwOnError()
+  const refusal = data.find(({ pin_answer }) => pin_answer !== 'correct')
+  if (refusal) return refusal.pin_answer as PinRefusal
+  return data.map(({ point_id, credential }) => ({ pointId: point_id, code: credential }))
 }
 
 export function watchConnection(pointId: string, callback: (connection: PointConnection) => void): () => void {

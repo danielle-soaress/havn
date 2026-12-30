@@ -16,6 +16,7 @@
     "signUpDemo": "Criar conta de demonstração",
     "signUpOrganization": "Cadastrar minha empresa",
     "viewOnGitHub": "Ver no GitHub",
+    "step": "{{step}} de {{total}}",
     "timeZones": {
       "America/Noronha": "América/Noronha (UTC−2)",
       "America/Sao_Paulo": "América/São Paulo (UTC−3)",
@@ -250,6 +251,21 @@
       "text": "Verifique a internet e tente de novo. Enquanto isso, os alertas não aparecem neste computador.",
       "retry": "Tentar de novo"
     },
+    "createPin": {
+      "title": "Crie seu PIN",
+      "text": "A Havn pede o PIN antes de gerar a credencial de uma câmera. Ele é só seu.",
+      "pin": "Seis números",
+      "hint": "Evite datas e sequências, como 123456.",
+      "repeat": "Repita o PIN",
+      "submit": "Criar PIN e entrar",
+      "submitting": "Criando PIN…",
+      "different": "Os dois não são iguais. Digite de novo.",
+      "failures": {
+        "easy-pin": "Esse PIN é fácil de adivinhar. Escolha outro.",
+        "already-created": "Você já criou um PIN em outra janela. Recarregue esta página.",
+        "unavailable": "Não foi possível criar o PIN agora. Verifique a internet e tente de novo."
+      }
+    },
     "notices": {
       "new": "Novo alerta",
       "unanswered": "Ninguém atendeu",
@@ -343,11 +359,137 @@
       "search": "Buscar câmera ou local",
       "clearSearch": "Limpar busca",
       "noUnit": "Sem unidade",
-      "noLocations": "Nenhum local cadastrado ainda.",
       "notFound": "Nenhuma câmera ou local encontrado.",
       "locationCount_zero": "nenhum local",
       "locationCount_one": "{{count}} local",
-      "locationCount_other": "{{count}} locais"
+      "locationCount_other": "{{count}} locais",
+      "noCameras": "Nenhuma câmera cadastrada ainda.",
+      "add": {
+        "action": "Adicionar",
+        "first": "Adicionar câmera",
+        "toLocation": "Adicionar câmera em {{name}}",
+        "placeQuestion": "Onde você quer colocar a Havn?",
+        "place": "O lugar",
+        "types": {
+          "vehicle": {
+            "title": "Em um veículo",
+            "text": "Ônibus, vagão, van",
+            "name": "Como você chama este veículo?",
+            "placeholder": "Ex.: Ônibus 2041",
+            "hint": "O nome que a equipe já usa."
+          },
+          "fixed_site": {
+            "title": "Em um lugar fixo",
+            "text": "Loja, terminal, escola",
+            "name": "Como você chama este lugar?",
+            "placeholder": "Ex.: Terminal Central",
+            "hint": "O nome que a equipe já usa."
+          },
+          "remote": {
+            "title": "Em outro lugar",
+            "text": "Casa ou trabalho remoto. Não guardamos o endereço.",
+            "name": "Como você chama este lugar?",
+            "placeholder": "Ex.: Home office da Ana",
+            "hint": "Só o nome. Não guardamos o endereço."
+          }
+        },
+        "unit": "Unidade",
+        "noUnit": "Sem unidade",
+        "address": "Endereço",
+        "addressHint": "A central mostra o endereço na hora de chamar ajuda.",
+        "locationTaken": "Já existe um local com esse nome nesta unidade.",
+        "continue": "Continuar",
+        "cameras": "As câmeras",
+        "whereCameras": "Onde elas ficam?",
+        "whereCamerasHint": "Escolha abaixo onde as câmeras ficam.",
+        "suggestions": {
+          "vehicle": {
+            "front": {
+              "label": "Dianteira",
+              "name": "Câmera dianteira"
+            },
+            "rear": {
+              "label": "Traseira",
+              "name": "Câmera traseira"
+            },
+            "middle": {
+              "label": "Meio",
+              "name": "Câmera do meio"
+            }
+          },
+          "fixed_site": {
+            "front": {
+              "label": "Entrada",
+              "name": "Câmera da entrada"
+            },
+            "rear": {
+              "label": "Caixa",
+              "name": "Câmera do caixa"
+            },
+            "middle": {
+              "label": "Corredor",
+              "name": "Câmera do corredor"
+            }
+          },
+          "remote": {
+            "front": {
+              "label": "Computador",
+              "name": "Câmera do computador"
+            },
+            "rear": {
+              "label": "Porta",
+              "name": "Câmera da porta"
+            },
+            "middle": {
+              "label": "Sala",
+              "name": "Câmera da sala"
+            }
+          }
+        },
+        "otherName": "Outro nome",
+        "otherNamePlaceholder": "Ex.: Catraca",
+        "addName": "Adicionar",
+        "cameraTaken": "Já existe uma câmera com esse nome aqui.",
+        "save": "Salvar e continuar",
+        "saving": "Salvando…",
+        "failures": {
+          "name-taken": "Já existe um local ou uma câmera com esse nome.",
+          "demo-limit": "Essas câmeras passam do limite da conta de demonstração.",
+          "refused": "Não foi possível salvar. Recarregue a página e tente de novo.",
+          "unavailable": "Não foi possível salvar agora. Verifique a internet e tente de novo."
+        }
+      },
+      "connect": {
+        "action": "Conectar",
+        "actionFor": "Conectar {{name}}",
+        "title": "Conectar",
+        "pinText": "A credencial liga um aparelho a uma câmera. Para gerar, confirme que é você.",
+        "replaceText": "Se o aparelho desta câmera só está desligado, basta ligar de novo. Uma credencial nova desconecta o aparelho atual.",
+        "pin": "Seu PIN de administrador",
+        "pinHint": "Seu nome e o horário ficam registrados.",
+        "generate_one": "Gerar credencial",
+        "generate_other": "Gerar credenciais",
+        "generating": "Gerando…",
+        "later": "Conectar depois",
+        "done": "Concluir",
+        "text": "Abra a <page>página da câmera</page> no aparelho que vai ficar no local e cole a credencial.",
+        "waiting": "Aguardando conexão",
+        "connected": "Conectada",
+        "copy": "Copiar",
+        "copyFor": "Copiar a credencial de {{name}}",
+        "copied": "Copiada",
+        "copyFailed": "O navegador não deixou copiar",
+        "secret": "Trate como uma senha. Vale por 24 h, para um aparelho só, e some ao fechar.",
+        "keepOpen": "Pronto. Deixe a página da câmera aberta e visível para reconhecer o sinal.",
+        "failures": {
+          "wrong-pin": "PIN errado. Depois de cinco erros, ele fica bloqueado por 15 minutos.",
+          "locked-pin": "Foram cinco erros. Espere 15 minutos e tente de novo.",
+          "missing-pin": "Você ainda não criou o seu PIN. Recarregue a página.",
+          "open-alert": "Esta câmera tem um alerta aberto. Encerre o alerta antes.",
+          "refused": "Não foi possível gerar. Recarregue a página e tente de novo.",
+          "unavailable": "Não foi possível gerar agora. Verifique a internet e tente de novo."
+        }
+      }
     },
     "alerts": {
       "title": "Alertas",
@@ -550,7 +692,6 @@
   },
   "node": {
     "connect": {
-      "step": "{{step}} de {{total}}",
       "title": "Conectar este aparelho",
       "text": "Cole a credencial que o administrador copiou em Pontos.",
       "disconnected": "Este aparelho foi desconectado da câmera. Para voltar a usar, cole uma nova credencial.",
