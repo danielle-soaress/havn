@@ -1,7 +1,7 @@
 import { MapPinIcon, PlusIcon } from '@phosphor-icons/react'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { pointStatus } from '@/domain/alerts/alerts-service.ts'
+import { interruptionDuringAlert, isPointIn, pointStatus } from '@/domain/alerts/alerts-service.ts'
 import type { Alert, PointStatus } from '@/domain/alerts/alerts.ts'
 import { countOnline, pointsInLocations } from '@/domain/points/points-service.ts'
 import type { Location, Point, Unit } from '@/domain/points/points.ts'
@@ -56,8 +56,7 @@ function PointsPanel({
       location,
       unitName: units.find((unit) => unit.id === location.unitId)?.name,
       points: pointsInLocations(shownPoints, [location])
-        .map((point) => ({ point, status: pointStatus(point, alerts) }))
-        .filter((item) => status === ALL || item.status === status),
+        .filter((point) => status === ALL || isPointIn(status, point, alerts)),
     }))
     .filter((group) => group.points.length > 0)
 
@@ -97,13 +96,14 @@ function PointsPanel({
         <div className="no-scrollbar relative mt-1 flex min-h-0 flex-1 flex-col gap-3 focus-ring rounded-t-tile xl:overflow-y-auto xl:mask-b-from-[calc(100%-3.5rem)] xl:pb-6">
           {groups.map((group) => (
             <LocationCard key={group.location.id} name={group.location.name} unitName={group.unitName}>
-              {group.points.map((item) => (
+              {group.points.map((point) => (
                 <PointItem
-                  key={item.point.id}
-                  name={item.point.name}
-                  status={item.status}
+                  key={point.id}
+                  name={point.name}
+                  status={pointStatus(point, alerts)}
+                  interruption={interruptionDuringAlert(point, alerts)}
                   offlineFor={
-                    item.status === 'offline' && item.point.lastSeenAt ? formatElapsed(item.point.lastSeenAt, now) : undefined
+                    point.connection === 'offline' && point.lastSeenAt ? formatElapsed(point.lastSeenAt, now) : undefined
                   }
                 />
               ))}

@@ -75,6 +75,7 @@ What happens in each situation of the monitoring center. The times are defaults 
 | The detector does not load, or stops working | The camera page says so and loads it again every 10 s. Until it works, the monitoring center shows the camera as offline | ADR-007 |
 | The computer of the monitoring center loses its connection | After two failed tries, the page and the tab title say that alerts do not arrive there, and every camera shows as unknown, not online. It keeps trying every 5 s | ADR-007, ADR-016 |
 | A camera is turned off or loses its connection | The monitoring center shows it as offline and for how long | ADR-007 |
+| A camera goes offline, pauses or becomes unknown while its alert is new or being handled | Its icon keeps showing the alert, with a small mark for the connection. The offline and paused filters find it too | ADR-007 |
 | The page of the web node opens again on the same device | It returns to the same point and camera by itself, with no credential | ADR-024 |
 | An admin without a PIN opens the monitoring center | They create the PIN before anything else, but alerts ring there too. While an alert is waiting or in their hands, the monitoring center opens, and the PIN is asked again afterwards | ADR-024 |
 | An admin gets the PIN wrong five times in a row | No credential can be generated for 15 min; the camera stays saved and can be connected later | ADR-024 |
