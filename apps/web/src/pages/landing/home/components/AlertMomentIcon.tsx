@@ -18,12 +18,24 @@ const icons = {
   ),
   confirmation: (
     <>
-      <SecurityCameraIcon weight="light" className="alert-camera" />
-      <CheckCircleIcon weight="fill" className="alert-check" />
+      <span className="alert-camera">
+        <SecurityCameraIcon weight="light" />
+      </span>
+      <span className="alert-check">
+        <CheckCircleIcon weight="fill" />
+      </span>
     </>
   ),
-  alert: <BellRingingIcon weight="light" className="alert-bell" />,
-  response: <AmbulanceIcon weight="light" className="alert-ambulance" />,
+  alert: (
+    <span className="alert-bell">
+      <BellRingingIcon weight="light" />
+    </span>
+  ),
+  response: (
+    <span className="alert-ambulance">
+      <AmbulanceIcon weight="light" />
+    </span>
+  ),
 }
 
 function AlertMomentIcon({ moment }: { moment: AlertMoment }) {

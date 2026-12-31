@@ -1,0 +1,55 @@
+.closing-wing,
+.rising-wings {
+  transform-origin: 50% 43.24%;
+}
+
+.rising-butterfly {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .great-butterfly {
+    animation: great-butterfly 5s ease-in-out infinite;
+  }
+
+  .great-butterfly .closing-wing {
+    animation: closing-wing 5s ease-in-out infinite;
+  }
+
+  .rising-butterfly {
+    animation: rising-butterfly var(--flight) linear var(--start) infinite;
+  }
+
+  .rising-wings {
+    animation: closing-wing 0.7s ease-in-out infinite;
+  }
+}
+
+@keyframes closing-wing {
+  50% {
+    transform: scaleX(0.72);
+  }
+}
+
+@keyframes great-butterfly {
+  50% {
+    transform: translateY(-0.875rem);
+  }
+}
+
+@keyframes rising-butterfly {
+  0% {
+    opacity: 0;
+    scale: 0.5;
+    translate: 0 0;
+  }
+  12%,
+  80% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    scale: 1;
+    translate: var(--away) -38.75rem;
+  }
+}

@@ -1,27 +1,26 @@
 import { useTranslation } from 'react-i18next'
-import Button from '@/shared/components/Button.tsx'
 import SectionTitle from '@/pages/landing/components/SectionTitle.tsx'
 import SiteContainer from '@/pages/landing/components/SiteContainer.tsx'
+import Button from '@/shared/components/Button.tsx'
 import { links } from '@/shared/lib/links.ts'
-import FloatingButterflies from './FloatingButterflies.tsx'
+import LiveCenter from './LiveCenter.tsx'
 
 function SolutionSection() {
   const { t } = useTranslation()
   return (
-    <section className="relative isolate py-20 lg:flex lg:min-h-svh lg:flex-col lg:justify-center lg:py-12">
-      <FloatingButterflies />
-      <SiteContainer className="flex max-w-206 flex-col items-center gap-6 text-center">
-        <SectionTitle>{t('landing.home.solution.title')}</SectionTitle>
-        <p className="text-base text-muted-foreground lg:text-lg">
+    <section className="flex flex-col gap-10 py-16 lg:gap-16 lg:py-24">
+      <SiteContainer className="flex max-w-240 flex-col items-center gap-6 text-center">
+        <SectionTitle className="text-balance">{t('landing.home.solution.title')}</SectionTitle>
+        <p className="max-w-155 text-base text-balance text-muted-foreground lg:text-lg">
           {t('landing.home.solution.text')}
-        </p>
-        <p className="text-xl leading-snug font-semibold text-brand-light lg:text-2xl">
-          {t('common.callToAction')}
         </p>
         <Button href={links.useOrganizations} variant="soft">
           {t('landing.home.solution.action')}
         </Button>
       </SiteContainer>
+      <div className="mx-auto w-full max-w-480 px-3 md:px-6">
+        <LiveCenter />
+      </div>
     </section>
   )
 }

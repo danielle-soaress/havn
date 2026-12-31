@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
 import { Trans, useTranslation } from 'react-i18next'
 import { cn } from '@/shared/lib/utils.ts'
+import { reducedMotion } from '@/pages/landing/lib/reducedMotion.ts'
 
 const CHARACTER_MS = 38
-const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
 function FounderQuote() {
   const { t } = useTranslation()
@@ -37,8 +37,8 @@ function FounderQuote() {
   }, [quote.length])
 
   return (
-    <figure ref={ref} className="flex flex-col gap-4 border-l-3 border-brand pl-6">
-      <blockquote className="text-xl leading-snug font-semibold text-brand-light lg:text-2xl">
+    <figure ref={ref} className="flex flex-col gap-5">
+      <blockquote className="text-2xl leading-snug font-semibold text-balance text-brand-light lg:text-[2rem] lg:leading-[1.25]">
         <span className="sr-only">{quote}</span>
         <span aria-hidden>
           {quote.slice(0, typed)}
@@ -48,7 +48,7 @@ function FounderQuote() {
       </blockquote>
       <figcaption
         className={cn(
-          'text-sm leading-snug text-muted-foreground transition-opacity duration-700',
+          'text-base leading-snug text-muted-foreground transition-opacity duration-700',
           done ? 'opacity-100' : 'opacity-0',
         )}
       >

@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 import i18n from '@/shared/i18n/i18n.ts'
+import { reducedMotion } from '@/pages/landing/lib/reducedMotion.ts'
 
 const DURATION_MS = 1800
-const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
 function formatPercent(value: number, decimals: number) {
   return `${value.toLocaleString(i18n.language, { minimumFractionDigits: decimals, maximumFractionDigits: decimals })}%`

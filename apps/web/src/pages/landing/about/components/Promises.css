@@ -1,0 +1,127 @@
+.dropped-word-line {
+  position: absolute;
+  top: 52%;
+  left: -0.12em;
+  width: calc(100% + 0.24em);
+  height: 0.11em;
+  border-radius: 1em;
+  background: var(--brand-ground);
+  transform-origin: left center;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .closing-lock {
+    animation: closing-lock 4s ease-in-out infinite;
+  }
+
+  .seen-hand {
+    animation: seen-hand 4s ease-in-out infinite;
+  }
+
+  .dropped-word {
+    animation: dropped-word 7s ease-out infinite both;
+  }
+
+  .dropped-word-line {
+    animation: dropped-word-line 7s cubic-bezier(0.16, 1, 0.3, 1) infinite both;
+  }
+
+  .dropped-word:nth-child(2),
+  .dropped-word:nth-child(2) > .dropped-word-line {
+    animation-delay: 0.7s;
+  }
+
+  .dropped-word:nth-child(3),
+  .dropped-word:nth-child(3) > .dropped-word-line {
+    animation-delay: 1.4s;
+  }
+
+  .arriving-line {
+    animation: arriving-line 8s ease-out infinite both;
+  }
+
+  .arriving-line:nth-child(2) {
+    animation-delay: 0.1s;
+  }
+
+  .arriving-line:nth-child(3) {
+    animation-delay: 1.2s;
+  }
+
+  .arriving-line:nth-child(4) {
+    animation-delay: 2s;
+  }
+
+  .arriving-line:nth-child(5) {
+    animation-delay: 2.8s;
+  }
+}
+
+@keyframes closing-lock {
+  0%,
+  70%,
+  100% {
+    transform: none;
+  }
+  78% {
+    transform: scale(1.35) rotate(-10deg);
+  }
+  86% {
+    transform: scale(1.35) rotate(10deg);
+  }
+}
+
+@keyframes seen-hand {
+  50% {
+    transform: scale(1.05);
+  }
+}
+
+@keyframes dropped-word {
+  0%,
+  12% {
+    opacity: 1;
+  }
+  22%,
+  78% {
+    opacity: 0.45;
+  }
+  88%,
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes dropped-word-line {
+  0%,
+  10% {
+    transform: scaleX(0);
+  }
+  22%,
+  78% {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+  86%,
+  100% {
+    opacity: 0;
+    transform: scaleX(1);
+  }
+}
+
+@keyframes arriving-line {
+  0% {
+    opacity: 0;
+    translate: -8px 0;
+  }
+  5%,
+  62% {
+    opacity: 1;
+    translate: 0 0;
+  }
+  66%,
+  100% {
+    opacity: 0;
+    translate: 0 0;
+  }
+}

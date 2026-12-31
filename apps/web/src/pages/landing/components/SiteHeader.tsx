@@ -7,9 +7,9 @@ import { links } from '@/shared/lib/links.ts'
 import { cn } from '@/shared/lib/utils.ts'
 import Button from '@/shared/components/Button.tsx'
 
-export type SitePageName = 'home' | 'about' | 'contribute' | 'use'
+export type SitePageName = 'home' | 'pitch' | 'about' | 'contribute' | 'use'
 
-const pages: SitePageName[] = ['home', 'about', 'contribute', 'use']
+const pages: SitePageName[] = ['home', 'pitch', 'contribute', 'use']
 
 const focusRing = 'focus-ring rounded-focus focus-visible:ring-offset-4 focus-visible:ring-offset-background'
 

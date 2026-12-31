@@ -5,7 +5,8 @@ The Havn website: React + TypeScript on Vite, with one page per part ([ADR-001](
 | Page | Entry | Code |
 |---|---|---|
 | Landing | `index.html` | `src/pages/landing/home/` |
-| About | `about.html` | `src/pages/landing/about/` |
+| Pitch (temporary) | `pitch.html` | `src/pages/landing/pitch/` |
+| About (hidden for now, no link leads to it) | `about.html` | `src/pages/landing/about/` |
 | Contribute | `contribute.html` | `src/pages/landing/contribute/` |
 | Use Havn | `use.html` | `src/pages/landing/use/` |
 | Sign in | `sign-in.html` | `src/pages/access/sign-in/` |
