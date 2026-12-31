@@ -1,12 +1,14 @@
-import { describe, expect, it } from 'vitest'
+import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { rules } from '@/domain/rules'
-import {
-  findLimitErrors,
-  loadSettings,
-  saveAlertSettings,
-  saveOrganization,
-} from '@/domain/settings/settings-service'
+import * as settingsRepository from '@/domain/settings/settings-repository'
+import { findLimitErrors, saveAlertSettings, saveOrganization } from '@/domain/settings/settings-service'
 import type { AlertLimit, AlertLimits } from '@/domain/settings/settings'
+
+vi.mock('@/domain/settings/settings-repository')
+
+const repository = vi.mocked(settingsRepository)
+
+beforeEach(() => vi.resetAllMocks())
 
 const limits: AlertLimits = {
   alertRepeatMinutes: 3,
@@ -48,22 +50,26 @@ describe('findLimitErrors', () => {
 })
 
 describe('saving', () => {
-  it('keeps what was saved, without spaces around the names', async () => {
-    const { organization } = await loadSettings()
-    await saveOrganization({
-      ...organization,
-      name: '  Metro Line  ',
-      displayLabels: { ...organization.displayLabels, vehicle: ' Train ' },
+  const displayLabels = { firstUnit: 'Garage', secondUnit: 'Line', vehicle: ' Train ', fixedSite: 'Station', remote: 'Remote' }
+
+  it('sends the names without spaces around them, and returns what was saved', async () => {
+    const saved = await saveOrganization({ name: '  Metro Line  ', timeZone: 'America/Manaus', displayLabels })
+    expect(saved).toEqual({
+      name: 'Metro Line',
+      timeZone: 'America/Manaus',
+      displayLabels: { ...displayLabels, vehicle: 'Train' },
     })
-    const saved = (await loadSettings()).organization
-    expect(saved.name).toBe('Metro Line')
-    expect(saved.displayLabels.vehicle).toBe('Train')
+    expect(repository.saveOrganization).toHaveBeenCalledExactlyOnceWith(saved)
   })
 
-  it('keeps the alert settings', async () => {
-    await saveAlertSettings({ confirmationPreset: 'repetitions', limits: { ...limits, retentionDays: 60 } })
-    const { alerts } = await loadSettings()
-    expect(alerts.confirmationPreset).toBe('repetitions')
-    expect(alerts.limits.retentionDays).toBe(60)
+  it('returns the alert settings that were saved', async () => {
+    const alerts = { confirmationPreset: 'repetitions', limits: { ...limits, retentionDays: 60 } } as const
+    expect(await saveAlertSettings(alerts)).toEqual(alerts)
+    expect(repository.saveAlertSettings).toHaveBeenCalledExactlyOnceWith(alerts)
+  })
+
+  it('does not say that it saved when the database refuses', async () => {
+    repository.saveAlertSettings.mockRejectedValue(new Error('offline'))
+    await expect(saveAlertSettings({ confirmationPreset: 'standard', limits })).rejects.toThrow('offline')
   })
 })

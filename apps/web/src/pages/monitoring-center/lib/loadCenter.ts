@@ -5,12 +5,15 @@ import type { Alert } from '@/domain/alerts/alerts.ts'
 import { needsPin } from '@/domain/pin/pin-service.ts'
 import { isPointInUnits, loadPoints } from '@/domain/points/points-service.ts'
 import type { PointsData } from '@/domain/points/points.ts'
+import { loadSettings } from '@/domain/settings/settings-service.ts'
+import type { AlertLimits } from '@/domain/settings/settings.ts'
 import { links } from '@/shared/lib/links.ts'
 
 export interface Center {
   user: SignedInUser
   pointsData: PointsData
   alerts: Alert[]
+  limits: AlertLimits
   mustCreatePin: boolean
 }
 
@@ -48,12 +51,13 @@ export async function loadCenter(): Promise<Center | null> {
       askToSignIn()
       return await new Promise<never>(() => {})
     }
-    const [pointsData, alerts, mustCreatePin] = await Promise.all([
+    const [pointsData, alerts, settings, mustCreatePin] = await Promise.all([
       loadPoints(),
       loadAlerts(),
+      loadSettings(),
       needsPin(user).catch(() => false),
     ])
-    return { user, mustCreatePin, ...(await placeAlerts(alerts, user, pointsData)) }
+    return { user, limits: settings.alerts.limits, mustCreatePin, ...(await placeAlerts(alerts, user, pointsData)) }
   } catch {
     return null
   }

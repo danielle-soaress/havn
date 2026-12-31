@@ -3,6 +3,7 @@ import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { canRequestSnapshot, handlingCheck, lastOperatorName, snapshotRequestOf } from '@/domain/alerts/alerts-service.ts'
 import type { Alert, AlertDetails, AlertOutcome } from '@/domain/alerts/alerts.ts'
+import type { AlertLimits } from '@/domain/settings/settings.ts'
 import Button from '@/shared/components/Button.tsx'
 import Card from '@/shared/components/Card.tsx'
 import IconButton from '@/shared/components/IconButton.tsx'
@@ -32,6 +33,7 @@ function AlertPage({
   waiting,
   connected,
   now,
+  limits,
   onContinue,
   onSameCase,
   onAnotherCase,
@@ -49,6 +51,7 @@ function AlertPage({
   waiting: ReactNode
   connected: boolean
   now: Date
+  limits: AlertLimits
   onContinue: () => void
   onSameCase: () => void
   onAnotherCase: () => void
@@ -62,7 +65,7 @@ function AlertPage({
   const [step, setStep] = useState<'handling' | 'closing' | 'returned'>('handling')
   const pending = alert.status === 'pending_close'
   const checking = alert.status === 'new'
-  const check = handlingCheck(alert, now)
+  const check = handlingCheck(alert, now, limits)
   const { snapshots, events, gps, previous } = details ?? noDetails
   const snapshotRequest = snapshotRequestOf({ events, snapshots }, now)
 
@@ -138,7 +141,7 @@ function AlertPage({
                       >
                         {t('monitoringCenter.alert.finish')}
                       </Button>
-                      {!snapshotRequest && canRequestSnapshot(snapshots) && (
+                      {!snapshotRequest && canRequestSnapshot(snapshots, limits) && (
                         <Button variant="neutral" size="sm" onClick={onRequestSnapshot}>
                           {t('monitoringCenter.alert.requestSnapshot')}
                         </Button>

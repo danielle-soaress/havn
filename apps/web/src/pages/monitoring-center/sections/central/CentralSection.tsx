@@ -2,6 +2,7 @@ import { useState } from 'react'
 import type { Alert } from '@/domain/alerts/alerts.ts'
 import { locationsInUnit } from '@/domain/points/points-service.ts'
 import type { Location, Point, Unit } from '@/domain/points/points.ts'
+import type { AlertLimits } from '@/domain/settings/settings.ts'
 import PageHeader from '@/shared/components/PageHeader.tsx'
 import NoConnectionNotice from '../../components/NoConnectionNotice.tsx'
 import AlertsPanel from './components/AlertsPanel.tsx'
@@ -17,6 +18,7 @@ function CentralSection({
   operatorId,
   connected,
   now,
+  limits,
   addCameraHref,
   onOpenAlert,
 }: {
@@ -28,6 +30,7 @@ function CentralSection({
   operatorId: string
   connected: boolean
   now: Date
+  limits: AlertLimits
   addCameraHref?: string
   onOpenAlert: (alert: Alert) => void
 }) {
@@ -56,6 +59,7 @@ function CentralSection({
           units={units}
           locations={locations}
           points={points}
+          limits={limits}
           onOpenAlert={onOpenAlert}
         />
       </div>

@@ -3,6 +3,7 @@ import { alertsTimeline, canOpen, hasOpenAlerts, isHandledBy } from '@/domain/al
 import type { Alert } from '@/domain/alerts/alerts.ts'
 import { describePoint } from '@/domain/points/points-service.ts'
 import type { Location, Point, Unit } from '@/domain/points/points.ts'
+import type { AlertLimits } from '@/domain/settings/settings.ts'
 import Card from '@/shared/components/Card.tsx'
 import Panel from '@/shared/components/Panel.tsx'
 import AlertItem from '../../../components/AlertItem.tsx'
@@ -13,6 +14,7 @@ function AlertsPanel({
   units,
   locations,
   points,
+  limits,
   onOpenAlert,
   className,
 }: {
@@ -21,6 +23,7 @@ function AlertsPanel({
   units: Unit[]
   locations: Location[]
   points: Point[]
+  limits: AlertLimits
   onOpenAlert: (alert: Alert) => void
   className?: string
 }) {
@@ -44,6 +47,7 @@ function AlertsPanel({
                 alert={alert}
                 pointName={point.name}
                 place={point.place}
+                limits={limits}
                 mine={isHandledBy(alert, operatorId)}
                 variant="timeline"
                 onOpen={canOpen(alert, alerts, operatorId, points) ? () => onOpenAlert(alert) : undefined}

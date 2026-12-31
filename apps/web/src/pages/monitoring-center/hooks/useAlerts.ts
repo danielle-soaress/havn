@@ -27,6 +27,7 @@ import {
   type LivePoints,
 } from '@/domain/points/points-service.ts'
 import type { PointsData } from '@/domain/points/points.ts'
+import type { AlertLimits } from '@/domain/settings/settings.ts'
 import { keepNotice, receivedNotice, type Notice } from '../lib/alertNotices.ts'
 import { placeAlerts } from '../lib/loadCenter.ts'
 import { alertHash, alertIdFromHash } from '../navigation.ts'
@@ -46,7 +47,12 @@ function showCenter() {
   window.location.hash = '#central'
 }
 
-export function useAlerts(initialAlerts: Alert[], initialPoints: PointsData, operator: SignedInUser) {
+export function useAlerts(
+  initialAlerts: Alert[],
+  initialPoints: PointsData,
+  operator: SignedInUser,
+  limits: AlertLimits,
+) {
   const [pointsData, setPointsData] = useState(initialPoints)
   const [alerts, setAlerts] = useState(initialAlerts)
   const [details, setDetails] = useState<{ alertId: string; loaded: AlertDetails } | null>(null)
@@ -148,11 +154,11 @@ export function useAlerts(initialAlerts: Alert[], initialPoints: PointsData, ope
   const receive = useEffectEvent(async (loaded: Alert[], isCurrent: () => boolean) => {
     const placed = await placeAlerts(loaded, operator, pointsData)
     if (!isCurrent()) return
-    const next = receivedNotice(known.current, placed.alerts, operator.id)
+    const next = receivedNotice(known.current, placed.alerts, operator.id, limits)
     known.current = placed.alerts
     setPointsData(placed.pointsData)
     setAlerts(placed.alerts)
-    setNotice((current) => next ?? keepNotice(current, placed.alerts, initialAlerts))
+    setNotice((current) => next ?? keepNotice(current, placed.alerts, initialAlerts, limits))
   })
 
   useEffect(() => {

@@ -2,6 +2,7 @@ import { ArrowDownIcon } from '@phosphor-icons/react'
 import { useTranslation } from 'react-i18next'
 import type { Alert } from '@/domain/alerts/alerts.ts'
 import { groupByLocation } from '@/domain/points/points-service.ts'
+import type { AlertLimits } from '@/domain/settings/settings.ts'
 import Button from '@/shared/components/Button.tsx'
 import Card from '@/shared/components/Card.tsx'
 import { formatAgo } from '@/shared/lib/time.ts'
@@ -23,6 +24,7 @@ function WaitingAlerts({
   others,
   openedId,
   now,
+  limits,
   onOpenAlert,
 }: {
   inHands?: WaitingAlert
@@ -30,6 +32,7 @@ function WaitingAlerts({
   others: WaitingAlert[]
   openedId: string
   now: Date
+  limits: AlertLimits
   onOpenAlert: (alert: Alert) => void
 }) {
   const { t } = useTranslation()
@@ -49,6 +52,7 @@ function WaitingAlerts({
       alert={alert}
       pointName={pointName}
       place={place}
+      limits={limits}
       waited={alert.status === 'new' ? formatAgo(alert.createdAt, now) : undefined}
       variant="waiting"
       selected={alert.id === openedId}
@@ -97,6 +101,7 @@ function WaitingAlerts({
                           ? t('monitoringCenter.alerts.cameraCount', { count: rest.length + 1 })
                           : first.pointName
                       }
+                      limits={limits}
                       waited={formatAgo(first.alert.createdAt, now)}
                       variant="waiting"
                     />

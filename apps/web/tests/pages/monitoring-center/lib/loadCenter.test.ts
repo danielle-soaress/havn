@@ -5,6 +5,8 @@ import * as alertsRepository from '@/domain/alerts/alerts-repository'
 import type { Alert } from '@/domain/alerts/alerts'
 import * as pinRepository from '@/domain/pin/pin-repository'
 import * as pointsRepository from '@/domain/points/points-repository'
+import * as settingsRepository from '@/domain/settings/settings-repository'
+import type { SettingsData } from '@/domain/settings/settings'
 import { loadCenter } from '@/pages/monitoring-center/lib/loadCenter'
 import { links } from '@/shared/lib/links'
 
@@ -12,8 +14,10 @@ vi.mock('@/domain/accounts/accounts-service')
 vi.mock('@/domain/alerts/alerts-repository')
 vi.mock('@/domain/pin/pin-repository')
 vi.mock('@/domain/points/points-repository')
+vi.mock('@/domain/settings/settings-repository')
 
 const admin: SignedInUser = { id: 'marina', name: 'Marina', role: 'admin', unitIds: [null] }
+const settings = { alerts: { limits: { lateAlertMinutes: 8 } } } as SettingsData
 const alert = { id: 'signal', pointId: 'front', status: 'new' } as Alert
 
 beforeEach(() => {
@@ -21,6 +25,7 @@ beforeEach(() => {
   vi.mocked(accountsService.loadSignedInUser).mockResolvedValue(admin)
   vi.mocked(alertsRepository.loadAlerts).mockResolvedValue([alert])
   vi.mocked(alertsRepository.syncClock).mockResolvedValue()
+  vi.mocked(settingsRepository.loadSettings).mockResolvedValue(settings)
   vi.mocked(pointsRepository.loadPoints).mockResolvedValue({
     units: [],
     locations: [{ id: 'bus', name: 'Bus', type: 'vehicle', unitId: null }],
@@ -57,5 +62,9 @@ describe('loadCenter', () => {
     const center = await loadCenter()
     expect(center?.mustCreatePin).toBe(false)
     expect(center?.alerts).toHaveLength(1)
+  })
+
+  it('brings the limits that the organization chose', async () => {
+    expect((await loadCenter())?.limits.lateAlertMinutes).toBe(8)
   })
 })
