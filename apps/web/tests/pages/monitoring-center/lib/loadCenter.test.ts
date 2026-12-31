@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import * as accountsService from '@/domain/accounts/accounts-service'
 import type { SignedInUser } from '@/domain/accounts/accounts'
 import * as alertsRepository from '@/domain/alerts/alerts-repository'
@@ -6,6 +6,7 @@ import type { Alert } from '@/domain/alerts/alerts'
 import * as pinRepository from '@/domain/pin/pin-repository'
 import * as pointsRepository from '@/domain/points/points-repository'
 import { loadCenter } from '@/pages/monitoring-center/lib/loadCenter'
+import { links } from '@/shared/lib/links'
 
 vi.mock('@/domain/accounts/accounts-service')
 vi.mock('@/domain/alerts/alerts-repository')
@@ -27,7 +28,18 @@ beforeEach(() => {
   })
 })
 
+afterEach(() => vi.unstubAllGlobals())
+
 describe('loadCenter', () => {
+  it('sends someone who has not signed in to a sign-in page that says why', async () => {
+    const replace = vi.fn()
+    vi.stubGlobal('window', { location: { replace } })
+    vi.mocked(accountsService.loadSignedInUser).mockResolvedValue(null)
+    void loadCenter()
+    await vi.waitFor(() => expect(replace).toHaveBeenCalledExactlyOnceWith(links.signInRequired))
+    expect(alertsRepository.loadAlerts).not.toHaveBeenCalled()
+  })
+
   it('brings the alerts to an admin who has no PIN yet', async () => {
     vi.mocked(pinRepository.hasPin).mockResolvedValue(false)
     const center = await loadCenter()

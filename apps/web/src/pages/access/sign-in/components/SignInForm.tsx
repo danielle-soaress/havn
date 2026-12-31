@@ -3,15 +3,17 @@ import {
   CheckCircleIcon,
   ClockIcon,
   LaptopIcon,
+  LockKeyIcon,
   WarningCircleIcon,
   type Icon,
 } from '@phosphor-icons/react'
 import { useState, type FormEvent } from 'react'
 import { useTranslation } from 'react-i18next'
 import { signIn } from '@/domain/accounts/accounts-service.ts'
-import type { EmailConfirmation, SignInFailure } from '@/domain/accounts/accounts.ts'
+import type { SignInFailure } from '@/domain/accounts/accounts.ts'
 import ResendConfirmation from '@/pages/access/components/ResendConfirmation.tsx'
 import SignUpChoice from '@/pages/access/sign-in/components/SignUpChoice.tsx'
+import type { ArrivalNotice } from '@/pages/access/sign-in/lib/arrivalNotice.ts'
 import Button from '@/shared/components/Button.tsx'
 import Card from '@/shared/components/Card.tsx'
 import { TextField } from '@/shared/components/Field.tsx'
@@ -19,20 +21,21 @@ import Notice from '@/shared/components/Notice.tsx'
 import TextLink from '@/shared/components/TextLink.tsx'
 import { links } from '@/shared/lib/links.ts'
 
-type SignInNotice = EmailConfirmation | SignInFailure
+type SignInNotice = ArrivalNotice | SignInFailure
 
 const calmNotices: Partial<Record<SignInNotice, Icon>> = {
   confirmed: CheckCircleIcon,
   'link-expired': ClockIcon,
+  'sign-in-required': LockKeyIcon,
   'awaiting-approval': ClockIcon,
 }
 
-function SignInForm({ confirmation }: { confirmation: EmailConfirmation | null }) {
+function SignInForm({ arrivalNotice }: { arrivalNotice: ArrivalNotice | null }) {
   const { t } = useTranslation()
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [sending, setSending] = useState(false)
-  const [notice, setNotice] = useState<SignInNotice | null>(confirmation)
+  const [notice, setNotice] = useState<SignInNotice | null>(arrivalNotice)
 
   async function submit(event: FormEvent) {
     event.preventDefault()
@@ -67,7 +70,7 @@ function SignInForm({ confirmation }: { confirmation: EmailConfirmation | null }
         <h1 className="text-[2rem] leading-[1.15] font-bold">{t('common.signIn')}</h1>
         <p className="mt-2 text-muted-foreground">{t('access.signIn.text')}</p>
       </div>
-      {confirmation && noticeArea}
+      {arrivalNotice && noticeArea}
       <form onSubmit={submit} className="flex flex-col gap-8">
         <Card className="flex flex-col gap-7">
           <TextField
@@ -101,7 +104,7 @@ function SignInForm({ confirmation }: { confirmation: EmailConfirmation | null }
           <Button type="submit" disabled={sending}>
             {sending ? t('access.signIn.sending') : t('common.signIn')}
           </Button>
-          {!confirmation && noticeArea}
+          {!arrivalNotice && noticeArea}
         </div>
       </form>
       <div className="flex flex-col gap-3">
