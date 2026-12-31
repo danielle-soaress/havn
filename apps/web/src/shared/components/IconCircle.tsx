@@ -6,6 +6,7 @@ const tones = {
   danger: 'bg-destructive text-brand-ground',
   success: 'bg-success text-brand-ground',
   pending: 'bg-pending text-brand-ground',
+  paused: 'bg-muted-foreground text-brand-ground',
   brand: 'bg-brand-medium/32 text-brand-light',
   neutral: 'bg-muted text-foreground',
   quiet: 'bg-foreground/10 text-muted-foreground',

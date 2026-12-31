@@ -9,7 +9,7 @@ const looks: Record<PointStatus | AlertStatus, { icon?: Icon; tone: IconCircleTo
   ended: { icon: CheckIcon, tone: 'quiet' },
   dismissed: { icon: XIcon, tone: 'quiet' },
   online: { icon: VideoCameraIcon, tone: 'brand' },
-  paused: { icon: PauseIcon, tone: 'neutral' },
+  paused: { icon: PauseIcon, tone: 'paused' },
   offline: { tone: 'dashed' },
   unknown: { icon: QuestionMarkIcon, tone: 'dashed' },
 }
