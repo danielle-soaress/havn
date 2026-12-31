@@ -3,7 +3,7 @@ import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { SIGN_UP_OPEN, createDemoAccount } from '@/domain/accounts/accounts-service.ts'
 import type { DemoSignUp as SignUp, SignUpFailure } from '@/domain/accounts/accounts.ts'
-import AccessComingSoon from '@/pages/access/components/AccessComingSoon.tsx'
+import AccessNotConnected from '@/pages/access/components/AccessNotConnected.tsx'
 import AccessPage from '@/pages/access/components/AccessPage.tsx'
 import OtherSignUpLink from '@/pages/access/components/OtherSignUpLink.tsx'
 import PhotoPanel from '@/pages/access/components/PhotoPanel.tsx'
@@ -67,7 +67,7 @@ function DemoSignUp() {
         }
       >
         {!SIGN_UP_OPEN ? (
-          <AccessComingSoon title={t('access.demoSignUp.title')} text={t('access.demoSignUp.comingSoon')} />
+          <AccessNotConnected title={t('access.demoSignUp.title')} />
         ) : sentTo ? (
           <DemoSignUpSent email={sentTo} />
         ) : (
