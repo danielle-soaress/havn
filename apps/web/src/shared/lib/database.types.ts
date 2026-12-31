@@ -289,6 +289,9 @@ isOneToOne: false
               "point_id": string,"point_name": string
             }[]
                            },
+"add_operator":
+{ Args: { "operator_id": string,"operator_name": string,"organization_id": string }; Returns: undefined
+                           },
 "add_points":
 { Args: { "location_id": string,"point_names": (string)[] }; Returns: {
               "point_id": string,"point_name": string
@@ -340,6 +343,9 @@ isOneToOne: false
         isOneToOne: false
         isSetofReturn: true
       } },
+"former_operator":
+{ Args: { "operator_email": string,"organization_id": string }; Returns: string
+                           },
 "has_pin":
 { Args: Record<PropertyKey, never>; Returns: boolean
                            },
@@ -399,8 +405,11 @@ isOneToOne: false
       } },
 "list_operators":
 { Args: Record<PropertyKey, never>; Returns: {
-              "email": string,"full_name": string,"role": string,"user_id": string
+              "awaiting_first_access": boolean,"email": string,"full_name": string,"role": string,"user_id": string
             }[]
+                           },
+"managed_organization":
+{ Args: Record<PropertyKey, never>; Returns: string
                            },
 "mark_as_another_case":
 { Args: { "alert_id": string }; Returns: {
@@ -456,6 +465,9 @@ isOneToOne: false
         isOneToOne: false
         isSetofReturn: true
       } },
+"must_create_password":
+{ Args: Record<PropertyKey, never>; Returns: boolean
+                           },
 "point_heartbeat":
 { Args: Record<PropertyKey, never>; Returns: {
               "confirmation_preset": string,"in_vehicle": boolean,"org_id": string,"point_name": string,"server_time": string
