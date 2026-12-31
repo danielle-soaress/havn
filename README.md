@@ -10,13 +10,13 @@
   <a href="https://github.com/danielle-soaress/havn/stargazers"><img alt="Stars" src="https://img.shields.io/github/stars/danielle-soaress/havn?style=flat-square&color=BB98FF&labelColor=16121F"></a>
   <a href="LICENSE"><img alt="License" src="https://img.shields.io/badge/license-Apache%202.0-BB98FF?style=flat-square&labelColor=16121F"></a>
   <a href="https://www.conventionalcommits.org/en/v1.0.0/"><img alt="Conventional Commits" src="https://img.shields.io/badge/Conventional%20Commits-1.0.0-BB98FF?style=flat-square&labelColor=16121F"></a>
-  <a href="docs/adrs/README.md"><img alt="ADRs" src="https://img.shields.io/badge/ADRs-28-BB98FF?style=flat-square&labelColor=16121F"></a>
+  <a href="docs/adrs/README.md"><img alt="ADRs" src="https://img.shields.io/badge/ADRs-33-BB98FF?style=flat-square&labelColor=16121F"></a>
 </p>
 
 <p align="center">
-  <b>Live demo</b> <i>(coming soon)</i>
+  <a href="https://daniellesoaresdasilv1797457485000.1060105.meusitehostgator.com.br/"><b>Live demo</b></a>
   &nbsp;·&nbsp;
-  <b>Pitch video</b> <i>(coming soon)</i>
+  <a href="#try-it"><b>Try it</b></a>
   &nbsp;·&nbsp;
   <a href="docs/adrs/README.md"><b>Architecture decisions</b></a>
   &nbsp;·&nbsp;
@@ -28,12 +28,15 @@
 </p>
 
 > [!NOTE]
-> Havn is in active development. The architecture is settled in the [ADRs](docs/adrs/README.md) and the code is being written in `apps/` and `packages/`. Sections marked *planned* describe the setup those decisions define and will be confirmed as each part lands.
+> **Working today:** detecting the signal in the browser, sending the alert with its photos, handling it in the monitoring center, adding and connecting cameras, the settings of each organization, and demo accounts.
+>
+> **Not built yet:** the Python node, seeing hands farther than about 1 m from the camera ([ADR-032](docs/adrs/032-hands-far-from-the-camera.md)), warning other units when nobody answers, deleting photos and demo accounts on schedule, and creating units or adding operators on the website. In this page, *planned* marks what is not built yet.
 
 ## Contents
 
 - [Purpose](#purpose)
 - [The idea](#the-idea)
+- [Try it](#try-it)
 - [Architecture](#architecture)
 - [Technologies](#technologies)
 - [Requirements](#requirements)
@@ -55,7 +58,19 @@ A woman on a bus feels unsafe. She can't make a call or say a word, but she can 
 2. **Someone is warned.** Within seconds, an alert reaches a monitoring center, with a few photos of the moment.
 3. **Someone acts.** The operator sees what is happening and calls the police, an ambulance or the fire department, with the location in hand.
 
-Privacy comes first for everyone on board: the video never leaves the camera. Only the photos of an alert are sent, every view is recorded, and they are deleted after a while.
+Privacy comes first for everyone on board: the video never leaves the camera. Only the photos of an alert are sent, and every view of them is recorded.
+
+## Try it
+
+The [live demo](https://daniellesoaresdasilv1797457485000.1060105.meusitehostgator.com.br/) is in Brazilian Portuguese. You need a computer with a camera, and Chrome or Edge.
+
+1. Create a [demo account](https://daniellesoaresdasilv1797457485000.1060105.meusitehostgator.com.br/demo-sign-up.html), confirm your e-mail and create your PIN.
+2. In **Pontos**, choose **Adicionar câmera**, name the place and the camera, confirm with your PIN and copy the credential.
+3. Open the [camera page](https://daniellesoaresdasilv1797457485000.1060105.meusitehostgator.com.br/node.html) in a second window, paste the credential, choose the camera and select **Está boa**. Keep both windows side by side: a hidden page pauses the detection.
+4. Stay within about 1 m of the camera. Show your open palm with the thumb folded over it, then close your fingers over the thumb and hold for about two seconds.
+5. The alert arrives in the monitoring center, in **Central**, with the photos of the moment.
+
+The photos of your alerts are stored in the demo, and on the website only your account sees them. The video stays on your computer.
 
 ## Architecture
 
@@ -75,11 +90,11 @@ The repository is a monorepo where an app depends on packages, never on another 
 havn/
 ├── apps/
 │   ├── web/            React + TypeScript, Vite multi-page (landing, monitoring center, node)
-│   ├── supabase/       migrations, RLS, SQL functions, Edge Function, tests
-│   └── pi/             Python node, for any computer that runs Python
+│   ├── supabase/       migrations, RLS, SQL functions, e-mail template, tests
+│   └── pi/             Python node, for any computer that runs Python (planned)
 ├── packages/
-│   ├── sfh-detector/   Signal for Help detector: spec + TypeScript and Python implementations
-│   └── contracts/      alert contract and generated database types
+│   ├── sfh-detector/   Signal for Help detector: spec + TypeScript implementation (Python planned)
+│   └── contracts/      alert contract shared by the nodes (planned)
 └── docs/
     ├── adrs/           architecture decision records
     ├── glossary.md     the words the project uses, one for each concept
@@ -105,9 +120,9 @@ havn/
 | Area | Choice | Why |
 |---|---|---|
 | Front end | React + TypeScript, Vite multi-page | Each page loads only its own code; one build, one deploy. [ADR-001](docs/adrs/001-frontend-organization.md) · [ADR-002](docs/adrs/002-ui-framework.md) |
-| Detection | MediaPipe HandLandmarker + geometry rules | Runs on the device, with no large dataset; same spec in TypeScript and Python. [ADR-012](docs/adrs/012-repository-structure.md) |
+| Detection | MediaPipe HandLandmarker + geometry rules | Runs on the device, with no large dataset; the spec is shared with the Python node. [ADR-012](docs/adrs/012-repository-structure.md) |
 | Backend | Supabase: Postgres + RLS, Auth, Storage, Realtime | Validation lives in the database; realtime alerts over WebSocket. [ADR-003](docs/adrs/003-alert-submission.md) · [ADR-006](docs/adrs/006-realtime-in-the-monitoring-center.md) |
-| Python node | Python, MediaPipe, OpenCV, supabase-py | Same alert contract as the web node. [ADR-012](docs/adrs/012-repository-structure.md) |
+| Python node *(planned)* | Python, MediaPipe, OpenCV, supabase-py | Same alert contract as the web node. [ADR-012](docs/adrs/012-repository-structure.md) |
 | Tooling | pnpm workspaces, Vitest, pytest | [ADR-017](docs/adrs/017-tooling-repository-and-deploy.md) |
 | Deploy | GitHub Actions → HostGator (rsync over SSH), started by hand | [ADR-023](docs/adrs/023-local-dev-and-manual-prod-deploy.md) |
 
@@ -159,7 +174,7 @@ Open the address Vite prints: the landing page, the monitoring center and the we
 
 **5. Connect a camera**
 
-A camera only reaches the monitoring center after its device is connected with a credential. Sign in as an admin, open **Pontos** and choose **Adicionar** for a new camera, or **Conectar** under one that is offline. Confirm with your PIN (the sample admin's PIN is in `apps/supabase/seed.sql`) and copy the credential.
+A camera only reaches the monitoring center after its device is connected with a credential. Sign in as the sample admin, open **Pontos** and choose **Adicionar** for a new camera, or **Conectar** under one that is offline. Confirm with the PIN (the sample admin's e-mail, password and PIN are in `apps/supabase/seed.sql`) and copy the credential.
 
 Open `/node.html`, paste the credential and choose the camera. Keep the page visible: a hidden page pauses the detection. A second camera on the same computer uses a second window, with its own credential.
 
@@ -168,7 +183,7 @@ Open `/node.html`, paste the credential and choose the camera. Keep the page vis
 ```bash
 pnpm test      # TypeScript (Vitest)
 pnpm db:test   # Database and access rules (pgTAP), with the local Supabase running
-pytest         # Python, from apps/pi or packages/sfh-detector/python
+pytest         # Python, from packages/sfh-detector/python
 ```
 
 ## Documentation
