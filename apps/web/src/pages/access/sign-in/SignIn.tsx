@@ -5,6 +5,7 @@ import AccessNotConnected from '@/pages/access/components/AccessNotConnected.tsx
 import AccessPage from '@/pages/access/components/AccessPage.tsx'
 import PhotoPanel from '@/pages/access/components/PhotoPanel.tsx'
 import { links } from '@/shared/lib/links.ts'
+import busSmall from './assets/bus-small.webp'
 import bus from './assets/bus.webp'
 import SignInForm from './components/SignInForm.tsx'
 import { readArrivalNotice } from './lib/arrivalNotice.ts'
@@ -22,7 +23,7 @@ function SignIn() {
       showSignIn={false}
       panel={
         <PhotoPanel
-          photo={bus}
+          photo={{ wide: bus, small: busSmall }}
           photoClassName="object-[50%_45%] brightness-200 contrast-105"
           claim={t('common.claim')}
         />

@@ -1,4 +1,5 @@
 import wordmark from '@/shared/brand/havn-wordmark.svg'
+import Photo, { type PhotoFile } from '@/shared/components/Photo.tsx'
 import { links } from '@/shared/lib/links.ts'
 import { cn } from '@/shared/lib/utils.ts'
 
@@ -9,7 +10,7 @@ function PhotoPanel({
   claim,
   className,
 }: {
-  photo: string
+  photo: PhotoFile
   photoClassName?: string
   frameClassName?: string
   claim: string
@@ -24,11 +25,7 @@ function PhotoPanel({
     >
       <div className="absolute inset-0 -z-10 [container-type:size]">
         <div className={cn('absolute bg-brand-medium', frameClassName)}>
-          <img
-            src={photo}
-            alt=""
-            className={cn('size-full object-cover mix-blend-multiply grayscale', photoClassName)}
-          />
+          <Photo file={photo} className={cn('size-full object-cover mix-blend-multiply', photoClassName)} />
         </div>
         <div className="absolute -inset-px bg-[linear-gradient(180deg,color-mix(in_srgb,var(--brand-ground)_55%,transparent),color-mix(in_srgb,var(--brand-ground)_10%,transparent)_35%,color-mix(in_srgb,var(--brand-ground)_88%,transparent)_80%)]" />
       </div>

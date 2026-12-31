@@ -11,6 +11,7 @@ import LoadingScreen from '@/shared/components/LoadingScreen.tsx'
 import Notice from '@/shared/components/Notice.tsx'
 import { links } from '@/shared/lib/links.ts'
 import { withTimeToRead } from '@/shared/lib/withTimeToRead.ts'
+import trainsSmall from './assets/trains-small.webp'
 import trains from './assets/trains.webp'
 import SignUpForm from './components/SignUpForm.tsx'
 import SignUpSent from './components/SignUpSent.tsx'
@@ -58,7 +59,7 @@ function OrganizationSignUp() {
         }
         panel={
           <PhotoPanel
-            photo={trains}
+            photo={{ wide: trains, small: trainsSmall }}
             photoClassName="brightness-110 contrast-110"
             claim={t('common.callToAction')}
             className="min-h-90"
