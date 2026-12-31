@@ -29,7 +29,7 @@ The browser camera needs HTTPS outside `localhost`, so testing the web node on a
 
 ## Consequences
 
-- The build gets each environment's Supabase URL, `anon` key and base path (`/dev/` or `/`) as variables, from the GitHub Environments `dev` and `production`.
+- The build gets each environment's Supabase URL and base path (`/dev/` or `/`) as variables, and the `anon` key as a secret, from the GitHub Environments `dev` and `production`. The key is still public in the website; the secret only keeps it out of the deploy logs and the settings page.
 - No prod data goes to dev. The dev website is `noindex` and only has test data.
 - Both Free projects pause after 7 days unused, so the keep-alive (ADR-011) covers both.
 - Two projects to keep in sync; the versioned migrations prevent drift.
