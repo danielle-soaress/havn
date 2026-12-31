@@ -3,6 +3,7 @@ import { DownloadSimpleIcon, RecordIcon } from '@phosphor-icons/react'
 import { useRef, useState, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { CaseRecorder } from '@/domain/detection/recording.ts'
+import { rules } from '@/domain/rules.ts'
 import Card from '@/shared/components/Card.tsx'
 import { SelectField } from '@/shared/components/Field.tsx'
 import Button from '@/shared/components/Button.tsx'
@@ -104,7 +105,7 @@ function TestModeScreen() {
         >
           {PRESETS.map((option) => (
             <option key={option} value={option}>
-              {t(`node.testMode.presets.${option}`)}
+              {t(`node.testMode.presets.${option}`, rules.gesture)}
             </option>
           ))}
         </SelectField>

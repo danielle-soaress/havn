@@ -1,5 +1,6 @@
 import { ClockIcon } from '@phosphor-icons/react'
 import { Trans, useTranslation } from 'react-i18next'
+import { rules } from '@/domain/rules.ts'
 import EmailNotReceived from '@/pages/access/components/EmailNotReceived.tsx'
 import Card from '@/shared/components/Card.tsx'
 import IconCircle from '@/shared/components/IconCircle.tsx'
@@ -41,7 +42,9 @@ function SignUpSent({ organizationName, email }: { organizationName: string; ema
               </span>
               <div>
                 <p className="font-semibold">{t(`access.organizationSignUp.sent.steps.${step}.title`)}</p>
-                <p className="mt-0.5 text-xs leading-[1.6] text-muted-foreground">{t(`access.organizationSignUp.sent.steps.${step}.text`)}</p>
+                <p className="mt-0.5 text-xs leading-[1.6] text-muted-foreground">
+                  {t(`access.organizationSignUp.sent.steps.${step}.text`, { count: rules.signUp.linkValidHours })}
+                </p>
               </div>
               <span className={cn('pt-0.5 text-[0.6875rem]', now ? 'text-brand-light' : 'text-muted-foreground')}>
                 {now ? t('access.organizationSignUp.sent.now') : t('access.organizationSignUp.sent.later')}

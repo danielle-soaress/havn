@@ -2,6 +2,7 @@ import { CheckCircleIcon, InfoIcon } from '@phosphor-icons/react'
 import { useTranslation } from 'react-i18next'
 import { hasConnectedWith, isConnected } from '@/domain/points/points-service.ts'
 import type { Credential, NewPoint, Point } from '@/domain/points/points.ts'
+import { rules } from '@/domain/rules.ts'
 import Button from '@/shared/components/Button.tsx'
 import { DialogActions } from '@/shared/components/Dialog.tsx'
 import Notice from '@/shared/components/Notice.tsx'
@@ -36,7 +37,9 @@ function ConnectStep({
       </ul>
       <div role="status">
         <Notice icon={allConnected ? CheckCircleIcon : InfoIcon} tone={allConnected ? 'brand' : 'neutral'}>
-          {t(allConnected ? 'monitoringCenter.points.connect.keepOpen' : 'monitoringCenter.points.connect.secret')}
+          {t(allConnected ? 'monitoringCenter.points.connect.keepOpen' : 'monitoringCenter.points.connect.secret', {
+            hours: rules.credential.validHours,
+          })}
         </Notice>
       </div>
       <DialogActions>

@@ -1,5 +1,6 @@
 import { EnvelopeSimpleIcon } from '@phosphor-icons/react'
 import { Trans, useTranslation } from 'react-i18next'
+import { rules } from '@/domain/rules.ts'
 import EmailNotReceived from '@/pages/access/components/EmailNotReceived.tsx'
 import IconCircle from '@/shared/components/IconCircle.tsx'
 
@@ -13,6 +14,7 @@ function DemoSignUpSent({ email }: { email: string }) {
         <p className="mt-2 max-w-[72ch] text-pretty text-muted-foreground">
           <Trans
             i18nKey="access.demoSignUp.sentText"
+            count={rules.signUp.linkValidHours}
             values={{ email }}
             components={{ email: <strong className="font-semibold break-words text-foreground" /> }}
             tOptions={{ interpolation: { escapeValue: true } }}

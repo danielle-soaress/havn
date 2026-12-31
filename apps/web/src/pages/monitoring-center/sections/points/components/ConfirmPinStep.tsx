@@ -1,8 +1,8 @@
 import { useRef, useState, type FormEvent } from 'react'
 import { useTranslation } from 'react-i18next'
-import { PIN_LENGTH } from '@/domain/pin/pin-service.ts'
 import { createCredentials } from '@/domain/points/points-service.ts'
 import type { Credential, CredentialFailure } from '@/domain/points/points.ts'
+import { rules } from '@/domain/rules.ts'
 import Button from '@/shared/components/Button.tsx'
 import { DialogActions } from '@/shared/components/Dialog.tsx'
 import { PinField } from '@/shared/components/Field.tsx'
@@ -39,8 +39,8 @@ function ConfirmPinStep({
         <PinField
           label={t('monitoringCenter.points.connect.pin')}
           hint={t('monitoringCenter.points.connect.pinHint')}
-          error={failure ? t(`monitoringCenter.points.connect.failures.${failure}`) : undefined}
-          length={PIN_LENGTH}
+          error={failure ? t(`monitoringCenter.points.connect.failures.${failure}`, rules.pin) : undefined}
+          length={rules.pin.length}
           ref={pinField}
           autoFocus
           required
@@ -58,7 +58,7 @@ function ConfirmPinStep({
           </Button>
         }
       >
-        <Button type="submit" size="sm" disabled={creating || pin.length < PIN_LENGTH}>
+        <Button type="submit" size="sm" disabled={creating || pin.length < rules.pin.length}>
           {creating
             ? t('monitoringCenter.points.connect.generating')
             : t('monitoringCenter.points.connect.generate', { count: pointIds.length })}

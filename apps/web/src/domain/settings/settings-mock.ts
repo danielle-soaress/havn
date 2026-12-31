@@ -1,3 +1,4 @@
+import { rules } from '../rules.ts'
 import type { SettingsData } from './settings.ts'
 
 export const mockSettings: SettingsData = {
@@ -15,14 +16,14 @@ export const mockSettings: SettingsData = {
   alerts: {
     confirmationPreset: 'standard',
     limits: {
-      alertRepeatMinutes: 3,
-      alertEscalateMinutes: 5,
-      alertResolveMinutes: 10,
-      operatorOfflineMinutes: 2,
-      lateAlertMinutes: 5,
-      retryWindowHours: 24,
-      extraSnapshotsMax: 3,
-      retentionDays: 30,
+      alertRepeatMinutes: rules.alertLimits.alertRepeatMinutes.initial,
+      alertEscalateMinutes: rules.alertLimits.alertEscalateMinutes.initial,
+      alertResolveMinutes: rules.alertLimits.alertResolveMinutes.initial,
+      operatorOfflineMinutes: rules.alertLimits.operatorOfflineMinutes.initial,
+      lateAlertMinutes: rules.alertLimits.lateAlertMinutes.initial,
+      retryWindowHours: rules.alertLimits.retryWindowHours.initial,
+      extraSnapshotsMax: rules.alertLimits.extraSnapshotsMax.initial,
+      retentionDays: rules.alertLimits.retentionDays.initial,
     },
   },
   isDemo: false,

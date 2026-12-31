@@ -1,9 +1,10 @@
 import { BellIcon, ClockIcon, GearSixIcon, HeadsetIcon, VideoCameraIcon, type Icon } from '@phosphor-icons/react'
 import { Suspense, use, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { alertsInCase, countNew, RESOLVE_MINUTES, waitingAlerts } from '@/domain/alerts/alerts-service.ts'
+import { alertsInCase, countNew, waitingAlerts } from '@/domain/alerts/alerts-service.ts'
 import type { Alert } from '@/domain/alerts/alerts.ts'
 import { describePoint } from '@/domain/points/points-service.ts'
+import { rules } from '@/domain/rules.ts'
 import NoticeDialog from '@/shared/components/NoticeDialog.tsx'
 import Sidebar from '@/shared/components/Sidebar.tsx'
 import ActionFailureDialog from './components/ActionFailureDialog.tsx'
@@ -129,7 +130,7 @@ function LoadedMonitoringCenter({
           onAction={actions.closeNotice}
         >
           <p className="mt-2 text-base text-muted-foreground">
-            {t('monitoringCenter.notices.returnedText', { minutes: RESOLVE_MINUTES })}
+            {t('monitoringCenter.notices.returnedText', { minutes: rules.alertLimits.alertResolveMinutes.initial })}
           </p>
         </NoticeDialog>
       )}

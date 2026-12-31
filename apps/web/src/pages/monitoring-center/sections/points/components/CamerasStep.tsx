@@ -1,9 +1,9 @@
 import { CheckIcon, PlusIcon, VideoCameraIcon, WarningCircleIcon } from '@phosphor-icons/react'
 import { useState, type FormEvent } from 'react'
 import { useTranslation } from 'react-i18next'
-import { MAX_NAME_LENGTH } from '@/domain/accounts/accounts-service.ts'
 import { cameraNameFor, isNameTaken } from '@/domain/points/points-service.ts'
 import type { AddPointsFailure, NewLocation } from '@/domain/points/points.ts'
+import { rules } from '@/domain/rules.ts'
 import Button from '@/shared/components/Button.tsx'
 import Card from '@/shared/components/Card.tsx'
 import { DialogActions } from '@/shared/components/Dialog.tsx'
@@ -129,7 +129,7 @@ function CamerasStep({
             placeholder={t('monitoringCenter.points.add.otherNamePlaceholder')}
             error={taken ? t('monitoringCenter.points.add.cameraTaken') : undefined}
             autoComplete="off"
-            maxLength={MAX_NAME_LENGTH}
+            maxLength={rules.signUp.maxNameLength}
             value={otherName}
             onChange={(event) => {
               setTaken(false)

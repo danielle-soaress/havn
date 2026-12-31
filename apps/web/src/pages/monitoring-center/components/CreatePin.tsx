@@ -1,6 +1,7 @@
 import { useRef, useState, type FormEvent, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
-import { createPin, isEasyPin, PIN_LENGTH } from '@/domain/pin/pin-service.ts'
+import { createPin, isEasyPin } from '@/domain/pin/pin-service.ts'
+import { rules } from '@/domain/rules.ts'
 import wordmark from '@/shared/brand/havn-wordmark.svg'
 import Button from '@/shared/components/Button.tsx'
 import { PinField } from '@/shared/components/Field.tsx'
@@ -59,11 +60,11 @@ function CreatePin({
         <form onSubmit={submit} className="mt-8 flex flex-col">
           <div className="min-h-32">
             <PinField
-              label={t('monitoringCenter.createPin.pin')}
+              label={t('monitoringCenter.createPin.pin', { length: rules.pin.length })}
               hint={t('monitoringCenter.createPin.hint')}
               error={pinError}
               ref={pinField}
-              length={PIN_LENGTH}
+              length={rules.pin.length}
               autoFocus
               required
               value={pin}
@@ -78,7 +79,7 @@ function CreatePin({
               label={t('monitoringCenter.createPin.repeat')}
               error={repeatedError}
               ref={repeatedField}
-              length={PIN_LENGTH}
+              length={rules.pin.length}
               required
               value={repeated}
               onChange={(next) => {

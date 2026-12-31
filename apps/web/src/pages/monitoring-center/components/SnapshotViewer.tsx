@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { isTimeApproximate, signalSnapshot } from '@/domain/alerts/alerts-service.ts'
 import type { Alert, Snapshot } from '@/domain/alerts/alerts.ts'
+import { rules } from '@/domain/rules.ts'
 import Card from '@/shared/components/Card.tsx'
 import { formatTimeWithSeconds } from '@/shared/lib/time.ts'
 import { cn } from '@/shared/lib/utils.ts'
@@ -9,7 +10,7 @@ import { useScrollEdges } from '../hooks/useScrollEdges.ts'
 import HandMark from './HandMark.tsx'
 import ScrollArrow from './ScrollArrow.tsx'
 
-const BURST_SIZE = 5
+const BURST_SIZE = rules.snapshots.beforeSignal + 1 + rules.snapshots.afterSignal
 
 function SnapshotViewer({ alert, snapshots }: { alert: Alert; snapshots: Snapshot[] }) {
   const { t } = useTranslation()

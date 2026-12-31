@@ -2,8 +2,6 @@ import type { SignedInUser } from '@/domain/accounts/accounts.ts'
 import * as pinRepository from './pin-repository.ts'
 import type { CreatePinResult } from './pin.ts'
 
-export const PIN_LENGTH = 6
-
 const SEQUENCES = ['01234567890', '09876543210']
 
 const failures: Record<string, CreatePinResult> = {

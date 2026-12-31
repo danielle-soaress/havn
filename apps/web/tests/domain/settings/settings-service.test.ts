@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
+import { rules } from '@/domain/rules'
 import {
-  ALERT_LIMIT_RANGES,
   findLimitErrors,
   loadSettings,
   saveAlertSettings,
@@ -24,7 +24,7 @@ describe('findLimitErrors', () => {
     expect(findLimitErrors(limits)).toEqual({})
   })
 
-  it.each(Object.entries(ALERT_LIMIT_RANGES) as [AlertLimit, { min: number; max: number }][])(
+  it.each(Object.entries(rules.alertLimits) as [AlertLimit, { min: number; max: number }][])(
     'keeps %s inside its range',
     (limit, { min, max }) => {
       expect(findLimitErrors({ ...limits, [limit]: min - 1 })[limit]).toBe('outOfRange')

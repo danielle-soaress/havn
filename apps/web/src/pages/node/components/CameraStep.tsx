@@ -2,6 +2,7 @@ import { useEffect, useEffectEvent, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { pointUsingCamera } from '@/domain/device/device-service.ts'
 import type { CredentialFailure } from '@/domain/device/device.ts'
+import { rules } from '@/domain/rules.ts'
 import Button from '@/shared/components/Button.tsx'
 import OptionCard from '@/shared/components/OptionCard.tsx'
 import { useCamera } from '../hooks/useCamera.ts'
@@ -85,7 +86,9 @@ function CameraStep({
           <div className="mt-auto">
             <p className="text-base leading-snug font-semibold">{t('node.connect.canYouSee')}</p>
             <p role="status" className={failure ? 'mt-1 min-h-10 text-destructive' : 'mt-1 min-h-10 text-muted-foreground'}>
-              {t(failure ? `node.connect.failures.${failure}` : 'node.connect.staysHere')}
+              {t(failure ? `node.connect.failures.${failure}` : 'node.connect.staysHere', {
+                hours: rules.credential.validHours,
+              })}
             </p>
           </div>
         </div>
