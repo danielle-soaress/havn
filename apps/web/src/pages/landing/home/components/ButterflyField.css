@@ -1,0 +1,61 @@
+.butterfly-field {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  gap: 0.5rem 0.25rem;
+}
+
+.field-butterfly {
+  position: relative;
+  transform: translate(var(--aside), var(--rise)) rotate(var(--tilt));
+}
+
+.unlit-butterfly {
+  width: 100%;
+  fill: var(--foreground);
+  opacity: 0.1;
+  scale: 0.82;
+}
+
+.lit-butterfly {
+  position: absolute;
+  inset: 0;
+  background: url('../assets/lit-butterfly.svg') center / 100% 100% no-repeat;
+  opacity: 0;
+  scale: 0.82;
+}
+
+.lit-butterfly[data-lit='true'] {
+  opacity: 1;
+  scale: 1.08;
+}
+
+@media (min-width: 64rem) {
+  .butterfly-field {
+    gap: 1.125rem 0.625rem;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .lit-butterfly {
+    transition:
+      opacity 0.5s ease var(--wait),
+      scale 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) var(--wait);
+  }
+
+  .lit-butterfly[data-lit='true'] {
+    animation: field-wings var(--pace) ease-in-out var(--wait) infinite;
+  }
+}
+
+@keyframes field-wings {
+  0%,
+  72%,
+  86%,
+  100% {
+    transform: scaleX(1);
+  }
+  79%,
+  93% {
+    transform: scaleX(0.5);
+  }
+}

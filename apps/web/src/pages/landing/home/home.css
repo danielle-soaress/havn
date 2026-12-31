@@ -88,7 +88,7 @@
   color: var(--moment);
 }
 
-.alert-icon svg {
+.alert-icon :is(span, svg) {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -570,49 +570,5 @@
 @keyframes caret-blink {
   50% {
     opacity: 0;
-  }
-}
-
-.floating-butterfly {
-  rotate: var(--tilt);
-  animation: butterfly-drift var(--drift) ease-in-out infinite alternate;
-}
-
-@keyframes butterfly-drift {
-  from {
-    transform: translate(-6px, 14px) rotate(-5deg);
-  }
-  to {
-    transform: translate(8px, -16px) rotate(6deg);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .floating-butterfly {
-    animation: none;
-  }
-}
-
-.audience-glow {
-  background: radial-gradient(
-    ellipse 70% 22% at 50% 50%,
-    color-mix(in oklch, var(--brand-deep) 70%, transparent),
-    transparent 85%
-  );
-}
-
-@media (min-width: 64rem) {
-  .audience-glow {
-    background:
-      radial-gradient(
-        ellipse 30% 45% at 50% 50%,
-        color-mix(in oklch, var(--brand-deep) 70%, transparent),
-        transparent 85%
-      ),
-      radial-gradient(
-        ellipse 18% 28% at 50% 48%,
-        color-mix(in oklch, var(--brand-medium) 35%, transparent),
-        transparent 85%
-      );
   }
 }

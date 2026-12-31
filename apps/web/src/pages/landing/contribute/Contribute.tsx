@@ -1,39 +1,34 @@
 import { useTranslation } from 'react-i18next'
-import Button from '@/shared/components/Button.tsx'
-import ComingSoon from '@/pages/landing/components/ComingSoon.tsx'
 import PageHero from '@/pages/landing/components/PageHero.tsx'
+import SectionTitle from '@/pages/landing/components/SectionTitle.tsx'
 import SiteContainer from '@/pages/landing/components/SiteContainer.tsx'
 import SitePage from '@/pages/landing/components/SitePage.tsx'
-import { GITHUB_URL } from '@/shared/lib/links.ts'
+import celebrationSmall from './assets/celebration-small.webp'
 import celebration from './assets/celebration.webp'
-
-const steps = [1, 2, 3]
+import HavnBanner from './components/HavnBanner.tsx'
+import HowToContribute from './components/HowToContribute.tsx'
+import RepositoryRules from './components/RepositoryRules.tsx'
 
 function Contribute() {
   const { t } = useTranslation()
   return (
     <SitePage
       current="contribute"
-      hero={<PageHero title={t('landing.contribute.title')} photo={celebration} photoClassName="object-[50%_20%]" />}
+      hero={<PageHero title={t('landing.contribute.title')} photo={{ wide: celebration, small: celebrationSmall }} photoClassName="object-[50%_20%]" />}
     >
-      <SiteContainer className="flex flex-col items-start gap-12 py-16 md:py-24">
-        <ComingSoon className="h-40 max-w-190">{t('landing.contribute.howTo')}</ComingSoon>
-        <ol className="grid w-full gap-6 md:grid-cols-3">
-          {steps.map((step) => (
-            <li key={step} className="flex flex-col gap-4">
-              <span
-                aria-hidden
-                className="grid size-10 place-items-center rounded-full bg-brand font-semibold text-brand-ground"
-              >
-                {step}
-              </span>
-              <ComingSoon className="h-35" />
-            </li>
-          ))}
-        </ol>
-        <Button href={GITHUB_URL} arrow>
-          {t('common.viewOnGitHub')}
-        </Button>
+      <SiteContainer className="flex flex-col items-start gap-16 py-16 md:gap-24 md:py-24">
+        <section className="grid w-full items-center gap-10 lg:grid-cols-2 lg:gap-16">
+          <div className="flex flex-col gap-6">
+            <SectionTitle>{t('landing.contribute.purpose.title')}</SectionTitle>
+            <div className="flex flex-col gap-4 text-base text-muted-foreground md:text-lg">
+              <p>{t('landing.contribute.purpose.signal')}</p>
+              <p>{t('landing.contribute.purpose.havn')}</p>
+            </div>
+          </div>
+          <HavnBanner className="order-first lg:order-none" />
+        </section>
+        <HowToContribute />
+        <RepositoryRules />
       </SiteContainer>
     </SitePage>
   )

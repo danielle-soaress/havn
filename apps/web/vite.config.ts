@@ -29,6 +29,7 @@ export default defineConfig(({ mode }) => {
       rollupOptions: {
         input: {
           landing: resolve(import.meta.dirname, 'index.html'),
+          pitch: resolve(import.meta.dirname, 'pitch.html'),
           about: resolve(import.meta.dirname, 'about.html'),
           contribute: resolve(import.meta.dirname, 'contribute.html'),
           use: resolve(import.meta.dirname, 'use.html'),

@@ -1,0 +1,16 @@
+@media (prefers-reduced-motion: no-preference) {
+  .spoken-word {
+    display: inline-block;
+    opacity: 0.15;
+    translate: 0 0.08em;
+    transition:
+      opacity 0.6s ease,
+      translate 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+    transition-delay: calc(var(--turn) * 170ms);
+  }
+
+  [data-spoken='true'] > .spoken-word {
+    opacity: 1;
+    translate: 0 0;
+  }
+}

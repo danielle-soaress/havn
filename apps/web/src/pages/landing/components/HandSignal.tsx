@@ -1,11 +1,10 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { hasTransparentCorner } from '@/pages/landing/lib/hasTransparentCorner.ts'
+import { reducedMotion } from '@/pages/landing/lib/reducedMotion.ts'
 import { cn } from '@/shared/lib/utils.ts'
 import handImage from '../assets/hand-signal.webp'
 import handVideo from '../assets/hand-signal.webm'
-import { hasTransparentCorner } from '../lib/hasTransparentCorner.ts'
-
-const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
 function HandSignal({ className }: { className?: string }) {
   const { t } = useTranslation()

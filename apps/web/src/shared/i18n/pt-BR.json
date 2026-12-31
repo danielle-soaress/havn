@@ -25,9 +25,9 @@
     }
   },
   "landing": {
-    "comingSoonDetail": "Em breve: {{detail}}",
     "header": {
       "home": "Início",
+      "pitch": "Pitch",
       "about": "Sobre",
       "contribute": "Contribua",
       "use": "Use a Havn",
@@ -36,10 +36,9 @@
     },
     "footer": {
       "label": "Rodapé",
-      "license": "Havn é open source sob a licença Apache 2.0.",
       "github": "GitHub",
       "contribute": "Contribua",
-      "about": "Sobre"
+      "pitch": "Pitch"
     },
     "home": {
       "hero": {
@@ -58,7 +57,8 @@
         "street": {
           "text": "dos casos de assédio acontecem na rua.",
           "source": "Fórum Brasileiro de Segurança Pública e Datafolha, 2025"
-        }
+        },
+        "butterflies": "Cada borboleta é 1 em cada 100."
       },
       "problem": {
         "title": "Não devemos nos calar diante disso.",
@@ -68,8 +68,9 @@
       },
       "solution": {
         "title": "A Havn surgiu para resolver esse problema.",
-        "text": "O Signal for Help é um gesto silencioso de uma mão só para pedir ajuda. A Havn faz as câmeras reconhecerem esse gesto e avisarem uma central de monitoramento em segundos, sem celular, sem falar e sem chamar atenção.",
-        "action": "Conheça a Havn para empresas"
+        "text": "A câmera reconhece o gesto e avisa a central em segundos. Sem celular, sem falar e sem chamar atenção.",
+        "action": "Conheça a Havn para empresas",
+        "centerDescription": "A central de monitoramento da Havn: uma câmera de ônibus reconhece o sinal, a tela mostra um novo alerta e a operadora começa a atender."
       },
       "howItWorks": {
         "title": "Como funciona",
@@ -95,39 +96,106 @@
       },
       "audience": {
         "title": "Para quem é a Havn",
-        "symbolDescription": "Borboleta, símbolo da Havn",
         "organizations": {
-          "title": "Empresas.",
+          "title": "Empresas",
           "text": "Instale pontos da Havn em ônibus, metrôs e lojas e receba os alertas numa central de monitoramento."
         },
         "developers": {
-          "title": "Desenvolvedores.",
+          "title": "Desenvolvedores",
           "text": "Use o detector open source em TypeScript para reconhecer o sinal no seu próprio sistema.",
-          "action": "Ver o guia"
+          "action": "Ver o guia",
+          "code": {
+            "file": "minha-camera.ts",
+            "import": "<word>import</word> { Engine } <word>from</word> <text>'@havn/sfh-detector'</text>",
+            "create": "<word>const</word> detector = <word>new</word> Engine(regras, <text>'standard'</text>, camera)",
+            "push": "<word>const</word> sinais = detector.push(quadro)",
+            "warn": "<word>if</word> (sinais.length) avisarCentral(sinais)",
+            "recognized": "Sinal reconhecido"
+          }
         }
+      },
+      "closing": {
+        "title": "O gesto só funciona quando alguém vê.",
+        "text": "Leve a Havn para o seu ônibus, metrô ou loja."
       }
+    },
+    "pitch": {
+      "title": "Pitch",
+      "video": "Vídeo em breve"
     },
     "about": {
       "title": "Sobre a Havn",
-      "text": "O Signal for Help é um gesto silencioso de uma mão só, criado para pedir ajuda sem dizer nada: a mão aberta com o polegar dobrado sobre a palma e, depois, os dedos se fechando sobre o polegar. Ele só funciona se alguém vê. A Havn garante que alguém veja. Precisamos tornar as ruas um lugar mais seguro e devolver a liberdade que é direito de todos.",
-      "pitch": "Pitch",
-      "video": "Vídeo em breve"
+      "text": "O Signal for Help é um gesto de uma mão só para pedir ajuda sem dizer nada. Ele só funciona se alguém vê, e a Havn garante que alguém veja: as câmeras de ônibus, metrôs e lojas reconhecem o sinal e avisam uma central na hora. Andar na rua com segurança é um direito de todos.",
+      "promises": {
+        "video": {
+          "title": "O vídeo nunca sai da câmera",
+          "text": "A central só recebe as fotos de um alerta. Cada vez que alguém abre uma delas, fica registrado.",
+          "scene": "Fica na câmera"
+        },
+        "silence": {
+          "title": "Uma mão é o bastante",
+          "text": "Quem está em perigo pede ajuda sem celular, sem falar e sem chamar atenção.",
+          "phone": "Celular",
+          "words": "Palavras",
+          "noise": "Barulho"
+        },
+        "openSource": {
+          "title": "O código é de todos",
+          "text": "A Havn é open source: qualquer pessoa pode ler, testar e melhorar o que ela faz."
+        }
+      }
     },
     "contribute": {
       "title": "Contribua",
-      "howTo": "como contribuir com o projeto"
+      "purpose": {
+        "title": "Propósito",
+        "signal": "O Signal for Help é um gesto de uma mão só que alguém pode fazer em silêncio para pedir ajuda: a mão aberta com o polegar dobrado sobre a palma e, depois, os dedos se fechando sobre o polegar. Ele só funciona se alguém vê.",
+        "havn": "A Havn garante que alguém veja. Ela transforma as câmeras de ônibus, metrôs e lojas em pontos que reconhecem o sinal e avisam uma central de monitoramento em tempo real. Assim, quem está em perigo pede ajuda sem celular, sem falar e sem chamar atenção."
+      },
+      "howTo": {
+        "title": "Como contribuir",
+        "text": "A Havn é open source e segue o fluxo padrão do GitHub. Se é a sua primeira vez, comece pelo <guide>guia do GitHub</guide>.",
+        "steps": {
+          "issue": {
+            "title": "Escolha ou crie uma issue",
+            "text": "Veja as issues abertas e comente na que você quer desenvolver. Achou um problema ou tem uma ideia? Crie uma issue nova."
+          },
+          "change": {
+            "title": "Desenvolva no seu fork",
+            "text": "Faça um fork do repositório, crie uma branch a partir da main e faça a sua mudança nela."
+          },
+          "pullRequest": {
+            "title": "Abra um pull request",
+            "text": "Envie a sua branch e abra um pull request para a main, contando o que mudou e como testar. Os testes rodam no GitHub e a mudança passa por uma revisão."
+          }
+        },
+        "actions": {
+          "seeIssues": "Ver issues",
+          "createIssue": "Criar issue",
+          "fork": "Fazer um fork",
+          "createPullRequest": "Criar pull request"
+        }
+      },
+      "rules": {
+        "title": "Regras do repositório",
+        "text": "Leia o manual de contribuição antes de enviar a sua mudança. Ele explica o nome das branches, o formato dos commits e as pastas que só quem mantém o projeto pode mudar. Código, commits e pull requests são escritos em inglês.",
+        "action": "Ler o manual",
+        "commit": {
+          "type": "O tipo diz o que mudou: feat é algo novo, fix é um conserto.",
+          "scope": "O escopo diz a parte do projeto em que você mexeu.",
+          "description": "A descrição conta a mudança em inglês, começando pelo verbo."
+        }
+      }
     },
     "use": {
       "title": "Use a Havn",
       "organizations": {
         "title": "Para empresas",
-        "text": "Operadoras de transporte, metrôs e estabelecimentos instalam pontos da Havn: câmeras ligadas a um aparelho que reconhece o sinal, como um notebook, um desktop ou um minicomputador. A empresa cadastra seus pontos e operadores, e a central de monitoramento recebe os alertas em tempo real.",
-        "howTo": "como uma empresa começa a usar"
+        "text": "Ligue as câmeras do seu ônibus, metrô ou loja a um computador. Quando alguém faz o sinal, a central recebe as fotos e o local na hora."
       },
       "developers": {
         "title": "Para desenvolvedores",
-        "text": "O detector do Signal for Help é uma biblioteca open source em TypeScript. Ele recebe os pontos da mão encontrados pelo MediaPipe e avisa quando o sinal é confirmado, para você incorporar a outros sistemas.",
-        "howTo": "instalação e exemplo da biblioteca"
+        "text": "O detector do Signal for Help é uma biblioteca open source em TypeScript. Ela lê os pontos da mão e avisa quando reconhece o sinal."
       }
     }
   },
