@@ -1,15 +1,12 @@
-import { CaretLeftIcon, CaretRightIcon, type Icon } from '@phosphor-icons/react'
 import { useTranslation } from 'react-i18next'
 import type { Alert } from '@/domain/alerts/alerts.ts'
 import Button from '@/shared/components/Button.tsx'
-import IconButton from '@/shared/components/IconButton.tsx'
 import { formatTime } from '@/shared/lib/time.ts'
 import { cn } from '@/shared/lib/utils.ts'
 import { useScrollEdges } from '../hooks/useScrollEdges.ts'
 import { alertHash } from '../navigation.ts'
+import ScrollArrow from './ScrollArrow.tsx'
 import StatusIcon from './StatusIcon.tsx'
-
-const SCROLL_STEP = 0.75
 
 export interface CaseCamera {
   alert: Alert
@@ -28,17 +25,9 @@ function CaseCameras({
   const { t } = useTranslation()
   const { ref, edges } = useScrollEdges<HTMLUListElement>(cameras.map(({ alert }) => alert.id).join())
 
-  const arrow = (label: string, glyph: Icon, direction: 1 | -1) => (
-    <IconButton
-      icon={glyph}
-      label={label}
-      onClick={() => ref.current?.scrollBy({ left: direction * SCROLL_STEP * ref.current.clientWidth })}
-    />
-  )
-
   return (
     <div className="flex min-w-0 items-center gap-3">
-      {edges.before && arrow(t('monitoringCenter.alert.previousCameras'), CaretLeftIcon, -1)}
+      {edges.before && <ScrollArrow list={ref} direction="back" label={t('monitoringCenter.alert.previousCameras')} />}
       <ul
         ref={ref}
         aria-label={t('monitoringCenter.alert.caseCameras')}
@@ -69,7 +58,7 @@ function CaseCameras({
           </li>
         ))}
       </ul>
-      {edges.after && arrow(t('monitoringCenter.alert.nextCameras'), CaretRightIcon, 1)}
+      {edges.after && <ScrollArrow list={ref} direction="forward" label={t('monitoringCenter.alert.nextCameras')} />}
       <Button variant="ghost" size="sm" onClick={onSplit} className="ml-auto">
         {t('monitoringCenter.alert.splitCase')}
       </Button>
