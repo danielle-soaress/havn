@@ -10,7 +10,7 @@
   <a href="https://github.com/danielle-soaress/havn/stargazers"><img alt="Stars" src="https://img.shields.io/github/stars/danielle-soaress/havn?style=flat-square&color=BB98FF&labelColor=16121F"></a>
   <a href="LICENSE"><img alt="License" src="https://img.shields.io/badge/license-Apache%202.0-BB98FF?style=flat-square&labelColor=16121F"></a>
   <a href="https://www.conventionalcommits.org/en/v1.0.0/"><img alt="Conventional Commits" src="https://img.shields.io/badge/Conventional%20Commits-1.0.0-BB98FF?style=flat-square&labelColor=16121F"></a>
-  <a href="docs/adrs/README.md"><img alt="ADRs" src="https://img.shields.io/badge/ADRs-33-BB98FF?style=flat-square&labelColor=16121F"></a>
+  <a href="docs/adrs/README.md"><img alt="ADRs" src="https://img.shields.io/badge/ADRs-34-BB98FF?style=flat-square&labelColor=16121F"></a>
 </p>
 
 <p align="center">

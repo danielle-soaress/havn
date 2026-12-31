@@ -19,7 +19,7 @@ Each Havn architecture decision lives in its own `XXX-short-description.md` file
 | [009](009-offline-point-operation.md) | Offline point operation | Proposed |
 | [010](010-evidence-integrity.md) | Evidence integrity: SHA-256 on the point, verification in the monitoring center | Accepted |
 | [011](011-data-retention-and-keep-alive.md) | Data retention: images deleted after 30 days (per organization), weekly keep-alive | Accepted |
-| [012](012-repository-structure.md) | Repository structure: `apps/` + `packages/` monorepo | Accepted (complemented by 025) |
+| [012](012-repository-structure.md) | Repository structure: `apps/` + `packages/` monorepo | Accepted (complemented by 025 and 034) |
 | [013](013-detector-as-a-library.md) | Detector as a library for other apps | Proposed |
 | [014](014-organization-location-and-point-hierarchy.md) | Organization, location and point hierarchy | Accepted (partly superseded by 018 and 025) |
 | [015](015-accounts-sign-up-and-environments.md) | Accounts, sign-up and environments | Accepted (partly superseded by 018 and 019) |
@@ -41,3 +41,4 @@ Each Havn architecture decision lives in its own `XXX-short-description.md` file
 | [031](031-shorter-fist-hold.md) | Shorter fist hold: 1.5 s in the Standard preset | Accepted |
 | [032](032-hands-far-from-the-camera.md) | Hands far from the camera: see the signal from farther away, with a distance for each type of location | Proposed |
 | [033](033-one-place-for-each-rule-number.md) | One place for each rule number: `domain/rules.ts`, or the database when it defines the number | Accepted |
+| [034](034-database-schema-by-domain.md) | Database schema files by domain: `schemas/` with the tables, the functions the API exposes and the helpers | Accepted |
