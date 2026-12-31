@@ -28,9 +28,9 @@
 </p>
 
 > [!NOTE]
-> **Working today:** detecting the signal in the browser, sending the alert with its photos, handling it in the monitoring center, adding and connecting cameras, the settings of each organization, and demo accounts.
+> **Working today:** detecting the signal in the browser, sending the alert with its photos, handling it in the monitoring center, adding and connecting cameras, adding operators, the settings of each organization, and demo accounts.
 >
-> **Not built yet:** the Python node, seeing hands farther than about 1 m from the camera ([ADR-032](docs/adrs/032-hands-far-from-the-camera.md)), warning other units when nobody answers, deleting photos and demo accounts on schedule, and creating units or adding operators on the website. In this page, *planned* marks what is not built yet.
+> **Not built yet:** the Python node, seeing hands farther than about 1 m from the camera ([ADR-032](docs/adrs/032-hands-far-from-the-camera.md)), warning other units when nobody answers, deleting photos and demo accounts on schedule, and creating units on the website. In this page, *planned* marks what is not built yet.
 
 ## Contents
 
@@ -90,7 +90,7 @@ The repository is a monorepo where an app depends on packages, never on another 
 havn/
 ├── apps/
 │   ├── web/            React + TypeScript, Vite multi-page (landing, monitoring center, node)
-│   ├── supabase/       migrations, RLS, SQL functions, e-mail template, tests
+│   ├── supabase/       migrations, RLS, SQL functions, Edge Function, e-mail template, tests
 │   └── pi/             Python node, for any computer that runs Python (planned)
 ├── packages/
 │   ├── sfh-detector/   Signal for Help detector: spec + TypeScript implementation (Python planned)

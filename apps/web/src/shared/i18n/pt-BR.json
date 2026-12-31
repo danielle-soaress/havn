@@ -759,10 +759,34 @@
       "operators": {
         "title": "Operadores",
         "active": "Ativo",
+        "awaitingFirstAccess": "Aguardando",
         "you": "Você",
         "roles": {
           "admin": "Administrador",
           "operator": "Operador"
+        },
+        "add": {
+          "action": "Adicionar operador",
+          "text": "Quem você adicionar vai ver a central e atender os alertas.",
+          "submit": "Adicionar",
+          "submitting": "Adicionando…",
+          "failures": {
+            "email-taken": "Este e-mail já tem uma conta na Havn. Use outro.",
+            "invalid-email": "Este e-mail não foi aceito. Confira o endereço e tente de novo.",
+            "demo-limit": "Esta conta de demonstração já tem o máximo de operadores.",
+            "unavailable": "Não foi possível adicionar agora. Verifique a internet e tente de novo."
+          }
+        },
+        "access": {
+          "title": "{{name}} já pode entrar",
+          "text": "Envie o acesso para a pessoa. Na primeira vez que entrar, ela cria a própria senha.",
+          "password": "Senha provisória",
+          "onlyNow": "A senha só aparece agora. Se ela se perder, remova a pessoa e adicione de novo.",
+          "copy": "Copiar acesso",
+          "copied": "Copiado",
+          "copyFailed": "O navegador não deixou copiar. Selecione a senha e copie.",
+          "message": "Acesso à central da Havn: {{- address}}\nE-mail: {{- email}}\nSenha provisória: {{- password}}",
+          "done": "Concluir"
         },
         "remove": {
           "action": "Remover",
