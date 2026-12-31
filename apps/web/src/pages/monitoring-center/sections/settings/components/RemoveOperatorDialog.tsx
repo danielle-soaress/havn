@@ -9,15 +9,15 @@ function RemoveOperatorDialog({
   onClose,
 }: {
   name: string
-  onRemove: () => Promise<void>
+  onRemove: () => Promise<boolean>
   onClose: () => void
 }) {
   const { t } = useTranslation()
-  const [sending, setSending] = useState(false)
+  const [status, setStatus] = useState<'asking' | 'removing' | 'failed'>('asking')
 
   async function remove() {
-    setSending(true)
-    await onRemove()
+    setStatus('removing')
+    if (!(await onRemove())) setStatus('failed')
   }
 
   return (
@@ -26,11 +26,14 @@ function RemoveOperatorDialog({
       description={t('monitoringCenter.settings.operators.remove.text')}
       onClose={onClose}
     >
+      <p role="alert" className="min-h-10 text-sm text-destructive">
+        {status === 'failed' && t('monitoringCenter.settings.operators.remove.failed')}
+      </p>
       <DialogActions>
         <Button variant="ghost" size="sm" onClick={onClose}>
           {t('common.cancel')}
         </Button>
-        <Button size="sm" disabled={sending} onClick={() => void remove()}>
+        <Button size="sm" disabled={status === 'removing'} onClick={() => void remove()}>
           {t('monitoringCenter.settings.operators.remove.action')}
         </Button>
       </DialogActions>

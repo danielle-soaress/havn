@@ -740,28 +740,15 @@
         "active": "Ativo",
         "you": "Você",
         "roles": {
-          "admin": {
-            "title": "Administrador",
-            "text": "Também cuida de pontos, operadores e configurações."
-          },
-          "operator": {
-            "title": "Operador",
-            "text": "Atende os alertas."
-          }
-        },
-        "add": {
-          "action": "Adicionar operador",
-          "name": "Nome",
-          "email": "E-mail",
-          "role": "Papel",
-          "submit": "Adicionar",
-          "emailTaken": "Já existe uma pessoa com esse e-mail."
+          "admin": "Administrador",
+          "operator": "Operador"
         },
         "remove": {
           "action": "Remover",
           "actionFor": "Remover {{name}}",
           "title": "Remover {{name}}?",
-          "text": "Essa pessoa perde o acesso à central. Os alertas que ela atendeu continuam no histórico."
+          "text": "Essa pessoa perde o acesso à central. Os alertas que ela atendeu continuam no histórico.",
+          "failed": "Não foi possível remover. Verifique a internet e tente de novo."
         }
       }
     }

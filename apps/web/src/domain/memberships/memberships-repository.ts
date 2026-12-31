@@ -1,17 +1,20 @@
-import { mockMemberships } from './memberships-mock.ts'
-import type { Membership, NewMembership } from './memberships.ts'
+import { supabase } from '@/shared/lib/supabase.ts'
+import type { Membership, Role } from './memberships.ts'
+
+const TIMEOUT_MS = 5_000
+
+const timeout = () => AbortSignal.timeout(TIMEOUT_MS)
 
 export async function loadMemberships(): Promise<Membership[]> {
-  return [...mockMemberships]
+  const { data } = await supabase().rpc('list_operators').abortSignal(timeout()).throwOnError()
+  return data.map(({ user_id, full_name, email, role }) => ({
+    userId: user_id,
+    name: full_name,
+    email,
+    role: role as Role,
+  }))
 }
 
-export async function addMembership(membership: NewMembership): Promise<Membership> {
-  const added = { ...membership, id: membership.email }
-  mockMemberships.push(added)
-  return added
-}
-
-export async function removeMembership(id: string): Promise<void> {
-  const index = mockMemberships.findIndex((membership) => membership.id === id)
-  if (index >= 0) mockMemberships.splice(index, 1)
+export async function removeOperator(userId: string): Promise<void> {
+  await supabase().rpc('remove_operator', { operator_id: userId }).abortSignal(timeout()).throwOnError()
 }
