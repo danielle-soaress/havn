@@ -12,7 +12,7 @@ Use the words of the [glossary](docs/glossary.md): one word for each concept. A 
 
 We use **trunk-based development** ([ADR-020](docs/adrs/020-branching-strategy.md)): short branches that go back into `main` quickly. Prod is deployed by hand from `main`, so `main` must always work.
 
-1. Branch from `main` and name it like a commit type: `feat/detector-hold-timer`, `fix/monitoring-center-reconnect`.
+1. [Fork](https://github.com/danielle-soaress/havn/fork) the repository; maintainers can work in it directly. Branch from `main` and name the branch like a commit type: `feat/detector-hold-timer`, `fix/monitoring-center-reconnect`.
 2. Open a pull request into `main` and fill in the template. Write its title as a [commit message](#commit-messages).
 3. The Tests workflow runs Vitest and pytest on it, and both must pass. A maintainer reviews it. Resolve every conversation; a new push asks for a new approval.
 4. It is merged with **rebase**, and the branch is deleted. Every commit lands in `main` as it is, so each one must be a [commit message](#commit-messages) of its own: fold fixups into the commit they fix before the merge.
