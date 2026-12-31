@@ -118,7 +118,7 @@ function CamerasStep({
           })}
         </div>
       </fieldset>
-      <div className="flex min-h-22 items-start gap-2">
+      <div className="flex min-h-27.5 items-start gap-2 sm:min-h-23.5">
         <div className="min-w-0 flex-1">
           <TextField
             label={t('monitoringCenter.points.add.otherName')}
