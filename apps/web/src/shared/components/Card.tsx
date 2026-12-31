@@ -13,7 +13,7 @@ function Card({
   className,
   ...props
 }: HTMLAttributes<HTMLElement> & {
-  as?: 'div' | 'section' | 'article' | 'aside' | 'ul' | 'ol' | 'p'
+  as?: 'div' | 'section' | 'article' | 'aside' | 'ul' | 'ol' | 'dl' | 'p'
   level?: keyof typeof levels
   flush?: boolean
 }) {
