@@ -28,7 +28,7 @@ Each Havn architecture decision lives in its own `XXX-short-description.md` file
 | [018](018-roles-organization-approval-and-demo-accounts.md) | Roles (`admin` and `operator`), organization approval and demo accounts | Accepted |
 | [019](019-hosted-dev-and-prod-environments.md) | Hosted dev and prod environments, with manual promotion to prod | Accepted (partly superseded by 023) |
 | [020](020-branching-strategy.md) | Branching strategy: trunk-based now, GitFlow as the project grows | Accepted |
-| [021](021-web-code-organization.md) | Web code organization: `pages/` for screens, `domain/` for logic, `shared/` for generic code | Accepted (partly superseded by 022 and 027, complemented by 026) |
+| [021](021-web-code-organization.md) | Web code organization: `pages/` for screens, `domain/` for logic, `shared/` for generic code | Accepted (partly superseded by 022 and 027, complemented by 026 and 033) |
 | [022](022-web-test-location.md) | Web test location: `apps/web/tests/` mirroring `src/` | Accepted |
 | [023](023-local-dev-and-manual-prod-deploy.md) | Local dev for now, and a manual deploy to prod | Accepted |
 | [024](024-camera-registration-and-credential.md) | Camera registration: the web authorizes, the device connects with a single-use credential | Accepted (complemented by 025) |
@@ -40,3 +40,4 @@ Each Havn architecture decision lives in its own `XXX-short-description.md` file
 | [030](030-cc0-photos-only.md) | Photos on the website: CC0 only, without recognizable faces or company logos | Accepted |
 | [031](031-shorter-fist-hold.md) | Shorter fist hold: 1.5 s in the Standard preset | Accepted |
 | [032](032-hands-far-from-the-camera.md) | Hands far from the camera: see the signal from farther away, with a distance for each type of location | Proposed |
+| [033](033-one-place-for-each-rule-number.md) | One place for each rule number: `domain/rules.ts`, or the database when it defines the number | Accepted |
