@@ -605,7 +605,7 @@
         "presets": {
           "standard": {
             "title": "Padrão",
-            "text": "1 sinal e mão fechada por 3 s"
+            "text": "1 sinal e mão fechada por 1,5 s"
           },
           "repetitions": {
             "title": "Repetições",
@@ -751,7 +751,7 @@
       "scope": "só neste aparelho",
       "preset": "Confirmação",
       "presets": {
-        "standard": "Padrão: sinal + mão fechada por 3 s",
+        "standard": "Padrão: sinal + mão fechada por 1,5 s",
         "repetitions": "Repetições: sinal 3 vezes"
       },
       "record": "Gravar caso",

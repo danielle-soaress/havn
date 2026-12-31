@@ -198,7 +198,7 @@ const CASES = [
     name: 'standard-fist-released-early',
     description: 'The fist opens before fist_hold_ms: nothing.',
     preset: 'standard',
-    hands: [{ segments: [[P1, 600], [MID, 100], [P2, 2000], [OPEN, 1000]] }],
+    hands: [{ segments: [[P1, 600], [MID, 100], [P2, 1000], [OPEN, 1000]] }],
     expect: () => [],
   },
   {
@@ -262,14 +262,14 @@ const CASES = [
     name: 'standard-dropout-tolerated',
     description: 'The hand disappears for ~130 ms during the fist, within dropout_tolerance_ms: still confirms.',
     preset: 'standard',
-    hands: [{ segments: [[P1, 600], [MID, 100], [P2, 1500], [GONE, 100], [P2, 2500]] }],
+    hands: [{ segments: [[P1, 600], [MID, 100], [P2, 800], [GONE, 100], [P2, 2500]] }],
     expect: ({ frames_of }) => [confirmed(reached(frames_of(0, 2, 4), FIST))],
   },
   {
     name: 'standard-dropout-too-long',
     description: 'The hand disappears for ~430 ms during the fist, past dropout_tolerance_ms: the fist run ends, nothing.',
     preset: 'standard',
-    hands: [{ segments: [[P1, 600], [MID, 100], [P2, 1500], [GONE, 400], [P2, 2500]] }],
+    hands: [{ segments: [[P1, 600], [MID, 100], [P2, 800], [GONE, 400], [P2, 2500]] }],
     expect: () => [],
   },
   {

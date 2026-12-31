@@ -1,11 +1,11 @@
 # Signal for Help detector specification
 
-- **Version:** 0.2.0 (provisional)
-- **Decisions:** [ADR-008](../../../docs/adrs/008-gesture-rules.md) (gesture rules), [ADR-012](../../../docs/adrs/012-repository-structure.md) (one spec, two implementations)
+- **Version:** 0.3.0 (provisional)
+- **Decisions:** [ADR-008](../../../docs/adrs/008-gesture-rules.md) (gesture rules), [ADR-031](../../../docs/adrs/031-shorter-fist-hold.md) (fist hold), [ADR-012](../../../docs/adrs/012-repository-structure.md) (one spec, two implementations)
 
 This is the contract that the TypeScript (`ts/`) and Python (`python/`) detectors implement. Both must produce the same output for the same input. When this text, the rules file and a conformance case disagree, the implementations wait until the spec is fixed.
 
-**v0.2 is provisional.** The structure, the input and output and the state machine are meant to hold.
+**v0.3 is provisional.** The structure, the input and output and the state machine are meant to hold.
 
 ## Scope
 
@@ -47,9 +47,9 @@ engine(rules, preset, frame_size, frames) -> confirmations
 - `frame_size`: `{ width, height }` in pixels, as the camera actually delivers them, read from the video. The resolution the node asks for (16:9 by default) may become a point setting, but a camera can deliver something else (many only give 4:3), and the wrong aspect ratio would distort every distance. Used only for the aspect ratio.
 - `frames`: in order, each `{ t_ms, hands }`:
   - `t_ms`: the frame's time in integer milliseconds, strictly increasing. Only the differences matter, so it is a monotonic time from any starting point (the timestamp passed to MediaPipe), not the wall clock, which can jump. The wall-clock time of an alert (`detected_at`) is the node's job. The node keeps this clock (`performance.now()` on the web, `time.monotonic()` in Python) and passes the same value to MediaPipe, which also requires it to increase. A camera that stops and restarts keeps the same clock: the gap just ends the runs and loses the tracks. A new engine (a reloaded page, a restarted service) may start a new clock. Frames with no hands still count, since they move time forward.
-  - `hands`: the hands MediaPipe returned for that frame, in its order. Each hand is `{ landmarks }`, 21 landmarks `[x, y, z]` in MediaPipe's normalized image coordinates (`x` 0–1 across the width, `y` 0–1 down the height, `z` the depth relative to the wrist). `z` is estimated from a single image and is noisy, so v0.2 ignores it.
+  - `hands`: the hands MediaPipe returned for that frame, in its order. Each hand is `{ landmarks }`, 21 landmarks `[x, y, z]` in MediaPipe's normalized image coordinates (`x` 0–1 across the width, `y` 0–1 down the height, `z` the depth relative to the wrist). `z` is estimated from a single image and is noisy, so v0.3 ignores it.
 
-A hand may also carry `world_landmarks` (MediaPipe's 21 landmarks in meters around the hand's center) and `handedness` (`Left` or `Right`, with a score), and a recording may say whether its frames were `mirrored`. v0.2 ignores all three. Recorded cases keep them, so a later version can tell the palm from the back of the hand (see the end of this document).
+A hand may also carry `world_landmarks` (MediaPipe's 21 landmarks in meters around the hand's center) and `handedness` (`Left` or `Right`, with a score), and a recording may say whether its frames were `mirrored`. v0.3 ignores all three. Recorded cases keep them, so a later version can tell the palm from the back of the hand (see the end of this document).
 
 The live detector processes one frame at a time. Implementations expose a streaming form (push a frame, get the confirmations of that frame). The function above is the same thing run over a list. The engine reads the time only from `t_ms`, never from a clock.
 
@@ -176,11 +176,11 @@ So both implementations get the same result to the bit:
 - **Recorded cases** (`conformance/recorded/`, from H-08 on) hold landmarks recorded in the web node's test mode, with the result a person checked on the video.
 - **Changing the rules:** the spec and its cases change first, then the code (ADR-012).
 
-## Open in v0.2
+## Open in v0.3
 
 - **All values:** measured in H-08, including the 2 s between repetitions.
-- **Normal fist vs fist over the thumb:** v0.2 does not tell them apart (see "Geometry"). Tested on camera, the hidden thumb comes out near the index, like the thumb of an ordinary fist. A later version could use depth: inside the fist the thumb is behind the fingers, outside it is in front. Whether MediaPipe estimates the depth of a hidden thumb well enough is to be checked with recorded cases.
-- **Palm or back of the hand:** the signal is made with the palm toward the camera, but v0.2 accepts both sides: in 2D the back of one hand looks like the palm of the other, and rejecting a real signal by mistake is worse than a false alarm the operator dismisses. Measure in H-08 how often the back of the hand fires. If it needs a check, the cues for a later version are:
+- **Normal fist vs fist over the thumb:** v0.3 does not tell them apart (see "Geometry"). Tested on camera, the hidden thumb comes out near the index, like the thumb of an ordinary fist. A later version could use depth: inside the fist the thumb is behind the fingers, outside it is in front. Whether MediaPipe estimates the depth of a hidden thumb well enough is to be checked with recorded cases.
+- **Palm or back of the hand:** the signal is made with the palm toward the camera, but v0.3 accepts both sides: in 2D the back of one hand looks like the palm of the other, and rejecting a real signal by mistake is worse than a false alarm the operator dismisses. Measure in H-08 how often the back of the hand fires. If it needs a check, the cues for a later version are:
   - **Depth of the folded thumb** (the strongest): the thumb folds toward the palm, so with the palm forward its tip is in front of the palm, and with the back forward it is behind. Measured with `world_landmarks`, it does not depend on which hand it is.
   - **Mirroring:** MediaPipe's `handedness` assumes a mirrored image; knowing `mirrored` removes the error where every hand comes out swapped.
   - **Vote per track:** a hand does not change sides mid-gesture, so decide its `handedness` by the majority of its frames, not frame by frame.

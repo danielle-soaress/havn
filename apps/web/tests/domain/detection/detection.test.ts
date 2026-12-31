@@ -50,15 +50,15 @@ describe('runDetection', () => {
 
   it('says that it sees enough only after a whole signal would have fit', () => {
     expect(on.pace).toHaveBeenLastCalledWith('starting')
-    film(3, [100])
+    film(1.5, [100])
     expect(on.pace).toHaveBeenLastCalledWith('starting')
-    film(2, [100])
+    film(1.5, [100])
     expect(on.pace).toHaveBeenLastCalledWith('enough')
   })
 
   it.each([
     ['fewer than 5 frames per second', [250]],
-    ['a freeze every 2 s', [...Array(18).fill(100), 400]],
+    ['a freeze every second', [...Array(9).fill(100), 400]],
   ])('says that the device is too slow with %s', (_, gaps) => {
     film(9, gaps)
     expect(on.pace).toHaveBeenLastCalledWith('starting')
