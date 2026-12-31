@@ -24,6 +24,10 @@ from auth.users;
 insert into public.organizations (id, name, status) values
   ('b0000000-0000-4000-8000-000000000001', 'Viação Horizonte', 'approved');
 
+update public.organization_settings
+set display_labels = '{"firstUnit": "Garagem", "secondUnit": "Linha", "vehicle": "Ônibus", "fixedSite": "Terminal", "remote": "Remoto"}'
+where org_id = 'b0000000-0000-4000-8000-000000000001';
+
 insert into public.profiles (id, full_name) values
   ('a0000000-0000-4000-8000-000000000001', 'Marina Costa'),
   ('a0000000-0000-4000-8000-000000000002', 'Rafael Lima'),

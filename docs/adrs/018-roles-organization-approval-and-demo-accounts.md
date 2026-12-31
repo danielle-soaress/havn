@@ -20,6 +20,7 @@ The `viewer` role had no clear purpose. Open organization sign-up on a Free-plan
 ## Decision
 
 - **Two roles:** `operator` handles alerts (take, view images, request an image, call the police, dismiss, end, notes, verify integrity, point status). `admin` does the same and also manages operators, points, units, locations and the organization's preferences.
+- **Removing people:** an `admin` removes operators, never another `admin` or themselves. The database refuses it too.
 - **Super admin outside the app:** approves organizations through the Supabase dashboard or scripts.
 - **Organization sign-up with approval:** anyone can request it; it stays pending until approved.
 - **Demo:** each visitor sign-up gets its **own demo organization**, isolated, with usage limits and deleted after 7 days.

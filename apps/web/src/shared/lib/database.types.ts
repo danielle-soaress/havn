@@ -397,6 +397,11 @@ isOneToOne: false
         isOneToOne: false
         isSetofReturn: true
       } },
+"list_operators":
+{ Args: Record<PropertyKey, never>; Returns: {
+              "email": string,"full_name": string,"role": string,"user_id": string
+            }[]
+                           },
 "mark_as_another_case":
 { Args: { "alert_id": string }; Returns: {
               "assigned_at": string | null,
@@ -486,8 +491,17 @@ isOneToOne: false
 "record_snapshots_viewed":
 { Args: { "alert_id": string }; Returns: undefined
                            },
+"remove_operator":
+{ Args: { "operator_id": string }; Returns: undefined
+                           },
 "request_snapshot":
 { Args: { "alert_id": string }; Returns: string
+                           },
+"save_alert_settings":
+{ Args: { "alert_escalate_minutes": number,"alert_repeat_minutes": number,"alert_resolve_minutes": number,"confirmation_preset": string,"extra_snapshots_max": number,"late_alert_minutes": number,"operator_offline_minutes": number,"retention_days": number,"retry_window_hours": number }; Returns: undefined
+                           },
+"save_organization":
+{ Args: { "display_labels": Json,"organization_name": string,"time_zone": string }; Returns: undefined
                            },
 "send_requested_snapshot":
 { Args: { "captured_at": string,"evidence_hash": string,"request_id": string,"snapshot_path": string }; Returns: number
