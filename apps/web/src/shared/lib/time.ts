@@ -12,11 +12,6 @@ export function formatDay(date: Date): string {
   return new Intl.DateTimeFormat(i18n.language, { day: '2-digit', month: '2-digit' }).format(date)
 }
 
-export function formatOffset(seconds: number): string {
-  const sign = seconds > 0 ? '+' : seconds < 0 ? '−' : ''
-  return `${sign}${Math.abs(seconds)} s`
-}
-
 export function formatAgo(since: Date, now: Date): string {
   if (now.getTime() - since.getTime() < 60_000) return i18n.t('common.now')
   return i18n.t('common.ago', { duration: formatElapsed(since, now) })

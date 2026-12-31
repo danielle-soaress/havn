@@ -11,6 +11,7 @@ import {
   hasOpenAlerts,
   historyOf,
   isLate,
+  isTimeApproximate,
   lastOperatorName,
   pointStatus,
   secondsFromSignal,
@@ -78,6 +79,11 @@ describe('snapshots', () => {
 
   it('tells how far each one is from the signal', () => {
     expect([-4, 0, 2].map((seconds) => secondsFromSignal(snapshot(seconds), signal))).toEqual([-4, 0, 2])
+  })
+
+  it('has an approximate time only for the ones taken around the signal', () => {
+    expect([-4, 0, 2].map((seconds) => isTimeApproximate(snapshot(seconds), signal))).toEqual([true, false, true])
+    expect(isTimeApproximate({ ...snapshot(30), requestId: 'request' }, signal)).toBe(false)
   })
 
   it('finds the one closest to the signal', () => {

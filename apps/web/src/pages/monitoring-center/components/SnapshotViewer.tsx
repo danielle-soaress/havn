@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { secondsFromSignal, signalSnapshot } from '@/domain/alerts/alerts-service.ts'
+import { isTimeApproximate, signalSnapshot } from '@/domain/alerts/alerts-service.ts'
 import type { Alert, Snapshot } from '@/domain/alerts/alerts.ts'
 import Card from '@/shared/components/Card.tsx'
-import { formatOffset, formatTimeWithSeconds } from '@/shared/lib/time.ts'
+import { formatTimeWithSeconds } from '@/shared/lib/time.ts'
 import { cn } from '@/shared/lib/utils.ts'
 import { useScrollEdges } from '../hooks/useScrollEdges.ts'
 import HandMark from './HandMark.tsx'
@@ -37,8 +37,10 @@ function SnapshotViewer({ alert, snapshots }: { alert: Alert; snapshots: Snapsho
     )
   }
 
-  const label = (snapshot: Snapshot) =>
-    snapshot.requestId ? formatTimeWithSeconds(snapshot.capturedAt) : formatOffset(secondsFromSignal(snapshot, alert))
+  const label = (snapshot: Snapshot) => {
+    const time = formatTimeWithSeconds(snapshot.capturedAt)
+    return isTimeApproximate(snapshot, alert) ? t('monitoringCenter.alert.approximateTime', { time }) : time
+  }
 
   return (
     <div className="flex min-w-0 flex-col gap-4">
@@ -48,7 +50,7 @@ function SnapshotViewer({ alert, snapshots }: { alert: Alert; snapshots: Snapsho
           alt={
             current.requestId
               ? t('monitoringCenter.alert.requestedDescription', { time: label(current) })
-              : t('monitoringCenter.alert.snapshotDescription', { offset: label(current) })
+              : t('monitoringCenter.alert.snapshotDescription', { time: label(current) })
           }
           className="block aspect-[auto_4/3] w-full"
         />
