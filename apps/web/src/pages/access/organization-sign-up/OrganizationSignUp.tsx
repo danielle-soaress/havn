@@ -3,7 +3,7 @@ import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { SIGN_UP_OPEN, requestOrganization } from '@/domain/accounts/accounts-service.ts'
 import type { OrganizationSignUp as SignUp, SignUpFailure } from '@/domain/accounts/accounts.ts'
-import AccessComingSoon from '@/pages/access/components/AccessComingSoon.tsx'
+import AccessNotConnected from '@/pages/access/components/AccessNotConnected.tsx'
 import AccessPage from '@/pages/access/components/AccessPage.tsx'
 import OtherSignUpLink from '@/pages/access/components/OtherSignUpLink.tsx'
 import PhotoPanel from '@/pages/access/components/PhotoPanel.tsx'
@@ -66,10 +66,7 @@ function OrganizationSignUp() {
         }
       >
         {!SIGN_UP_OPEN ? (
-          <AccessComingSoon
-            title={t('common.signUpOrganization')}
-            text={t('access.organizationSignUp.comingSoon')}
-          />
+          <AccessNotConnected title={t('common.signUpOrganization')} />
         ) : sent ? (
           <SignUpSent organizationName={sent.organizationName} email={sent.email} />
         ) : (

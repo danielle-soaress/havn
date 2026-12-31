@@ -134,7 +134,11 @@
   "access": {
     "hasAccount": "Já tem conta?",
     "backToHome": "Voltar ao início",
-    "followOnGitHub": "Acompanhar no GitHub",
+    "notConnected": {
+      "label": "Sem conexão com o Supabase",
+      "text": "Esta cópia do site não está ligada ao Supabase, onde ficam as contas. Se você está rodando o projeto no seu computador, preencha a URL e a chave no arquivo apps/web/.env.",
+      "howToConnect": "Ver como configurar"
+    },
     "creatingAccount": "Criando conta…",
     "resendConfirmation": {
       "idle": "Reenviar e-mail de confirmação",
@@ -174,8 +178,7 @@
         "no-access": "Esta conta ainda não tem acesso a uma central. Fale com a pessoa administradora da sua empresa.",
         "unavailable": "Não foi possível entrar agora. Verifique a internet e tente de novo."
       },
-      "noAccount": "Ainda não usa a Havn?",
-      "comingSoon": "O acesso à central de monitoramento ainda não está aberto. Estamos preparando tudo para as primeiras empresas."
+      "noAccount": "Ainda não usa a Havn?"
     },
     "organizationSignUp": {
       "organization": "Dados da empresa",
@@ -187,7 +190,6 @@
       "workEmail": "E-mail de trabalho",
       "onlyTesting": "Só quer testar?",
       "approval": "Depois de confirmar o e-mail, a empresa fica pendente até a equipe da Havn aprovar o cadastro. Só então a central e os pontos ficam disponíveis.",
-      "comingSoon": "O cadastro de empresas ainda não está aberto. Quando abrir, é por aqui que a sua empresa começa a usar a Havn.",
       "sent": {
         "title": "Falta confirmar o e-mail",
         "text": "Enviamos um link para <email>{{email}}</email>. O cadastro da empresa {{organizationName}} chega à equipe da Havn depois que você confirmar.",
@@ -240,8 +242,7 @@
       "emailPlaceholder": "voce@exemplo.com",
       "confirmationNotice": "Vamos enviar um link de confirmação para o e-mail informado.",
       "sentTitle": "Confirme seu e-mail",
-      "sentText": "Enviamos um link para <email>{{email}}</email>, que vale por 1 hora. Depois de confirmar, a sua conta já está pronta: é só entrar.",
-      "comingSoon": "A conta de demonstração ainda não está aberta. Com ela, você vai testar a central e um ponto com a câmera do seu computador."
+      "sentText": "Enviamos um link para <email>{{email}}</email>, que vale por 1 hora. Depois de confirmar, a sua conta já está pronta: é só entrar."
     }
   },
   "monitoringCenter": {

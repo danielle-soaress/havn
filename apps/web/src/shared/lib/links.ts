@@ -14,5 +14,6 @@ export const links = {
   demoSignUp: `${base}demo-sign-up.html`,
   monitoringCenter: `${base}monitoring-center.html`,
   node: `${base}node.html`,
+  installation: `${GITHUB_URL}#installation`,
   detector: `${GITHUB_URL}/tree/main/packages/sfh-detector`,
 }
