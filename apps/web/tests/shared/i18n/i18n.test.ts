@@ -7,6 +7,21 @@ function textsOf(value: object, path = ''): [string, string][] {
   )
 }
 
+const TEXTS_WITH_OTHER_NUMBERS = [
+  /^common\.timeZones\./,
+  /^landing\.footer\.license$/,
+  /^landing\.home\.stats\./,
+  /^monitoringCenter\.createPin\.hint$/,
+  /^monitoringCenter\.points\.add\.types\.vehicle\.placeholder$/,
+  /^monitoringCenter\.settings\.organization\.examples\./,
+  /^node\.trace\./,
+]
+
+const TYPED_NUMBER =
+  /(\d|\b(dois|duas|três|quatro|cinco|seis|dez|doze|quinze|trinta)) ?(s|h|d|min|segundos?|minutos?|horas?|dias?|vezes|sinais|erros|números|caracteres|imagens)\b/i
+
+const withoutValues = (text: string) => text.replace(/\{\{.*?\}\}/g, '').replace(/<\/?\w+ ?\/?>/g, '')
+
 describe('i18n', () => {
   it('is ready as soon as it is imported', () => {
     expect(i18n.language).toBe(DEFAULT_LANGUAGE)
@@ -21,6 +36,15 @@ describe('i18n', () => {
 
   it.each(Object.entries(resources))('has no empty text in %s', (_language, { translation }) => {
     expect(textsOf(translation).filter(([, text]) => text.trim() === '')).toEqual([])
+  })
+
+  it.each(Object.entries(resources))('takes the numbers of a rule from the code in %s', (_language, { translation }) => {
+    const typedNumbers = textsOf(translation).filter(
+      ([key, text]) =>
+        TYPED_NUMBER.test(withoutValues(text)) &&
+        !TEXTS_WITH_OTHER_NUMBERS.some((allowed) => allowed.test(key)),
+    )
+    expect(typedNumbers).toEqual([])
   })
 
   it('has the same keys in every language', () => {

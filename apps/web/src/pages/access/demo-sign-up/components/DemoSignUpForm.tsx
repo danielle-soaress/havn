@@ -1,10 +1,10 @@
 import { BellIcon, BuildingsIcon, UsersIcon, VideoCameraIcon, WarningCircleIcon, WarningIcon } from '@phosphor-icons/react'
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { useTranslation } from 'react-i18next'
-import { MAX_NAME_LENGTH, MIN_PASSWORD_LENGTH } from '@/domain/accounts/accounts-service.ts'
 import type { DemoSignUp, SignUpFailure } from '@/domain/accounts/accounts.ts'
 import { loadDemoLimits } from '@/domain/demo/demo-service.ts'
 import type { DemoLimits } from '@/domain/demo/demo.ts'
+import { rules } from '@/domain/rules.ts'
 import Button from '@/shared/components/Button.tsx'
 import { TextField } from '@/shared/components/Field.tsx'
 import IconCircle from '@/shared/components/IconCircle.tsx'
@@ -90,7 +90,7 @@ function DemoSignUpForm({
             name="name"
             autoComplete="name"
             placeholder={t('access.demoSignUp.namePlaceholder')}
-            maxLength={MAX_NAME_LENGTH}
+            maxLength={rules.signUp.maxNameLength}
             required
             value={name}
             onChange={(e) => setName(e.target.value)}
@@ -111,8 +111,8 @@ function DemoSignUpForm({
             name="password"
             autoComplete="new-password"
             placeholder={t('access.fields.passwordPlaceholder')}
-            hint={t('access.fields.passwordHint', { min: MIN_PASSWORD_LENGTH })}
-            minLength={MIN_PASSWORD_LENGTH}
+            hint={t('access.fields.passwordHint', { min: rules.signUp.minPasswordLength })}
+            minLength={rules.signUp.minPasswordLength}
             required
             value={password}
             onChange={(e) => {

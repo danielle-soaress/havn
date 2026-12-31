@@ -1,7 +1,8 @@
 import { useId, useState } from 'react'
 import { flushSync } from 'react-dom'
 import { useTranslation } from 'react-i18next'
-import { ALERT_LIMIT_RANGES, findLimitErrors, saveAlertSettings } from '@/domain/settings/settings-service.ts'
+import { rules } from '@/domain/rules.ts'
+import { findLimitErrors, saveAlertSettings } from '@/domain/settings/settings-service.ts'
 import type { AlertLimit, AlertLimits, AlertSettings } from '@/domain/settings/settings.ts'
 import { NumberField } from '@/shared/components/Field.tsx'
 import OptionCard from '@/shared/components/OptionCard.tsx'
@@ -77,7 +78,7 @@ function AlertSettingsForm({ initial, hidden }: { initial: AlertSettings; hidden
     const error = showErrors && errors[limit]
     if (!error) return undefined
     return error === 'outOfRange'
-      ? t(`monitoringCenter.settings.alerts.outOfRange.${unit}`, ALERT_LIMIT_RANGES[limit])
+      ? t(`monitoringCenter.settings.alerts.outOfRange.${unit}`, rules.alertLimits[limit])
       : t(`monitoringCenter.settings.alerts.${error}`)
   }
 
@@ -103,7 +104,7 @@ function AlertSettingsForm({ initial, hidden }: { initial: AlertSettings; hidden
               key={preset}
               name={presetName}
               title={t(`monitoringCenter.settings.alerts.presets.${preset}.title`)}
-              text={t(`monitoringCenter.settings.alerts.presets.${preset}.text`)}
+              text={t(`monitoringCenter.settings.alerts.presets.${preset}.text`, rules.gesture)}
               checked={draft.confirmationPreset === preset}
               onSelect={() => change({ confirmationPreset: preset })}
             />

@@ -1,8 +1,8 @@
 import { WarningCircleIcon } from '@phosphor-icons/react'
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { useTranslation } from 'react-i18next'
-import { MAX_NAME_LENGTH, MIN_PASSWORD_LENGTH } from '@/domain/accounts/accounts-service.ts'
 import type { OrganizationSignUp, SignUpFailure } from '@/domain/accounts/accounts.ts'
+import { rules } from '@/domain/rules.ts'
 import Notice from '@/shared/components/Notice.tsx'
 import Panel from '@/shared/components/Panel.tsx'
 import { BRAZIL_TIME_ZONES, DEFAULT_TIME_ZONE } from '@/shared/config/time-zones.ts'
@@ -55,7 +55,7 @@ function SignUpForm({
             label={t('access.organizationSignUp.organizationName')}
             name="organization"
             autoComplete="organization"
-            maxLength={MAX_NAME_LENGTH}
+            maxLength={rules.signUp.maxNameLength}
             required
             value={organizationName}
             onChange={(e) => setOrganizationName(e.target.value)}
@@ -84,7 +84,7 @@ function SignUpForm({
             label={t('access.fields.name')}
             name="name"
             autoComplete="name"
-            maxLength={MAX_NAME_LENGTH}
+            maxLength={rules.signUp.maxNameLength}
             required
             value={adminName}
             onChange={(e) => setAdminName(e.target.value)}
@@ -104,8 +104,8 @@ function SignUpForm({
             name="password"
             autoComplete="new-password"
             placeholder={t('access.fields.passwordPlaceholder')}
-            hint={t('access.fields.passwordHint', { min: MIN_PASSWORD_LENGTH })}
-            minLength={MIN_PASSWORD_LENGTH}
+            hint={t('access.fields.passwordHint', { min: rules.signUp.minPasswordLength })}
+            minLength={rules.signUp.minPasswordLength}
             required
             value={password}
             onChange={(e) => {

@@ -2,16 +2,15 @@ import type { HandBox, Preset } from '@havn/sfh-detector'
 import { deviceTime } from '@/shared/lib/clock.ts'
 import type { CapturedSnapshot } from '../detection/snapshot.ts'
 import { pointAccess, type PointAccess } from '../device/device-service.ts'
+import { rules } from '../rules.ts'
 import * as signalsRepository from './signals-repository.ts'
 import type { SnapshotFolder } from './signals-repository.ts'
 import type { Position, Signal } from './signals.ts'
 
 const BURST_STEP_MS = 2_000
-const IMAGES_BEFORE = 2
-const IMAGES_AFTER = 2
 
-const KEEP_TRYING_MS = 24 * 3_600_000
-const REQUEST_LIFETIME_MS = 60_000
+const KEEP_TRYING_MS = rules.alertLimits.retryWindowHours.initial * 3_600_000
+const REQUEST_LIFETIME_MS = rules.snapshots.requestValidSeconds * 1000
 const FIRST_RETRY_MS = 2_000
 const LONGEST_RETRY_MS = 60_000
 const MAX_UNSENT_SIGNALS = 50
@@ -126,13 +125,13 @@ export function watchForSignals(pointId: string, capture: Capture, position: () 
   let burstUntil = 0
   const keepRecent = setInterval(async () => {
     const snapshot = await capture().catch(() => null)
-    if (snapshot) recent = [...recent, snapshot].slice(-(IMAGES_BEFORE + 1))
+    if (snapshot) recent = [...recent, snapshot].slice(-(rules.snapshots.beforeSignal + 1))
   }, BURST_STEP_MS)
 
   const lastImagesBefore = (detectedAt: number) =>
     recent
       .filter(({ capturedAt }) => detectedAt - capturedAt >= BURST_STEP_MS / 2)
-      .slice(-IMAGES_BEFORE)
+      .slice(-rules.snapshots.beforeSignal)
       .toReversed()
 
   const confirm = async (from: Connection, handBox: HandBox, preset: Preset, rulesVersion: string) => {
@@ -140,10 +139,10 @@ export function watchForSignals(pointId: string, capture: Capture, position: () 
     const inBurst = detectedAt < burstUntil
     const captured = capture().catch(() => null)
     const before = inBurst ? [] : lastImagesBefore(detectedAt).map((snapshot) => Promise.resolve(snapshot))
-    const after = Array.from({ length: inBurst ? 0 : IMAGES_AFTER }, (_, index) =>
+    const after = Array.from({ length: inBurst ? 0 : rules.snapshots.afterSignal }, (_, index) =>
       wait((index + 1) * BURST_STEP_MS).then(capture).catch(() => null),
     )
-    if (!inBurst) burstUntil = detectedAt + IMAGES_AFTER * BURST_STEP_MS
+    if (!inBurst) burstUntil = detectedAt + rules.snapshots.afterSignal * BURST_STEP_MS
 
     const snapshot = await captured
     if (!snapshot) return

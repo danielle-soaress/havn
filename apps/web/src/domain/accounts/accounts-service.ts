@@ -14,10 +14,6 @@ export const SIGN_IN_OPEN: boolean = SUPABASE_CONFIGURED
 
 export const SIGN_UP_OPEN: boolean = SUPABASE_CONFIGURED
 
-export const MIN_PASSWORD_LENGTH = 12
-
-export const MAX_NAME_LENGTH = 120
-
 export async function signIn({ email, password }: Credentials): Promise<SignInResult> {
   try {
     const result = await accountsRepository.signIn({ email: email.trim(), password })

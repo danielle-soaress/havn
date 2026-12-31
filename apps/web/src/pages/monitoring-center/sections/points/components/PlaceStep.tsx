@@ -2,11 +2,11 @@ import { useId, useState, type FormEvent } from 'react'
 import { useTranslation } from 'react-i18next'
 import { hasAddress, isNameTaken, unitTree } from '@/domain/points/points-service.ts'
 import type { Location, NewLocation, Unit } from '@/domain/points/points.ts'
+import { rules } from '@/domain/rules.ts'
 import Button from '@/shared/components/Button.tsx'
 import { DialogActions } from '@/shared/components/Dialog.tsx'
 import { SelectField, TextField } from '@/shared/components/Field.tsx'
 import OptionCard from '@/shared/components/OptionCard.tsx'
-import { MAX_NAME_LENGTH } from '@/domain/accounts/accounts-service.ts'
 import { PLACE_TYPES } from './placeTypes.ts'
 
 function PlaceStep({
@@ -65,7 +65,7 @@ function PlaceStep({
         autoFocus
         required
         pattern=".*\S.*"
-        maxLength={MAX_NAME_LENGTH}
+        maxLength={rules.signUp.maxNameLength}
         value={place.name}
         onChange={(event) => change({ name: event.target.value })}
       />

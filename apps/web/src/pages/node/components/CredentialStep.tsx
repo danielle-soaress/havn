@@ -2,6 +2,7 @@ import { useState, type FormEvent } from 'react'
 import { useTranslation } from 'react-i18next'
 import { checkCredential } from '@/domain/device/device-service.ts'
 import type { CredentialFailure, CredentialPoint } from '@/domain/device/device.ts'
+import { rules } from '@/domain/rules.ts'
 import Button from '@/shared/components/Button.tsx'
 import { TextField } from '@/shared/components/Field.tsx'
 import SetupStep from './SetupStep.tsx'
@@ -40,8 +41,8 @@ function CredentialStep({
         <div className="min-h-26 sm:min-h-22">
           <TextField
             label={t('node.connect.credential')}
-            hint={t('node.connect.hint')}
-            error={failure ? t(`node.connect.failures.${failure}`) : undefined}
+            hint={t('node.connect.hint', { hours: rules.credential.validHours })}
+            error={failure ? t(`node.connect.failures.${failure}`, { hours: rules.credential.validHours }) : undefined}
             placeholder={t('node.connect.placeholder')}
             type="password"
             autoComplete="one-time-code"

@@ -199,7 +199,8 @@
         "steps": {
           "confirm": {
             "title": "Confirmar o e-mail",
-            "text": "Abra o link que enviamos. Ele vale por 1 hora."
+            "text_one": "Abra o link que enviamos. Ele vale por {{count}} hora.",
+            "text_other": "Abra o link que enviamos. Ele vale por {{count}} horas."
           },
           "approval": {
             "title": "Aguardar a aprovação",
@@ -243,7 +244,8 @@
       "emailPlaceholder": "voce@exemplo.com",
       "confirmationNotice": "Vamos enviar um link de confirmação para o e-mail informado.",
       "sentTitle": "Confirme seu e-mail",
-      "sentText": "Enviamos um link para <email>{{email}}</email>, que vale por 1 hora. Depois de confirmar, a sua conta já está pronta: é só entrar."
+      "sentText_one": "Enviamos um link para <email>{{email}}</email>, que vale por {{count}} hora. Depois de confirmar, a sua conta já está pronta: é só entrar.",
+      "sentText_other": "Enviamos um link para <email>{{email}}</email>, que vale por {{count}} horas. Depois de confirmar, a sua conta já está pronta: é só entrar."
     }
   },
   "monitoringCenter": {
@@ -256,7 +258,7 @@
     "createPin": {
       "title": "Crie seu PIN",
       "text": "A Havn pede o PIN antes de gerar a credencial de uma câmera. Ele é só seu.",
-      "pin": "Seis números",
+      "pin": "{{length}} números",
       "hint": "Evite datas e sequências, como 123456.",
       "repeat": "Repita o PIN",
       "submit": "Criar PIN e entrar",
@@ -482,11 +484,11 @@
         "copyFor": "Copiar a credencial de {{name}}",
         "copied": "Copiada",
         "copyFailed": "O navegador não deixou copiar",
-        "secret": "Trate como uma senha. Vale por 24 h, para um aparelho só, e some ao fechar.",
+        "secret": "Trate como uma senha. Vale por {{hours}} h, para um aparelho só, e some ao fechar.",
         "keepOpen": "Pronto. Deixe a página da câmera aberta e visível para reconhecer o sinal.",
         "failures": {
-          "wrong-pin": "PIN errado. Depois de cinco erros, ele fica bloqueado por 15 minutos.",
-          "locked-pin": "Foram cinco erros. Espere 15 minutos e tente de novo.",
+          "wrong-pin": "PIN errado. Depois de {{maxErrors}} erros, ele fica bloqueado por {{lockMinutes}} minutos.",
+          "locked-pin": "Foram {{maxErrors}} erros. Espere {{lockMinutes}} minutos e tente de novo.",
           "missing-pin": "Você ainda não criou o seu PIN. Recarregue a página.",
           "open-alert": "Esta câmera tem um alerta aberto. Encerre o alerta antes.",
           "refused": "Não foi possível gerar. Recarregue a página e tente de novo.",
@@ -605,11 +607,11 @@
         "presets": {
           "standard": {
             "title": "Padrão",
-            "text": "1 sinal e mão fechada por 1,5 s"
+            "text": "1 sinal e mão fechada por {{fistHoldSeconds, number}} s"
           },
           "repetitions": {
             "title": "Repetições",
-            "text": "3 sinais, até 2 s entre eles"
+            "text": "{{repetitions}} sinais, até {{maxGapSeconds, number}} s entre eles"
           }
         },
         "groups": {
@@ -704,7 +706,7 @@
       "comingSoon": "Em breve será possível ligar uma câmera à central por aqui.",
       "credential": "Credencial",
       "placeholder": "Cole aqui",
-      "hint": "Vale por 24 h, para um aparelho só.",
+      "hint": "Vale por {{hours}} h, para um aparelho só.",
       "continue": "Continuar",
       "checking": "Conferindo…",
       "back": "Voltar",
@@ -716,7 +718,7 @@
       "connecting": "Conectando…",
       "failures": {
         "wrong-credential": "Essa credencial está errada ou já foi usada. Peça uma nova ao administrador.",
-        "expired-credential": "Essa credencial passou das 24 h. Peça uma nova ao administrador.",
+        "expired-credential": "Essa credencial passou das {{hours}} h. Peça uma nova ao administrador.",
         "too-many-attempts": "Muitas tentativas seguidas. Espere alguns minutos e tente de novo.",
         "unavailable": "Não foi possível conectar. Confira a internet e tente de novo."
       }
@@ -751,8 +753,8 @@
       "scope": "só neste aparelho",
       "preset": "Confirmação",
       "presets": {
-        "standard": "Padrão: sinal + mão fechada por 1,5 s",
-        "repetitions": "Repetições: sinal 3 vezes"
+        "standard": "Padrão: sinal + mão fechada por {{fistHoldSeconds, number}} s",
+        "repetitions": "Repetições: sinal {{repetitions}} vezes"
       },
       "record": "Gravar caso",
       "stopRecording": "Parar e baixar · {{seconds}} s",

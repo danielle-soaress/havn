@@ -1,4 +1,5 @@
 import type { Point } from '../points/points.ts'
+import { rules } from '../rules.ts'
 import * as alertsRepository from './alerts-repository.ts'
 import type {
   ActionResult,
@@ -14,23 +15,18 @@ import type {
   SnapshotRequest,
 } from './alerts.ts'
 
-const LATE_ALERT_MINUTES = 5
 const CLOSE_TIMES_SECONDS = 60
 const RETURN_WARNING_MINUTES = 2
 
-const EXTRA_SNAPSHOTS_MAX = 3
-const SNAPSHOT_TIMEOUT_MS = 15_000
 const REFRESH_MS = 30_000
 const RETRY_MS = 5_000
 const FAILURES_WITHOUT_CONNECTION = 2
 
 const CHANGED_CODES = ['PT404', 'PT409', '42501']
 
-export const RESOLVE_MINUTES = 10
-
 const minutesBetween = (start: Date, end: Date) => (end.getTime() - start.getTime()) / 60_000
 
-export function isLate(alert: Alert, lateAlertMinutes = LATE_ALERT_MINUTES): boolean {
+export function isLate(alert: Alert, lateAlertMinutes = rules.alertLimits.lateAlertMinutes.initial): boolean {
   return alert.createdAt.getTime() - alert.detectedAt.getTime() > lateAlertMinutes * 60_000
 }
 
@@ -130,14 +126,14 @@ export function isPointIn(status: PointStatus, point: Point, alerts: Alert[]): b
 
 export function handlingCheck(alert: Alert, now: Date): HandlingCheck | null {
   if (alert.status !== 'acknowledged' || !alert.assignedAt) return null
-  const minutesLeft = RESOLVE_MINUTES - minutesBetween(alert.confirmedAt ?? alert.assignedAt, now)
+  const minutesLeft = rules.alertLimits.alertResolveMinutes.initial - minutesBetween(alert.confirmedAt ?? alert.assignedAt, now)
   if (alert.helpCalledAt) return minutesLeft <= 0 ? { type: 'still-handling' } : null
   if (minutesLeft > RETURN_WARNING_MINUTES) return null
   return { type: 'returning', minutesLeft: Math.max(1, Math.ceil(minutesLeft)) }
 }
 
 export function canRequestSnapshot(snapshots: Snapshot[]): boolean {
-  return snapshots.filter(({ requestId }) => requestId !== null).length < EXTRA_SNAPSHOTS_MAX
+  return snapshots.filter(({ requestId }) => requestId !== null).length < rules.alertLimits.extraSnapshotsMax.initial
 }
 
 export function snapshotRequestOf(
@@ -146,7 +142,7 @@ export function snapshotRequestOf(
 ): SnapshotRequest | null {
   const last = events.findLast(({ type }) => type === 'snapshot_requested')
   if (!last || snapshots.some(({ requestId }) => requestId !== null && requestId === last.requestId)) return null
-  return now.getTime() - last.at.getTime() < SNAPSHOT_TIMEOUT_MS ? 'waiting' : 'failed'
+  return now.getTime() - last.at.getTime() < rules.snapshots.answerSeconds * 1000 ? 'waiting' : 'failed'
 }
 
 export function currentTime(): Date {
