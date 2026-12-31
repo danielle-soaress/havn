@@ -18,6 +18,10 @@ export function goToSignIn() {
   window.location.replace(links.signIn)
 }
 
+function askToSignIn() {
+  window.location.replace(links.signInRequired)
+}
+
 export async function placeAlerts(
   alerts: Alert[],
   user: SignedInUser,
@@ -41,7 +45,7 @@ export async function loadCenter(): Promise<Center | null> {
   try {
     const user = await loadSignedInUser()
     if (!user) {
-      goToSignIn()
+      askToSignIn()
       return await new Promise<never>(() => {})
     }
     const [pointsData, alerts, mustCreatePin] = await Promise.all([

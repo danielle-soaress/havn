@@ -171,6 +171,7 @@
       "notices": {
         "confirmed": "E-mail confirmado. Entre para continuar.",
         "link-expired": "Este link venceu ou já foi usado. Tente entrar: se ainda faltar confirmar o e-mail, você pode pedir outro link.",
+        "sign-in-required": "Para abrir a central de monitoramento, entre com a sua conta.",
         "wrong-credentials": "E-mail ou senha incorretos.",
         "email-not-confirmed": "Falta confirmar seu e-mail.",
         "too-many-attempts": "Foram muitas tentativas. Espere alguns minutos e tente de novo.",

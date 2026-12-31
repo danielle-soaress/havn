@@ -1,20 +1,21 @@
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { SIGN_IN_OPEN, readConfirmationLink } from '@/domain/accounts/accounts-service.ts'
+import { SIGN_IN_OPEN } from '@/domain/accounts/accounts-service.ts'
 import AccessNotConnected from '@/pages/access/components/AccessNotConnected.tsx'
 import AccessPage from '@/pages/access/components/AccessPage.tsx'
 import PhotoPanel from '@/pages/access/components/PhotoPanel.tsx'
 import { links } from '@/shared/lib/links.ts'
 import bus from './assets/bus.webp'
 import SignInForm from './components/SignInForm.tsx'
+import { readArrivalNotice } from './lib/arrivalNotice.ts'
 
 function SignIn() {
   const { t } = useTranslation()
-  const [confirmation] = useState(() => readConfirmationLink(new URL(window.location.href)))
+  const [arrivalNotice] = useState(() => readArrivalNotice(new URL(window.location.href)))
 
   useEffect(() => {
-    if (confirmation) window.history.replaceState(null, '', links.signIn)
-  }, [confirmation])
+    if (arrivalNotice) window.history.replaceState(null, '', links.signIn)
+  }, [arrivalNotice])
 
   return (
     <AccessPage
@@ -28,7 +29,7 @@ function SignIn() {
       }
     >
       {SIGN_IN_OPEN ? (
-        <SignInForm confirmation={confirmation} />
+        <SignInForm arrivalNotice={arrivalNotice} />
       ) : (
         <AccessNotConnected title={t('common.signIn')} />
       )}
