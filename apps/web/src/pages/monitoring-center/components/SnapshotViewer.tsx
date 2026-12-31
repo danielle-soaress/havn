@@ -59,7 +59,7 @@ function SnapshotViewer({ alert, snapshots }: { alert: Alert; snapshots: Snapsho
           ref={ref}
           aria-label={t('monitoringCenter.alert.snapshots')}
           className={cn(
-            'no-scrollbar -m-1 grid auto-cols-[calc((100%-2rem)/5)] grid-flow-col gap-2 overflow-x-auto p-1 motion-safe:scroll-smooth sm:auto-cols-[calc((100%-3rem)/5)] sm:gap-3',
+            'no-scrollbar -m-1 grid auto-cols-[max(3.5rem,calc((100%-2rem)/5))] grid-flow-col gap-2 overflow-x-auto p-1 motion-safe:scroll-smooth sm:auto-cols-[calc((100%-3rem)/5)] sm:gap-3',
             edges.before && 'mask-l-from-[calc(100%-3rem)]',
             edges.after && 'mask-r-from-[calc(100%-3rem)]',
           )}
