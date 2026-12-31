@@ -1,11 +1,13 @@
+import { WarningCircleIcon } from '@phosphor-icons/react'
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { loadMemberships } from '@/domain/memberships/memberships-service.ts'
 import type { Membership } from '@/domain/memberships/memberships.ts'
 import { loadSettings } from '@/domain/settings/settings-service.ts'
-import type { SettingsData } from '@/domain/settings/settings.ts'
+import type { AlertLimits, SettingsData } from '@/domain/settings/settings.ts'
+import Notice from '@/shared/components/Notice.tsx'
 import PageHeader from '@/shared/components/PageHeader.tsx'
-import { sampleDemo } from '../../config.ts'
+import TextLink from '@/shared/components/TextLink.tsx'
 import { useHash } from '../../hooks/useHash.ts'
 import { settingsTabFromHash } from '../../navigation.ts'
 import AlertSettingsForm from './components/AlertSettingsForm.tsx'
@@ -15,15 +17,25 @@ import OrganizationForm from './components/OrganizationForm.tsx'
 import SettingsTabs from './components/SettingsTabs.tsx'
 
 type LoadedData = { settings: SettingsData; memberships: Membership[] }
+type SettingsSectionProps = { userId: string; onLimitsSaved: (limits: AlertLimits) => void }
 
-async function loadData(): Promise<LoadedData> {
-  const [settings, memberships] = await Promise.all([loadSettings(), loadMemberships()])
-  return { settings, memberships }
+async function loadData(): Promise<LoadedData | 'failed'> {
+  try {
+    const [settings, memberships] = await Promise.all([loadSettings(), loadMemberships()])
+    return { settings, memberships }
+  } catch {
+    return 'failed'
+  }
 }
 
-function SettingsSection({ userId }: { userId: string }) {
+function SettingsSection(props: SettingsSectionProps) {
   const { t } = useTranslation()
-  const [data, setData] = useState<LoadedData | null>(null)
+  const [data, setData] = useState<LoadedData | 'failed' | null>(null)
+
+  const load = async () => {
+    setData(null)
+    setData(await loadData())
+  }
 
   useEffect(() => {
     let current = true
@@ -38,24 +50,37 @@ function SettingsSection({ userId }: { userId: string }) {
   return (
     <>
       <PageHeader title={t('monitoringCenter.sections.settings.title')} />
-      {data && <LoadedSettings {...data} userId={userId} />}
+      {data === 'failed' ? (
+        <div role="alert">
+          <Notice
+            icon={WarningCircleIcon}
+            tone="warning"
+            action={
+              <TextLink onClick={() => void load()} underline>
+                {t('monitoringCenter.loadFailed.retry')}
+              </TextLink>
+            }
+          >
+            {t('monitoringCenter.settings.loadFailed')}
+          </Notice>
+        </div>
+      ) : (
+        data && <LoadedSettings {...data} {...props} />
+      )}
     </>
   )
 }
 
-function LoadedSettings({ settings, memberships, userId }: LoadedData & { userId: string }) {
+function LoadedSettings({ settings, memberships, userId, onLimitsSaved }: LoadedData & SettingsSectionProps) {
   const tab = settingsTabFromHash(useHash())
-  const [simulatingDemo] = useState(
-    () => import.meta.env.VITE_APP_ENV !== 'prod' && sampleDemo(window.location.search),
-  )
 
   return (
     <>
-      {(settings.isDemo || simulatingDemo) && <DemoNotice />}
+      {settings.isDemo && <DemoNotice />}
       <div className="flex min-h-0 flex-1 flex-col gap-6">
         <SettingsTabs current={tab} />
         <OrganizationForm initial={settings.organization} hidden={tab !== 'organization'} />
-        <AlertSettingsForm initial={settings.alerts} hidden={tab !== 'alerts'} />
+        <AlertSettingsForm initial={settings.alerts} hidden={tab !== 'alerts'} onLimitsSaved={onLimitsSaved} />
         <OperatorsPanel initial={memberships} userId={userId} hidden={tab !== 'operators'} />
       </div>
     </>

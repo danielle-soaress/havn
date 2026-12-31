@@ -5,7 +5,7 @@ import type {
   AlertLimitError,
   AlertLimits,
   AlertSettings,
-  DisplayLabel,
+  DisplayLabels,
   OrganizationSettings,
   SettingsData,
 } from './settings.ts'
@@ -27,13 +27,20 @@ export function loadSettings(): Promise<SettingsData> {
   return settingsRepository.loadSettings()
 }
 
-export function saveOrganization({ name, timeZone, displayLabels }: OrganizationSettings): Promise<OrganizationSettings> {
+export async function saveOrganization({
+  name,
+  timeZone,
+  displayLabels,
+}: OrganizationSettings): Promise<OrganizationSettings> {
   const trimmedLabels = Object.fromEntries(
     Object.entries(displayLabels).map(([label, text]) => [label, text.trim()]),
-  ) as Record<DisplayLabel, string>
-  return settingsRepository.saveOrganization({ name: name.trim(), timeZone, displayLabels: trimmedLabels })
+  ) as DisplayLabels
+  const organization = { name: name.trim(), timeZone, displayLabels: trimmedLabels }
+  await settingsRepository.saveOrganization(organization)
+  return organization
 }
 
-export function saveAlertSettings(alerts: AlertSettings): Promise<AlertSettings> {
-  return settingsRepository.saveAlertSettings(alerts)
+export async function saveAlertSettings(alerts: AlertSettings): Promise<AlertSettings> {
+  await settingsRepository.saveAlertSettings(alerts)
+  return alerts
 }

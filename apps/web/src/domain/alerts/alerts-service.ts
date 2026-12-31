@@ -1,5 +1,6 @@
 import type { Point } from '../points/points.ts'
 import { rules } from '../rules.ts'
+import type { AlertLimits } from '../settings/settings.ts'
 import * as alertsRepository from './alerts-repository.ts'
 import type {
   ActionResult,
@@ -26,7 +27,7 @@ const CHANGED_CODES = ['PT404', 'PT409', '42501']
 
 const minutesBetween = (start: Date, end: Date) => (end.getTime() - start.getTime()) / 60_000
 
-export function isLate(alert: Alert, lateAlertMinutes = rules.alertLimits.lateAlertMinutes.initial): boolean {
+export function isLate(alert: Alert, { lateAlertMinutes }: Pick<AlertLimits, 'lateAlertMinutes'>): boolean {
   return alert.createdAt.getTime() - alert.detectedAt.getTime() > lateAlertMinutes * 60_000
 }
 
@@ -124,16 +125,23 @@ export function isPointIn(status: PointStatus, point: Point, alerts: Alert[]): b
   return pointStatus(point, alerts) === status || interruptionDuringAlert(point, alerts) === status
 }
 
-export function handlingCheck(alert: Alert, now: Date): HandlingCheck | null {
+export function handlingCheck(
+  alert: Alert,
+  now: Date,
+  { alertResolveMinutes }: Pick<AlertLimits, 'alertResolveMinutes'>,
+): HandlingCheck | null {
   if (alert.status !== 'acknowledged' || !alert.assignedAt) return null
-  const minutesLeft = rules.alertLimits.alertResolveMinutes.initial - minutesBetween(alert.confirmedAt ?? alert.assignedAt, now)
+  const minutesLeft = alertResolveMinutes - minutesBetween(alert.confirmedAt ?? alert.assignedAt, now)
   if (alert.helpCalledAt) return minutesLeft <= 0 ? { type: 'still-handling' } : null
   if (minutesLeft > RETURN_WARNING_MINUTES) return null
   return { type: 'returning', minutesLeft: Math.max(1, Math.ceil(minutesLeft)) }
 }
 
-export function canRequestSnapshot(snapshots: Snapshot[]): boolean {
-  return snapshots.filter(({ requestId }) => requestId !== null).length < rules.alertLimits.extraSnapshotsMax.initial
+export function canRequestSnapshot(
+  snapshots: Snapshot[],
+  { extraSnapshotsMax }: Pick<AlertLimits, 'extraSnapshotsMax'>,
+): boolean {
+  return snapshots.filter(({ requestId }) => requestId !== null).length < extraSnapshotsMax
 }
 
 export function snapshotRequestOf(

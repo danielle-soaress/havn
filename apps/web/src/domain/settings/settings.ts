@@ -2,10 +2,12 @@ import type { Preset } from '@havn/sfh-detector'
 
 export type DisplayLabel = 'firstUnit' | 'secondUnit' | 'vehicle' | 'fixedSite' | 'remote'
 
+export type DisplayLabels = Record<DisplayLabel, string>
+
 export interface OrganizationSettings {
   name: string
   timeZone: string
-  displayLabels: Record<DisplayLabel, string>
+  displayLabels: DisplayLabels
 }
 
 export type AlertLimit =
@@ -28,7 +30,7 @@ export interface AlertSettings {
 }
 
 export interface SettingsData {
-  organization: OrganizationSettings
+  organization: Omit<OrganizationSettings, 'displayLabels'> & { displayLabels: Partial<DisplayLabels> }
   alerts: AlertSettings
   isDemo: boolean
 }

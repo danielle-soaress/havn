@@ -55,9 +55,10 @@ const point = (online: boolean, id = 'point', locationId = 'bus'): Point => ({
 })
 
 describe('isLate', () => {
-  it('is late only when it took more than the limit to arrive', () => {
-    expect(isLate(alert('a', 'new', 15, 10))).toBe(false)
-    expect(isLate(alert('a', 'new', 16, 10))).toBe(true)
+  it('is late only when it took more than the limit of the organization to arrive', () => {
+    expect(isLate(alert('a', 'new', 15, 10), { lateAlertMinutes: 5 })).toBe(false)
+    expect(isLate(alert('a', 'new', 16, 10), { lateAlertMinutes: 5 })).toBe(true)
+    expect(isLate(alert('a', 'new', 16, 10), { lateAlertMinutes: 6 })).toBe(false)
   })
 })
 
@@ -136,20 +137,26 @@ describe('canOpen', () => {
 })
 
 describe('handlingCheck', () => {
+  const limits = { alertResolveMinutes: 10 }
   const mine: Alert = { ...taken('a', 'marina'), assignedAt: at(0) }
 
   it('warns in the last 2 min when nobody called', () => {
-    expect(handlingCheck(mine, at(7.9))).toBeNull()
-    expect(handlingCheck(mine, at(8))).toEqual({ type: 'returning', minutesLeft: 2 })
-    expect(handlingCheck(mine, at(9.5))).toEqual({ type: 'returning', minutesLeft: 1 })
+    expect(handlingCheck(mine, at(7.9), limits)).toBeNull()
+    expect(handlingCheck(mine, at(8), limits)).toEqual({ type: 'returning', minutesLeft: 2 })
+    expect(handlingCheck(mine, at(9.5), limits)).toEqual({ type: 'returning', minutesLeft: 1 })
   })
 
-  it('asks every 10 min whether an operator who called is still handling it', () => {
+  it('asks whether an operator who called is still handling it', () => {
     const called = { ...mine, helpCalledAt: at(1) }
-    expect(handlingCheck(called, at(9.9))).toBeNull()
-    expect(handlingCheck(called, at(10))).toEqual({ type: 'still-handling' })
-    expect(handlingCheck({ ...called, confirmedAt: at(11) }, at(20))).toBeNull()
-    expect(handlingCheck({ ...called, confirmedAt: at(11) }, at(21))).toEqual({ type: 'still-handling' })
+    expect(handlingCheck(called, at(9.9), limits)).toBeNull()
+    expect(handlingCheck(called, at(10), limits)).toEqual({ type: 'still-handling' })
+    expect(handlingCheck({ ...called, confirmedAt: at(11) }, at(20), limits)).toBeNull()
+    expect(handlingCheck({ ...called, confirmedAt: at(11) }, at(21), limits)).toEqual({ type: 'still-handling' })
+  })
+
+  it('follows the limit of the organization', () => {
+    expect(handlingCheck(mine, at(17.9), { alertResolveMinutes: 20 })).toBeNull()
+    expect(handlingCheck(mine, at(18), { alertResolveMinutes: 20 })).toEqual({ type: 'returning', minutesLeft: 2 })
   })
 })
 
@@ -171,10 +178,11 @@ describe('extra images', () => {
   const image = (requestId: string | null): Snapshot => ({ id: '', url: '', capturedAt: at(0), handBox: null, requestId })
   const request = (requestId: string, minute: number): AlertEvent => ({ type: 'snapshot_requested', at: at(minute), requestId })
 
-  it('allows 3 per alert, besides the first ones', () => {
+  it('allows as many as the organization chose, besides the first ones', () => {
     const first = Array.from({ length: 5 }, () => image(null))
-    expect(canRequestSnapshot([...first, image('1'), image('2')])).toBe(true)
-    expect(canRequestSnapshot([...first, image('1'), image('2'), image('3')])).toBe(false)
+    expect(canRequestSnapshot([...first, image('1'), image('2')], { extraSnapshotsMax: 3 })).toBe(true)
+    expect(canRequestSnapshot([...first, image('1'), image('2'), image('3')], { extraSnapshotsMax: 3 })).toBe(false)
+    expect(canRequestSnapshot(first, { extraSnapshotsMax: 0 })).toBe(false)
   })
 
   it('waits 15 s for the camera, and accepts an image that comes later', () => {

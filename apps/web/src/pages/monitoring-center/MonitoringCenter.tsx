@@ -4,7 +4,6 @@ import { useTranslation } from 'react-i18next'
 import { alertsInCase, countNew, waitingAlerts } from '@/domain/alerts/alerts-service.ts'
 import type { Alert } from '@/domain/alerts/alerts.ts'
 import { describePoint } from '@/domain/points/points-service.ts'
-import { rules } from '@/domain/rules.ts'
 import NoticeDialog from '@/shared/components/NoticeDialog.tsx'
 import Sidebar from '@/shared/components/Sidebar.tsx'
 import ActionFailureDialog from './components/ActionFailureDialog.tsx'
@@ -62,6 +61,7 @@ function LoadedMonitoringCenter({
   user,
   pointsData: initialPoints,
   alerts: initialAlerts,
+  limits: initialLimits,
   mustCreatePin: hadNoPin,
   onSignOut,
 }: Center & { onSignOut: () => void }) {
@@ -69,8 +69,14 @@ function LoadedMonitoringCenter({
   const current = sectionFromHash(useHash(), user.role)
   const { audio, enable } = useWarningPermission()
   const [mustCreatePin, setMustCreatePin] = useState(hadNoPin)
+  const [limits, setLimits] = useState(initialLimits)
   const now = useNow()
-  const { connected, pointsData, alerts, notice, failure, inHands, opened, openAlert, ...actions } = useAlerts(initialAlerts, initialPoints, user)
+  const { connected, pointsData, alerts, notice, failure, inHands, opened, openAlert, ...actions } = useAlerts(
+    initialAlerts,
+    initialPoints,
+    user,
+    limits,
+  )
   const describe = (alert: Alert) => {
     const { name, ...point } = describePoint(alert.pointId, pointsData)
     return { ...point, alert, pointName: name }
@@ -130,7 +136,7 @@ function LoadedMonitoringCenter({
           onAction={actions.closeNotice}
         >
           <p className="mt-2 text-base text-muted-foreground">
-            {t('monitoringCenter.notices.returnedText', { minutes: rules.alertLimits.alertResolveMinutes.initial })}
+            {t('monitoringCenter.notices.returnedText', { minutes: limits.alertResolveMinutes })}
           </p>
         </NoticeDialog>
       )}
@@ -171,11 +177,13 @@ function LoadedMonitoringCenter({
               others={waiting.filter((item) => !isHere(item))}
               openedId={opened.alert.id}
               now={now}
+              limits={limits}
               onOpenAlert={(alert) => void openAlert(alert)}
             />
           }
           connected={connected}
           now={now}
+          limits={limits}
           onContinue={() => void actions.continueAlert(opened.alert)}
           onSameCase={() => void actions.markAsSameCase(opened.alert)}
           onAnotherCase={() => {
@@ -227,6 +235,7 @@ function LoadedMonitoringCenter({
             operatorId={user.id}
             connected={connected}
             now={now}
+            limits={limits}
             addCameraHref={sectionsFor(user.role).includes('points') ? '#points' : undefined}
             onOpenAlert={(alert) => void openAlert(alert)}
           />
@@ -239,7 +248,7 @@ function LoadedMonitoringCenter({
             onAdded={() => void actions.reloadPoints()}
           />
         ) : current === 'settings' ? (
-          <SettingsSection userId={user.id} />
+          <SettingsSection userId={user.id} onLimitsSaved={setLimits} />
         ) : null}
       </main>
       {warnings}

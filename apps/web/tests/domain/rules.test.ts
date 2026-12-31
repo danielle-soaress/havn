@@ -31,13 +31,12 @@ function lastNumbers(source: string, pattern: RegExp): number[] {
 const columnOf = (limit: string) => limit.replace(/[A-Z]/g, (letter) => `_${letter.toLowerCase()}`)
 
 describe('rules', () => {
-  it.each(Object.entries(rules.alertLimits))('has the same %s as the database', (limit, { initial, min, max }) => {
-    const column = columnOf(limit)
-    expect(lastNumbers(database, new RegExp(`\\b${column}\\b[^,;]*default (\\d+)`))).toEqual([initial])
-    expect(lastNumbers(database, new RegExp(`\\b${column} between (\\d+) and (\\d+)`))).toEqual([min, max])
+  it.each(Object.entries(rules.alertLimits))('has the same %s as the database', (limit, { min, max }) => {
+    expect(lastNumbers(database, new RegExp(`\\b${columnOf(limit)} between (\\d+) and (\\d+)`))).toEqual([min, max])
   })
 
   it.each([
+    ['signals.keepTryingHours', rules.signals.keepTryingHours, /retry_window_hours\b[^,;]*default (\d+)/],
     ['credential.validHours', rules.credential.validHours, /expires_at\b[^,;]*interval '(\d+) hours'/],
     ['pin.length', rules.pin.length, /pin !~ '\^\[0-9\]\{(\d+)\}\$'/],
     ['pin.maxErrors', rules.pin.maxErrors, /max_attempts constant int := (\d+)/],

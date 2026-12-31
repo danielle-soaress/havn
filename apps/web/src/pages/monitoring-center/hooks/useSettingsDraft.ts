@@ -1,6 +1,6 @@
 import { useState } from 'react'
 
-export type DraftStatus = 'editing' | 'saving' | 'saved'
+export type DraftStatus = 'editing' | 'saving' | 'saved' | 'failed'
 
 export function useSettingsDraft<Value>(initial: Value, save: (draft: Value) => Promise<Value>) {
   const [stored, setStored] = useState(initial)
@@ -19,10 +19,14 @@ export function useSettingsDraft<Value>(initial: Value, save: (draft: Value) => 
 
   const submit = async () => {
     setStatus('saving')
-    const saved = await save(draft)
-    setStored(saved)
-    setDraft(saved)
-    setStatus('saved')
+    try {
+      const saved = await save(draft)
+      setStored(saved)
+      setDraft((current) => (current === draft ? saved : current))
+      setStatus((current) => (current === 'saving' ? 'saved' : current))
+    } catch {
+      setStatus('failed')
+    }
   }
 
   return { draft, status, change, discard, submit }

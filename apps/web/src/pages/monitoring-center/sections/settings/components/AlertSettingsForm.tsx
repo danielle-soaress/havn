@@ -57,14 +57,23 @@ const toDraft = (settings: AlertSettings): AlertSettingsDraft => ({
   limits: mapLimits(settings.limits, String),
 })
 
-const save = async (draft: AlertSettingsDraft) =>
-  toDraft(await saveAlertSettings({ ...draft, limits: toNumbers(draft.limits) }))
-
-function AlertSettingsForm({ initial, hidden }: { initial: AlertSettings; hidden: boolean }) {
+function AlertSettingsForm({
+  initial,
+  hidden,
+  onLimitsSaved,
+}: {
+  initial: AlertSettings
+  hidden: boolean
+  onLimitsSaved: (limits: AlertLimits) => void
+}) {
   const { t } = useTranslation()
   const presetName = useId()
   const [showErrors, setShowErrors] = useState(false)
-  const { draft, status, change, discard, submit } = useSettingsDraft(toDraft(initial), save)
+  const { draft, status, change, discard, submit } = useSettingsDraft(toDraft(initial), async (edited) => {
+    const saved = await saveAlertSettings({ ...edited, limits: toNumbers(edited.limits) })
+    onLimitsSaved(saved.limits)
+    return toDraft(saved)
+  })
   const errors = findLimitErrors(toNumbers(draft.limits))
 
   const trySubmit = (form: HTMLFormElement) => {

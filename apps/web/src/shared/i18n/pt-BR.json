@@ -650,6 +650,8 @@
       "save": "Salvar alterações",
       "discard": "Descartar alterações",
       "saved": "Alterações salvas",
+      "saveFailed": "Não foi possível salvar. Verifique a internet e tente de novo.",
+      "loadFailed": "Não foi possível abrir as configurações. Verifique a internet e tente de novo.",
       "organization": {
         "title": "Dados da empresa",
         "name": "Nome da empresa",
@@ -658,6 +660,13 @@
         "labels": {
           "firstUnit": "Primeiro nível",
           "secondUnit": "Segundo nível",
+          "vehicle": "Veículo",
+          "fixedSite": "Local fixo",
+          "remote": "Remoto"
+        },
+        "usualLabels": {
+          "firstUnit": "Unidade",
+          "secondUnit": "Subunidade",
           "vehicle": "Veículo",
           "fixedSite": "Local fixo",
           "remote": "Remoto"

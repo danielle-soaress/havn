@@ -9,7 +9,7 @@ import type { Position, Signal } from './signals.ts'
 
 const BURST_STEP_MS = 2_000
 
-const KEEP_TRYING_MS = rules.alertLimits.retryWindowHours.initial * 3_600_000
+const KEEP_TRYING_MS = rules.signals.keepTryingHours * 3_600_000
 const REQUEST_LIFETIME_MS = rules.snapshots.requestValidSeconds * 1000
 const FIRST_RETRY_MS = 2_000
 const LONGEST_RETRY_MS = 60_000

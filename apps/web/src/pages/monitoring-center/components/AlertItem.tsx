@@ -2,6 +2,7 @@ import { ClockIcon } from '@phosphor-icons/react'
 import { useTranslation } from 'react-i18next'
 import { isLate } from '@/domain/alerts/alerts-service.ts'
 import type { Alert, AlertStatus } from '@/domain/alerts/alerts.ts'
+import type { AlertLimits } from '@/domain/settings/settings.ts'
 import { formatTime } from '@/shared/lib/time.ts'
 import { cn } from '@/shared/lib/utils.ts'
 import StatusIcon from './StatusIcon.tsx'
@@ -18,6 +19,7 @@ function AlertItem({
   alert,
   pointName,
   place,
+  limits,
   mine = false,
   waited,
   selected = false,
@@ -27,6 +29,7 @@ function AlertItem({
   alert: Alert
   pointName: string
   place: string
+  limits: AlertLimits
   mine?: boolean
   waited?: string
   selected?: boolean
@@ -35,7 +38,7 @@ function AlertItem({
 }) {
   const { t } = useTranslation()
   const { status, createdAt } = alert
-  const late = status === 'new' && isLate(alert)
+  const late = status === 'new' && isLate(alert, limits)
   const closed = status === 'ended' || status === 'dismissed'
   const card = variant === 'waiting' && onOpen
   const label = late ? 'late' : mine ? 'mine' : status

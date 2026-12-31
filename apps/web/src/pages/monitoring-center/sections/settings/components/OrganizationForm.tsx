@@ -1,6 +1,7 @@
 import { useTranslation } from 'react-i18next'
+import { rules } from '@/domain/rules.ts'
 import { saveOrganization } from '@/domain/settings/settings-service.ts'
-import type { DisplayLabel, OrganizationSettings } from '@/domain/settings/settings.ts'
+import type { DisplayLabel, DisplayLabels, SettingsData } from '@/domain/settings/settings.ts'
 import { SelectField, TextField } from '@/shared/components/Field.tsx'
 import { BRAZIL_TIME_ZONES } from '@/shared/config/time-zones.ts'
 import { useSettingsDraft } from '../../../hooks/useSettingsDraft.ts'
@@ -11,9 +12,15 @@ import SettingsForm from './SettingsForm.tsx'
 const LABELS: DisplayLabel[] = ['firstUnit', 'secondUnit', 'vehicle', 'fixedSite', 'remote']
 const NOT_BLANK = '.*\\S.*'
 
-function OrganizationForm({ initial, hidden }: { initial: OrganizationSettings; hidden: boolean }) {
+function OrganizationForm({ initial, hidden }: { initial: SettingsData['organization']; hidden: boolean }) {
   const { t } = useTranslation()
-  const { draft, status, change, discard, submit } = useSettingsDraft(initial, saveOrganization)
+  const usualLabels = Object.fromEntries(
+    LABELS.map((label) => [label, t(`monitoringCenter.settings.organization.usualLabels.${label}`)]),
+  ) as DisplayLabels
+  const { draft, status, change, discard, submit } = useSettingsDraft(
+    { ...initial, displayLabels: { ...usualLabels, ...initial.displayLabels } },
+    saveOrganization,
+  )
 
   return (
     <SettingsForm hidden={hidden} status={status} onSubmit={() => void submit()} onDiscard={discard}>
@@ -24,6 +31,7 @@ function OrganizationForm({ initial, hidden }: { initial: OrganizationSettings; 
             autoComplete="organization"
             required
             pattern={NOT_BLANK}
+            maxLength={rules.signUp.maxNameLength}
             value={draft.name}
             onChange={(event) => change({ name: event.target.value })}
           />

@@ -34,4 +34,4 @@ When the database also defines the number:
 
 - One test fails if a constant differs from the database or from the Supabase configuration, and another if a text has a rule number typed in.
 - Changing a number that the database also defines still needs a migration.
-- The alert limits stay in `rules.ts` until Settings is connected to the database.
+- Each organization's alert limits come from the database. `rules.ts` keeps only the range each one accepts, because the form checks it before saving.

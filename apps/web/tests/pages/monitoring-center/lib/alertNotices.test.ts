@@ -1,7 +1,9 @@
 import { describe, expect, it } from 'vitest'
 import type { Alert } from '@/domain/alerts/alerts'
+import type { AlertLimits } from '@/domain/settings/settings'
 import { keepNotice, receivedNotice } from '@/pages/monitoring-center/lib/alertNotices'
 
+const limits = { lateAlertMinutes: 5 } as AlertLimits
 const at = (minutes: number) => new Date(minutes * 60_000)
 const alert = (id: string, changes: Partial<Alert> = {}): Alert => ({
   id,
@@ -21,11 +23,11 @@ const alert = (id: string, changes: Partial<Alert> = {}): Alert => ({
   ...changes,
 })
 const taken = (assignedTo: string) => alert('a', { status: 'acknowledged', assignedTo })
-const typeOf = (previous: Alert[], received: Alert[]) => receivedNotice(previous, received, 'marina')?.type
+const typeOf = (previous: Alert[], received: Alert[]) => receivedNotice(previous, received, 'marina', limits)?.type
 
 describe('receivedNotice', () => {
   it('announces an alert that just arrived', () => {
-    expect(receivedNotice([alert('a')], [alert('b'), alert('a')], 'marina')).toEqual({ type: 'new', alert: alert('b') })
+    expect(receivedNotice([alert('a')], [alert('b'), alert('a')], 'marina', limits)).toEqual({ type: 'new', alert: alert('b') })
   })
 
   it('says nothing about a late alert or one someone already took', () => {
@@ -55,12 +57,12 @@ describe('keepNotice', () => {
   const notice = { type: 'new', alert: alert('a') } as const
 
   it('keeps the notice while nobody took the alert', () => {
-    expect(keepNotice(notice, [alert('a')], [])).toBe(notice)
+    expect(keepNotice(notice, [alert('a')], [], limits)).toBe(notice)
   })
 
   it('closes when someone took it, or shows the next one that arrived', () => {
-    expect(keepNotice(notice, [taken('paula')], [])).toBeNull()
-    expect(keepNotice(notice, [taken('paula'), alert('b')], [])).toEqual({ type: 'new', alert: alert('b') })
-    expect(keepNotice(notice, [taken('paula'), alert('b')], [alert('b')])).toBeNull()
+    expect(keepNotice(notice, [taken('paula')], [], limits)).toBeNull()
+    expect(keepNotice(notice, [taken('paula'), alert('b')], [], limits)).toEqual({ type: 'new', alert: alert('b') })
+    expect(keepNotice(notice, [taken('paula'), alert('b')], [alert('b')], limits)).toBeNull()
   })
 })
