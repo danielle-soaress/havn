@@ -147,7 +147,7 @@ pnpm db:start
 
 **3. Configure the environment**
 
-Copy `apps/web/.env.example` to `apps/web/.env`. It already points to the local Supabase; check the URL and the key against the previous step if signing in fails. The Python node has its own `apps/pi/.env.example`. Never put the `service_role` key in a `.env` file: see [Contributing](CONTRIBUTING.md#environments-and-secrets).
+Copy `apps/web/.env.example` to `apps/web/.env`, and replace the example `VITE_SUPABASE_ANON_KEY` with the publishable key from the previous step. The URL already points to the local Supabase. The Python node has its own `apps/pi/.env.example`. Never put the `service_role` key in a `.env` file: see [Contributing](CONTRIBUTING.md#environments-and-secrets).
 
 **4. Run the website**
 

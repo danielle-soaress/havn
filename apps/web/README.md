@@ -38,7 +38,7 @@ Screens are built from the elements in `src/shared/components/`, and the linter 
 | Dialog, dialog that demands an answer | `Dialog`, `NoticeDialog` |
 | Search, select, toggle and options filters | `filters/` |
 
-Copy `.env.example` to `.env`, then from the repository root:
+Copy `.env.example` to `.env` and replace the example key with the publishable key printed by `pnpm db:start`. Then, from the repository root:
 
 ```bash
 pnpm dev      # start the dev server
