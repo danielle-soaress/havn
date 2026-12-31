@@ -121,7 +121,8 @@
     },
     "pitch": {
       "title": "Pitch",
-      "video": "Vídeo em breve"
+      "watch": "Assistir ao pitch",
+      "player": "Vídeo do pitch da Havn"
     },
     "about": {
       "title": "Sobre a Havn",

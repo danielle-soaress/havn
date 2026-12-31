@@ -4,6 +4,8 @@ export const SIGN_IN_REQUIRED = 'sign-in-required'
 
 export const GITHUB_URL = 'https://github.com/danielle-soaress/havn'
 
+const PITCH_VIDEO_ID = 'HbQnC0NeSJ4'
+
 export const links = {
   home: base,
   pitch: `${base}pitch.html`,
@@ -25,5 +27,6 @@ export const links = {
   fork: `${GITHUB_URL}/fork`,
   newPullRequest: `${GITHUB_URL}/compare`,
   contributionGuide: `${GITHUB_URL}/blob/main/CONTRIBUTING.md`,
+  pitchPlayer: `https://www.youtube-nocookie.com/embed/${PITCH_VIDEO_ID}?autoplay=1&playsinline=1&rel=0`,
   gitHubGuide: 'https://docs.github.com/pt/get-started/exploring-projects-on-github/contributing-to-a-project',
 }
