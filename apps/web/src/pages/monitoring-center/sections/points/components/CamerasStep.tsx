@@ -2,7 +2,7 @@ import { CheckIcon, PlusIcon, VideoCameraIcon, WarningCircleIcon } from '@phosph
 import { useState, type FormEvent } from 'react'
 import { useTranslation } from 'react-i18next'
 import { MAX_NAME_LENGTH } from '@/domain/accounts/accounts-service.ts'
-import { isNameTaken } from '@/domain/points/points-service.ts'
+import { cameraNameFor, isNameTaken } from '@/domain/points/points-service.ts'
 import type { AddPointsFailure, NewLocation } from '@/domain/points/points.ts'
 import Button from '@/shared/components/Button.tsx'
 import Card from '@/shared/components/Card.tsx'
@@ -19,7 +19,7 @@ const named = (names: string[]) => names.map((name) => ({ name }))
 function CamerasStep({
   place,
   existingNames,
-  names,
+  names: chosenNames,
   onChange,
   onSave,
   onBack,
@@ -39,10 +39,14 @@ function CamerasStep({
   const [saving, setSaving] = useState(false)
   const [failure, setFailure] = useState<AddPointsFailure | null>(null)
 
-  const suggestions = SUGGESTIONS.map((key) => ({
+  const allSuggestions = SUGGESTIONS.map((key) => ({
     label: t(`monitoringCenter.points.add.suggestions.${place.type}.${key}.label`),
     name: t(`monitoringCenter.points.add.suggestions.${place.type}.${key}.name`),
-  })).filter(({ name }) => !isNameTaken(name, named(existingNames)))
+  }))
+  const cameraName = (name: string) => cameraNameFor(name, allSuggestions)
+  const names = [...new Set(chosenNames.map(cameraName))]
+  const camerasInPlace = named(existingNames.map(cameraName))
+  const suggestions = allSuggestions.filter(({ name }) => !isNameTaken(name, camerasInPlace))
   const typed = names.filter((name) => !isNameTaken(name, suggestions)).map((name) => ({ label: name, name }))
 
   const change = (changed: string[]) => {
@@ -53,9 +57,9 @@ function CamerasStep({
   const toggle = (name: string) => change(names.includes(name) ? names.filter((other) => other !== name) : [...names, name])
 
   function addOtherName(): string[] | null {
-    const name = otherName.trim()
+    const name = cameraName(otherName)
     if (!name) return names
-    if (isNameTaken(name, named([...existingNames, ...names]))) {
+    if (isNameTaken(name, [...camerasInPlace, ...named(names)])) {
       setTaken(true)
       return null
     }
