@@ -41,6 +41,10 @@ export function secondsFromSignal(snapshot: Snapshot, alert: Alert): number {
   return Math.round((snapshot.capturedAt.getTime() - alert.detectedAt.getTime()) / 1000)
 }
 
+export function isTimeApproximate(snapshot: Snapshot, alert: Alert): boolean {
+  return snapshot.requestId === null && secondsFromSignal(snapshot, alert) !== 0
+}
+
 export function signalSnapshot(snapshots: Snapshot[], alert: Alert): Snapshot | undefined {
   return snapshots.toSorted(
     (a, b) => Math.abs(secondsFromSignal(a, alert)) - Math.abs(secondsFromSignal(b, alert)),
