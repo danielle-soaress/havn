@@ -19,7 +19,7 @@ function SiteHeader({ current }: { current: SitePageName }) {
   const menuId = useId()
 
   return (
-    <header className="grid grid-cols-[1fr_auto] items-center gap-x-6 px-3 pt-3 pb-4 md:grid-cols-[1fr_auto_1fr] md:px-4 md:pb-6">
+    <header className="site-header grid grid-cols-[1fr_auto] items-center gap-x-6 px-3 pt-3 pb-4 md:grid-cols-[1fr_auto_1fr] md:px-4 md:pb-6">
       <a href={links.home} className={cn('justify-self-start', focusRing)}>
         <img src={wordmark} alt="Havn" className="h-6 w-auto md:h-7" />
       </a>

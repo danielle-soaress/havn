@@ -1,4 +1,12 @@
 @media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+
+  .site-header {
+    view-transition-name: site-header;
+  }
+
   .hero-scene {
     animation: hero-scene 1.2s ease-out backwards;
   }
