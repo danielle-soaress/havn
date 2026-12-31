@@ -36,4 +36,6 @@ export type SignUpFailure = 'invalid-email' | 'too-many-attempts' | 'unavailable
 
 export type SignUpResult = 'requested' | SignUpFailure
 
+export type CreatePasswordResult = 'created' | 'same-password' | 'weak-password' | 'unavailable'
+
 export type EmailConfirmation = 'confirmed' | 'link-expired'

@@ -1,6 +1,7 @@
 import { SUPABASE_CONFIGURED } from '@/shared/lib/supabase.ts'
 import * as accountsRepository from './accounts-repository.ts'
 import type {
+  CreatePasswordResult,
   Credentials,
   DemoSignUp,
   EmailConfirmation,
@@ -28,6 +29,18 @@ export async function signIn({ email, password }: Credentials): Promise<SignInRe
 
 export async function loadSignedInUser(): Promise<SignedInUser | null> {
   return SIGN_IN_OPEN ? accountsRepository.loadSignedInUser() : null
+}
+
+export function mustCreatePassword(): Promise<boolean> {
+  return accountsRepository.mustCreatePassword()
+}
+
+export async function createPassword(password: string): Promise<CreatePasswordResult> {
+  try {
+    return await accountsRepository.createPassword(password)
+  } catch {
+    return 'unavailable'
+  }
 }
 
 export function signOut(): Promise<void> {
