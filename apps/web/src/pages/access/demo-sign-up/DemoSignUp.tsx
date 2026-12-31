@@ -11,6 +11,7 @@ import LoadingScreen from '@/shared/components/LoadingScreen.tsx'
 import Notice from '@/shared/components/Notice.tsx'
 import { links } from '@/shared/lib/links.ts'
 import { withTimeToRead } from '@/shared/lib/withTimeToRead.ts'
+import laptopSmall from './assets/laptop-small.webp'
 import laptop from './assets/laptop.webp'
 import DemoSignUpForm from './components/DemoSignUpForm.tsx'
 import DemoSignUpSent from './components/DemoSignUpSent.tsx'
@@ -58,7 +59,7 @@ function DemoSignUp() {
         }
         panel={
           <PhotoPanel
-            photo={laptop}
+            photo={{ wide: laptop, small: laptopSmall }}
             photoClassName="brightness-125 contrast-110"
             frameClassName="top-0 right-0 aspect-3/2 w-[max(106cqw,172cqh)] translate-x-[4%]"
             claim={t('access.demoSignUp.claim')}
