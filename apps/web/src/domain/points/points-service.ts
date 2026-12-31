@@ -2,6 +2,7 @@ import { currentTime } from '@/shared/lib/clock.ts'
 import * as pointsRepository from './points-repository.ts'
 import type {
   AddPointsFailure,
+  CameraSuggestion,
   Credential,
   CredentialFailure,
   Location,
@@ -132,6 +133,12 @@ function isSameName(one: string, other: string): boolean {
 
 export function isNameTaken(name: string, others: { name: string }[]): boolean {
   return others.some((other) => isSameName(name, other.name))
+}
+
+export function cameraNameFor(typedName: string, suggestions: CameraSuggestion[]): string {
+  const typed = plainText(typedName)
+  const suggestion = suggestions.find(({ label, name }) => plainText(label) === typed || plainText(name) === typed)
+  return suggestion?.name ?? typedName.trim()
 }
 
 export function hideCredential(code: string): string {

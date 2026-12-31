@@ -2,6 +2,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 import * as pointsRepository from '@/domain/points/points-repository'
 import {
   addPoints,
+  cameraNameFor,
   createCredentials,
   hasConnectedWith,
   hideCredential,
@@ -107,6 +108,18 @@ describe('hasConnectedWith', () => {
 describe('hideCredential', () => {
   it('shows only the prefix and the last four characters', () => {
     expect(hideCredential(`hv_pt_${'A'.repeat(40)}C81W`)).toBe('hv_pt_••••••••C81W')
+  })
+})
+
+describe('cameraNameFor', () => {
+  const suggestions = [{ label: 'Sala', name: 'Câmera da sala' }]
+
+  it.each(['Sala', ' sala ', 'Câmera da sala', 'camera da SALA'])('takes "%s" as the suggested camera', (typedName) => {
+    expect(cameraNameFor(typedName, suggestions)).toBe('Câmera da sala')
+  })
+
+  it('keeps any other name as it was typed', () => {
+    expect(cameraNameFor(' Sala 2 ', suggestions)).toBe('Sala 2')
   })
 })
 

@@ -54,6 +54,11 @@ export interface NewLocation {
 
 export type NewPoint = Pick<Point, 'id' | 'name'>
 
+export interface CameraSuggestion {
+  label: string
+  name: string
+}
+
 export type AddPointsFailure = 'name-taken' | 'demo-limit' | 'refused' | 'unavailable'
 
 export interface Credential {
