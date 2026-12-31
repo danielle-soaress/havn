@@ -2,6 +2,7 @@ import { isAuthRetryableFetchError } from '@supabase/supabase-js'
 import { links } from '@/shared/lib/links.ts'
 import { supabase } from '@/shared/lib/supabase.ts'
 import type {
+  CreatePasswordResult,
   Credentials,
   DemoSignUp,
   EmailConfirmation,
@@ -24,6 +25,11 @@ const signUpAnswers: Record<string, SignUpResult> = {
   email_address_invalid: 'invalid-email',
   over_email_send_rate_limit: 'too-many-attempts',
   over_request_rate_limit: 'too-many-attempts',
+}
+
+const createPasswordFailures: Record<string, CreatePasswordResult> = {
+  same_password: 'same-password',
+  weak_password: 'weak-password',
 }
 
 export async function signIn(credentials: Credentials): Promise<SignInResult> {
@@ -65,6 +71,16 @@ export async function loadSignedInUser(): Promise<SignedInUser | null> {
     role: memberships.data.some(({ role }) => role === 'admin') ? 'admin' : 'operator',
     unitIds: memberships.data.map(({ unit_id }) => unit_id),
   }
+}
+
+export async function mustCreatePassword(): Promise<boolean> {
+  const { data } = await supabase().rpc('must_create_password').throwOnError()
+  return data
+}
+
+export async function createPassword(password: string): Promise<CreatePasswordResult> {
+  const { error } = await supabase().auth.updateUser({ password })
+  return error ? (createPasswordFailures[error.code ?? ''] ?? 'unavailable') : 'created'
 }
 
 export async function isAwaitingApproval(): Promise<boolean> {

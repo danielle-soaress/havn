@@ -11,6 +11,7 @@ import AlertArrivalDialog from './components/AlertArrivalDialog.tsx'
 import AlertPage from './components/AlertPage.tsx'
 import CentralSection from './sections/central/CentralSection.tsx'
 import CaseCameras from './components/CaseCameras.tsx'
+import CreatePassword from './components/CreatePassword.tsx'
 import CreatePin from './components/CreatePin.tsx'
 import EnableWarningsDialog from './components/EnableWarningsDialog.tsx'
 import LoadFailed from './components/LoadFailed.tsx'
@@ -63,12 +64,14 @@ function LoadedMonitoringCenter({
   alerts: initialAlerts,
   limits: initialLimits,
   mustCreatePin: hadNoPin,
+  mustCreatePassword: hadTemporaryPassword,
   onSignOut,
 }: Center & { onSignOut: () => void }) {
   const { t } = useTranslation()
   const current = sectionFromHash(useHash(), user.role)
   const { audio, enable } = useWarningPermission()
   const [mustCreatePin, setMustCreatePin] = useState(hadNoPin)
+  const [mustCreatePassword, setMustCreatePassword] = useState(hadTemporaryPassword)
   const [limits, setLimits] = useState(initialLimits)
   const now = useNow()
   const { connected, pointsData, alerts, notice, failure, inHands, opened, openAlert, ...actions } = useAlerts(
@@ -193,6 +196,19 @@ function LoadedMonitoringCenter({
           onRequestSnapshot={() => void actions.requestSnapshot(opened.alert)}
           onConfirm={() => void actions.keepHandlingCase(opened.alert)}
           onFinish={(outcome) => void actions.finishAlert(opened.alert, outcome)}
+        />
+        {warnings}
+      </>
+    )
+  }
+
+  if (mustCreatePassword && !inHands && newAlerts === 0) {
+    return (
+      <>
+        <CreatePassword
+          notice={!connected && <NoConnectionNotice />}
+          onCreated={() => setMustCreatePassword(false)}
+          onSignOut={onSignOut}
         />
         {warnings}
       </>

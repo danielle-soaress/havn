@@ -323,6 +323,18 @@
       "text": "Verifique a internet e tente de novo. Enquanto isso, os alertas não aparecem neste computador.",
       "retry": "Tentar de novo"
     },
+    "createPassword": {
+      "title": "Crie sua senha",
+      "text": "A senha que você recebeu serve só para o primeiro acesso. Crie outra, que só você saiba.",
+      "password": "Nova senha",
+      "submit": "Criar senha e entrar",
+      "submitting": "Criando senha…",
+      "failures": {
+        "same-password": "Essa é a senha que você recebeu. Crie uma diferente.",
+        "weak-password": "Essa senha é fácil de adivinhar. Escolha outra.",
+        "unavailable": "Não foi possível criar a senha agora. Verifique a internet e tente de novo."
+      }
+    },
     "createPin": {
       "title": "Crie seu PIN",
       "text": "A Havn pede o PIN antes de gerar a credencial de uma câmera. Ele é só seu.",

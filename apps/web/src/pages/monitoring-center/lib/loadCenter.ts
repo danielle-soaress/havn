@@ -1,4 +1,4 @@
-import { loadSignedInUser } from '@/domain/accounts/accounts-service.ts'
+import { loadSignedInUser, mustCreatePassword } from '@/domain/accounts/accounts-service.ts'
 import type { SignedInUser } from '@/domain/accounts/accounts.ts'
 import { hasOpenAlerts, loadAlerts } from '@/domain/alerts/alerts-service.ts'
 import type { Alert } from '@/domain/alerts/alerts.ts'
@@ -15,6 +15,7 @@ export interface Center {
   alerts: Alert[]
   limits: AlertLimits
   mustCreatePin: boolean
+  mustCreatePassword: boolean
 }
 
 export function goToSignIn() {
@@ -51,13 +52,20 @@ export async function loadCenter(): Promise<Center | null> {
       askToSignIn()
       return await new Promise<never>(() => {})
     }
-    const [pointsData, alerts, settings, mustCreatePin] = await Promise.all([
+    const [pointsData, alerts, settings, mustCreatePin, hasTemporaryPassword] = await Promise.all([
       loadPoints(),
       loadAlerts(),
       loadSettings(),
       needsPin(user).catch(() => false),
+      mustCreatePassword().catch(() => false),
     ])
-    return { user, limits: settings.alerts.limits, mustCreatePin, ...(await placeAlerts(alerts, user, pointsData)) }
+    return {
+      user,
+      limits: settings.alerts.limits,
+      mustCreatePin,
+      mustCreatePassword: hasTemporaryPassword,
+      ...(await placeAlerts(alerts, user, pointsData)),
+    }
   } catch {
     return null
   }

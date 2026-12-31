@@ -23,6 +23,7 @@ const alert = { id: 'signal', pointId: 'front', status: 'new' } as Alert
 beforeEach(() => {
   vi.resetAllMocks()
   vi.mocked(accountsService.loadSignedInUser).mockResolvedValue(admin)
+  vi.mocked(accountsService.mustCreatePassword).mockResolvedValue(false)
   vi.mocked(alertsRepository.loadAlerts).mockResolvedValue([alert])
   vi.mocked(alertsRepository.syncClock).mockResolvedValue()
   vi.mocked(settingsRepository.loadSettings).mockResolvedValue(settings)
@@ -61,6 +62,18 @@ describe('loadCenter', () => {
     vi.mocked(pinRepository.hasPin).mockRejectedValue(new Error('unavailable'))
     const center = await loadCenter()
     expect(center?.mustCreatePin).toBe(false)
+    expect(center?.alerts).toHaveLength(1)
+  })
+
+  it('asks for a new password while the operator uses the temporary one', async () => {
+    vi.mocked(accountsService.mustCreatePassword).mockResolvedValue(true)
+    expect((await loadCenter())?.mustCreatePassword).toBe(true)
+  })
+
+  it('opens even when it cannot find out whether the password is temporary', async () => {
+    vi.mocked(accountsService.mustCreatePassword).mockRejectedValue(new Error('unavailable'))
+    const center = await loadCenter()
+    expect(center?.mustCreatePassword).toBe(false)
     expect(center?.alerts).toHaveLength(1)
   })
 

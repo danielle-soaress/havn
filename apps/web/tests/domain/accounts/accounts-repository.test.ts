@@ -1,6 +1,7 @@
 import { afterAll, beforeEach, describe, expect, it, vi } from 'vitest'
 import {
   createDemoAccount,
+  createPassword,
   readConfirmationLink,
   requestOrganization,
   resendConfirmation,
@@ -11,7 +12,7 @@ vi.mock('@/shared/lib/supabase')
 
 const website = 'https://havn.example'
 const signInPage = `${website}/sign-in.html`
-const auth = { signUp: vi.fn(), resend: vi.fn() }
+const auth = { signUp: vi.fn(), resend: vi.fn(), updateUser: vi.fn() }
 
 beforeEach(() => {
   vi.resetAllMocks()
@@ -53,6 +54,19 @@ describe('sign-up', () => {
     await resendConfirmation(credentials.email)
     const links = [auth.signUp.mock.lastCall![0], auth.resend.mock.lastCall![0]].map(({ options }) => options.emailRedirectTo)
     expect(links).toEqual([`${signInPage}?confirmation`, `${signInPage}?confirmation`])
+  })
+})
+
+describe('createPassword', () => {
+  it.each([
+    [null, 'created'],
+    [{ code: 'same_password' }, 'same-password'],
+    [{ code: 'weak_password' }, 'weak-password'],
+    [{}, 'unavailable'],
+  ])('answers %j with %s', async (error, result) => {
+    auth.updateUser.mockResolvedValue({ error })
+    expect(await createPassword('a long password')).toBe(result)
+    expect(auth.updateUser).toHaveBeenCalledExactlyOnceWith({ password: 'a long password' })
   })
 })
 
