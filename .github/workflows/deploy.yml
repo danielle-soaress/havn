@@ -56,7 +56,7 @@ jobs:
         env:
           VITE_APP_ENV: ${{ vars.VITE_APP_ENV }}
           VITE_BASE_PATH: ${{ vars.VITE_BASE_PATH }}
-          VITE_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL }}
+          VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
           VITE_SUPABASE_ANON_KEY: ${{ secrets.VITE_SUPABASE_ANON_KEY }}
 
       - name: Set up SSH
