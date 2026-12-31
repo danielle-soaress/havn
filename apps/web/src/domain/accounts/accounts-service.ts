@@ -12,7 +12,7 @@ import type {
 
 export const SIGN_IN_OPEN: boolean = SUPABASE_CONFIGURED
 
-export const SIGN_UP_OPEN: boolean = SUPABASE_CONFIGURED && import.meta.env.VITE_APP_ENV !== 'prod'
+export const SIGN_UP_OPEN: boolean = SUPABASE_CONFIGURED
 
 export const MIN_PASSWORD_LENGTH = 12
 
