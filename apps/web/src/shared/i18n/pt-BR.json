@@ -553,6 +553,8 @@
       "caseCameras": "Câmeras deste caso",
       "previousCameras": "Câmeras anteriores",
       "nextCameras": "Próximas câmeras",
+      "previousSnapshots": "Imagens anteriores",
+      "nextSnapshots": "Próximas imagens",
       "returning": "Volta para a unidade em {{minutes}} min",
       "returningText": "Ligue ou encerre para continuar com este alerta.",
       "stillHandling": "Você ainda está atendendo?",
