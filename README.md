@@ -16,6 +16,8 @@
 <p align="center">
   <a href="https://daniellesoaresdasilv1797457485000.1060105.meusitehostgator.com.br/"><b>Live demo</b></a>
   &nbsp;·&nbsp;
+  <a href="https://youtu.be/HbQnC0NeSJ4"><b>Pitch video</b></a>
+  &nbsp;·&nbsp;
   <a href="#try-it"><b>Try it</b></a>
   &nbsp;·&nbsp;
   <a href="docs/adrs/README.md"><b>Architecture decisions</b></a>
