@@ -1,6 +1,6 @@
 {
   "$schema": "./gesture-rules.schema.json",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "calibrated": false,
   "mediapipe": {
     "model": "hand_landmarker.task",
@@ -33,7 +33,7 @@
   },
   "presets": {
     "standard": {
-      "fist_hold_ms": 3000
+      "fist_hold_ms": 1500
     },
     "repetitions": {
       "times": 3,
