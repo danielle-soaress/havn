@@ -18,6 +18,7 @@ A new concept goes here first, before it gets a name in code.
 | **Credential** | Credencial | The code that connects one device to one point. It works once, for 24 h, and a new one disconnects the previous device (ADR-024) | password, token, key | `create_credentials`, `hv_pt_…` |
 | **PIN** | PIN | Six digits that belong to one admin, asked before generating a credential (ADR-024). Operators have none | password, code | `admin_pins`, `createPin` |
 | **Membership** | Vínculo | A person's role in an organization or unit, inherited below it | member | `memberships` |
+| **Temporary password** | Senha provisória | The password `create_member` makes for a new operator. The admin sees it once and sends it, and the operator replaces it at the first access (ADR-015) | PIN, invitation | `temporary_passwords`, `CreatePassword` |
 | **Admin** | Administrador | Handles alerts and manages operators, points, units, locations and the organization's settings | manager | `admin` |
 | **Operator** | Operador | Handles alerts | agent, attendant | `operator` |
 | **Super admin** | Super admin | Havn staff; approves organizations outside the app | | |

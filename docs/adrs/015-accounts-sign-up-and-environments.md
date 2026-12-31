@@ -18,6 +18,7 @@ Organizations, operators and points need accounts. Creating someone else's accou
 
 - The **organization signs up**, and `create_organization()` creates the organization and its `admin` membership.
 - The **organization admin registers operators and points** through the `create_member` Edge Function, which checks that the caller is an `admin` of that organization and creates the account with the `service_role` on the server.
+- **First access:** the account starts with a temporary password, shown once to the admin, who sends it to the person. They create their own password the first time they sign in.
 - The **Havn admin stays outside the app**, using the Supabase dashboard and scripts.
 - **Environments:** local (Supabase CLI + Docker) and prod. The same migrations apply to both.
 
@@ -26,4 +27,7 @@ Organizations, operators and points need accounts. Creating someone else's accou
 - An in-app superadmin would be the most valuable target for an attacker; keeping it outside removes it.
 - Open sign-up requires email confirmation and the Auth sign-up limit checked.
 - `.env` is in `.gitignore`; the `service_role` only exists as an Edge Function secret.
+- The account does not confirm the email: the admin answers for it. An email that already has an account is refused, except when the same organization opened that account and removed the person.
+- Until the first access, the admin also knows the password, so the list of operators shows who has not entered yet.
+- Points did not need `create_member`: their credentials come from a database function (ADR-024).
 - Later: email invitations and point pairing codes.
