@@ -3,6 +3,7 @@ import type { PointConnection } from '../points/points.ts'
 export type AlertOutcome = 'ended' | 'dismissed'
 export type AlertStatus = 'new' | 'acknowledged' | 'pending_close' | AlertOutcome
 export type PointStatus = 'new' | 'acknowledged' | PointConnection
+export type Interruption = Exclude<PointConnection, 'online'>
 
 export interface Alert {
   id: string

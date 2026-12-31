@@ -1,7 +1,7 @@
 import { PlusIcon } from '@phosphor-icons/react'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { pointStatus } from '@/domain/alerts/alerts-service.ts'
+import { interruptionDuringAlert, isPointIn, pointStatus } from '@/domain/alerts/alerts-service.ts'
 import type { Alert } from '@/domain/alerts/alerts.ts'
 import { groupByUnit, locationsInUnit, pointsInLocations } from '@/domain/points/points-service.ts'
 import type { Point, PointsData } from '@/domain/points/points.ts'
@@ -41,7 +41,7 @@ function PointsSection({
   const [adding, setAdding] = useState<AddCameraStart | null>(null)
 
   const { units, locations, points } = data
-  const isOffline = (point: Point) => pointStatus(point, alerts) === 'offline'
+  const isOffline = (point: Point) => isPointIn('offline', point, alerts)
   const offlineCount = pointsInLocations(points, locationsInUnit(locations, units, unitId)).filter(isOffline).length
   const groups = groupByUnit(data, { unitId, query, only: offlineOnly ? isOffline : undefined })
 
@@ -97,8 +97,9 @@ function PointsSection({
                         key={point.id}
                         name={point.name}
                         status={status}
+                        interruption={interruptionDuringAlert(point, alerts)}
                         offlineFor={
-                          status === 'offline' && point.lastSeenAt ? formatElapsed(point.lastSeenAt, now) : undefined
+                          point.connection === 'offline' && point.lastSeenAt ? formatElapsed(point.lastSeenAt, now) : undefined
                         }
                         action={
                           <ConnectLink

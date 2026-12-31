@@ -8,6 +8,7 @@ import type {
   AlertOutcome,
   HandlingCheck,
   HistoryItem,
+  Interruption,
   PointStatus,
   Snapshot,
   SnapshotRequest,
@@ -116,6 +117,15 @@ export function pointStatus(point: Point, alerts: Alert[]): PointStatus {
   if (own.some((alert) => alert.status === 'new')) return 'new'
   if (own.some((alert) => alert.status === 'acknowledged')) return 'acknowledged'
   return point.connection
+}
+
+export function interruptionDuringAlert(point: Point, alerts: Alert[]): Interruption | undefined {
+  if (point.connection === 'online' || pointStatus(point, alerts) === point.connection) return undefined
+  return point.connection
+}
+
+export function isPointIn(status: PointStatus, point: Point, alerts: Alert[]): boolean {
+  return pointStatus(point, alerts) === status || interruptionDuringAlert(point, alerts) === status
 }
 
 export function handlingCheck(alert: Alert, now: Date): HandlingCheck | null {

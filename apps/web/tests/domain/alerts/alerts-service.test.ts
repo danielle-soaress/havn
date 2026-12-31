@@ -10,7 +10,9 @@ import {
   handlingCheck,
   hasOpenAlerts,
   historyOf,
+  interruptionDuringAlert,
   isLate,
+  isPointIn,
   isTimeApproximate,
   lastOperatorName,
   pointStatus,
@@ -265,5 +267,34 @@ describe('pointStatus', () => {
   it('shows the connection when there is no open alert', () => {
     expect(pointStatus(point(true), [])).toBe('online')
     expect(pointStatus(point(false), [])).toBe('offline')
+  })
+})
+
+describe('interruptionDuringAlert', () => {
+  it('tells that the camera went offline, paused or unknown while its alert is open', () => {
+    const open = [alert('a', 'acknowledged', 1)]
+    expect(interruptionDuringAlert(point(false), open)).toBe('offline')
+    expect(interruptionDuringAlert({ ...point(true), connection: 'paused' }, open)).toBe('paused')
+    expect(interruptionDuringAlert({ ...point(true), connection: 'unknown' }, open)).toBe('unknown')
+  })
+
+  it('tells nothing while the camera is online, or when the connection is already its status', () => {
+    expect(interruptionDuringAlert(point(true), [alert('a', 'new', 1)])).toBeUndefined()
+    expect(interruptionDuringAlert(point(false), [])).toBeUndefined()
+    expect(interruptionDuringAlert(point(false), [alert('a', 'pending_close', 1)])).toBeUndefined()
+  })
+})
+
+describe('isPointIn', () => {
+  it('finds a camera that went offline during an alert by the alert and by the connection', () => {
+    const open = [alert('a', 'new', 1)]
+    expect(isPointIn('new', point(false), open)).toBe(true)
+    expect(isPointIn('offline', point(false), open)).toBe(true)
+    expect(isPointIn('paused', point(false), open)).toBe(false)
+  })
+
+  it('keeps an online camera with an open alert under the alert only', () => {
+    expect(isPointIn('new', point(true), [alert('a', 'new', 1)])).toBe(true)
+    expect(isPointIn('online', point(true), [alert('a', 'new', 1)])).toBe(false)
   })
 })

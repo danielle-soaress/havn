@@ -9,12 +9,14 @@ const tones = {
   paused: 'bg-muted-foreground text-brand-ground',
   brand: 'bg-brand-medium/32 text-brand-light',
   neutral: 'bg-muted text-foreground',
+  bright: 'bg-foreground text-brand-ground',
   quiet: 'bg-foreground/10 text-muted-foreground',
   dashed: 'border-dashed border-muted-foreground text-muted-foreground',
 }
 
 const sizes = {
   sm: 'size-5 [&>svg]:size-3',
+  mark: 'size-6 [&>svg]:size-3.5',
   md: 'size-10 [&>svg]:size-5',
   lg: 'size-11 text-xs [&>svg]:size-5.5',
   xl: 'size-14 [&>svg]:size-7',
