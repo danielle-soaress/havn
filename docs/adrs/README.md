@@ -15,7 +15,7 @@ Each Havn architecture decision lives in its own `XXX-short-description.md` file
 | [005](005-point-authentication.md) | Point authentication: its own account with the `node` role | Accepted (complemented by 024 and 025) |
 | [006](006-realtime-in-the-monitoring-center.md) | Realtime in the monitoring center: `postgres_changes` + fetch on reconnect | Accepted (complemented by 029) |
 | [007](007-point-online-status.md) | Point online status: Presence + `last_seen_at` | Accepted |
-| [008](008-gesture-rules.md) | Gesture rules: a preset per organization, a repeated signal joins the open alert | Accepted |
+| [008](008-gesture-rules.md) | Gesture rules: a preset per organization, a repeated signal joins the open alert | Accepted (partly superseded by 031) |
 | [009](009-offline-point-operation.md) | Offline point operation | Proposed |
 | [010](010-evidence-integrity.md) | Evidence integrity: SHA-256 on the point, verification in the monitoring center | Accepted |
 | [011](011-data-retention-and-keep-alive.md) | Data retention: images deleted after 30 days (per organization), weekly keep-alive | Accepted |
@@ -38,3 +38,5 @@ Each Havn architecture decision lives in its own `XXX-short-description.md` file
 | [028](028-interface-texts-with-i18next.md) | Interface texts with i18next: one JSON file per language, Portuguese first | Accepted |
 | [029](029-who-receives-an-alert.md) | Who receives an alert: every operator of the unit, until someone takes it | Accepted |
 | [030](030-cc0-photos-only.md) | Photos on the website: CC0 only, without recognizable faces or company logos | Accepted |
+| [031](031-shorter-fist-hold.md) | Shorter fist hold: 1.5 s in the Standard preset | Accepted |
+| [032](032-hands-far-from-the-camera.md) | Hands far from the camera: see the signal from farther away, with a distance for each type of location | Proposed |

@@ -1,6 +1,6 @@
 # ADR-008: Gesture rules and signal confirmation
 
-- **Status:** Accepted
+- **Status:** Accepted · partly superseded by [ADR-031](031-shorter-fist-hold.md) (fist held for 1.5 s)
 - **Date:** 2026-12-16
 - **Decided by:** Dani
 - **Complements:** ADR-016 (repeated signal while an alert is open)
